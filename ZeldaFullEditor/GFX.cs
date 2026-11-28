@@ -1,9 +1,9 @@
-﻿using System;
-using System.Drawing;
+﻿using System.Buffers;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Windows.Forms;
+using Sheeter;
+using Sheeter.Snes;
 using ZeldaFullEditor.Properties;
 
 // TODO: Move all the magic numbers to the constants.cs file.
@@ -11,18 +11,18 @@ namespace ZeldaFullEditor
 {
     public static class GFX
     {
+        public const int SheetHeight3bpp = 32;
+        public const int SheetWidth = 128;
+
+        public static readonly SpriteSheet[] AllSheets = new SpriteSheet[Constants.NumberOfSheets];
+        public static readonly ZSBitmap FontSheet = new(128, 128);
+
+
         public static IntPtr allgfx16Ptr = Marshal.AllocHGlobal((128 * 7136) / 2);
         public static Bitmap allgfxBitmap;
 
         public static IntPtr allgfx2bpp16Ptr = Marshal.AllocHGlobal((0x1000 * 10));
         public static Bitmap allgfx2bppBitmap;
-
-        public static StringBuilder DEBUGSB = new StringBuilder();
-
-        /*
-        public static IntPtr allgfx16EDITPtr = Marshal.AllocHGlobal((128 * 7136));
-        public static Bitmap allgfxEDITBitmap;
-        */
 
         public static IntPtr currentgfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
         public static Bitmap currentgfx16Bitmap;
@@ -66,9 +66,6 @@ namespace ZeldaFullEditor
         public static IntPtr OWActualMapPointer; // = Marshal.AllocHGlobal(0x40000);
         public static Bitmap OWActualMapBitmap;
 
-        public static bool[] isbpp3 = new bool[Constants.NumberOfSheets];
-
-        public static byte[] gfxdata;
 
         public static IntPtr roomBgLayoutPtr = Marshal.AllocHGlobal(512 * 512);
         public static Bitmap roomBgLayoutBitmap;
@@ -122,9 +119,8 @@ namespace ZeldaFullEditor
 
         public static Color[,] loadedSprPalettes = new Color[1, 1];
 
-        public static byte[] spriteFontSpacing = Utils.DeepCopyBytes(Constants.FontSpacings);
-        
-        public static byte[] bpp2SheetsIndex = new byte[] {0x71, 0x72, 0xDA, 0xDB, 0xDC, 0xDD, 0xDE };
+        public static byte[] spriteFontSpacing = Constants.GetFontSpacings();
+      
 
 
         public static unsafe void DrawBG1()
@@ -266,59 +262,10 @@ namespace ZeldaFullEditor
 
         public static void CreateFontGfxData(byte[] romData)
         {
-            byte[] data = new byte[0x2000];
-            for (int i = 0; i < 0x2000; i++)
-            {
-                data[i] = romData[Constants.gfx_font + i];
-            }
-
-            byte[] newData = new byte[0x4000]; // NEED TO GET THE APPROPRIATE SIZE FOR THAT
-            byte[] mask = new byte[] { 0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01 };
-            int sheetPosition = 0;
-
-            // 8x8 tile
-            for (int s = 0; s < 4; s++) // Per Sheet
-            {
-                for (int j = 0; j < 4; j++) // Per Tile Line Y
-                {
-                    for (int i = 0; i < 16; i++) // Per Tile Line X
-                    {
-                        for (int y = 0; y < 8; y++) // Per Pixel Line
-                        {
-                            byte lineBits0 = data[(y * 2) + (i * 16) + (j * 256) + sheetPosition];
-                            byte lineBits1 = data[(y * 2) + (i * 16) + (j * 256) + 1 + sheetPosition];
-
-                            for (int x = 0; x < 4; x++) // Per Pixel X
-                            {
-                                byte pixdata = 0;
-                                byte pixdata2 = 0;
-
-                                if ((lineBits0 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 1; }
-                                if ((lineBits1 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 2; }
-
-                                if ((lineBits0 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 1; }
-                                if ((lineBits1 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 2; }
-
-                                newData[(y * 64) + (x) + (i * 4) + (j * 512) + (s * 2048)] = (byte)((pixdata << 4) | pixdata2);
-                            }
-                        }
-                    }
-                }
-
-                sheetPosition += 0x400;
-            }
-
-            unsafe
-            {
-                byte* fontgfx16Data = (byte*)fontgfx16Ptr.ToPointer();
-                for (int i = 0; i < 0x4000; i++)
-                {
-                    fontgfx16Data[i] = newData[i];
-                }
-            }
+            Snes2bppTile.CreateSpanFromBytes(romData, Constants.gfx_font, 0x1000).CopyToIndexedImage(FontSheet);
         }
 
-        public static byte[] CreateAllGfxDataRaw(byte[] romData)
+        public static void CreateAllGfxData(byte[] romData)
         {
             // 0-112 -> compressed 3bpp bgr -> (decompressed each) 0x600 bytes
             // 113-114 -> compressed 2bpp -> (decompressed each) 0x800 bytes
@@ -326,187 +273,74 @@ namespace ZeldaFullEditor
             // 127-217 -> compressed 3bpp sprites -> (decompressed each) 0x600 bytes
             // 218-222 -> compressed 2bpp -> (decompressed each) 0x800 bytes
 
-            byte[] buffer = new byte[0x54A00];
-            int bufferPos = 0;
-            byte[] data;
-            int compressedSize = 0;
+            byte[] decompBuffer = ArrayPool<byte>.Shared.Rent(0x8000);
 
-            for (int i = 0; i < Constants.NumberOfSheets; i++)
+            try
             {
-                isbpp3[i] = (
-                    (i >= 0 && i <= 112) || // Compressed 3bpp bg
-                    (i >= 115 && i <= 126) || // Uncompressed 3bpp sprites
-                    (i >= 127 && i <= 217)    // Compressed 3bpp sprites
-                    );
-
-                // uncompressed sheets
-                if (i >= 115 && i <= 126)
+                for (int i = 0; i < Constants.NumberOfSheets; i++)
                 {
-                    data = new byte[Constants.Uncompressed3BPPSize];
-                    int startAddress = GetPCGfxAddress(romData, (byte)i);
-                    for (int j = 0; j < Constants.Uncompressed3BPPSize; j++)
+                    (bool is3bpp, bool isCompressed) = i switch
                     {
-                        data[j] = romData[j + startAddress];
-                    }
-                }
-                else
-                {
+                        >= 0x73 and <= 0x7E => (true, false), // uncompressed 3bpp
 
-                        data = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(romData,
-                            GetPCGfxAddress(romData, (byte)i)
-                            , Constants.UncompressedSheetSize,
-                            ref compressedSize);
-                        
-                }
+                        0x71 or /*                           */ // weird pointer that dupes 0xDD
+                        (>= 0xDA and <= 0xDE) => (false, true), // compressed 2bpp
 
-                for (int j = 0; j < data.Length; j++)
-                {
-                    buffer[j + bufferPos] = data[j];
-                }
+                        _ => (true, true), /*               */ // Everything else is compressed 3bpp
+                    };
 
-                bufferPos += data.Length;
-            }
+                    SpriteSheet sheet;
 
-            return buffer;
-        }
-
-        public static unsafe void CopyTile8bpp16(int x, int y, int tile, int sizeX, IntPtr destbmpPtr, IntPtr sourcebmpPtr)
-        {
-            int sourceY = (tile / 8);
-            int sourceX = (tile) - ((sourceY) * 8);
-            int sourcePtrPos = ((tile - ((tile / 8) * 8)) * 16) + ((tile / 8) * 2048); //(sourceX * 16) + (sourceY * 128);
-            byte* sourcePtr = (byte*)sourcebmpPtr.ToPointer();
-
-            int destPtrPos = (x + (y * sizeX));
-            byte* destPtr = (byte*)destbmpPtr.ToPointer();
-
-            for (int ystrip = 0; ystrip < 16; ystrip++)
-            {
-                for (int xstrip = 0; xstrip < 16; xstrip++)
-                {
-                    destPtr[destPtrPos + xstrip + (ystrip * sizeX)] = sourcePtr[sourcePtrPos + xstrip + (ystrip * 128)];
-                }
-            }
-        }
-
-        public static void CreateAllGfxData(byte[] romData)
-        {
-            byte[] data = CreateAllGfxDataRaw(romData);
-            byte[] newData = new byte[0x6F800]; // NEED TO GET THE APPROPRIATE SIZE FOR THAT
-            byte[] bpp2Data = new byte[0x10000];
-            byte[] mask = new byte[] { 0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01 };
-            int sheetPosition = 0;
-            int s2 = 0;
-            // 8x8 tile
-            for (int s = 0; s < Constants.NumberOfSheets; s++) // Per Sheet
-            {
-                for (int j = 0; j < 4; j++) // Per Tile Line Y
-                {
-                    for (int i = 0; i < 16; i++) // Per Tile Line X
+                    if (is3bpp)
                     {
-                        for (int y = 0; y < 8; y++) // Per Pixel Line
+                        sheet = new Sheet3bpp()
                         {
-                            if (isbpp3[s])
-                            {
-                                byte lineBits0 = data[(y * 2) + (i * 24) + (j * 384) + sheetPosition];
-                                byte lineBits1 = data[(y * 2) + (i * 24) + (j * 384) + 1 + sheetPosition];
-                                byte lineBits2 = data[(y) + (i * 24) + (j * 384) + 16 + sheetPosition];
+                            IsCompressed = isCompressed,
+                            SheetID = (byte) i,
+                        };
+                    }
+                    else
+                    {
+                        sheet = new Sheet2bpp()
+                        {
+                            IsCompressed = isCompressed,
+                            SheetID = (byte) i,
+                        };
+                    }
 
-                                for (int x = 0; x < 4; x++) // Per Pixel X
-                                {
-                                    byte pixdata = 0;
-                                    byte pixdata2 = 0;
+                    AllSheets[i]?.Dispose();
+                    AllSheets[i] = sheet;
 
-                                    if ((lineBits0 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 1; }
-                                    if ((lineBits1 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 2; }
-                                    if ((lineBits2 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 4; }
+                    // TODO create a TryDecompress method here to make sure data isn't too big and reuse buffer
+                    int compressedSize = 0;
 
-                                    if ((lineBits0 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 1; }
-                                    if ((lineBits1 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 2; }
-                                    if ((lineBits2 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 4; }
+                    byte[] data = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(romData,
+                        GetPCGfxAddress(romData, (byte) i),
+                        Constants.UncompressedSheetSize,
+                        ref compressedSize);
 
-                                    newData[(y * 64) + (x) + (i * 4) + (j * 512) + (s * 2048)] = (byte)((pixdata << 4) | pixdata2);
-                                }
-                            }
-                            else
-                            {
-                                byte lineBits0 = data[(y * 2) + (i * 16) + (j * 256) + sheetPosition];
-                                byte lineBits1 = data[(y * 2) + (i * 16) + (j * 256) + 1 + sheetPosition];
-
-                                for (int x = 0; x < 4; x++) // Per Pixel X
-                                {
-                                    byte pixdata = 0;
-                                    byte pixdata2 = 0;
-
-                                    if ((lineBits0 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 1; }
-                                    if ((lineBits1 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 2; }
-
-                                    if ((lineBits0 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 1; }
-                                    if ((lineBits1 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 2; }
-
-                                    newData[(y * 64) + (x) + (i * 4) + (j * 512) + (s * 2048)] = (byte)((pixdata << 4) | pixdata2);
-                                }
-                                
-                            }
+                    if (data.Length != sheet.DataSize)
+                    {
+                        // TODO throw or handle
+                    }
+                    else
+                    {
+                        if (is3bpp)
+                        {
+                            Snes3bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(sheet);
+                        }
+                        else
+                        {
+                            Snes2bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(sheet);
                         }
                     }
-                }
 
-                if (isbpp3[s])
-                {
-                    sheetPosition += Constants.Uncompressed3BPPSize;
-                }
-                else
-                {
-                    sheetPosition += Constants.UncompressedSheetSize;
+
                 }
             }
-            //public static byte[] bpp2SheetsIndex = new byte[] {0x71, 0x72, 0xDA, 0xDB, 0xDC, 0xDD, 0xDE };
-            int[] sheetPos2bpp = new int[7] { 0x2A600, 0x2AE00, 0x52000, 0x52800, 0x53000, 0x53800, 0x54000 };
-            for (int s = 0; s < bpp2SheetsIndex.Length; s++) // Per Sheet
+            finally
             {
-                for (int j = 0; j < 8; j++) // Per Tile Line Y
-                {
-                    for (int i = 0; i < 16; i++) // Per Tile Line X
-                    {
-                        for (int y = 0; y < 8; y++) // Per Pixel Line
-                        {
-                            byte lineBits0 = data[(y * 2) + (i * 16) + (j * 256) + sheetPos2bpp[s]];
-                            byte lineBits1 = data[(y * 2) + (i * 16) + (j * 256) + 1 + sheetPos2bpp[s]];
-
-                            for (int x = 0; x < 4; x++) // Per Pixel X
-                            {
-                                byte pixdata = 0;
-                                byte pixdata2 = 0;
-
-                                if ((lineBits0 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 1; }
-                                if ((lineBits1 & mask[(x * 2)]) == mask[(x * 2)]) { pixdata += 2; }
-
-                                if ((lineBits0 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 1; }
-                                if ((lineBits1 & mask[(x * 2) + 1]) == mask[(x * 2) + 1]) { pixdata2 += 2; }
-
-                                bpp2Data[(y * 64) + (x) + (i * 4) + (j * 512) + (s * 4096)] = (byte)((pixdata << 4) | pixdata2);
-                            }
-                        }
-                    }
-                }
-            }
-
-                unsafe
-            {
-                byte* allgfx16Data = (byte*)allgfx16Ptr.ToPointer();
-                byte* allgfx2bpp16Data = (byte*)allgfx2bpp16Ptr.ToPointer();
-                //byte* allgfx16Data2 = (byte*)allgfx16EDITPtr.ToPointer();
-
-                for (int i = 0; i < 0x6F800; i++)
-                {
-                    allgfx16Data[i] = newData[i];
-                }
-
-                for (int i = 0; i < 0x0A000; i++)
-                {
-                    allgfx2bpp16Data[i] = bpp2Data[i];
-                }
+                ArrayPool<byte>.Shared.Return(decompBuffer);
             }
         }
 
@@ -561,7 +395,7 @@ namespace ZeldaFullEditor
 
         public static Color getColor(short c)
         {
-            return Color.FromArgb(((c & 0x1F) * 8), ((c & 0x3E0) >> 5) * 8, ((c & 0x7C00) >> 10) * 8);
+            return Color.FromArgb(SnesColor.GetRgbFromSnesColorValue(c));
         }
 
         // Todo: Change palette system entirely
@@ -790,130 +624,6 @@ namespace ZeldaFullEditor
             return palettes;
         }
 
-        public static byte[] pc4bppto3bppsnes(byte[] sheetData)
-        {
-            // [r0, bp1], [r0, bp2], [r1, bp1], [r1, bp2], [r2, bp1], [r2, bp2], [r3, bp1], [r3, bp2]
-            // [r4, bp1], [r4, bp2], [r5, bp1], [r5, bp2], [r6, bp1], [r6, bp2], [r7, bp1], [r7, bp2]
-            // [r0, bp3], [r1, bp3], [r2, bp3], [r3, bp3], [r4, bp3], [r5, bp3], [r6, bp3], [r7, bp3]
-
-            // 4 bytes = 1 line of a 8x8 tile
-            int dpos; // Destination pos
-
-            byte[] blockdata = new byte[24 * 64];
-            byte l1d, l2d, l3d;
-            int bpos = 0;
-
-            for (int b = 0; b < 64; b++)
-            {
-                int y = (b / 16);
-                int x = (b % 16);
-                // Do that x8 for each blocks
-
-                dpos = 0;
-                for (int l = 0; l < 8; l++)
-                {
-                    l1d = 0;
-                    l2d = 0;
-                    l3d = 0;
-
-                    for (int i = 0; i < 4; i++) // 1 line
-                    {
-                        // 1111 0000 | 3333 2222 | 5555 4444 | 7777 6666  (4 bytes (i))
-                        l1d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 4) & 0x01); // Load bpp1 of line1 pixel2 + i (pixel 4, 6, 7)
-                        l1d = (byte)(l1d << 1); // Put it in linebpp1data and shift it by 1
-                        l1d += (byte)(sheetData[i + (l * 64) + (y * 512) + (x * 4)] & 0x01); // Load bpp1 of line1 pixel1 + i (pixel 3, 5, 7)
-
-                        l2d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 5) & 0x01); // Load bpp2 of line1 pixel2 + i (pixel 4, 6, 7)
-                        l2d = (byte)(l2d << 1); // Put it in linebpp2data and shift it by 1
-                        l2d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 1) & 0x01); // Load bpp2 of line1 pixel1 + i (pixel 3, 5, 7)
-
-                        l3d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 6) & 0x01); // Load bpp3 of line1 pixel2 + i (pixel 4, 6, 7)
-                        l3d = (byte)(l3d << 1); // Put it in linebpp3data and shift it by 1
-                        l3d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 2) & 0x01); // Load bpp3 of line1 pixel1 + i (pixel 3, 5, 7)
-
-
-                        if (i != 3) // Shift all the linebpp data for the next bit except for the last one
-                        {
-                            l1d = (byte)(l1d << 1);
-                            l2d = (byte)(l2d << 1);
-                            l3d = (byte)(l3d << 1);
-                        }
-                    }
-
-                    blockdata[(bpos * 24) + 0 + (dpos * 2)] = l1d;
-                    blockdata[(bpos * 24) + 1 + (dpos * 2)] = l2d;
-                    blockdata[(bpos * 24) + 16 + dpos] = l3d;
-                    dpos++;
-                }
-
-                bpos++;
-            }
-
-            // l1d = byte0
-            // l2d = byte1
-            // l3d = byte16
-
-            return blockdata;
-        }
-
-        public static byte[] pc4bppto2bppsnes(byte[] sheetData)
-        {
-            // [r0, bp1], [r0, bp2], [r1, bp1], [r1, bp2], [r2, bp1], [r2, bp2], [r3, bp1], [r3, bp2]
-            // [r4, bp1], [r4, bp2], [r5, bp1], [r5, bp2], [r6, bp1], [r6, bp2], [r7, bp1], [r7, bp2]
-
-            // 4 bytes = 1 line of a 8x8 tile
-            int dpos; // Destination pos
-
-            byte[] blockdata = new byte[16 * 128];
-            byte l1d, l2d;
-            int bpos = 0;
-
-            for (int b = 0; b < 128; b++)
-            {
-                int y = (b / 16);
-                int x = (b % 16);
-                // Do that x8 for each blocks
-
-                dpos = 0;
-                for (int l = 0; l < 8; l++)
-                {
-                    l1d = 0;
-                    l2d = 0;
-
-                    for (int i = 0; i < 4; i++) // 1 line
-                    {
-                        // 1111 0000 | 3333 2222 | 5555 4444 | 7777 6666  (4 bytes (i))
-                        l1d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 4) & 0x01); // Load bpp1 of line1 pixel2 + i (pixel 4, 6, 7)
-                        l1d = (byte)(l1d << 1); // Put it in linebpp1data and shift it by 1
-                        l1d += (byte)(sheetData[i + (l * 64) + (y * 512) + (x * 4)] & 0x01); // Load bpp1 of line1 pixel1 + i (pixel 3, 5, 7)
-
-                        l2d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 5) & 0x01);// Load bpp2 of line1 pixel2 + i (pixel 4, 6, 7)
-                        l2d = (byte)(l2d << 1); // Put it in linebpp2data and shift it by 1
-                        l2d += (byte)((sheetData[i + (l * 64) + (y * 512) + (x * 4)] >> 1) & 0x01);// Load bpp2 of line1 pixel1 + i (pixel 3, 5, 7)
-
-                        if (i != 3) // Shift all the linebpp data for the next bit except for the last one
-                        {
-                            l1d = (byte)(l1d << 1);
-                            l2d = (byte)(l2d << 1);
-                        }
-                    }
-
-                    blockdata[(bpos * 16) + 0 + (dpos * 2)] = l1d;
-                    blockdata[(bpos * 16) + 1 + (dpos * 2)] = l2d;
-                    dpos++;
-                }
-
-                bpos++;
-            }
-
-            return blockdata;
-        }
-
-        public static byte[] Convert32to4bpp(byte[] data)
-        {
-            return null;
-        }
-
         public static void LoadOverworldMap()
         {
             OverworldMapBitmap = new Bitmap(128, 128, 128, PixelFormat.Format8bppIndexed, OverworldMapPointer);
@@ -1022,106 +732,6 @@ namespace ZeldaFullEditor
                     cpos += spriteFontSpacing[arrayPos];
                 }
             }
-        }
-
-        public static byte[] SnesTilesToPc8bppTiles(byte[] snesTiles, int nbrOfTiles, byte bpp = 3)
-        {
-            byte[] tiles8x8 = new byte[0x40 * nbrOfTiles];
-            switch (bpp)
-            {
-                case 4:
-                    for (int i = 0; i < nbrOfTiles; i++)
-                    {
-                        for (int line = 0; line < 8; line++)
-                        {
-                            byte[] pixelvalues = new byte[4]
-                            {
-                                snesTiles[(line * 2) + (i * 0x20)],
-                                snesTiles[(line * 2) + 1 + (i * 0x20)],
-                                snesTiles[(line * 2) + 16 + (i * 0x20)],
-                                snesTiles[(line * 2) + 17 + (i * 0x20)]
-                            };
-                            for (int pixel = 7; pixel >= 0; pixel--)
-                            {
-
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)(pixelvalues[0] & 0x01);
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)((pixelvalues[1] & 0x01) << 1);
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)((pixelvalues[2] & 0x01) << 2);
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)((pixelvalues[3] & 0x01) << 3);
-                                pixelvalues[0] >>= 1;
-                                pixelvalues[1] >>= 1;
-                                pixelvalues[2] >>= 1;
-                                pixelvalues[3] >>= 1;
-                            }
-                        }
-                    }
-                    break;
-                case 3:
-                    for (int i = 0; i < nbrOfTiles; i++)
-                    {
-                        for (int line = 0; line < 8; line++)
-                        {
-                            byte[] pixelvalues = new byte[3]
-                            {
-                                snesTiles[(line * 2) + (i * 0x18)],
-                                snesTiles[(line * 2) + 1 + (i * 0x18)],
-                                snesTiles[(line) + 16 + (i * 0x18)]
-                            };
-                            for (int pixel = 7; pixel >= 0; pixel--)
-                            {
-
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)(pixelvalues[0] & 0x01);
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)((pixelvalues[1] & 0x01) << 1);
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)((pixelvalues[2] & 0x01) << 2);
-                                pixelvalues[0] >>= 1;
-                                pixelvalues[1] >>= 1;
-                                pixelvalues[2] >>= 1;
-                            }
-                        }
-                    }
-                    break;
-
-                case 2:
-                    for (int i = 0; i < nbrOfTiles; i++)
-                    {
-                        for (int line = 0; line < 8; line++)
-                        {
-                            byte[] pixelvalues = new byte[2]
-                            {
-                                snesTiles[(line * 2) + (i * 0x10)],
-                                snesTiles[(line * 2) + 1 + (i * 0x10)]
-                            };
-                            for (int pixel = 7; pixel >= 0; pixel--)
-                            {
-
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)(pixelvalues[0] & 0x01);
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)((pixelvalues[1] & 0x01) << 1);
-                                pixelvalues[0] >>= 1;
-                                pixelvalues[1] >>= 1;
-                            }
-                        }
-                    }
-                    break;
-
-                case 1:
-                    for (int i = 0; i < nbrOfTiles; i++)
-                    {
-                        for (int line = 0; line < 8; line++)
-                        {
-                            byte[] pixelvalues = new byte[1]
-                            {
-                                snesTiles[(line) + (i * 0x08)],
-                            };
-                            for (int pixel = 7; pixel >= 0; pixel--)
-                            {
-                                tiles8x8[pixel + (line * 8) + (i * 0x40)] |= (byte)(pixelvalues[0] & 0x01);
-                                pixelvalues[0] >>= 1;
-                            }
-                        }
-                    }
-                    break;
-            }
-            return tiles8x8;
         }
     }
 }

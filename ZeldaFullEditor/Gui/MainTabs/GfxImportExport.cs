@@ -1,21 +1,34 @@
-﻿using System;
-using System.Drawing;
-using System.Windows.Forms;
-using System.IO;
+﻿using System.Buffers;
 using System.Drawing.Imaging;
+using Sheeter;
+using Sheeter.Snes;
+using System.ComponentModel;
 
 namespace ZeldaFullEditor.Gui
 {
     public partial class GfxImportExport : UserControl
     {
         DungeonMain mainForm;
-        public int selectedSheet = 0;
 
-        public PaletteEditor paletteForm = null;
-        public GfxGroupsForm gfxGroupsForm = null;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public int SelectedSheetId {
+            get;
+            set
+            {
+                if (field != value)
+                {
+                    SelectedSheet = GFX.AllSheets[value];
+                }
+                field = value;
+            }
+        }
+
+        public SpriteSheet SelectedSheet { get; private set; } = DummySheet.Dummy;
+
+        public PaletteEditor? paletteForm = null;
+        public GfxGroupsForm? gfxGroupsForm = null;
 
         byte[][] modifiedSheets = new byte[Constants.NumberOfSheets][];
-        byte[][] gfxSheets3bpp = new byte[Constants.NumberOfSheets][];
 
         int selectedPal = 0;
 
@@ -49,7 +62,7 @@ namespace ZeldaFullEditor.Gui
                 {
                     for (int x = 0; x < 64; x++)
                     {
-                        gdata[spos + (selectedSheet * Constants.UncompressedSheetSize)] = data[pos + (x + (y * 64))];
+                        gdata[spos + (SelectedSheetId * Constants.UncompressedSheetSize)] = data[pos + (x + (y * 64))];
                         spos++;
                     }
                 }
@@ -60,20 +73,21 @@ namespace ZeldaFullEditor.Gui
 
         private void allgfxPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
-            selectedSheet = (e.Y / 64);
+            SelectedSheetId = e.Y / 64;
             allgfxPicturebox.Refresh();
 
-            int bitDepth = GFX.isbpp3[selectedSheet] ? 3 : 2;
+            int bitDepth = GFX.AllSheets[SelectedSheetId].BitsPerPixel;
 
-            selectedLabel.Text = $"Selected sheet: {selectedSheet:X2} ({bitDepth}bpp)";
+            selectedLabel.Text = $"Selected sheet: {SelectedSheetId:X2} ({bitDepth}bpp)";
         }
 
+        // TODO change this to only draw the visible images directly from the AllSheets
         private void allgfxPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighSpeed;
             e.Graphics.DrawImage(GFX.allgfxBitmap, Constants.Rect_0_0_256_14272, Constants.Rect_0_0_128_7136, GraphicsUnit.Pixel);
-            e.Graphics.DrawRectangle(Constants.AquaPen2, new Rectangle(0, selectedSheet * 64, 256, 64));
+            e.Graphics.DrawRectangle(Constants.AquaPen2, new Rectangle(0, SelectedSheetId * 64, 256, 64));
             //2bpp debug
             //e.Graphics.DrawImage(GFX.allgfx2bppBitmap, new Rectangle(0, 0, 256, 896), new Rectangle(0, 0, 128, 448), GraphicsUnit.Pixel);
         }
@@ -86,7 +100,7 @@ namespace ZeldaFullEditor.Gui
 
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                byte[] ndata = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(ROM.DATA, GFX.GetPCGfxAddress(ROM.DATA, (byte)selectedSheet), 0x1000, ref csize);
+                byte[] ndata = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(ROM.DATA, GFX.GetPCGfxAddress(ROM.DATA, (byte)SelectedSheetId), 0x1000, ref csize);
                 FileStream fs = new FileStream(sfd.FileName, FileMode.OpenOrCreate, FileAccess.Write);
                 fs.Write(ndata, 0, ndata.Length);
                 fs.Close();
@@ -99,7 +113,7 @@ namespace ZeldaFullEditor.Gui
                 byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
                 for (int i = 0; i < Constants.UncompressedSheetSize; i++)
                 {
-                    sdata[i] = gdata[(selectedSheet * Constants.UncompressedSheetSize) + i];
+                    sdata[i] = gdata[(SelectedSheetId * Constants.UncompressedSheetSize) + i];
                 }
             }
         }
@@ -110,228 +124,107 @@ namespace ZeldaFullEditor.Gui
         /// <returns> True if saving failed.  </returns>
         public bool SaveAllGfx()
         {
-            unsafe
+            byte[] compressionBuffer = ArrayPool<byte>.Shared.Rent(0x4000);
+
+            Span<byte> writeArea = [];
+
+            bool result = true;
+
+            try
             {
-                byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
-                byte* gdata2bpp = (byte*)GFX.allgfx2bpp16Ptr.ToPointer();
-
-                for (int i = 0; i < Constants.NumberOfSheets; i++)
+                foreach (var sheet in GFX.AllSheets)
                 {
-                    byte[] sdata = new byte[Constants.UncompressedSheetSize];
-                    byte[] sdata2bpp = new byte[0x1000];
+                    int dataSize = sheet.DataSize;
 
+                    // TODO handle allocation of rom data
+                    // TODO handle getting rom address
+                    int address = 0;
 
-                    for (int j = 0; j < Constants.UncompressedSheetSize; j++)
+                    if (sheet.IsCompressed)
                     {
-                        sdata[j] = gdata[(i * Constants.UncompressedSheetSize) + j];
-                    }
+                        // TODO make TryCompressTo
 
-                    if (GFX.isbpp3[i])
-                    {
-                        if (modifiedSheets[i] != null)
-                        {
-                            gfxSheets3bpp[i] = modifiedSheets[i];
-                            modifiedSheets[i] = null;
-                        }
-                        else
-                        {
-                            gfxSheets3bpp[i] = GFX.pc4bppto3bppsnes(sdata);
-                        }
+                        // set result = false if something bad happened
                     }
                     else
                     {
-                        for (int j = 0; j < 0x1000; j++)
+                        var vp = new TiledIndexedBitmapViewport(sheet);
+
+                        Span<byte> sheetArea = writeArea[..dataSize];
+                        writeArea = writeArea[dataSize..];
+
+                        if (sheet.BitsPerPixel is 2)
                         {
-                            sdata2bpp[j] = gdata2bpp[(Array.IndexOf(GFX.bpp2SheetsIndex, (byte)i) * 0x1000) + j];
+                            var tiles2bpp = Snes2bppTile.CreateSpanFromBytes(writeArea);
+                            foreach (var tile in vp)
+                            {
+                                tile.ConvertTo(ref tiles2bpp[0]);
+                                tiles2bpp = tiles2bpp[1..];
+                            }
+                        }
+                        else if (sheet.BitsPerPixel is 3)
+                        {
+                            var tiles3bpp = Snes3bppTile.CreateSpanFromBytes(writeArea);
+                            foreach (var tile in vp)
+                            {
+                                tile.ConvertTo(ref tiles3bpp[0]);
+                                tiles3bpp = tiles3bpp[1..];
+                            }
                         }
 
-                        if (modifiedSheets[i] != null)
-                        {
-
-                            // Console.WriteLine(i.ToString() + " Sheet has been modified");
-                            gfxSheets3bpp[i] = modifiedSheets[i];
-                            modifiedSheets[i] = null;
-                        }
-                        else
-                        {
-                            //gfxSheets3bpp[i] = GFX.pc4bppto2bppsnes(sdata);
-                            /*int compressedSize = 0;
-                            gfxSheets3bpp[i] = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(ROM.DATA,
-                                GFX.GetPCGfxAddress(ROM.DATA, (byte)i),
-                                Constants.UncompressedSheetSize,
-                                ref compressedSize);*/
-                            gfxSheets3bpp[i] = GFX.pc4bppto2bppsnes(sdata2bpp);
-                        }
                     }
                 }
             }
-
-            Console.WriteLine("Reached");
-
-            if (recompressAllGfx())
+            finally
             {
-                return true;
+                ArrayPool<byte>.Shared.Return(compressionBuffer);
             }
-            else
-            {
-                return false;
-            }
+
+            // TODO track the graphics write size
+            //infoLabel.Text = $"Compressed size: {pos - 0x8B800:X6}\r\nAvailable space: {Constants.maxGfx - pos:X6}";
+
+
+            Console.WriteLine("Graphics written to ROM");
+
+            return !result;
         }
 
-        /// <summary>
-        /// Recompresses all GFX.
-        /// </summary>
-        /// <returns> True if compressing failed. </returns>
-        public bool recompressAllGfx()
+        private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
         {
-            int gfxPointer1 = Utils.SnesToPc((ROM.DATA[Constants.gfx_1_pointer + 1] << 8) + (ROM.DATA[Constants.gfx_1_pointer]));
-            int gfxPointer2 = Utils.SnesToPc((ROM.DATA[Constants.gfx_2_pointer + 1] << 8) + (ROM.DATA[Constants.gfx_2_pointer]));
-            int gfxPointer3 = Utils.SnesToPc((ROM.DATA[Constants.gfx_3_pointer + 1] << 8) + (ROM.DATA[Constants.gfx_3_pointer]));
-            int pos = 0x8B800;
-            int uPos = 0x87000;
-            bool bpp2;
-
-            for (int i = 0; i < Constants.NumberOfSheets; i++)
+            for (int i = 0; i < 256; i++)
             {
-                if (i < 115 || i > 126) // Not compressed
+                if (radioButton1.Checked)
                 {
-                    bpp2 = false;
-                    if (!GFX.isbpp3[i])
-                    {
-                        bpp2 = true;
-                    }
-
-                    if ((ROM.DATA[gfxPointer1 + i] & 0x7F) <= 0x20)
-                    {
-                        int saddr = Utils.PcToSnes(pos);
-                        ROM.Write(gfxPointer3 + i, (byte)(saddr & 0xFF), WriteType.GFXPTR);
-                        ROM.Write(gfxPointer2 + i, (byte)(saddr >> 8 & 0xFF), WriteType.GFXPTR);
-                        ROM.Write(gfxPointer1 + i, (byte)(saddr >> 16 & 0xFF), WriteType.GFXPTR);
-                        if (!bpp2)
-                        {
-                            byte[] cbytes = ZCompressLibrary.Compress.ALTTPCompressGraphics(gfxSheets3bpp[i], 0, Constants.Uncompressed3BPPSize);
-                            if (cbytes == null)
-                            {
-                                return true;
-                            }
-
-                            int s = cbytes.Length;
-                            cbytes.CopyTo(ROM.DATA, pos);
-                            pos += s;
-                        }
-                        else
-                        {
-                            byte[] cbytes = ZCompressLibrary.Compress.ALTTPCompressGraphics(gfxSheets3bpp[i], 0, Constants.UncompressedSheetSize);
-                            if (cbytes == null)
-                            {
-                                return true;
-                            }
-
-                            int s = cbytes.Length;
-                            cbytes.CopyTo(ROM.DATA, pos);
-                            pos += s;
-                        }
-                    }
-                    else // Save it back in expanded data if it was already
-                    {
-                        if (!bpp2)
-                        {
-                            byte[] b = new byte[] { ROM.DATA[gfxPointer3 + i], ROM.DATA[gfxPointer2 + i], ROM.DATA[gfxPointer1 + i], 0 };
-                            int addr = BitConverter.ToInt32(b, 0);
-
-                            byte[] cbytes = ZCompressLibrary.Compress.ALTTPCompressGraphics(gfxSheets3bpp[i], 0, Constants.Uncompressed3BPPSize);
-                            if (cbytes == null)
-                            {
-                                return true;
-                            }
-
-                            int s = cbytes.Length;
-                            cbytes.CopyTo(ROM.DATA, Utils.SnesToPc(addr));
-                            //pos += s;
-                        }
-                        else
-                        {
-                            byte[] b = new byte[] { ROM.DATA[gfxPointer3 + i], ROM.DATA[gfxPointer2 + i], ROM.DATA[gfxPointer1 + i], 0 };
-                            int addr = BitConverter.ToInt32(b, 0);
-
-                            byte[] cbytes = ZCompressLibrary.Compress.ALTTPCompressGraphics(gfxSheets3bpp[i], 0, Constants.UncompressedSheetSize);
-                            if (cbytes == null)
-                            {
-                                return true;
-                            }
-
-                            int s = cbytes.Length;
-                            cbytes.CopyTo(ROM.DATA, Utils.SnesToPc(addr));
-                            //pos += s;
-                        }
-                    }
+                    e.Graphics.FillRectangle(new SolidBrush(GFX.roomBg1Bitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
                 }
                 else
                 {
-                    if ((ROM.DATA[gfxPointer1 + i] & 0x7F) <= 0x20)
-                    {
-                        for (int j = 0; j < Constants.Uncompressed3BPPSize; j++)
-                        {
-                            ROM.Write(uPos + j, gfxSheets3bpp[i][j], WriteType.GFX);
-                        }
-
-                        uPos += Constants.Uncompressed3BPPSize;
-                    }
+                    e.Graphics.FillRectangle(new SolidBrush(GFX.mapgfx16Bitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
                 }
             }
 
-            /*
-            if (pos >= Constants.maxGfx)
-            {
-                MessageBox.Show("It is possible the gfx are overwriting data :( new gfx size is " + (pos - 0x8b800).ToString("X6"));
-            }
-            else
-            {
-                MessageBox.Show("Saved successfully total of remaining space for gfx : " + (Constants.maxGfx - pos).ToString("X6"));
-            }
-            */
-
-            infoLabel.Text = $"Compressed size: {pos - 0x8B800:X6}\r\nAvailable space: {Constants.maxGfx - pos:X6}";
-
-            return false;
+            e.Graphics.DrawRectangle(Pens.Lime, new Rectangle(0, selectedPal * 16, 256, 16));
         }
-
-		private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
-		{
-			for (int i = 0; i < 256; i++)
-			{
-				if (radioButton1.Checked)
-				{
-					e.Graphics.FillRectangle(new SolidBrush(GFX.roomBg1Bitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
-				}
-				else
-				{
-					e.Graphics.FillRectangle(new SolidBrush(GFX.mapgfx16Bitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
-				}
-			}
-
-			e.Graphics.DrawRectangle(Pens.Lime, new Rectangle(0, selectedPal * 16, 256, 16));
-		}
 
         // TODO: Test and use this rewritten function.
         /*
-		private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
+        private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
         {
-			ColorPalette source;
+            ColorPalette source;
 
-			if (radioButton1.Checked)
-			{
-				source = GFX.roomBg1Bitmap.Palette;
-			}
-			else
-			{
-				source = GFX.mapgfx16Bitmap.Palette;
-			}
-
-			for (int i = 0; i < 256; i++)
+            if (radioButton1.Checked)
             {
-				e.Graphics.FillRectangle(new SolidBrush(source.Entries[i]), new Rectangle((i % 16) * 16, i & ~0xF, 16, 16));
-			}
+                source = GFX.roomBg1Bitmap.Palette;
+            }
+            else
+            {
+                source = GFX.mapgfx16Bitmap.Palette;
+            }
+
+            for (int i = 0; i < 256; i++)
+            {
+                e.Graphics.FillRectangle(new SolidBrush(source.Entries[i]), new Rectangle((i % 16) * 16, i & ~0xF, 16, 16));
+            }
 
             e.Graphics.DrawRectangle(Pens.Lime, new Rectangle(0, selectedPal * 16, 256, 16));
         }
@@ -394,7 +287,7 @@ namespace ZeldaFullEditor.Gui
                 byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
                 for (int i = 0; i < Constants.UncompressedSheetSize; i++)
                 {
-                    sdata[i] = gdata[(selectedSheet * Constants.UncompressedSheetSize) + i];
+                    sdata[i] = gdata[(SelectedSheetId * Constants.UncompressedSheetSize) + i];
                 }
             }
 
@@ -412,7 +305,7 @@ namespace ZeldaFullEditor.Gui
 
         private void copy24bpp_Click(object? sender, EventArgs e)
         {
-            if (GFX.isbpp3[selectedSheet])
+            if (SelectedSheet.BitsPerPixel is 3)
             {
                 byte[] sdata = new byte[Constants.UncompressedSheetSize];
                 unsafe
@@ -420,7 +313,7 @@ namespace ZeldaFullEditor.Gui
                     byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
                     for (int i = 0; i < Constants.UncompressedSheetSize; i++)
                     {
-                        sdata[i] = gdata[(selectedSheet * Constants.UncompressedSheetSize) + i];
+                        sdata[i] = gdata[(SelectedSheetId * Constants.UncompressedSheetSize) + i];
                     }
                 }
 
@@ -443,7 +336,7 @@ namespace ZeldaFullEditor.Gui
                     byte* gdata = (byte*)GFX.allgfx2bpp16Ptr.ToPointer();
                     for (int i = 0; i < 0x1000; i++)
                     {
-                        sdata[i] = gdata[(Array.IndexOf(GFX.bpp2SheetsIndex, (byte)selectedSheet) * 0x1000) + i];
+                        sdata[i] = gdata[(Array.IndexOf(GFX.bpp2SheetsIndex, (byte)SelectedSheetId) * 0x1000) + i];
                     }
                 }
 
@@ -477,7 +370,7 @@ namespace ZeldaFullEditor.Gui
                 bool is2bpp = false;
                 Bitmap b = (Bitmap)Clipboard.GetImage();
                 BitmapData bd;
-                if (GFX.isbpp3[selectedSheet])
+                if (GFX.isbpp3[SelectedSheetId])
                 {
                     if (b.Size.Width != 128 || (b.Size.Height != 40))
                     {
@@ -500,7 +393,7 @@ namespace ZeldaFullEditor.Gui
                 
                 unsafe
                 {
-                    if (GFX.isbpp3[selectedSheet])
+                    if (GFX.isbpp3[SelectedSheetId])
                     {
                         byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
                         byte* data = (byte*)bd.Scan0.ToPointer();
@@ -519,7 +412,7 @@ namespace ZeldaFullEditor.Gui
                                 byte pix1 = matchPalette(Color.FromArgb(data[(x * 8) + 2 - (y * 512)], data[(x * 8) + 1 - (y * 512)], data[(x * 8) - (y * 512)]));
                                 byte pix2 = matchPalette(Color.FromArgb(data[(x * 8) + 6 - (y * 512)], data[(x * 8) + 5 - (y * 512)], data[(x * 8) + 4 - (y * 512)]));
                                 byte mpix = (byte)((pix1 << 4) + pix2);
-                                gdata[pos + (selectedSheet * Constants.UncompressedSheetSize)] = mpix;
+                                gdata[pos + (SelectedSheetId * Constants.UncompressedSheetSize)] = mpix;
                                 pos++;
                             }
                         }
@@ -546,9 +439,9 @@ namespace ZeldaFullEditor.Gui
                                 byte mpix = (byte)((pix1 << 4) + pix2);
                                 if (y < 32)
                                 {
-                                    gdata[pos + (selectedSheet * Constants.UncompressedSheetSize)] = mpix;
+                                    gdata[pos + (SelectedSheetId * Constants.UncompressedSheetSize)] = mpix;
                                 }
-                                gdata2[(Array.IndexOf(GFX.bpp2SheetsIndex, (byte)selectedSheet) * 0x1000) + pos] = mpix;
+                                gdata2[(Array.IndexOf(GFX.bpp2SheetsIndex, (byte)SelectedSheetId) * 0x1000) + pos] = mpix;
                                 pos++;
                             }
                         }
@@ -632,8 +525,8 @@ namespace ZeldaFullEditor.Gui
                     }
                 }
 
-                modifiedSheets[selectedSheet] = new byte[(int)fs.Length];
-                fs.Read(modifiedSheets[selectedSheet], 0, (int)fs.Length);
+                modifiedSheets[SelectedSheetId] = new byte[(int)fs.Length];
+                fs.Read(modifiedSheets[SelectedSheetId], 0, (int)fs.Length);
                 fs.Close();
             }
         }

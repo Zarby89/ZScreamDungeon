@@ -937,10 +937,10 @@ namespace ZeldaFullEditor.Gui
                 }
 
                 scene.mainForm.editorsTabControl.SelectedIndex = 2;
-                scene.mainForm.gfxEditor.selectedSheet = scene.ow.AllMaps[scene.selectedMap].StaticGFX[(e.Y / 64)];
+                scene.mainForm.gfxEditor.SelectedSheetId = scene.ow.AllMaps[scene.selectedMap].StaticGFX[(e.Y / 64)];
                 scene.mainForm.gfxEditor.allgfxPicturebox.Refresh();
 
-                scene.mainForm.gfxEditor.panel1.AutoScrollPosition = new Point(0, scene.mainForm.gfxEditor.selectedSheet * 64);
+                scene.mainForm.gfxEditor.panel1.AutoScrollPosition = new Point(0, scene.mainForm.gfxEditor.SelectedSheetId * 64);
                 scene.mainForm.gfxEditor.panel1.Refresh();
             }
         }

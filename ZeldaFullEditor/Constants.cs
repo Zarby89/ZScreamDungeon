@@ -53,18 +53,18 @@ namespace ZeldaFullEditor
 		// TODO zarby stop making magic numbers
 		public const int IDKZarby = 0x054727;
 
-        public static byte[] FontSpacings =
-        [
-            4, 3, 5, 7, 5, 6, 5, 3,
-            4, 4, 5, 5, 3, 5, 3, 5,
-            5, 5, 5, 5, 5, 5, 5, 5,
-            5, 5, 3, 3, 5, 5, 5, 5,
-            5, 5, 5, 5, 5, 5, 5, 6,
-            5, 5, 6, 5, 5, 7, 6, 5,
-            5, 5, 5, 5, 5, 5, 5, 7,
-            5, 5, 5, 4, 5, 4, 6, 6,
-            6, 6,
-        ];
+        public static byte[] GetFontSpacings()
+            => [
+                4, 3, 5, 7, 5, 6, 5, 3,
+                4, 4, 5, 5, 3, 5, 3, 5,
+                5, 5, 5, 5, 5, 5, 5, 5,
+                5, 5, 3, 3, 5, 5, 5, 5,
+                5, 5, 5, 5, 5, 5, 5, 6,
+                5, 5, 6, 5, 5, 7, 6, 5,
+                5, 5, 5, 5, 5, 5, 5, 7,
+                5, 5, 5, 4, 5, 4, 6, 6,
+                6, 6,
+            ];
 
         // ===========================================================================================
         // Geometry - shapes and points we don't need to constantly reinstantiate

@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
 using System.Linq;
 using System.Text;
+using Sheeter.Snes;
 
 namespace ZeldaFullEditor
 {
@@ -566,7 +567,7 @@ namespace ZeldaFullEditor
             asmString.AppendLine($"; {comment}");
             asmString.AppendLine($"org ${romPosition.PcToSnes():X6}");
 
-            var colS = colors.Select(c => $"${c.ToSNESColor():X4}").ToList();
+            var colS = colors.Select(c => $"${SnesColor.GetSnesColorValueFromRgb(c.ToArgb()):X4}").ToList();
 
             while (colS.Count > 0)
             {
