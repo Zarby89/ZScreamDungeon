@@ -197,10 +197,10 @@ namespace ZeldaFullEditor
             AllTileTypes = LoadTileTypes();
             AllGraves = LoadGraves();
 
-            // Map Initialization:
-            for (int i = 0; i < Constants.NumberOfOWMaps; i++)
+            byte id = 0;
+            foreach (ref var m in AllMaps.AsSpan())
             {
-                AllMaps[i] = new OverworldMap((byte)i, this);
+                m = new OverworldMap(id++, this);
             }
 
             AllMaps = AssignMapSizes(AllMaps);
@@ -213,17 +213,30 @@ namespace ZeldaFullEditor
             AllSprites = LoadSprites();
             GFX.LoadOverworldMap();
 
+            StartBackgroundRefresh();
+            IsLoaded = true;
+        }
+
+        public void StartBackgroundRefresh()
+        {
             new Thread(() =>
             {
                 Thread.CurrentThread.IsBackground = true;
-                for (int i = 0; i < Constants.NumberOfOWMaps; i++)
+                foreach (var m in AllMaps)
                 {
-                    AllMaps[i].BuildMap();
+                    m.BuildMap();
                 }
             }).Start();
-
-            IsLoaded = true;
         }
+
+        public void InvalidateMaps()
+        {
+            foreach (var m in AllMaps)
+            {
+                m.NeedRefresh = true;
+            }
+        }
+
 
         /// <summary>
         ///     Writes all Tile16 to ROM.
@@ -904,8 +917,8 @@ namespace ZeldaFullEditor
         /// <returns> An array of ExitOW. </returns>
         private ExitOW[] LoadExits()
         {
-            var exits = new List<ExitOW>();
-            for (int i = 0; i < AllExits.Count(); i++)
+            var exits = new ExitOW[AllExits.Length];
+            for (int i = 0; i < AllExits.Length; i++)
             {
                 ushort exitRoomID = (ushort)((ROM.DATA[Constants.OWExitRoomId + (i * 2) + 1] << 8) + ROM.DATA[Constants.OWExitRoomId + (i * 2)]);
                 byte exitMapID = ROM.DATA[Constants.OWExitMapId + i];
@@ -927,10 +940,10 @@ namespace ZeldaFullEditor
                     exit.Deleted = true;
                 }
 
-                exits.Add(exit);
+                exits[i] = exit;
             }
 
-            return exits.ToArray();
+            return exits;
         }
 
         /// <summary>
@@ -940,6 +953,7 @@ namespace ZeldaFullEditor
         /// <returns> A list of TransportOW. </returns>
         private List<TransportOW> LoadWhirlpools()
         {
+            // TODO this needs to be an array
             var allWhirlpools = new List<TransportOW>();
             for (int i = 0; i < Constants.OWWhirlpoolCount; i++)
             {

@@ -163,7 +163,7 @@ namespace ZeldaFullEditor
         /// <summary>
         ///     Gets or sets a value indicating whether this map needs to be built again.
         /// </summary>
-        public bool NeedRefresh { get; set; } = false;
+        public bool NeedRefresh { get; set; } = true;
 
         private Overworld overworld;
 
@@ -629,6 +629,8 @@ namespace ZeldaFullEditor
         /// </summary>
         public void BuildMap()
         {
+            if (!NeedRefresh) return;
+
             Buildtileset();
             BuildTiles16Gfx(); // Build on GFX.mapgfx16Ptr
             LoadPalette();
@@ -671,6 +673,7 @@ namespace ZeldaFullEditor
                 }
             }
             */
+            NeedRefresh = false;
         }
 
         /// <summary>

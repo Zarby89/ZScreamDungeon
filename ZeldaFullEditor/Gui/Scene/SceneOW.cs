@@ -180,11 +180,7 @@ namespace ZeldaFullEditor
             {
                 owForm.propertiesChangedFromForm = true;
                 OverworldMap map = ow.AllMaps[selectedMap];
-                if (map.NeedRefresh)
-                {
-                    map.BuildMap();
-                    map.NeedRefresh = false;
-                }
+                map.BuildMap();
 
                 owForm.mapGroupbox.Text = string.Format(
                     mainForm.showMapIndexInHexToolStripMenuItem.Checked ? "Selected map: {0}" : "Selected map: {0}",

@@ -130,55 +130,17 @@ namespace ZeldaFullEditor
 
         public byte holewarp { get; set; }
 
-        public byte staircase1
-        {
-            get => staircase_rooms[0];
-            set => staircase_rooms[0] = value;
-        }
-
-        public byte staircase2
-        {
-            get => staircase_rooms[1];
-            set => staircase_rooms[1];
-        }
-
-        public byte staircase3
-        {
-            get => staircase_rooms[2];
-            set => staircase_rooms[2] = value;
-        }
-
-        public byte staircase4
-        {
-            get => staircase_rooms[3];
-            set => staircase_rooms[3] = value;
-        }
+        public ref byte staircase1 => ref _staircase_rooms[0];
+        public ref byte staircase2 => ref _staircase_rooms[1];
+        public ref byte staircase3 => ref _staircase_rooms[2];
+        public ref byte staircase4 => ref _staircase_rooms[3];
 
         public byte holewarp_plane { get; set; }
 
-        public byte staircase1Plane
-        {
-            get => staircase_plane[0];
-            set => staircase_plane[0] = value;
-        }
-
-        public byte staircase2Plane
-        {
-            get => staircase_plane[1];
-            set => staircase_plane[1] = value;
-        }
-
-        public byte staircase3Plane
-        {
-            get => staircase_plane[2];
-            set => staircase_plane[2] = value;
-        }
-
-        public byte staircase4Plane
-        {
-            get => staircase_plane[3];
-            set => staircase_plane[3] = value;
-        }
+        public ref byte staircase1Plane => ref _staircase_plane[0];
+        public ref byte staircase2Plane => ref _staircase_plane[1];
+        public ref byte staircase3Plane => ref _staircase_plane[2];
+        public ref byte staircase4Plane => ref _staircase_plane[3];
 
         public Room(int index, string fromExported = "")
         {

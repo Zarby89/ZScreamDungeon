@@ -559,18 +559,7 @@ namespace ZeldaFullEditor.Gui
 
             if (ted.ShowDialog() == DialogResult.OK)
             {
-                new Thread(() =>
-                {
-                    Thread.CurrentThread.IsBackground = true;
-                    for (int i = 0; i < 159; i++)
-                    {
-                        if (scene.ow.AllMaps[i].NeedRefresh)
-                        {
-                            scene.ow.AllMaps[i].BuildMap();
-                            scene.ow.AllMaps[i].NeedRefresh = false;
-                        }
-                    }
-                }).Start();
+                scene.ow.StartBackgroundRefresh();
             }
         }
 
@@ -586,18 +575,7 @@ namespace ZeldaFullEditor.Gui
 
         private void refreshToolStrip_Click(object? sender, EventArgs e)
         {
-            new Thread(() =>
-            {
-                Thread.CurrentThread.IsBackground = true;
-                for (int i = 0; i < 159; i++)
-                {
-                    if (mainForm.overworldEditor.scene.ow.AllMaps[i].NeedRefresh)
-                    {
-                        mainForm.overworldEditor.scene.ow.AllMaps[i].BuildMap();
-                        mainForm.overworldEditor.scene.ow.AllMaps[i].NeedRefresh = false;
-                    }
-                }
-            }).Start();
+            mainForm.overworldEditor.scene.ow.StartBackgroundRefresh();
         }
 
         private void musicButton_Click(object? sender, EventArgs e)

@@ -169,7 +169,8 @@ namespace ZeldaFullEditor
         public static int gfx_2_pointer = 0x006795; // D05F ; 00505F
         public static int gfx_3_pointer = 0x00679A; // D13E ; 00513E
         public static int hud_palettes = 0x0DD660;
-        public static int maxGfx = 0x0C3FFF;
+        public static int VanillaGraphicsStart = 0x10F000.SnesToPc();
+        public static int VanillaGraphicsDataSize = 0x18C000.SnesToPc() - 0x10F000.SnesToPc();
 
         // ===========================================================================================
         // Overworld Related Variables

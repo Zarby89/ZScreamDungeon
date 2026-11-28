@@ -884,13 +884,9 @@ namespace ZeldaFullEditor.Gui
                 scene.ow.AllTileTypes[i] = tempTiletype[i];
             }
 
-            for (int i = 0; i < 159; i++)
-            {
-                scene.ow.AllMaps[i].NeedRefresh = true;
-            }
+            scene.ow.InvalidateMaps();
 
             scene.ow.AllMaps[scene.selectedMap].BuildMap();
-            scene.ow.AllMaps[scene.selectedMap].NeedRefresh = false;
 
             scene.owForm.tilePictureBox.Refresh();
             scene.owForm.splitContainer1.Panel2.Refresh();

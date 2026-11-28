@@ -1,8 +1,6 @@
-﻿using System;
-using System.Drawing;
-using System.IO;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.Text;
+using Sheeter;
+using Sheeter.Snes;
 
 namespace ZeldaFullEditor.Gui.ExtraForms
 {
@@ -10,13 +8,13 @@ namespace ZeldaFullEditor.Gui.ExtraForms
     {
         PointeredImage ptrImage = new PointeredImage(128, 448);
         Color[] pal1 = new Color[64];
-        byte[] gfxData;
-        byte[] bpp8Data;
+        byte[] gfxData = new byte[0x7000];
         public ZsprImporter(string image)
         {
             InitializeComponent();
 
-            BinaryReader br = new BinaryReader(new FileStream(image, FileMode.Open,FileAccess.Read));
+            using var f = new FileStream(image, FileMode.Open,FileAccess.Read);
+            using var br = new BinaryReader(f);
 
             byte[] header = { br.ReadByte(), br.ReadByte(), br.ReadByte(), br.ReadByte() };
             if (header[0] == 0x5A && header[1] == 0x53 && header[2] == 0x50 && header[3] == 0x52) // this is a recognized ZSPR file
@@ -28,41 +26,37 @@ namespace ZeldaFullEditor.Gui.ExtraForms
                 int dataPalStart = br.ReadInt32();
                 ushort lengthPal = br.ReadUInt16();
                 ushort sprType = br.ReadUInt16();
-                br.ReadByte(); br.ReadByte(); br.ReadByte(); br.ReadByte(); br.ReadByte(); br.ReadByte(); // 6 empty bytes
+
+                br.ReadInt16(); // 6 empty bytes
+                br.ReadInt32();
 
                 long npos = br.BaseStream.Position;
 
-                byte b1 = br.ReadByte();
-                byte b2 = br.ReadByte();
+                _ = br.ReadUInt16();
+
                 int count = 2;
                 while (true)
                 {
-                    b1 = br.ReadByte();
-                    b2 = br.ReadByte();
-                    if (b1 == 0 && b2 == 0)
+                    if (br.ReadUInt16() == 0)
                     {
                         break;
                     }
-
                     count += 2;
                 }
                 
                 br.BaseStream.Seek(npos, SeekOrigin.Begin);
                 byte[] displayTextBytes = br.ReadBytes(count);
                 string displayText = Encoding.Unicode.GetString(displayTextBytes);
-                br.ReadByte(); // burn the 2 zero bytes
-                br.ReadByte();
+                _ = br.ReadUInt16(); // burn the 2 zero bytes
 
                 npos = br.BaseStream.Position;
 
-                b1 = br.ReadByte();
-                b2 = br.ReadByte();
+                _ = br.ReadUInt16();
+
                 count = 2;
                 while (true)
                 {
-                    b1 = br.ReadByte();
-                    b2 = br.ReadByte();
-                    if (b1 == 0 && b2 == 0)
+                    if (br.ReadUInt16() == 0)
                     {
                         break;
                     }
@@ -76,15 +70,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
                 //string displayText = br.ReadString();
                 //string author = br.ReadString();
 
-                labelInfos.Text = displayText + "\r\n" + author + "\r\n" + version.ToString();
-
-
+                labelInfos.Text = $"{displayText}\r\n{author}\r\n{version}";
 
                 br.BaseStream.Seek(dataStart, SeekOrigin.Begin);
-                gfxData = br.ReadBytes(0x7000);
-                bpp8Data = GFX.SnesTilesToPc8bppTiles(gfxData, 0x380, 4);
+                br.ReadExactly(gfxData);
 
-                ptrImage.Draw8bppTiles(0, 0, bpp8Data, 16, 0, 0);
+                ptrImage.Draw8bppTiles(0, 0, Snes4bppTile.CreateSpanFromBytes(gfxData).ConvertAllToIndexed().AsBytes(), 16, 0, 0);
 
 
                 br.BaseStream.Seek(dataPalStart, SeekOrigin.Begin);
@@ -110,15 +101,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
                     pal1[i + 49] = GFX.getColor(br.ReadInt16());
 
                 }
-                //
-
-
-
             }
-
-            //GFX.SnesTilesToPc8bppTiles()
-
-
         }
 
         private void ZsprImporter_Load(object? sender, EventArgs e)
@@ -137,7 +120,8 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         {
             for (int i = 0; i < 64; i++)
             {
-                e.Graphics.FillRectangle(new SolidBrush(pal1[i]), new Rectangle(((i%16) * 16), (i/16)*16, 16, 16));
+                using var brush = new SolidBrush(pal1[i]);
+                e.Graphics.FillRectangle(brush, new Rectangle((i &0xF) << 4, i & ~0xF, 16, 16));
             }
         }
 

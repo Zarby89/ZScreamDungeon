@@ -2,7 +2,7 @@
 {
     internal static class fake_mem
     {
-        internal static void memcpy(byte[] dest, int dest_offset, byte[] source, int source_offset, int length)
+        internal static void memcpy(Span<byte> dest, int dest_offset, ReadOnlySpan<byte> source, int source_offset, int length)
         {
             for (int i = 0; i < length; ++i)
             {
@@ -10,7 +10,7 @@
             }
         }
 
-        internal static void memcpy(byte[] dest, int dest_offset, byte[] source, int length)
+        internal static void memcpy(Span<byte> dest, int dest_offset, ReadOnlySpan<byte> source, int length)
         {
             for (int i = 0; i < length; ++i)
             {
@@ -18,7 +18,7 @@
             }
         }
 
-        internal static void memset(byte[] dest, int offset, byte value, int length)
+        internal static void memset(Span<byte> dest, int offset, byte value, int length)
         {
             for (int i = 0; i < length; ++i)
             {
@@ -45,7 +45,7 @@
             }
         }
 
-        internal static bool memcmp(byte[] buf1, int buf1offset, byte[] buf2, int buf2offset, int size)
+        internal static bool memcmp(ReadOnlySpan<byte> buf1, int buf1offset, ReadOnlySpan<byte> buf2, int buf2offset, int size)
         {
             int i = 0;
             while (i < size)

@@ -6,8 +6,11 @@ namespace ZeldaFullEditor
 {
     public unsafe class ZSBitmap : IDisposable
     {
-        private IndexedBitmap _image;
+        public IndexedBitmap Image { get; private set; }
         private Bitmap _bitmap;
+
+        public int Width => Image.Width;
+        public int Height => Image.Height;
 
         public nint Pointer { get; private set; }
 
@@ -22,9 +25,9 @@ namespace ZeldaFullEditor
 
             Pointer = (nint) NativeMemory.AlignedAlloc((nuint) (height * stride), 64);
 
-            _image = new IndexedBitmap(width, height, stride, Pointer);
+            Image = new IndexedBitmap(width, height, stride, Pointer);
 
-            _bitmap = new(_image.Width, _image.Height, _image.PixelsPerRow, PixelFormat.Format8bppIndexed, Pointer);
+            _bitmap = new(Image.Width, Image.Height, Image.PixelsPerRow, PixelFormat.Format8bppIndexed, Pointer);
         }
 
         /// <summary>
@@ -44,14 +47,14 @@ namespace ZeldaFullEditor
 
             if (disposing)
             {
-                _image?.Dispose();
+                Image?.Dispose();
 
                 _bitmap?.Dispose();
             }
 
             NativeMemory.AlignedFree((void*) Pointer);
             _bitmap = null!;
-            _image = null!;
+            Image = null!;
             _disposed = true;
         }
 
@@ -78,10 +81,11 @@ namespace ZeldaFullEditor
         /// <summary>
         /// Implicit conversion to <see cref="IndexedBitmap"/>.
         /// </summary>
-        public static implicit operator IndexedBitmap(ZSBitmap image) => image._image;
+        public static implicit operator IndexedBitmap(ZSBitmap image) => image.Image;
     }
 
 
+    // TODO add utility to cache their converted data to avoid always redoing it on save
     public abstract class SpriteSheet(int width, int height) : ZSBitmap(width, height)
     {
         public abstract int BitsPerPixel { get; }
@@ -109,13 +113,13 @@ namespace ZeldaFullEditor
 
     }
 
-    public sealed class Sheet3bpp() : SpriteSheet(128, 64)
+    public sealed class Sheet3bpp() : SpriteSheet(128, 32)
     {
         public override int BitsPerPixel => 3;
         public override int DataSize => 0x600;
     }
 
-    public sealed class Sheet4bpp() : SpriteSheet(128, 64)
+    public sealed class Sheet4bpp() : SpriteSheet(128, 32)
     {
         public override int BitsPerPixel => 4;
         public override int DataSize => 0x800;

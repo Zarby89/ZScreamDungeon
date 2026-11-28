@@ -6,7 +6,7 @@ namespace ZCompressLibrary
     {
         public static bool std_nintendo_compression_sanity_check { get; set; } = false;
 
-        public static byte[] ALTTPCompressGraphics(byte[] u_data, int start, int length)
+        public static byte[] ALTTPCompressGraphics(ReadOnlySpan<byte> u_data, int start, int length)
         {
             try
             {
@@ -19,7 +19,7 @@ namespace ZCompressLibrary
             }
         }
 
-        public static byte[] ALTTPCompressOverworld(byte[] u_data, int start, int length)
+        public static byte[] ALTTPCompressOverworld(ReadOnlySpan<byte> u_data, int start, int length)
         {
             try
             {
@@ -32,7 +32,7 @@ namespace ZCompressLibrary
             }
         }
 
-        internal static byte[] std_nintendo_compress(byte[] u_data, int start, int length, byte mode)
+        internal static byte[] std_nintendo_compress(ReadOnlySpan<byte> u_data, int start, int length, byte mode)
         {
             // Throw new NotImplementedException();
             // We will realloc later

@@ -1,7 +1,5 @@
-﻿using System.Buffers;
-using System.Drawing.Imaging;
+﻿using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
-using System.Text;
 using Sheeter;
 using Sheeter.Snes;
 using ZeldaFullEditor.Properties;
@@ -16,7 +14,6 @@ namespace ZeldaFullEditor
 
         public static readonly SpriteSheet[] AllSheets = new SpriteSheet[Constants.NumberOfSheets];
         public static readonly ZSBitmap FontSheet = new(128, 128);
-
 
         public static IntPtr allgfx16Ptr = Marshal.AllocHGlobal((128 * 7136) / 2);
         public static Bitmap allgfxBitmap;
@@ -109,19 +106,11 @@ namespace ZeldaFullEditor
         public static bool paletteWarning = true;
         public static Random random = new Random();
 
-        // Test code
-        public static string[] objectsName = new string[0xFFF];
-        public static bool[] objects = new bool[0xFFF];
-
-        public static Color[,] editingPalettes; // Dynamic
         public static Color[,] loadedPalettes = new Color[1, 1];
-        public static ushort paletteid;
 
         public static Color[,] loadedSprPalettes = new Color[1, 1];
 
         public static byte[] spriteFontSpacing = Constants.GetFontSpacings();
-      
-
 
         public static unsafe void DrawBG1()
         {
@@ -267,80 +256,65 @@ namespace ZeldaFullEditor
 
         public static void CreateAllGfxData(byte[] romData)
         {
-            // 0-112 -> compressed 3bpp bgr -> (decompressed each) 0x600 bytes
-            // 113-114 -> compressed 2bpp -> (decompressed each) 0x800 bytes
-            // 115-126 -> uncompressed 3bpp sprites -> (each) 0x600 bytes
-            // 127-217 -> compressed 3bpp sprites -> (decompressed each) 0x600 bytes
-            // 218-222 -> compressed 2bpp -> (decompressed each) 0x800 bytes
+            using var rent = TemporaryArray.Rent(0x8000, out byte[] decompBuffer);
 
-            byte[] decompBuffer = ArrayPool<byte>.Shared.Rent(0x8000);
-
-            try
+            for (int i = 0; i < Constants.NumberOfSheets; i++)
             {
-                for (int i = 0; i < Constants.NumberOfSheets; i++)
+                (bool is3bpp, bool isCompressed) = i switch
                 {
-                    (bool is3bpp, bool isCompressed) = i switch
+                    >= 0x73 and <= 0x7E => (true, false), // uncompressed 3bpp
+
+                    0x71 or /*                           */ // weird pointer that dupes 0xDD
+                    (>= 0xDA and <= 0xDE) => (false, true), // compressed 2bpp
+
+                    _ => (true, true), /*               */ // Everything else is compressed 3bpp
+                };
+
+                SpriteSheet sheet;
+
+                if (is3bpp)
+                {
+                    sheet = new Sheet3bpp()
                     {
-                        >= 0x73 and <= 0x7E => (true, false), // uncompressed 3bpp
-
-                        0x71 or /*                           */ // weird pointer that dupes 0xDD
-                        (>= 0xDA and <= 0xDE) => (false, true), // compressed 2bpp
-
-                        _ => (true, true), /*               */ // Everything else is compressed 3bpp
+                        IsCompressed = isCompressed,
+                        SheetID = (byte) i,
                     };
-
-                    SpriteSheet sheet;
-
-                    if (is3bpp)
+                }
+                else
+                {
+                    sheet = new Sheet2bpp()
                     {
-                        sheet = new Sheet3bpp()
-                        {
-                            IsCompressed = isCompressed,
-                            SheetID = (byte) i,
-                        };
-                    }
-                    else
-                    {
-                        sheet = new Sheet2bpp()
-                        {
-                            IsCompressed = isCompressed,
-                            SheetID = (byte) i,
-                        };
-                    }
+                        IsCompressed = isCompressed,
+                        SheetID = (byte) i,
+                    };
+                }
 
-                    AllSheets[i]?.Dispose();
-                    AllSheets[i] = sheet;
+                AllSheets[i]?.Dispose();
+                AllSheets[i] = sheet;
 
-                    // TODO create a TryDecompress method here to make sure data isn't too big and reuse buffer
-                    int compressedSize = 0;
+                // TODO create a TryDecompress method here to make sure data isn't too big and reuse buffer
+                int compressedSize = 0;
 
-                    byte[] data = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(romData,
+                byte[] data = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(romData,
                         GetPCGfxAddress(romData, (byte) i),
                         Constants.UncompressedSheetSize,
                         ref compressedSize);
 
-                    if (data.Length != sheet.DataSize)
+                if (data.Length != sheet.DataSize)
+                {
+                    // TODO throw or handle
+                }
+                else
+                {
+                    if (is3bpp)
                     {
-                        // TODO throw or handle
+                        Snes3bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(sheet);
                     }
                     else
                     {
-                        if (is3bpp)
-                        {
-                            Snes3bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(sheet);
-                        }
-                        else
-                        {
-                            Snes2bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(sheet);
-                        }
+                        Snes2bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(sheet);
                     }
-
-
                 }
-            }
-            finally
-            {
-                ArrayPool<byte>.Shared.Return(decompBuffer);
             }
         }
 
@@ -412,7 +386,6 @@ namespace ZeldaFullEditor
 
             ushort palette_pos = (ushort)((ROM.DATA[0xDEC4B + dungeon_palette_ptr + 1] << 8) + ROM.DATA[0xDEC4B + dungeon_palette_ptr]);
             int pId = (palette_pos / 180);
-            paletteid = palette_pos;
 
             int i = 0;
             /*

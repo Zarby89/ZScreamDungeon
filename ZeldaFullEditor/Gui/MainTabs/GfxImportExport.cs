@@ -1,14 +1,14 @@
-﻿using System.Buffers;
-using System.Drawing.Imaging;
+﻿using System.Drawing.Imaging;
 using Sheeter;
 using Sheeter.Snes;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace ZeldaFullEditor.Gui
 {
     public partial class GfxImportExport : UserControl
     {
-        DungeonMain mainForm;
+        DungeonMain _mainForm;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int SelectedSheetId {
@@ -28,15 +28,11 @@ namespace ZeldaFullEditor.Gui
         public PaletteEditor? paletteForm = null;
         public GfxGroupsForm? gfxGroupsForm = null;
 
-        byte[][] modifiedSheets = new byte[Constants.NumberOfSheets][];
-
         int selectedPal = 0;
-
-        Color[] palettes = new Color[8];
 
         public GfxImportExport(DungeonMain mainForm)
         {
-            this.mainForm = mainForm;
+            _mainForm = mainForm;
 
             InitializeComponent();
         }
@@ -94,26 +90,22 @@ namespace ZeldaFullEditor.Gui
 
         private void button1_Click(object? sender, EventArgs e)
         {
-            int csize = 0;
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.Filter = "all *.bin |*.bin";
 
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                byte[] ndata = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(ROM.DATA, GFX.GetPCGfxAddress(ROM.DATA, (byte)SelectedSheetId), 0x1000, ref csize);
-                FileStream fs = new FileStream(sfd.FileName, FileMode.OpenOrCreate, FileAccess.Write);
-                fs.Write(ndata, 0, ndata.Length);
-                fs.Close();
-            }
+                IndexedTile[] tmp = SelectedSheet.Image.CreateIndexedTiles();
 
-            byte[] sdata = new byte[Constants.UncompressedSheetSize];
+                using FileStream fs = new FileStream(sfd.FileName, FileMode.Create, FileAccess.Write);
 
-            unsafe
-            {
-                byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
-                for (int i = 0; i < Constants.UncompressedSheetSize; i++)
+                if (SelectedSheet.BitsPerPixel is 2)
                 {
-                    sdata[i] = gdata[(SelectedSheetId * Constants.UncompressedSheetSize) + i];
+                    fs.Write(tmp.ConvertAllTo<Snes2bppTile>().AsBytes());
+                }
+                else if (SelectedSheet.BitsPerPixel is 3)
+                {
+                    fs.Write(tmp.ConvertAllTo<Snes3bppTile>().AsBytes());
                 }
             }
         }
@@ -124,65 +116,111 @@ namespace ZeldaFullEditor.Gui
         /// <returns> True if saving failed.  </returns>
         public bool SaveAllGfx()
         {
-            byte[] compressionBuffer = ArrayPool<byte>.Shared.Rent(0x4000);
+            // TODO allow for expansion into other areas
+            Span<byte> vanillaGraphicsArea = ROM.DATA.AsSpan(Constants.VanillaGraphicsStart, Constants.VanillaGraphicsDataSize);
 
-            Span<byte> writeArea = [];
+            // TODO change these to read 16
+            int gfxPointer1 = Utils.SnesToPc((ROM.DATA[Constants.gfx_1_pointer + 1] << 8) + (ROM.DATA[Constants.gfx_1_pointer]));
+            int gfxPointer2 = Utils.SnesToPc((ROM.DATA[Constants.gfx_2_pointer + 1] << 8) + (ROM.DATA[Constants.gfx_2_pointer]));
+            int gfxPointer3 = Utils.SnesToPc((ROM.DATA[Constants.gfx_3_pointer + 1] << 8) + (ROM.DATA[Constants.gfx_3_pointer]));
 
+            Span<byte> bankBytes = ROM.DATA.AsSpan(gfxPointer1);
+            Span<byte> highBytes = ROM.DATA.AsSpan(gfxPointer2);
+            Span<byte> lowBytes = ROM.DATA.AsSpan(gfxPointer3);
+
+            using var rent = TemporaryArray.Rent(0x4000, out byte[] compressionBuffer);
+
+            Span<byte> writeArea = vanillaGraphicsArea;
+
+            int totalSize = 0;
             bool result = true;
 
-            try
+            foreach (var sheet in GFX.AllSheets)
             {
-                foreach (var sheet in GFX.AllSheets)
+                int dataSize = sheet.DataSize;
+
+                int writtenSize = 0;
+
+                int address = 0;
+
+                Span<byte> target = compressionBuffer.AsSpan();
+                ReadOnlySpan<byte> payload = compressionBuffer.AsSpan();
+
+                TiledIndexedBitmapViewport vp = new(sheet);
+
+                //
+                // swap target to the rom if we're not compressed
+                //
+                if (!sheet.IsCompressed)
                 {
-                    int dataSize = sheet.DataSize;
+                    target = writeArea;
+                }
 
-                    // TODO handle allocation of rom data
-                    // TODO handle getting rom address
-                    int address = 0;
-
-                    if (sheet.IsCompressed)
+                //
+                // convert the data
+                //
+                if (sheet.BitsPerPixel is 2)
+                {
+                    var w = Snes2bppTile.CreateSpanFromBytes(target);
+                    payload = w.AsBytes();
+                    foreach (var tile in vp)
                     {
-                        // TODO make TryCompressTo
-
-                        // set result = false if something bad happened
-                    }
-                    else
-                    {
-                        var vp = new TiledIndexedBitmapViewport(sheet);
-
-                        Span<byte> sheetArea = writeArea[..dataSize];
-                        writeArea = writeArea[dataSize..];
-
-                        if (sheet.BitsPerPixel is 2)
-                        {
-                            var tiles2bpp = Snes2bppTile.CreateSpanFromBytes(writeArea);
-                            foreach (var tile in vp)
-                            {
-                                tile.ConvertTo(ref tiles2bpp[0]);
-                                tiles2bpp = tiles2bpp[1..];
-                            }
-                        }
-                        else if (sheet.BitsPerPixel is 3)
-                        {
-                            var tiles3bpp = Snes3bppTile.CreateSpanFromBytes(writeArea);
-                            foreach (var tile in vp)
-                            {
-                                tile.ConvertTo(ref tiles3bpp[0]);
-                                tiles3bpp = tiles3bpp[1..];
-                            }
-                        }
-
+                        tile.ConvertTo(ref w[0]);
+                        w = w[1..];
                     }
                 }
-            }
-            finally
-            {
-                ArrayPool<byte>.Shared.Return(compressionBuffer);
+                else if (sheet.BitsPerPixel is 3)
+                {
+                    var w = Snes3bppTile.CreateSpanFromBytes(target);
+                    payload = w.AsBytes();
+                    foreach (var tile in vp)
+                    {
+                        tile.ConvertTo(ref w[0]);
+                        w = w[1..];
+                    }
+                }
+
+                //
+                // if compressed, handle that
+                //
+                if (sheet.IsCompressed)
+                {
+                    // TODO make TryCompressTo
+                    byte[] cbytes = ZCompressLibrary.Compress.ALTTPCompressGraphics(
+                        target,
+                        0,
+                        Constants.Uncompressed3BPPSize);
+
+                    if (cbytes == null)
+                    {
+                        result = true;
+                        return result;
+                    }
+
+                    cbytes.CopyTo(writeArea);
+                }
+
+                //
+                // adjust rom address
+                //
+                bankBytes[0] = (byte) (address >> 16);
+                highBytes[0] = (byte) (address >> 8);
+                lowBytes[0] = (byte) address;
+
+                bankBytes = bankBytes[1..];
+                highBytes = highBytes[1..];
+                lowBytes = lowBytes[1..];
+
+                //
+                // advance buffer
+                //
+
+                writeArea = writeArea[writtenSize..];
+                address += writtenSize;
+                totalSize += writtenSize;
             }
 
-            // TODO track the graphics write size
-            //infoLabel.Text = $"Compressed size: {pos - 0x8B800:X6}\r\nAvailable space: {Constants.maxGfx - pos:X6}";
-
+            infoLabel.Text = $"Compressed size: 0x{totalSize:X6}\r\nAvailable space: 0x{Constants.VanillaGraphicsDataSize - totalSize:X6}";
 
             Console.WriteLine("Graphics written to ROM");
 
@@ -277,20 +315,8 @@ namespace ZeldaFullEditor.Gui
             palettePicturebox.Refresh();
         }
 
-        private void copyIndexed_Click(object? sender, EventArgs e)
+        private static byte[] GetClipboardPalette()
         {
-            Clipboard.Clear();
-            byte[] sdata = new byte[Constants.UncompressedSheetSize];
-
-            unsafe
-            {
-                byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
-                for (int i = 0; i < Constants.UncompressedSheetSize; i++)
-                {
-                    sdata[i] = gdata[(SelectedSheetId * Constants.UncompressedSheetSize) + i];
-                }
-            }
-
             byte[] pdata = new byte[64];
             for (int i = 0; i < 16; i++)
             {
@@ -299,58 +325,22 @@ namespace ZeldaFullEditor.Gui
                 pdata[(i * 4) + 2] = GFX.allgfxBitmap.Palette.Entries[i].R;
                 pdata[(i * 4) + 3] = GFX.allgfxBitmap.Palette.Entries[i].A;
             }
+            return pdata;
+        }
 
+
+        private void copyIndexed_Click(object? sender, EventArgs e)
+        {
+            byte[] sdata = [..((IndexedBitmap) SelectedSheet).GetPixelSpan()];
+            byte[] pdata = GetClipboardPalette();
             ImgClipboard.SetImageData(sdata, pdata);
         }
 
         private void copy24bpp_Click(object? sender, EventArgs e)
         {
-            if (SelectedSheet.BitsPerPixel is 3)
-            {
-                byte[] sdata = new byte[Constants.UncompressedSheetSize];
-                unsafe
-                {
-                    byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
-                    for (int i = 0; i < Constants.UncompressedSheetSize; i++)
-                    {
-                        sdata[i] = gdata[(SelectedSheetId * Constants.UncompressedSheetSize) + i];
-                    }
-                }
-
-                byte[] pdata = new byte[64];
-                for (int i = 0; i < 16; i++)
-                {
-                    pdata[(i * 4) + 0] = GFX.allgfxBitmap.Palette.Entries[i].B;
-                    pdata[(i * 4) + 1] = GFX.allgfxBitmap.Palette.Entries[i].G;
-                    pdata[(i * 4) + 2] = GFX.allgfxBitmap.Palette.Entries[i].R;
-                    pdata[(i * 4) + 3] = GFX.allgfxBitmap.Palette.Entries[i].A;
-                }
-
-                ImgClipboard.SetImageDataWithPal(sdata, pdata);
-            }
-            else
-            {
-                byte[] sdata = new byte[0x1000];
-                unsafe
-                {
-                    byte* gdata = (byte*)GFX.allgfx2bpp16Ptr.ToPointer();
-                    for (int i = 0; i < 0x1000; i++)
-                    {
-                        sdata[i] = gdata[(Array.IndexOf(GFX.bpp2SheetsIndex, (byte)SelectedSheetId) * 0x1000) + i];
-                    }
-                }
-
-                byte[] pdata = new byte[64];
-                for (int i = 0; i < 16; i++)
-                {
-                    pdata[(i * 4) + 0] = GFX.allgfxBitmap.Palette.Entries[i].B;
-                    pdata[(i * 4) + 1] = GFX.allgfxBitmap.Palette.Entries[i].G;
-                    pdata[(i * 4) + 2] = GFX.allgfxBitmap.Palette.Entries[i].R;
-                    pdata[(i * 4) + 3] = GFX.allgfxBitmap.Palette.Entries[i].A;
-                }
-
-                ImgClipboard.SetImageDataWithPal(sdata, pdata, true);
-            }
+            byte[] sdata = [..((IndexedBitmap) SelectedSheet).GetPixelSpan()];
+            byte[] pdata = GetClipboardPalette();
+            ImgClipboard.SetImageDataWithPal(sdata, pdata, SelectedSheet.BitsPerPixel is 2);
         }
 
         public void copy()
@@ -367,167 +357,120 @@ namespace ZeldaFullEditor.Gui
         {
             if (Clipboard.ContainsImage())
             {
-                bool is2bpp = false;
-                Bitmap b = (Bitmap)Clipboard.GetImage();
-                BitmapData bd;
-                if (GFX.isbpp3[SelectedSheetId])
+                if (Clipboard.GetImage() is not Bitmap image)
                 {
-                    if (b.Size.Width != 128 || (b.Size.Height != 40))
-                    {
-                        MessageBox.Show("Your image must be 128x40 pixels or 128x72 for 2bpp", "Error");
-                        return;
-                    }
-
-                    bd = b.LockBits(Constants.Rect_0_0_128_40, ImageLockMode.ReadOnly, PixelFormat.Format32bppRgb);
+                    UIText.ShowError("Unable to get image.");
+                    return;
                 }
-                else
-                {
-                    if (b.Size.Width != 128 || (b.Size.Height != 72))
-                    {
-                        MessageBox.Show("Your image must be 128x40 pixels or 128x72 for 2bpp", "Error");
-                        return;
-                    }
 
-                    bd = b.LockBits(new Rectangle(0,0,128,72), ImageLockMode.ReadOnly, PixelFormat.Format32bppRgb);
+                int width = SelectedSheet.Width;
+                int height = SelectedSheet.Height;
+
+                if (image.Width != width || (image.Height - 8) != height)
+                {
+                    UIText.ShowError($"The image dimensions ({image.Width} x {image.Height}) did not match " +
+                        $"the expected dimensions ({SelectedSheet.Width} x {SelectedSheet.Height + 8}).");
+                    return;
                 }
-                
-                unsafe
+
+                int colorsPerPalette = 1 << SelectedSheet.BitsPerPixel;
+                BitmapData? bd = null;
+
+                try
                 {
-                    if (GFX.isbpp3[SelectedSheetId])
+                    using var rent = TemporaryArray.Rent(0x4000, out byte[] decompTemp);
+                    bd = image.LockBits(new(0, 0, image.Width, image.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppRgb);
+
+                    unsafe
                     {
-                        byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
-                        byte* data = (byte*)bd.Scan0.ToPointer();
-                        // One line is 512 - palette (32 bytes per palettes)
-                        for (int i = 0; i < 8; i++)
+                        SheeterBitmap tmpSheet = new(width, height, bd.Stride, bd.Scan0);
+
+                        byte* paletteData = (byte*)bd.Scan0.ToPointer();
+
+                        SinglePalette palette = colorsPerPalette switch {
+                            4 => new Palette4(),
+                            8 => new Palette8(),
+                            _ => throw new NotSupportedException()
+                        };
+
+                        // TODO wtf is this -4800?????
+                        for (int i = 0; i < colorsPerPalette; i++)
                         {
-                            palettes[i] = Color.FromArgb(data[(i * 32) + 2 - 0x4800], data[(i * 32) + 1 - 0x4800], data[(i * 32) - 0x4800]);
-                            //Console.WriteLine("R: " + palettes[i].R + " G: " + palettes[i].G + " B: " + palettes[i].B);
+                            palette[i] = new SheetColor(paletteData[(i * 32) + 2 - 0x4800], paletteData[(i * 32) + 1 - 0x4800], paletteData[(i * 32) - 0x4800]);
                         }
 
-                        int pos = 0; // Should be line where data start inverted
-                        for (int y = 0; y < 32; y++) // for each line
-                        {
-                            for (int x = 0; x < 64; x++) // Advance by 64 pixel but merge them together
-                            {
-                                byte pix1 = matchPalette(Color.FromArgb(data[(x * 8) + 2 - (y * 512)], data[(x * 8) + 1 - (y * 512)], data[(x * 8) - (y * 512)]));
-                                byte pix2 = matchPalette(Color.FromArgb(data[(x * 8) + 6 - (y * 512)], data[(x * 8) + 5 - (y * 512)], data[(x * 8) + 4 - (y * 512)]));
-                                byte mpix = (byte)((pix1 << 4) + pix2);
-                                gdata[pos + (SelectedSheetId * Constants.UncompressedSheetSize)] = mpix;
-                                pos++;
-                            }
-                        }
-                    }
-                    else
-                    {
-                        byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
-                        byte* gdata2 = (byte*)GFX.allgfx2bpp16Ptr.ToPointer();
-                        byte* data = (byte*)bd.Scan0.ToPointer();
-                        // One line is 512 - palette (32 bytes per palettes)
-                        for (int i = 0; i < 4; i++)
-                        {
-                            palettes[i] = Color.FromArgb(data[(i * 32) + 2 - 0x8800], data[(i * 32) + 1 - 0x8800], data[(i * 32) - 0x8800]);
-                            //Console.WriteLine("R: " + palettes[i].R + " G: " + palettes[i].G + " B: " + palettes[i].B);
-                        }
+                        var indexed = tmpSheet.CreateIndexedTiles(palette);
 
-                        int pos = 0; // Should be line where data start inverted
-                        for (int y = 0; y < 64; y++) // for each line
+                        foreach (var tile in new TiledIndexedBitmapViewport(SelectedSheet))
                         {
-                            for (int x = 0; x < 64; x++) // Advance by 64 pixel but merge them together
-                            {
-                                byte pix1 = matchPalette2bpp(Color.FromArgb(data[(x * 8) + 2 - (y * 512)], data[(x * 8) + 1 - (y * 512)], data[(x * 8) - (y * 512)]));
-                                byte pix2 = matchPalette2bpp(Color.FromArgb(data[(x * 8) + 6 - (y * 512)], data[(x * 8) + 5 - (y * 512)], data[(x * 8) + 4 - (y * 512)]));
-                                byte mpix = (byte)((pix1 << 4) + pix2);
-                                if (y < 32)
-                                {
-                                    gdata[pos + (SelectedSheetId * Constants.UncompressedSheetSize)] = mpix;
-                                }
-                                gdata2[(Array.IndexOf(GFX.bpp2SheetsIndex, (byte)SelectedSheetId) * 0x1000) + pos] = mpix;
-                                pos++;
-                            }
+                            indexed[0].CopyTo(tile);
+                            indexed = indexed[1..];
                         }
                     }
                 }
+                finally
+                {
 
-                b.UnlockBits(bd);
-                mainForm.activeScene.room.reloadGfx();
-                mainForm.activeScene.DrawRoom();
-                mainForm.activeScene.Refresh();
+                    if (bd is not null)
+                    {
+                        image.UnlockBits(bd);
+                    }                   
+                }
+
+                _mainForm.activeScene.room.reloadGfx();
+                _mainForm.activeScene.DrawRoom();
+                _mainForm.activeScene.Refresh();
                 allgfxPicturebox.Refresh();
-
-                for (int i = 0; i < 159; i++)
-                {
-                    mainForm.overworldEditor.overworld.AllMaps[i].NeedRefresh = true;
-                }
+                _mainForm.overworldEditor.overworld.InvalidateMaps();
             }
-        }
-
-        public byte matchPalette(Color c)
-        {
-            for (int i = 0; i < 8; i++)
-            {
-                if (palettes[i].R == c.R && palettes[i].G == c.G && palettes[i].B == c.B)
-                {
-                    return (byte)i;
-                }
-            }
-
-            return 1;
-        }
-
-        public byte matchPalette2bpp(Color c)
-        {
-            for (int i = 0; i < 4; i++)
-            {
-                if (palettes[i].R == c.R && palettes[i].G == c.G && palettes[i].B == c.B)
-                {
-                    return (byte)i;
-                }
-            }
-
-            return 1;
         }
 
         public void GfxImportExport_Load()
         {
-            if (gfxGroupsForm is null)
-            {
-                gfxGroupsForm = new GfxGroupsForm(mainForm);
-            }
+            gfxGroupsForm ??= new GfxGroupsForm(_mainForm);
+            paletteForm ??= new PaletteEditor(_mainForm);
+
+            panel2.Controls.Add(_mainForm.gfxGroupsForm);
+            panel2.Controls.Add(paletteForm);
 
             gfxGroupsForm.Location = Constants.Point_0_0;
-            panel2.Controls.Add(mainForm.gfxGroupsForm);
-
-            if (paletteForm is null)
-            {
-                paletteForm = new PaletteEditor(mainForm);
-            }
-            
             paletteForm.Location = new Point(0, 354);
-            panel2.Controls.Add(paletteForm);
 
             Refresh();
         }
 
         private void button3_Click_1(object? sender, EventArgs e)
         {
-            OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "all *.bin |*.bin";
+            OpenFileDialog ofd = new()
+            {
+                Filter = "Binary files (*.bin) |*.bin"
+            };
 
             if (ofd.ShowDialog() == DialogResult.OK)
             {
-                FileStream fs = new FileStream(ofd.FileName, FileMode.Open, FileAccess.Read);
+                using FileStream fs = new(ofd.FileName, FileMode.Open, FileAccess.Read);
+
                 if (fs.Length > Constants.UncompressedSheetSize)
                 {
                     if (MessageBox.Show("This graphics file is larger than expected. Do you wish to proceed?", "Warning", MessageBoxButtons.YesNo) == DialogResult.No)
                     {
-                        fs.Close();
                         return;
                     }
                 }
 
-                modifiedSheets[SelectedSheetId] = new byte[(int)fs.Length];
-                fs.Read(modifiedSheets[SelectedSheetId], 0, (int)fs.Length);
-                fs.Close();
+                using var rent = TemporaryArray.Rent(0x4000, out byte[] buffer);
+
+                fs.ReadExactly(buffer);
+
+                Span<byte> data = buffer.AsSpan(0, SelectedSheet.DataSize);
+                if (SelectedSheet.BitsPerPixel is 3)
+                {
+                    Snes3bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(SelectedSheet);
+                }
+                else if (SelectedSheet.BitsPerPixel is 2)
+                {
+                    Snes2bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(SelectedSheet);
+                }
             }
         }
 

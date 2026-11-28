@@ -40,7 +40,7 @@ public unsafe class PointeredImage
                 IndexedPointer[p] = value;
             }
         }
-        public void Draw8bppTiles(int x, int y, byte[] tiles8bpp, int widthTiles, byte mx, byte my)
+        public void Draw8bppTiles(int x, int y, ReadOnlySpan<byte> tiles8bpp, int widthTiles, byte mx, byte my)
         {
             int tileXPos = 0;
             int tileYPos = 0;
