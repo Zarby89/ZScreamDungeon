@@ -303,17 +303,17 @@ namespace ZeldaFullEditor.OWSceneModes
             }
         }
 
-        public void insertExit_Click(object sender, EventArgs e)
+        public void insertExit_Click(object? sender, EventArgs e)
         {
             AddExit();
         }
 
-        public void exitDelete_Click(object sender, EventArgs e)
+        public void exitDelete_Click(object? sender, EventArgs e)
         {
             Delete();
         }
 
-        public void exitProperty_Click(object sender, EventArgs e)
+        public void exitProperty_Click(object? sender, EventArgs e)
         {
             exitPropForm.SetExit(lastselectedExit);
             DialogResult dr = exitPropForm.ShowDialog();

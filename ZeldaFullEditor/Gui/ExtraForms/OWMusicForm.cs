@@ -14,7 +14,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             InitializeComponent();
         }
 
-        private void OWMusicForm_Load(object sender, EventArgs e)
+        private void OWMusicForm_Load(object? sender, EventArgs e)
         {
             music1Box.Items.AddRange(Constants.musicNamesOW);
             music2Box.Items.AddRange(Constants.musicNamesOW);
@@ -71,17 +71,17 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void music1Box_SelectedIndexChanged(object sender, EventArgs e)
+        private void music1Box_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {

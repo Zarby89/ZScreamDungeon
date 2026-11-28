@@ -17,7 +17,7 @@ namespace ZeldaFullEditor
             InitializeComponent();
         }
 
-        private void ChestPicker_Load(object sender, EventArgs e)
+        private void ChestPicker_Load(object? sender, EventArgs e)
         {
             chestviewer1.items.Clear();
 
@@ -30,7 +30,7 @@ namespace ZeldaFullEditor
             chestviewer1.updateSize();
         }
 
-        private void chestviewer1_SelectedIndexChanged(object sender, EventArgs e)
+        private void chestviewer1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             idtextbox.Text = chestviewer1.selectedIndex.ToString();
         }

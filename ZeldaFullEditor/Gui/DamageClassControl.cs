@@ -25,7 +25,7 @@ namespace ZeldaFullEditor.Gui
             MouseWheel += DamageClassControl_MouseWheel;
         }
 
-        private void DamageClassControl_Paint(object sender, PaintEventArgs e)
+        private void DamageClassControl_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.DrawImage(controlBitmap, new Rectangle(0,0,302,272), new Rectangle(0, 0, 302, 272), GraphicsUnit.Pixel);
             for (int j = 0; j < 16; j++)
@@ -64,7 +64,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void DamageClassControl_MouseMove(object sender, MouseEventArgs e)
+        private void DamageClassControl_MouseMove(object? sender, MouseEventArgs e)
         {
             selectedIndex = -1;
             for (int y = 0; y < 16; y++)
@@ -121,7 +121,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void DamageClassControl_MouseDown(object sender, MouseEventArgs e)
+        private void DamageClassControl_MouseDown(object? sender, MouseEventArgs e)
         {
             if (selectedIndex >= 128)
             {
@@ -140,7 +140,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void DamageClassControl_MouseWheel(object sender, MouseEventArgs e)
+        private void DamageClassControl_MouseWheel(object? sender, MouseEventArgs e)
         {
             int index = selectedIndex;
             if (selectedIndex >= 128)
@@ -167,19 +167,19 @@ namespace ZeldaFullEditor.Gui
             this.Invalidate(new Rectangle(selectedX, selectedY, 32, 28));
         }
 
-        private void DamageClassControl_MouseUp(object sender, MouseEventArgs e)
+        private void DamageClassControl_MouseUp(object? sender, MouseEventArgs e)
         {
             mouseDown = false;
             buttonStartTimer.Enabled = false;
             buttonTimer.Enabled = false;
         }
 
-        private void buttonStartTimer_Tick(object sender, EventArgs e)
+        private void buttonStartTimer_Tick(object? sender, EventArgs e)
         {
             buttonTimer.Enabled = true;
         }
 
-        private void buttonTimer_Tick(object sender, EventArgs e)
+        private void buttonTimer_Tick(object? sender, EventArgs e)
         {
             if (mouseDown)
             {
@@ -199,14 +199,14 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void DamageClassControl_MouseLeave(object sender, EventArgs e)
+        private void DamageClassControl_MouseLeave(object? sender, EventArgs e)
         {
             buttonTimer.Enabled = false;
             buttonStartTimer.Enabled = false;
             this.Refresh();
         }
 
-        private void DamageClassControl_Load(object sender, EventArgs e)
+        private void DamageClassControl_Load(object? sender, EventArgs e)
         {
             for (int i = 0; i < origDamages.Length; i++)
             {

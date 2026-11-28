@@ -20,12 +20,12 @@ namespace ZeldaFullEditor.Gui
             InitializeComponent();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             richTextBox1.Clear();
         }
 
-        private void tileRadio_CheckedChanged(object sender, EventArgs e)
+        private void tileRadio_CheckedChanged(object? sender, EventArgs e)
         {
             comboBox1.Items.Clear();
             if (tileRadio.Checked)
@@ -49,7 +49,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             if (tileRadio.Checked)
             {

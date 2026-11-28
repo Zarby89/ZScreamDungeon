@@ -156,7 +156,7 @@ namespace ZeldaFullEditor
             this.EntranceProperties_FloorSel.Items.AddRange(Constants.floors);
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void Form1_Load(object? sender, EventArgs e)
         {
             this.DoorIndex = DefaultEntities.Doors.Keys.ToArray();
             this.comboBox2.Items.AddRange(
@@ -230,7 +230,7 @@ namespace ZeldaFullEditor
             #endif
         }
 
-        private void SceneUW_MouseWheel(object sender, MouseEventArgs e)
+        private void SceneUW_MouseWheel(object? sender, MouseEventArgs e)
         {
             HandledMouseEventArgs ee = (HandledMouseEventArgs)e;
             ee.Handled = true;
@@ -270,7 +270,7 @@ namespace ZeldaFullEditor
         */
 
         // TODO: Move that to the save class.
-        public void SaveToolStripMenuItem_Click(object sender, EventArgs e)
+        public void SaveToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             // Save Functions
             // Expand ROM to 2MB
@@ -753,7 +753,7 @@ namespace ZeldaFullEditor
             fs.Close();
         }
 
-        private void OpenToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             var projectFile = new OpenFileDialog();
             projectFile.Filter = UIText.USROMType;
@@ -1126,7 +1126,7 @@ namespace ZeldaFullEditor
             this.activeScene.forPreview = false;
         }
 
-        private void OpenRecentProject(object sender, EventArgs e)
+        private void OpenRecentProject(object? sender, EventArgs e)
         {
             this.projectFilename = (sender as ToolStripMenuItem).Text;
             this.LoadProject((sender as ToolStripMenuItem).Text);
@@ -1299,7 +1299,7 @@ namespace ZeldaFullEditor
         }
         */
 
-        private void AboutToolStripMenuItem_Click(object sender, EventArgs e)
+        private void AboutToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             AboutBox1 aboutBox = new AboutBox1();
             _ = aboutBox.ShowDialog();
@@ -1389,7 +1389,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        public void Update_modes_buttons(object sender, EventArgs e)
+        public void Update_modes_buttons(object? sender, EventArgs e)
         {
             this.activeScene.selectedDragObject = null;
             this.activeScene.selectedDragSprite = null;
@@ -1408,7 +1408,7 @@ namespace ZeldaFullEditor
             this.activeScene.need_refresh = true;
         }
 
-        private void HowToUseToolStripMenuItem_Click(object sender, EventArgs e)
+        private void HowToUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             _ = MessageBox.Show(
                 "Sorry this section does not exist yet. :)\n" +
@@ -1417,7 +1417,7 @@ namespace ZeldaFullEditor
                 "- Mouse Wheel Button is used to close rooms tabs");
         }
 
-        private void DeleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DeleteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1435,7 +1435,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void SelectAllToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SelectAllToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1453,7 +1453,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void CutToolStripMenuItem_Click(object sender, EventArgs e)
+        private void CutToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1471,7 +1471,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void PasteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void PasteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1491,7 +1491,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void copyToolStripMenuItem_Click(object sender, EventArgs e)
+        private void copyToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1513,7 +1513,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        public void undoButton_Click(object sender, EventArgs e)
+        public void undoButton_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1525,7 +1525,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        public void redoButton_Click(object sender, EventArgs e)
+        public void redoButton_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1537,7 +1537,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void undoToolStripMenuItem_Click(object sender, EventArgs e)
+        private void undoToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1553,7 +1553,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void redoToolStripMenuItem_Click(object sender, EventArgs e)
+        private void redoToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1565,7 +1565,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void showBG1ToolStripMenuItem_Click(object sender, EventArgs e)
+        private void showBG1ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
@@ -1575,7 +1575,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void saveLayoutButton_Click(object sender, EventArgs e)
+        private void saveLayoutButton_Click(object? sender, EventArgs e)
         {
             if (!Directory.Exists(UIText.LayoutFolder))
             {
@@ -1640,7 +1640,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void loadlayoutButton_Click(object sender, EventArgs e)
+        private void loadlayoutButton_Click(object? sender, EventArgs e)
         {
             //scene.loadLayout();
             if (!Directory.Exists(UIText.LayoutFolder))
@@ -1709,7 +1709,7 @@ namespace ZeldaFullEditor
         /// <summary>
         ///     Sends an object to the front in the list when using one of the 3 "send to front" options.
         /// </summary>
-        private void SendSelectedToFront(object sender, EventArgs e)
+        private void SendSelectedToFront(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             if (this.activeScene.room.selectedObject.Count > 0)
@@ -1757,7 +1757,7 @@ namespace ZeldaFullEditor
         /// <summary>
         ///     Sends an object to the back in the list when using one of the 3 "send to back" options.
         /// </summary>
-        public void SendSelectedToBack(object sender, EventArgs e)
+        public void SendSelectedToBack(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             if (this.activeScene.room.selectedObject.Count > 0)
@@ -1802,24 +1802,24 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void toolStripMenuItem4_Click(object sender, EventArgs e)
+        private void toolStripMenuItem4_Click(object? sender, EventArgs e)
         {
             this.saveLayout(false);
         }
 
-        private void textSpriteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void textSpriteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.showSpriteText = this.textSpriteToolStripMenuItem.Checked;
             this.activeScene.need_refresh = true;
         }
 
-        private void insertToolStripMenuItem_Click(object sender, EventArgs e)
+        private void insertToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             this.activeScene.insertNew();
         }
 
-        private void sendToBg1ToolStripMenuItem_Click(object sender, EventArgs e)
+        private void sendToBg1ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             if (this.activeScene.room.selectedObject.Count > 0)
@@ -1861,7 +1861,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void sendToBg1ToolStripMenuItem1_Click(object sender, EventArgs e)
+        private void sendToBg1ToolStripMenuItem1_Click(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             if (this.activeScene.room.selectedObject.Count > 0)
@@ -1903,7 +1903,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void sendToBg1ToolStripMenuItem2_Click(object sender, EventArgs e)
+        private void sendToBg1ToolStripMenuItem2_Click(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             if (this.activeScene.room.selectedObject.Count > 0)
@@ -1925,7 +1925,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void zscreamForm_FormClosing_1(object sender, FormClosingEventArgs e)
+        private void zscreamForm_FormClosing_1(object? sender, FormClosingEventArgs e)
         {
             if (this.projectLoaded)
             {
@@ -1972,14 +1972,14 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void showBG2ToolStripMenuItem_Click(object sender, EventArgs e)
+        private void showBG2ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.showLayer2 = this.showBG2ToolStripMenuItem.Checked;
             this.activeScene.DrawRoom();
             this.activeScene.Refresh();
         }
 
-        private void exportProjectAsROMToolStripMenuItem_Click(object sender, EventArgs e)
+        private void exportProjectAsROMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.SaveToolStripMenuItem_Click(sender, e);
             SaveFileDialog saveFile = new SaveFileDialog();
@@ -1993,7 +1993,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        public void entrancetreeView_AfterSelect(object sender, TreeViewEventArgs e)
+        public void entrancetreeView_AfterSelect(object? sender, TreeViewEventArgs e)
         {
             if (!this.projectLoaded)
             {
@@ -2251,13 +2251,13 @@ namespace ZeldaFullEditor
             this.spritesView1.updateSize(); // will call refresh
         }
 
-        private void searchTextbox_TextChanged(object sender, EventArgs e)
+        private void searchTextbox_TextChanged(object? sender, EventArgs e)
         {
             this.sortObject();
             this.objectViewer1.updateSize();
         }
 
-        private void showGridToolStripMenuItem_Click(object sender, EventArgs e)
+        private void showGridToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.showGrid = this.showGridToolStripMenuItem.Checked;
 
@@ -2265,7 +2265,7 @@ namespace ZeldaFullEditor
             this.activeScene.Refresh();
         }
 
-        private void comboBox1_SelectedIndexChanged_1(object sender, EventArgs e)
+        private void comboBox1_SelectedIndexChanged_1(object? sender, EventArgs e)
         {
             if (this.comboBox1.SelectedIndex != -1)
             {
@@ -2283,12 +2283,12 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void searchspriteTextbox_TextChanged(object sender, EventArgs e)
+        private void searchspriteTextbox_TextChanged(object? sender, EventArgs e)
         {
             this.sortSprite();
         }
 
-        private void selecteditemobjectCombobox_SelectedIndexChanged(object sender, EventArgs e)
+        private void selecteditemobjectCombobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (this.selecteditemobjectCombobox.SelectedIndex != -1)
             {
@@ -2409,7 +2409,7 @@ namespace ZeldaFullEditor
             this.activeScene.updateRoomInfos(this);
         }
 
-        private void rightSideToolboxToolStripMenuItem_Click(object sender, EventArgs e)
+        private void rightSideToolboxToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.splitContainer3.Panel1.Controls.Clear();
             this.splitContainer3.Panel2.Controls.Clear();
@@ -2430,7 +2430,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void entrancetreeView_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
+        private void entrancetreeView_NodeMouseDoubleClick(object? sender, TreeNodeMouseClickEventArgs e)
         {
             if (e.Node.Tag != null)
             {
@@ -2445,7 +2445,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void mapPicturebox_MouseDoubleClick_1(object sender, MouseEventArgs e)
+        private void mapPicturebox_MouseDoubleClick_1(object? sender, MouseEventArgs e)
         {
 			if (HoveredRoom == -1) {
 				return;
@@ -2466,7 +2466,7 @@ namespace ZeldaFullEditor
 			mapPicturebox.Refresh();
 		}
 
-        public void runtestButton_Click(object sender, EventArgs e)
+        public void runtestButton_Click(object? sender, EventArgs e)
         {
             this.SaveToolStripMenuItem_Click(this.saveToolStripMenuItem, new EventArgs());
             if (File.Exists(UIText.TestROM))
@@ -2511,12 +2511,12 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void unselectedBGTransparentToolStripMenuItem_Click(object sender, EventArgs e)
+        private void unselectedBGTransparentToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.canSelectUnselectedBG = this.unselectedBGTransparentToolStripMenuItem.Checked;
         }
 
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBox2_SelectedIndexChanged(object? sender, EventArgs e)
         {
             // Doors
             if (this.comboBox2.SelectedIndex != -1)
@@ -2537,7 +2537,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void debugtestButton_Click(object sender, EventArgs e)
+        private void debugtestButton_Click(object? sender, EventArgs e)
         {
             //Console.WriteLine(Path.GetDirectoryName(projectFilename));
             //return;
@@ -2628,7 +2628,7 @@ namespace ZeldaFullEditor
         }
 
         // TODO: Going away with projects (or being changed drastically).
-        private void SaveAsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SaveAsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             SaveFileDialog saveFile = new SaveFileDialog();
             saveFile.DefaultExt = ".sfc";
@@ -2645,7 +2645,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void SpriteDisplayMenuItem_Click(object sender, EventArgs e) {
+        private void SpriteDisplayMenuItem_Click(object? sender, EventArgs e) {
 			this.boxesToolStripMenuItem.Checked = false;
 			this.graphicsToolStripMenuItem.Checked = false;
 
@@ -2664,7 +2664,7 @@ namespace ZeldaFullEditor
 		}
 
 
-        private void X8ToolStripMenuItem_Click(object sender, EventArgs e)
+        private void X8ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.x8ToolStripMenuItem.Checked = false;
             this.x16ToolStripMenuItem.Checked = false;
@@ -3012,12 +3012,12 @@ namespace ZeldaFullEditor
             this.DunRoomTabControl.Refresh();
         }
 
-        private void DunRoomTabControl_MouseClick(object sender, MouseEventArgs e)
+        private void DunRoomTabControl_MouseClick(object? sender, MouseEventArgs e)
         {
             //loadRoomList(0);
         }
 
-        private void DunRoomTabControl_SelectedIndexChanged(object sender, EventArgs e)
+        private void DunRoomTabControl_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (this.DunRoomTabControl.TabPages.Count > 0)
             {
@@ -3140,18 +3140,18 @@ namespace ZeldaFullEditor
             //sortObject();
         }
 
-        private void objectViewer1_SelectedIndexChanged(object sender, EventArgs e)
+        private void objectViewer1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             activeScene.selectedDragObject = new SelectedObject(objectViewer1.selectedObject.id, objectViewer1.selectedObject.name);
         }
 
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        private void tabControl1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             this.objectViewer1.updateSize();
             this.spritesView1.updateSize();
         }
 
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        private void checkBox1_CheckedChanged(object? sender, EventArgs e)
         {
             this.objectViewer1.showName = this.showNameObjectCheckbox.Checked;
             this.objectViewer1.updateSize();
@@ -3159,28 +3159,28 @@ namespace ZeldaFullEditor
         }
 
         // TODO: Merge identical events.
-        private void entranceProperty_room_TextChanged(object sender, EventArgs e)
+        private void entranceProperty_room_TextChanged(object? sender, EventArgs e)
         {
             this.UpdateEntranceInfos();
         }
 
-        private void entranceProperty_vscroll_CheckedChanged(object sender, EventArgs e)
+        private void entranceProperty_vscroll_CheckedChanged(object? sender, EventArgs e)
         {
             this.UpdateEntranceInfos();
         }
 
-        private void entranceProperty_quadtl_CheckedChanged(object sender, EventArgs e)
+        private void entranceProperty_quadtl_CheckedChanged(object? sender, EventArgs e)
         {
             this.UpdateEntranceInfos();
         }
 
-        private void spritesView1_SelectedIndexChanged(object sender, EventArgs e)
+        private void spritesView1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             this.activeScene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
             this.overworldEditor.scene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
         }
 
-        private void ExportDungeonPNGToolStripClick(object sender, EventArgs e)
+        private void ExportDungeonPNGToolStripClick(object? sender, EventArgs e)
         {
             // Check what's the higher map and the left most, we don't care about right bottom.
 
@@ -3281,7 +3281,7 @@ namespace ZeldaFullEditor
             this.activeScene.Refresh();
         }
 
-        private void litCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void litCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             //if (activeScene.updating_info && activeScene.room.selectedObject[0] is Room_Object robj)
             //{
@@ -3291,12 +3291,12 @@ namespace ZeldaFullEditor
         }
 
         // TODO: Move to constants.
-        private void PatchNotesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void PatchNotesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             _ = Process.Start("https://github.com/Zarby89/ZScreamDungeon/blob/master/ZeldaFullEditor/PatchNotes.txt");
         }
 
-        private void SpritesubtypeUpDown_ValueChanged(object sender, EventArgs e)
+        private void SpritesubtypeUpDown_ValueChanged(object? sender, EventArgs e)
         {
             if (!this.activeScene.updating_info)
             {
@@ -3309,7 +3309,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void GotoRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        private void GotoRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             GotoRoom gotoRoom = new GotoRoom();
             if (gotoRoom.ShowDialog() == DialogResult.OK)
@@ -3318,7 +3318,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void AdvancedChestEditorToolStripMenuItem_Click(object sender, EventArgs e)
+        private void AdvancedChestEditorToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             AdvancedChestEditorForm chestEditorForm = new AdvancedChestEditorForm();
             chestEditorForm.ShowDialog();
@@ -3337,7 +3337,7 @@ namespace ZeldaFullEditor
 		}
 
 		// TODO: KAN REFACTOR - alpha on unloaded rooms.
-		private void MapPicturebox_Paint(object sender, PaintEventArgs e)
+		private void MapPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             if (!this.projectLoaded)
             {
@@ -3396,7 +3396,7 @@ namespace ZeldaFullEditor
 			}
 		}
 
-        private void HideSpritesToolStripMenuItem_CheckStateChanged(object sender, EventArgs e)
+        private void HideSpritesToolStripMenuItem_CheckStateChanged(object? sender, EventArgs e)
         {
             this.showSprite = this.hideSpritesToolStripMenuItem.Checked ? showSpritePrev : 0;
             this.showChest = this.hideChestItemsToolStripMenuItem.Checked;
@@ -3425,13 +3425,13 @@ namespace ZeldaFullEditor
             this.activeScene.Refresh();
         }
 
-        private void DungeonsPropertiesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DungeonsPropertiesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             Gui.DungeonPropertiesForm propertiesEditorForm = new Gui.DungeonPropertiesForm();
             _ = propertiesEditorForm.ShowDialog();
         }
 
-        private void Button1_Click(object sender, EventArgs e)
+        private void Button1_Click(object? sender, EventArgs e)
         {
             if (this.DunRoomTabControl.SelectedIndex != -1)
             {
@@ -3450,7 +3450,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void PrintRoomObjectsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void PrintRoomObjectsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             foreach (Room_Object roomObject in this.activeScene.room.tilesObjects)
             {
@@ -3469,7 +3469,7 @@ namespace ZeldaFullEditor
         }
 
         // TODO: Replace the string based room object association with accessible member variables to represent object properties.
-        private void RemoveMasksObjectsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void RemoveMasksObjectsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             List<Room_Object> toRemove = new List<Room_Object>();
             foreach (Room_Object roomObject in this.activeScene.room.tilesObjects)
@@ -3495,7 +3495,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void GotoRoomToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void GotoRoomToolStripMenuItem_Click_1(object? sender, EventArgs e)
         {
             GotoRoom gotoRoom = new GotoRoom();
             if (gotoRoom.ShowDialog() == DialogResult.OK)
@@ -3504,7 +3504,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ClearSelectedRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearSelectedRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.room.tilesObjects.Clear();
             this.activeScene.room.pot_items.Clear();
@@ -3514,7 +3514,7 @@ namespace ZeldaFullEditor
             this.activeScene.Refresh();
         }
 
-        private void ClearAllRoomsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearAllRoomsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to clear every room's data?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
@@ -3531,7 +3531,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void MouseEntranceButton_Click(object sender, EventArgs e)
+        private void MouseEntranceButton_Click(object? sender, EventArgs e)
         {
             this.settingEntrance = true;
             this.activeScene.mouse_down = false;
@@ -3541,7 +3541,7 @@ namespace ZeldaFullEditor
             this.activeScene.selectedMode = ObjectMode.EntrancePlacing;
         }
 
-        private void ExportAsASMToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ExportAsASMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             using (SaveFileDialog saveFile = new SaveFileDialog())
             {
@@ -3556,7 +3556,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void VRAMViewerToolStripMenuItem_Click(object sender, EventArgs e)
+        private void VRAMViewerToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.vramViewer = new VramViewer();
             WindowPanel windowPanel = new WindowPanel();
@@ -3568,24 +3568,24 @@ namespace ZeldaFullEditor
             windowPanel.BringToFront();
         }
 
-        private void ShowBG2MaskOutlineToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShowBG2MaskOutlineToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.showBG2Outline = this.showBG2MaskOutlineToolStripMenuItem.Checked;
             this.activeScene.Refresh();
         }
 
-        private void EntranceCameraToolStripMenuItem_Click(object sender, EventArgs e)
+        private void EntranceCameraToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.Refresh();
         }
 
-        private void EntrancePositionToolStripMenuItem_Click(object sender, EventArgs e)
+        private void EntrancePositionToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.Refresh();
         }
 
         // TODO: Delete when projects.
-        private void LoadNamesFileToolStripMenuItem_Click(object sender, EventArgs e)
+        private void LoadNamesFileToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             using (OpenFileDialog openFile = new OpenFileDialog())
             {
@@ -3614,7 +3614,7 @@ namespace ZeldaFullEditor
         }
 
         // TODO: Simplify and stuff, etc.
-        private void CGRAMViewerToolStripMenuItem_Click(object sender, EventArgs e)
+        private void CGRAMViewerToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.cgramViewer = new CGRamViewer();
             WindowPanel windowPanel = new WindowPanel();
@@ -3626,7 +3626,7 @@ namespace ZeldaFullEditor
             windowPanel.BringToFront();
         }
 
-        private void GFXGroupsetsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void GFXGroupsetsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedTab.Name == "dungeonPage")
             {
@@ -3650,26 +3650,26 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void InsertToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void InsertToolStripMenuItem_Click_1(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             this.activeScene.insertNew();
         }
 
-        private void InsertToolStripMenuItem1_Click(object sender, EventArgs e)
+        private void InsertToolStripMenuItem1_Click(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             this.activeScene.insertNew();
         }
 
-        private void InsertToolStripMenuItem2_Click(object sender, EventArgs e)
+        private void InsertToolStripMenuItem2_Click(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
             this.activeScene.insertNew();
         }
 
         // This is called when the delete option in the chest item editor option is selected.
-        private void DeleteToolStripMenuItem2_Click(object sender, EventArgs e)
+        private void DeleteToolStripMenuItem2_Click(object? sender, EventArgs e)
         {
             this.activeScene.mouse_down = false;
 
@@ -3686,7 +3686,7 @@ namespace ZeldaFullEditor
         public WindowPanel paletteFormWindowPanel = null;
         public bool paletteFormActive = false;
 
-        private void PalettesEditorToolStripMenuItem_Click(object sender, EventArgs e)
+        private void PalettesEditorToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.editorsTabControl.SelectedTab.Name != "dungeonPage" && this.editorsTabControl.SelectedTab.Name != "overworldPage")
             {
@@ -3741,7 +3741,7 @@ namespace ZeldaFullEditor
 
         // Export Palette to YY-CHR Palette Format
 
-        private void DrawOnTab(object sender, DrawItemEventArgs e)
+        private void DrawOnTab(object? sender, DrawItemEventArgs e)
         {
             Graphics graphics = e.Graphics;
             Font font = (sender as TabControl).Font;
@@ -3774,7 +3774,7 @@ namespace ZeldaFullEditor
             solidBrush.Dispose();
         }
 
-        private void DunRoomTabControl_MouseMove(object sender, MouseEventArgs e)
+        private void DunRoomTabControl_MouseMove(object? sender, MouseEventArgs e)
         {
             this.tpHotTrackedToClose = -1;
             for (int i = 0; i < this.DunRoomTabControl.TabPages.Count; i++)
@@ -3806,7 +3806,7 @@ namespace ZeldaFullEditor
             this.lasttpHotTracked = this.tpHotTracked;
         }
 
-        private void DunRoomTabControl_MouseLeave(object sender, EventArgs e)
+        private void DunRoomTabControl_MouseLeave(object? sender, EventArgs e)
         {
             this.tpHotTracked = -1;
             this.lasttpHotTracked = -2;
@@ -3815,7 +3815,7 @@ namespace ZeldaFullEditor
             this.DunRoomTabControl.Refresh();
         }
 
-        private void DunRoomTabControl_MouseEnter(object sender, EventArgs e)
+        private void DunRoomTabControl_MouseEnter(object? sender, EventArgs e)
         {
             this.tpHotTracked = -1;
             this.lasttpHotTracked = -2;
@@ -3824,7 +3824,7 @@ namespace ZeldaFullEditor
             this.DunRoomTabControl.Refresh();
         }
 
-        private void DunRoomTabControl_MouseDown(object sender, MouseEventArgs e)
+        private void DunRoomTabControl_MouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Middle)
             {
@@ -3853,7 +3853,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void DunRoomTabControl_Deselecting(object sender, TabControlCancelEventArgs e)
+        private void DunRoomTabControl_Deselecting(object? sender, TabControlCancelEventArgs e)
         {
             if (this.tpHotTrackedToClose != -1)
             {
@@ -3861,7 +3861,7 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void MapPicturebox_MouseDown(object sender, MouseEventArgs e) {
+		private void MapPicturebox_MouseDown(object? sender, MouseEventArgs e) {
 			if (e.Button == MouseButtons.Right) {
 				rightClickingRoom = true;
 				RecalculateHoveredRoom(e);
@@ -4002,7 +4002,7 @@ namespace ZeldaFullEditor
             GFX.roomBgLayoutBitmap.Palette = palettes;
         }
 
-        private void ThumbnailBox_Paint(object sender, PaintEventArgs e)
+        private void ThumbnailBox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = InterpolationMode.Bilinear;
             e.Graphics.Clear(Color.Black);
@@ -4047,7 +4047,7 @@ namespace ZeldaFullEditor
             this.activeScene.drawText(e.Graphics, 0, 0, $"ROOM: {previewRoom.index:X2}");
         }
 
-        private void MapPicturebox_MouseUp(object sender, MouseEventArgs e)
+        private void MapPicturebox_MouseUp(object? sender, MouseEventArgs e)
         {
 			rightClickingRoom = false;
 			thumbnailBox.Visible = maphoverCheckbox.Checked;
@@ -4073,7 +4073,7 @@ namespace ZeldaFullEditor
 			}
 		}
 
-		private void MapPicturebox_MouseMove(object sender, MouseEventArgs e) {
+		private void MapPicturebox_MouseMove(object? sender, MouseEventArgs e) {
 			RecalculateHoveredRoom(e);
 
 			if (HoveredRoom == -1) {
@@ -4113,7 +4113,7 @@ namespace ZeldaFullEditor
 			}
 		}
 
-		private void MapPicturebox_MouseLeave(object sender, EventArgs e)
+		private void MapPicturebox_MouseLeave(object? sender, EventArgs e)
         {
 			HoveredRoom = -1;
 			thumbnailBox.Visible = false;
@@ -4121,7 +4121,7 @@ namespace ZeldaFullEditor
 			mapPicturebox.Refresh();
 		}
 
-        private void openRightRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        private void openRightRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (activeScene.room != null)
             {
@@ -4137,7 +4137,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void OpenLeftRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenLeftRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.activeScene.room != null)
             {
@@ -4153,7 +4153,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void OpenUpRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenUpRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.activeScene.room != null)
             {
@@ -4176,7 +4176,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void OpenDownRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenDownRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.activeScene.room != null)
             {
@@ -4199,14 +4199,14 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void DungeonMain_LocationChanged(object sender, EventArgs e)
+        private void DungeonMain_LocationChanged(object? sender, EventArgs e)
         {
             this.Refresh();
         }
 
         // TODO: :cry:
         bool lastTabWasNaming = false;
-        private void EditorsTabControl_SelectedIndexChanged(object sender, EventArgs e)
+        private void EditorsTabControl_SelectedIndexChanged(object? sender, EventArgs e)
         {
             // copyToolStripMenuItem
             if (this.editorsTabControl.SelectedTab.Name == "textPage")
@@ -4433,7 +4433,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void SaveSettingsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SaveSettingsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             SaveSettings saveSettings = new SaveSettings(this);
             _ = saveSettings.ShowDialog();
@@ -4447,28 +4447,28 @@ namespace ZeldaFullEditor
             bas = 0x08,
         };
 
-        private void SearchButton_Click(object sender, EventArgs e)
+        private void SearchButton_Click(object? sender, EventArgs e)
         {
             SearchForm searchFrom = new SearchForm(this);
             _ = searchFrom.ShowDialog();
         }
 
-        private void OpenDungeonTabToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenDungeonTabToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.editorsTabControl.SelectTab(0);
         }
 
-        private void OpenOverwolrdTabToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenOverwolrdTabToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.editorsTabControl.SelectTab(1);
         }
 
-        private void OpenGfxTabToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenGfxTabToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.editorsTabControl.SelectTab(2);
         }
 
-        private void ExportAllRoomsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ExportAllRoomsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             //int[] doorsoffset = new int[Constants.NumberOfRooms];
             //StringBuilder sb = new StringBuilder();
@@ -4550,17 +4550,17 @@ namespace ZeldaFullEditor
             */
         }
 
-        private void FavoriteCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void FavoriteCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             this.sortObject();
         }
 
-        private void RunToolStripMenuItem_Click(object sender, EventArgs e)
+        private void RunToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.runtestButton_Click(sender, e);
         }
 
-        private void mapDataFromJPdoNotUseToolStripMenuItem_Click(object sender, EventArgs e)
+        private void mapDataFromJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             Constants.Init_Jp();
             OpenFileDialog projectFile = new OpenFileDialog();
@@ -4591,7 +4591,7 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void ExportMapJPdoNotUseToolStripMenuItem_Click(object sender, EventArgs e)
+		private void ExportMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             int selectedMap = this.oweditor2.scene.selectedMap;
             if (selectedMap >= 64)
@@ -4730,7 +4730,7 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void CaptureMapJPdoNotUseToolStripMenuItem_Click(object sender, EventArgs e)
+		private void CaptureMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.lwmdata = new ushort[512, 512];
             this.dwmdata = new ushort[512, 512];
@@ -4744,7 +4744,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ExportSpritesAsBinaryToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ExportSpritesAsBinaryToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             byte[] sprites_buffer = new byte[0x40];
             int pos = 1;
@@ -4770,7 +4770,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ExportAllMapsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ExportAllMapsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             int sx = 0;
             int sy = 0;
@@ -4816,7 +4816,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ImportAllMapsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ImportAllMapsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             int sx = 0;
             int sy = 0;
@@ -4864,7 +4864,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ExportAllTilesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ExportAllTilesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             int p = 0;
             byte[] mapArrayData = new byte[0x8000]; // Real amount: 0x7540
@@ -4892,7 +4892,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ImportAllTilesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ImportAllTilesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             int p = 0;
             byte[] mapArrayData = new byte[0x8000]; // Real amount: 0x7540
@@ -4936,7 +4936,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void flipMapHorizontallyToolStripMenuItem_Click(object sender, EventArgs e)
+        private void flipMapHorizontallyToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             List<ushort> tile8ids = new List<ushort>();
             ushort[,] map16 = new ushort[32, 32];
@@ -4982,78 +4982,13 @@ namespace ZeldaFullEditor
             // overworldEditor.overworld.allmaps[44].BuildMap();
         }
 
-        // TODO: Magic string.
-        private void ExportRoomDataToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            this.activeScene.room.CloneToFile("TestRoomData.dat");
-        }
-
-        private void ImportRoomDataToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            using (var ms = new FileStream("TestRoomData.dat", FileMode.Open, FileAccess.Read))
-            {
-                var formatter = new BinaryFormatter();
-                Room room = (Room)formatter.Deserialize(ms);
-                this.activeScene.room = room;
-                Room rtc = null;
-
-                foreach (Room ro in this.opened_rooms)
-                {
-                    if (ro.index == this.activeScene.room.index)
-                    {
-                        rtc = ro;
-                    }
-                }
-
-                // TODO: Is rtc unused?
-                if (rtc != null)
-                {
-                    rtc = room;
-                }
-
-                // TODO: Should this be rtc?
-                DungeonsData.AllRooms[this.activeScene.room.index] = room;
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
-            }
-        }
-
-        // TODO: System specific path separators, etc
-        private void ImportRoomsFromFolderToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (MessageBox.Show("Warning this will close all opened unsaved rooms do you wish to proceed?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
-            {
-                OpenFileDialog openFile = new OpenFileDialog();
-
-                if (openFile.ShowDialog() == DialogResult.OK)
-                {
-                    string path = Path.GetDirectoryName(openFile.FileName);
-
-                    for (int i = 0; i < Constants.NumberOfRooms; i++)
-                    {
-                        if (File.Exists(path + "// room" + i.ToString("X3") + ".bin"))
-                        {
-                            using (FileStream fileStream = new FileStream(path + "// room" + i.ToString("X3") + ".bin", FileMode.Open, FileAccess.Read))
-                            {
-                                DungeonsData.AllRooms[i].tilesObjects.Clear(); // Empty the room first.
-                                byte[] data = new byte[fileStream.Length];
-                                _ = fileStream.Read(data, 0, data.Length);
-                                DungeonsData.AllRooms[i].loadTilesObjectsFromArray(data, true);
-                                fileStream.Close();
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
         /// <summary>
         ///     Runs when the save only maps button is clicked.
         ///     Jared_Brian_: changed so that nothing will write to the ROM if the SaveTiles() function fails.
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void SaveMapsOnlyToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SaveMapsOnlyToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             Save save = new Save(DungeonsData.AllRooms, this);
             if (this.overworldEditor.scene.SaveTiles())
@@ -5073,7 +5008,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ImportRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ImportRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.Filter = UIText.ExportedRoomDataType;
@@ -5090,7 +5025,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ShowRoomsInHexToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShowRoomsInHexToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             foreach (TabPage tabPage in this.DunRoomTabControl.TabPages)
             {
@@ -5105,7 +5040,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ShowMapIndexInHexToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShowMapIndexInHexToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.showMapIndexInHexToolStripMenuItem.Checked)
             {
@@ -5117,14 +5052,14 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void SaveVRAMAsPngToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SaveVRAMAsPngToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             Directory.CreateDirectory(Constants.PNGFolderName);
 
             GFX.currentgfx16Bitmap.Save(Constants.PNGFolderName + Constants.VRAMPNGName);
         }
 
-        private void Edit8x8palettebox_Paint(object sender, PaintEventArgs e)
+        private void Edit8x8palettebox_Paint(object? sender, PaintEventArgs e)
         {
             ColorPalette colorPalette = GFX.roomBg1Bitmap.Palette;
             for (int i = 0; i < 128; i++)
@@ -5133,7 +5068,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void MoveRoomsToOtherROMToolStripMenuItem_Click(object sender, EventArgs e)
+        private void MoveRoomsToOtherROMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             _ = UIText.WarnAboutSaving(UIText.CloseROMWarning);
             RoomMover roomMover = new RoomMover();
@@ -5266,7 +5201,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ShowSpritesToolStripMenuItem_CheckedChanged(object sender, EventArgs e)
+        private void ShowSpritesToolStripMenuItem_CheckedChanged(object? sender, EventArgs e)
         {
             this.overworldEditor.scene.showSprites = this.showSpritesToolStripMenuItem.Checked;
             this.overworldEditor.scene.showEntrances = this.showEntrancesToolStripMenuItem.Checked;
@@ -5278,7 +5213,7 @@ namespace ZeldaFullEditor
             this.overworldEditor.Refresh();
         }
 
-        private void IncreaseObjectSizeToolStripMenuItem_Click(object sender, EventArgs e)
+        private void IncreaseObjectSizeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.activeScene.room.selectedObject.Count > 0)
             {
@@ -5304,7 +5239,7 @@ namespace ZeldaFullEditor
             this.activeScene.Refresh();
         }
 
-        private void DecreaseObjectSizeToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DecreaseObjectSizeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.activeScene.room.selectedObject.Count > 0)
             {
@@ -5323,7 +5258,7 @@ namespace ZeldaFullEditor
             this.activeScene.Refresh();
         }
 
-        private void DarkThemeToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DarkThemeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.ChangeTheme(this.Controls);
         }
@@ -5358,7 +5293,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void GridSizeToolStripMenuItem_Click(object sender, EventArgs e)
+        private void GridSizeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.x8ToolStripMenuItemOW.Checked = false;
             this.x16ToolStripMenuItemOW.Checked = false;
@@ -5401,7 +5336,7 @@ namespace ZeldaFullEditor
             this.overworldEditor.scene.Refresh();
         }
 
-        private void AutoDoorButton_Click_1(object sender, EventArgs e)
+        private void AutoDoorButton_Click_1(object? sender, EventArgs e)
         {
             List<Room_Object> shutterdoors = new List<Room_Object>();
             List<Room_Object> keydoors = new List<Room_Object>();
@@ -5462,7 +5397,7 @@ namespace ZeldaFullEditor
         }
 
         // TODO: Magic points and merge identical functions.
-        private void DungeonMain_SizeChanged(object sender, EventArgs e)
+        private void DungeonMain_SizeChanged(object? sender, EventArgs e)
         {
             if (this.x2zoom)
             {
@@ -5474,7 +5409,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void XScreenToolStripMenuItem_Click(object sender, EventArgs e)
+        private void XScreenToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.x2zoom)
             {
@@ -5486,7 +5421,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void MemoryManagementToolStripMenuItem_Click(object sender, EventArgs e)
+        private void MemoryManagementToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             // Need to find one empty byte in the ROM to write the bank pointer!
             // Bank XX is used for all the expanded pointers!
@@ -5503,7 +5438,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void ClearAllToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearAllToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.clearCustomCollisionMap();
         }
@@ -5513,7 +5448,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void ClearPhase1OWSpritesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearPhase1OWSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("overworld sprites for phase 1 (Rescue Zelda)"))
             {
@@ -5526,7 +5461,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void ClearPhase2OWSpritesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearPhase2OWSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("overworld sprites for phase 2 (Zelda rescued)"))
             {
@@ -5539,7 +5474,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void ClearPhase3OWSpritesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearPhase3OWSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("overworld sprites for phase 3 (Agahnim defeated)"))
             {
@@ -5552,7 +5487,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllOWItemsToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllOWItemsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("overworld items"))
             {
@@ -5565,7 +5500,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllOWEntrancesToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllOWEntrancesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("overworld entrances"))
             {
@@ -5578,7 +5513,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllOWHolesToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllOWHolesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("hole entrances"))
             {
@@ -5591,7 +5526,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllOWExitsToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllOWExitsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("overworld exits"))
             {
@@ -5604,7 +5539,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllOverworldOverlaysToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllOverworldOverlaysToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletion("overworld overlays"))
             {
@@ -5612,7 +5547,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void SelectAllRoomsForExportToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SelectAllRoomsForExportToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
@@ -5622,7 +5557,7 @@ namespace ZeldaFullEditor
             //loadRoomList(Constants.NumberOfRooms);
         }
 
-        private void DeselectedAllRoomsForExportToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DeselectedAllRoomsForExportToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.selectedMapPng.Clear();
 
@@ -5634,7 +5569,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void ClearPhase1AreaSpritesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearPhase1AreaSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("sprites for phase 1 (Rescue Zelda)"))
             {
@@ -5647,7 +5582,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void ClearPhase2AreaSpritesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearPhase2AreaSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("sprites for phase 2 (Zelda rescued)"))
             {
@@ -5660,7 +5595,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void ClearPhase3AreaSpritesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearPhase3AreaSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("sprites for phase 3 (Agahnim defeated)"))
             {
@@ -5673,7 +5608,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllAreaItemsToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllAreaItemsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("secret items"))
             {
@@ -5686,7 +5621,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllAreaEntrancesToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllAreaEntrancesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("entrances"))
             {
@@ -5699,7 +5634,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllAreaHolesToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllAreaHolesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("hole entrances"))
             {
@@ -5712,7 +5647,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllAreaExitsToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllAreaExitsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("exits"))
             {
@@ -5725,7 +5660,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void ClearAllAreaOverlaysToolStripMenuItem_Click(object sender, EventArgs e)
+        public void ClearAllAreaOverlaysToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (this.ConfirmDeletionOWArea("overlay tiles"))
             {
@@ -5755,12 +5690,12 @@ namespace ZeldaFullEditor
             return ConfirmDeletion($"{w} from OW screen {overworldEditor.scene.selectedMapParent:X2}");
         }
 
-        private void DiscordToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DiscordToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             _ = Process.Start(UIText.DISCORD);
         }
 
-        private void RoomPropertyChanged(object sender, EventArgs e)
+        private void RoomPropertyChanged(object? sender, EventArgs e)
         {
             this.UpdateRoomInfo();
         }
@@ -5779,7 +5714,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ClearDWTilesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ClearDWTilesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to clear all tiles in the Dark World?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
@@ -5806,7 +5741,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void CopyLWToDWToolStripMenuItem_Click(object sender, EventArgs e)
+        private void CopyLWToDWToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to copy all Light World tiles to the Dark World?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
@@ -5833,12 +5768,12 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ShowTiles32CountToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShowTiles32CountToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             _ = this.overworldEditor.overworld.CreateTile32Tilemap(true);
         }
 
-        private void UseAreaSpecificBGColorToolStripMenuItem_CheckedChanged(object sender, EventArgs e)
+        private void UseAreaSpecificBGColorToolStripMenuItem_CheckedChanged(object? sender, EventArgs e)
         {
             this.overworldEditor.UpdateBGColorVisibility(this.useAreaSpecificBGColorToolStripMenuItem.Checked);
 
@@ -5846,18 +5781,18 @@ namespace ZeldaFullEditor
             this.overworldEditor.Refresh();
         }
 
-        private void ShowScratchPadGridToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShowScratchPadGridToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             OverworldEditor.scratchPadGrid = this.showScratchPadGridToolStripMenuItem.Checked;
             this.overworldEditor.Refresh();
         }
 
-        private void ShowStairIndexToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShowStairIndexToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.activeScene.Refresh();
         }
 
-        private void HostToolStripMenuItem_Click(object sender, EventArgs e)
+        private void HostToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             NetHost netHost = new NetHost();
 
@@ -5908,7 +5843,7 @@ namespace ZeldaFullEditor
             this.menuStrip1.SendToBack();
         }
 
-        private void JoinToolStripMenuItem_Click(object sender, EventArgs e)
+        private void JoinToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             var config = new NetPeerConfiguration("ZSCOOP");
 
@@ -5937,7 +5872,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void NetworkBgWorker_DoWork(object sender, DoWorkEventArgs e)
+        private void NetworkBgWorker_DoWork(object? sender, DoWorkEventArgs e)
         {
             if (NetZS.connected)
             {
@@ -5945,12 +5880,12 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void NetworkBgWorker2_DoWork(object sender, DoWorkEventArgs e)
+        private void NetworkBgWorker2_DoWork(object? sender, DoWorkEventArgs e)
         {
             // TODO: Add something here or remove.
         }
 
-        private void LoadTimer_Tick(object sender, EventArgs e)
+        private void LoadTimer_Tick(object? sender, EventArgs e)
         {
             if (!NetZS.connected)
             {
@@ -5978,7 +5913,7 @@ namespace ZeldaFullEditor
             this.loadTimer.Enabled = false;
         }
 
-        private void CRC32timer_Tick(object sender, EventArgs e)
+        private void CRC32timer_Tick(object? sender, EventArgs e)
         {
             /*int checksum = 0;
 			for(int x = 0; x < 256; x++ )
@@ -6011,7 +5946,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ExportImageMapMultipleROMsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ExportImageMapMultipleROMsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             /*	while(true)
 			{
@@ -6091,12 +6026,12 @@ namespace ZeldaFullEditor
 			}*/
         }
 
-        private void ExportPNGTimer_Tick(object sender, EventArgs e)
+        private void ExportPNGTimer_Tick(object? sender, EventArgs e)
         {
             // TODO: This?
         }
 
-        private void SaveToNewROMToolStripMenuItem_Click(object sender, EventArgs e)
+        private void SaveToNewROMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             byte[] ROMBACKUP = new byte[0x200000];
             Array.Copy(ROM.DATA, ROMBACKUP, 0x200000);
@@ -6129,14 +6064,14 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void pluginsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void pluginsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             AsmPlugin windowPlugin = new AsmPlugin();
             windowPlugin.ProjectPath = Path.GetDirectoryName(projectFilename);
             windowPlugin.Show();
         }
 
-        private void buildROMwithASMToolStripMenuItem_Click(object sender, EventArgs e)
+        private void buildROMwithASMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             this.SaveToolStripMenuItem_Click(this.saveToolStripMenuItem, new EventArgs());
 
@@ -6173,7 +6108,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void exportSelectedRoomsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void exportSelectedRoomsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             using (SaveFileDialog saveFile = new SaveFileDialog())
             {
@@ -6257,7 +6192,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void importDungeonToolStripMenuItem_Click(object sender, EventArgs e)
+        private void importDungeonToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             using (OpenFileDialog openFile = new OpenFileDialog())
             {
@@ -6349,12 +6284,12 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void panel3_Paint(object sender, PaintEventArgs e)
+        private void panel3_Paint(object? sender, PaintEventArgs e)
         {
             // TODO: This?
         }
 
-        private void propertiesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void propertiesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             byte[] bosses = { 0x09, 0x53, 0x54, 0x88, 0x8C, 0x92, 0xA2, 0xBD, 0xCB, 0xCE };
 
@@ -6476,17 +6411,17 @@ namespace ZeldaFullEditor
             _ = zsPropForm.ShowDialog();
         }
 
-        private void DunRoomTabControl_ControlAdded(object sender, ControlEventArgs e)
+        private void DunRoomTabControl_ControlAdded(object? sender, ControlEventArgs e)
         {
             DunRoomTabControl.Size = new Size(1, (DunRoomTabControl.RowCount * 20));
         }
 
-        private void DunRoomTabControl_ControlRemoved(object sender, ControlEventArgs e)
+        private void DunRoomTabControl_ControlRemoved(object? sender, ControlEventArgs e)
         {
             DunRoomTabControl.Size = new Size(1, (DunRoomTabControl.RowCount * 20));
         }
 
-        private void exportOverlayAsASMToolStripMenuItem_Click(object sender, EventArgs e)
+        private void exportOverlayAsASMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             int i = overworldEditor.scene.selectedMap;
             string s = "";
@@ -6501,7 +6436,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void DungeonMain_DragEnter(object sender, DragEventArgs e)
+        private void DungeonMain_DragEnter(object? sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(DataFormats.FileDrop))
             {
@@ -6509,19 +6444,19 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void DungeonMain_DragDrop(object sender, DragEventArgs e)
+        private void DungeonMain_DragDrop(object? sender, DragEventArgs e)
         {
             string[] files = (string[])e.Data.GetData(DataFormats.FileDrop);
             LoadProject(files[0]);
         }
 
-        private void exportOverlayAnimationAsASMInClipboardToolStripMenuItem_Click(object sender, EventArgs e)
+        private void exportOverlayAnimationAsASMInClipboardToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             animSettingForm.scene = overworldEditor.scene;
             animSettingForm.ShowDialog();
         }
 
-        private void DungeonMain_KeyDown(object sender, KeyEventArgs e)
+        private void DungeonMain_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.L)
             {
@@ -6529,7 +6464,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void DungeonMain_KeyUp(object sender, KeyEventArgs e)
+        private void DungeonMain_KeyUp(object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.L)
             {
@@ -6538,7 +6473,7 @@ namespace ZeldaFullEditor
         }
 
         //8192
-        private void showUniqueTile32ToolStripMenuItem_Click(object sender, EventArgs e)
+        private void showUniqueTile32ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (!showUniqueTile32ToolStripMenuItem.Checked)
             {
@@ -6638,7 +6573,7 @@ namespace ZeldaFullEditor
 
         // animation tiles
         // 0DDF to 0EA3
-        private void setUnusedTiles16ToToolStripMenuItem_Click(object sender, EventArgs e)
+        private void setUnusedTiles16ToToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             if (!setUnusedTiles16ToToolStripMenuItem.Checked)
             {
@@ -6729,7 +6664,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void generatePaletteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void generatePaletteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             Color baseColor = Color.FromArgb(32 + GFX.random.Next(224), 32 + GFX.random.Next(224), 32 + GFX.random.Next(224));
 
@@ -6772,14 +6707,14 @@ namespace ZeldaFullEditor
             overworldEditor.scene.Invalidate();
         }
 
-        private void useExpandedOWPaletteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void useExpandedOWPaletteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             Palettes.ReloadOWPalettesFromExpanded(ROM.DATA);
 
             this.gfxEditor.paletteForm.ResetTreeNodes();
         }
 
-        private void overlayCombobox_SelectedIndexChanged(object sender, EventArgs e)
+        private void overlayCombobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             DungeonOverlays.loadedOverlay = DungeonOverlays.overlays[overlayCombobox.SelectedIndex];
             activeScene.need_refresh = true;
@@ -6787,7 +6722,7 @@ namespace ZeldaFullEditor
             activeScene.Refresh();
         }
 
-        private void toolStripMenuItem8_Click(object sender, EventArgs e)
+        private void toolStripMenuItem8_Click(object? sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = "Zspr file (*.zspr)|*.zspr";
@@ -6799,11 +6734,11 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void uploadVanillaCopyToolStripMenuItem_Click(object sender, EventArgs e) {
+		private void uploadVanillaCopyToolStripMenuItem_Click(object? sender, EventArgs e) {
 			VanillaROM.SetVanillaROM();
 		}
 
-		private void applyFastROMToolStripMenuItem_Click(object sender, EventArgs e) {
+		private void applyFastROMToolStripMenuItem_Click(object? sender, EventArgs e) {
 			if (!VanillaROM.CheckForVanillaROM()) {
 				return;
 			}

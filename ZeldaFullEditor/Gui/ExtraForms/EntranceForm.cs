@@ -17,7 +17,7 @@ namespace ZeldaFullEditor.Gui
         public short mapId;
         public bool isHole;
 
-        private void EntranceForm_Load(object sender, EventArgs e)
+        private void EntranceForm_Load(object? sender, EventArgs e)
         {
             textBox1.HexValue = entranceId;
             textBox2.Text = mapId.ToString();
@@ -27,7 +27,7 @@ namespace ZeldaFullEditor.Gui
             checkBox1.Checked = isHole;
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             int v = 0;
 
@@ -64,7 +64,7 @@ namespace ZeldaFullEditor.Gui
             this.Close();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }

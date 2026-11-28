@@ -19,13 +19,13 @@ namespace ZeldaFullEditor.Gui
             InitializeComponent();
         }
 
-        private void AcceptButton_Click(object sender, EventArgs e)
+        private void AcceptButton_Click(object? sender, EventArgs e)
         {
             DirName = directoryTextbox.Text;
             this.Close();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             this.Close();
         }

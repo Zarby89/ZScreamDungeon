@@ -29,7 +29,7 @@ namespace ZeldaFullEditor
             InitializeComponent();
         }
 
-        private void ObjectViewer_Paint(object sender, PaintEventArgs e)
+        private void ObjectViewer_Paint(object? sender, PaintEventArgs e)
         {
             // TODO: Add something here?
         }
@@ -91,7 +91,7 @@ namespace ZeldaFullEditor
             base.Refresh();
         }
 
-        private void ObjectViewer_SizeChanged(object sender, EventArgs e)
+        private void ObjectViewer_SizeChanged(object? sender, EventArgs e)
         {
             Refresh();
         }
@@ -155,12 +155,12 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ObjectViewer_Load(object sender, EventArgs e)
+        private void ObjectViewer_Load(object? sender, EventArgs e)
         {
             // TODO: Add something here?
         }
 
-        private void ObjectViewer_MouseClick(object sender, MouseEventArgs e)
+        private void ObjectViewer_MouseClick(object? sender, MouseEventArgs e)
         {
             int w = (this.Size.Width / 64);
             int h = (((items.Count / w) + 1) * 64);

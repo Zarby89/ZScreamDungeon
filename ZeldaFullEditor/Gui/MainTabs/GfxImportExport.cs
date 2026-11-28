@@ -28,7 +28,7 @@ namespace ZeldaFullEditor.Gui
             InitializeComponent();
         }
 
-        private void pasteIndexed_Click(object sender, EventArgs e)
+        private void pasteIndexed_Click(object? sender, EventArgs e)
         {
             byte[] data = ImgClipboard.GetImageData();
             int nbrColor = 16;
@@ -58,7 +58,7 @@ namespace ZeldaFullEditor.Gui
             this.allgfxPicturebox.Refresh();
         }
 
-        private void allgfxPicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void allgfxPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             this.selectedSheet = (e.Y / 64);
             this.allgfxPicturebox.Refresh();
@@ -68,7 +68,7 @@ namespace ZeldaFullEditor.Gui
             this.selectedLabel.Text = $"Selected sheet: {this.selectedSheet:X2} ({bitDepth}bpp)";
         }
 
-        private void allgfxPicturebox_Paint(object sender, PaintEventArgs e)
+        private void allgfxPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighSpeed;
@@ -78,7 +78,7 @@ namespace ZeldaFullEditor.Gui
             //e.Graphics.DrawImage(GFX.allgfx2bppBitmap, new Rectangle(0, 0, 256, 896), new Rectangle(0, 0, 128, 448), GraphicsUnit.Pixel);
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             int csize = 0;
             SaveFileDialog sfd = new SaveFileDialog();
@@ -296,7 +296,7 @@ namespace ZeldaFullEditor.Gui
             return false;
         }
 
-		private void palettePicturebox_Paint(object sender, PaintEventArgs e)
+		private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
 		{
 			for (int i = 0; i < 256; i++)
 			{
@@ -315,7 +315,7 @@ namespace ZeldaFullEditor.Gui
 
         // TODO: Test and use this rewritten function.
         /*
-		private void palettePicturebox_Paint(object sender, PaintEventArgs e)
+		private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
         {
 			ColorPalette source;
 
@@ -337,12 +337,12 @@ namespace ZeldaFullEditor.Gui
         }
         */
 
-        private void radioButton2_CheckedChanged(object sender, EventArgs e)
+        private void radioButton2_CheckedChanged(object? sender, EventArgs e)
         {
             this.palettePicturebox.Refresh();
         }
 
-        private void palettePicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void palettePicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             this.selectedPal = e.Y / 16;
             bool rightSide = false;
@@ -384,7 +384,7 @@ namespace ZeldaFullEditor.Gui
             this.palettePicturebox.Refresh();
         }
 
-        private void copyIndexed_Click(object sender, EventArgs e)
+        private void copyIndexed_Click(object? sender, EventArgs e)
         {
             Clipboard.Clear();
             byte[] sdata = new byte[Constants.UncompressedSheetSize];
@@ -410,7 +410,7 @@ namespace ZeldaFullEditor.Gui
             ImgClipboard.SetImageData(sdata, pdata);
         }
 
-        private void copy24bpp_Click(object sender, EventArgs e)
+        private void copy24bpp_Click(object? sender, EventArgs e)
         {
             if (GFX.isbpp3[selectedSheet])
             {
@@ -470,7 +470,7 @@ namespace ZeldaFullEditor.Gui
             paste24bpp_Click(null, null);
         }
 
-        private void paste24bpp_Click(object sender, EventArgs e)
+        private void paste24bpp_Click(object? sender, EventArgs e)
         {
             if (Clipboard.ContainsImage())
             {
@@ -615,7 +615,7 @@ namespace ZeldaFullEditor.Gui
             Refresh();
         }
 
-        private void button3_Click_1(object sender, EventArgs e)
+        private void button3_Click_1(object? sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = "all *.bin |*.bin";
@@ -638,7 +638,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
 
         }

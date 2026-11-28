@@ -32,7 +32,6 @@ namespace ZeldaFullEditor
             "HardwareRegisters.asm",
             "CustomCollision.asm",
             "newgraves.asm",
-            "ZScream.exe.config",
             "ExpandedEntrances.asm"
         };
 

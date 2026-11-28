@@ -17,7 +17,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             InitializeComponent();
         }
         string defaultnames;
-        private void NamesEditorFormFile_VisibleChanged(object sender, EventArgs e)
+        private void NamesEditorFormFile_VisibleChanged(object? sender, EventArgs e)
         {
                
         }

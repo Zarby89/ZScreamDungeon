@@ -10,7 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using System.Windows.Interop;
 using ZeldaFullEditor.Data;
 using ZeldaFullEditor.Gui.TextEditorExtra;
 
@@ -41,12 +40,10 @@ namespace ZeldaFullEditor
 
         readonly List<MessageData> ListOfTexts = new List<MessageData>();
         public List<MessageData> DisplayedMessages = new List<MessageData>();
-        private MessageData CurrentMessage;
+        private MessageData? CurrentMessage;
 
         private static readonly Pen CharHilite = new Pen(Brushes.HotPink, 2);
         private static readonly Pen GridHilite = new Pen(Color.FromArgb(0x77CCCCCC), 2);
-
-        public static TextElement DictionaryElement = new TextElement(0x80, DictionaryToken, true, "Dictionary");
 
         public static List<DictionaryEntry> AllDictionaries = new List<DictionaryEntry>();
 
@@ -61,112 +58,6 @@ namespace ZeldaFullEditor
             textListbox.MeasureItem += TextListbox_MeasureItem;
 
 
-        }
-
-        public class TextElement
-        {
-            public byte ID { get; }
-
-            public string Token { get; }
-
-            public string GenericToken { get; }
-
-            public Regex Pattern { get; }
-
-            public Regex StrictPattern { get; }
-
-            public string Description { get; }
-
-            public bool HasArgument { get; }
-
-            public TextElement(byte id, string token, bool arg, string description)
-            {
-                ID = id;
-                Token = token;
-                GenericToken = string.Format(arg ? "[{0}:##]" : "[{0}]", Token);
-                HasArgument = arg;
-                Description = description;
-
-                string pat = string.Format(arg ? "\\[{0}:?([0-9A-F]{{1,2}})\\]" : "\\[{0}\\]", Regex.Escape(Token)); // Need to escape to prevent bad with [...]
-                Pattern = new Regex(pat, RegexOptions.Compiled);
-                StrictPattern = new Regex($"^{pat}$", RegexOptions.Compiled);
-            }
-
-            public string GetParameterizedToken(byte value = 0)
-            {
-                if (HasArgument)
-                {
-                    return $"[{Token}:{value:X2}]";
-                }
-                else
-                {
-                    return $"[{Token}]";
-                }
-            }
-
-            public override string ToString()
-            {
-                return $"{GenericToken} {Description}";
-            }
-
-            public Match MatchMe(string dfrag)
-            {
-                return StrictPattern.Match(dfrag);
-            }
-        }
-
-        public class ParsedElement
-        {
-            public TextElement ElementType { get; }
-
-            public byte Value { get; }
-
-            public ParsedElement(TextElement textElement, byte value)
-            {
-                ElementType = textElement;
-                Value = value;
-            }
-        }
-
-        public class DictionaryEntry
-        {
-            public byte ID { get; }
-
-            public int RealID => ID + DictionaryBase;
-
-            public string Contents { get; }
-
-            public byte[] Data { get; }
-
-            public int Length { get; }
-
-            public string Token { get; }
-
-            public int UsageCount { get; set; } = 0;
-
-            public DictionaryEntry(byte id, string contents)
-            {
-                Contents = contents;
-                ID = id;
-                Length = contents.Length;
-                Token = $"[{DictionaryToken}:{ID:X2}]";
-                Data = ParseMessageToData(Contents);
-            }
-
-            public bool ContainedInString(string str)
-            {
-                return str.IndexOf(Contents) >= 0;
-            }
-
-            public string ReplaceInstancesOfIn(string str)
-            {
-                return str.Replace(Contents, Token);
-            }
-
-            public string ToPrettyString()
-            {
-                return $"{ID:X2} [{ID + DictionaryBase:X2}] - {Contents.Replace(" ", "[Space]")}";
-            }
         }
 
         public static string ReplaceAllDictionaryWords(string str)
@@ -189,7 +80,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="str"> The string to find. </param>
         /// <returns></returns>
-        public static ParsedElement FindMatchingElement(string str)
+        internal static ParsedElement? FindMatchingElement(string str)
         {
             Match match;
 
@@ -222,12 +113,12 @@ namespace ZeldaFullEditor
             return null;
         }
 
-        public TextElement FindMatchingCommand(byte b)
+        internal TextElement? FindMatchingCommand(byte b)
         {
             return TextCommands.FirstOrDefault(e => e.ID == b);
         }
 
-        public TextElement FindMatchingSpecial(byte value)
+        internal TextElement? FindMatchingSpecial(byte value)
         {
             return SpecialChars.FirstOrDefault(e => e.ID == value);
         }
@@ -256,143 +147,6 @@ namespace ZeldaFullEditor
             return 0xFF;
         }
 
-        public static TextElement[] TextCommands = new TextElement[]
-        {
-            new TextElement(0x6B, "W", true, "Window border"),
-            new TextElement(0x6D, "P", true, "Window position"),
-            new TextElement(0x6E, "SPD", true, "Scroll speed"),
-            new TextElement(0x7A, "S", true, "Text draw speed"),
-            new TextElement(0x77, "C", true, "Text color"),
-            new TextElement(0x6A, "L", false, "Player name"),
-            new TextElement(0x74, "1", false, "Line 1"),
-            new TextElement(0x75, "2", false, "Line 2"),
-            new TextElement(0x76, "3", false, "Line 3"),
-            new TextElement(0x7E, "K", false, "Wait for key"),
-            new TextElement(0x73, "V", false, "Scroll text"),
-            new TextElement(0x78, "WT", true, "Delay X"),
-            new TextElement(0x6C, "N", true, "BCD number"),
-            new TextElement(0x79, "SFX", true, "Sound effect"),
-            new TextElement(0x71, "CH3", false, "Choose 3"),
-            new TextElement(0x72, "CH2", false, "Choose 2 high"),
-            new TextElement(0x6F, "CH2L", false, "Choose 2 low"),
-            new TextElement(0x68, "CH2I", false, "Choose 2 indented"),
-            new TextElement(0x69, "CHI", false, "Choose item"),
-            new TextElement(0x67, "IMG", false, "Next attract image"),
-            new TextElement(0x80, BankSwapToken, false, "Bank marker (automatic)"),
-            new TextElement(0x70, "NONO", false, "Crash"),
-        };
-
-        public static TextElement[] SpecialChars = new TextElement[]
-        {
-            new TextElement(0x43, "...", false, "Ellipsis …"),
-            new TextElement(0x4D, "UP", false, "Arrow ↑"),
-            new TextElement(0x4E, "DOWN", false, "Arrow ↓"),
-            new TextElement(0x4F, "LEFT", false, "Arrow ←"),
-            new TextElement(0x50, "RIGHT", false, "Arrow →"),
-            new TextElement(0x5B, "A", false, "Button Ⓐ"),
-            new TextElement(0x5C, "B", false, "Button Ⓑ"),
-            new TextElement(0x5D, "X", false, "Button ⓧ"),
-            new TextElement(0x5E, "Y", false, "Button ⓨ"),
-            new TextElement(0x52, "HP1L", false, "1 HP left" ),
-            new TextElement(0x53, "HP1R", false, "1 HP right" ),
-            new TextElement(0x54, "HP2L", false, "2 HP left" ),
-            new TextElement(0x55, "HP3L", false, "3 HP left" ),
-            new TextElement(0x56, "HP3R", false, "3 HP right" ),
-            new TextElement(0x57, "HP4L", false, "4 HP left" ),
-            new TextElement(0x58, "HP4R", false, "4 HP right" ),
-            new TextElement(0x47, "HY0", false, "Hieroglyph ☥"),
-            new TextElement(0x48, "HY1", false, "Hieroglyph 𓈗"),
-            new TextElement(0x49, "HY2", false, "Hieroglyph Ƨ"),
-            new TextElement(0x4A, "LFL", false, "Link face left"),
-            new TextElement(0x4B, "LFR", false, "Link face right"),
-        };
-
-        public static Dictionary<byte, char> CharEncoder = new Dictionary<byte, char>
-        {
-            { 0x00, 'A' },
-            { 0x01, 'B' },
-            { 0x02, 'C' },
-            { 0x03, 'D' },
-            { 0x04, 'E' },
-            { 0x05, 'F' },
-            { 0x06, 'G' },
-            { 0x07, 'H' },
-            { 0x08, 'I' },
-            { 0x09, 'J' },
-            { 0x0A, 'K' },
-            { 0x0B, 'L' },
-            { 0x0C, 'M' },
-            { 0x0D, 'N' },
-            { 0x0E, 'O' },
-            { 0x0F, 'P' },
-            { 0x10, 'Q' },
-            { 0x11, 'R' },
-            { 0x12, 'S' },
-            { 0x13, 'T' },
-            { 0x14, 'U' },
-            { 0x15, 'V' },
-            { 0x16, 'W' },
-            { 0x17, 'X' },
-            { 0x18, 'Y' },
-            { 0x19, 'Z' },
-            { 0x1A, 'a' },
-            { 0x1B, 'b' },
-            { 0x1C, 'c' },
-            { 0x1D, 'd' },
-            { 0x1E, 'e' },
-            { 0x1F, 'f' },
-            { 0x20, 'g' },
-            { 0x21, 'h' },
-            { 0x22, 'i' },
-            { 0x23, 'j' },
-            { 0x24, 'k' },
-            { 0x25, 'l' },
-            { 0x26, 'm' },
-            { 0x27, 'n' },
-            { 0x28, 'o' },
-            { 0x29, 'p' },
-            { 0x2A, 'q' },
-            { 0x2B, 'r' },
-            { 0x2C, 's' },
-            { 0x2D, 't' },
-            { 0x2E, 'u' },
-            { 0x2F, 'v' },
-            { 0x30, 'w' },
-            { 0x31, 'x' },
-            { 0x32, 'y' },
-            { 0x33, 'z' },
-            { 0x34, '0' },
-            { 0x35, '1' },
-            { 0x36, '2' },
-            { 0x37, '3' },
-            { 0x38, '4' },
-            { 0x39, '5' },
-            { 0x3A, '6' },
-            { 0x3B, '7' },
-            { 0x3C, '8' },
-            { 0x3D, '9' },
-            { 0x3E, '!' },
-            { 0x3F, '?' },
-            { 0x40, '-' },
-            { 0x41, '.' },
-            { 0x42, ',' },
-            { 0x44, '>' },
-            { 0x45, '(' },
-            { 0x46, ')' },
-            { 0x4C, '"' },
-            { 0x51, '\'' },
-            { 0x59, ' ' },
-            { 0x5A, '<' },
-            { 0x5F, '¡' },
-            { 0x60, '¡' },
-            { 0x61, '¡' },
-            { 0x62, ' ' },
-            { 0x63, ' ' },
-            { 0x64, ' ' },
-            { 0x65, ' ' },
-            { 0x66, '_' },
-        };
-
         public bool SelectMessageID(int id)
         {
             if (id < textListbox.Items.Count)
@@ -415,7 +169,7 @@ namespace ZeldaFullEditor
 
             var currentMessageRaw = new StringBuilder();
             var currentMessageParsed = new StringBuilder();
-            TextElement textElement;
+            TextElement? textElement;
 
             while (true)
             {
@@ -559,7 +313,7 @@ namespace ZeldaFullEditor
                         break;
                     }
 
-                    ParsedElement parsedElement = FindMatchingElement(tempString.Substring(pos, next - pos + 1));
+                    var parsedElement = FindMatchingElement(tempString.Substring(pos, next - pos + 1));
                     if (parsedElement == null)
                     {
                         break; // TODO: handle badness.
@@ -604,7 +358,7 @@ namespace ZeldaFullEditor
             }
 
             // Check for command.
-            TextElement textElement = FindMatchingCommand(value);
+            var textElement = FindMatchingCommand(value);
 
             if (textElement != null)
             {
@@ -960,28 +714,27 @@ namespace ZeldaFullEditor
             GFX.CreateFontGfxData(ROM.DATA);
         }
 
-        private void TextListbox_MeasureItem(object sender, MeasureItemEventArgs e)
+        private void TextListbox_MeasureItem(object? sender, MeasureItemEventArgs e)
         {
             e.ItemHeight = DisplayedMessages[e.Index].Height;
         }
 
         public static string AddNewLinesToCommands(string str)
         {
-            return MessageData.NewLineTokens.Replace(str, "\r\n$0");
+            return Regex.Replace(str, @"\[[123V]\]", "\r\n$0");
         }
 
         SolidBrush bg1 = new SolidBrush(Color.FromArgb(255, 240, 240, 255));
         SolidBrush bg2 = new SolidBrush(Color.FromArgb(255, 212, 212, 255));
 
         Font boldFont = new Font("Microsoft Sans Serif", 8, FontStyle.Bold);
-
-
-        private void TextListbox_DrawItem(object sender, DrawItemEventArgs e)
+        private void TextListbox_DrawItem(object? sender, DrawItemEventArgs e)
         {
-            string s = textListbox.Items[e.Index].ToString();
-            string id = s.Substring(0, 3);
-            string msg = s.Substring(6);
-            s = MessageData.NewLineTokens.Replace(msg, "\r\n");
+            // TODO POST MIGRATION - span
+            string? s = textListbox.Items[e.Index].ToString();
+            string? id = s?.Substring(0, 3);
+            string? msg = s?.Substring(6);
+            s = Regex.Replace(msg, @"\[[123V]\]", "\r\n");
             if (textListbox.SelectedIndex != e.Index)
             {
 
@@ -1007,7 +760,7 @@ namespace ZeldaFullEditor
 
         }
 
-        private void TextListbox_SelectedIndexChanged(object sender, EventArgs e)
+        private void TextListbox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (textListbox.SelectedIndex == -1)
             {
@@ -1180,7 +933,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void SearchTextbox_TextChanged(object sender, EventArgs e)
+        private void SearchTextbox_TextChanged(object? sender, EventArgs e)
         {
             DisplayedMessages.Clear();
             string searchText = searchTextbox.Text.ToLower();
@@ -1200,7 +953,7 @@ namespace ZeldaFullEditor
             textListbox.EndUpdate();
         }
 
-        private void PictureBox2_Paint(object sender, PaintEventArgs e)
+        private void PictureBox2_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
             e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
@@ -1224,7 +977,7 @@ namespace ZeldaFullEditor
             e.Graphics.DrawRectangle(CharHilite, new Rectangle(srcX * 16, srcY * 32, 16, 32));
         }
 
-        private void PictureBox3_Paint(object sender, PaintEventArgs e)
+        private void PictureBox3_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
             e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
@@ -1248,7 +1001,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void PictureBox1_Paint(object sender, PaintEventArgs e)
+        private void PictureBox1_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
             ColorPalette colorPallete = GFX.currentfontgfx16Bitmap.Palette;
@@ -1280,7 +1033,7 @@ namespace ZeldaFullEditor
                 new Rectangle(344 - 8, 0, 4, pictureBox2.Height));
         }
 
-        private void Button2_Click(object sender, EventArgs e)
+        private void Button2_Click(object? sender, EventArgs e)
         {
             using (var saveFileDialog = new SaveFileDialog())
             {
@@ -1302,7 +1055,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void Button3_Click(object sender, EventArgs e)
+        private void Button3_Click(object? sender, EventArgs e)
         {
             using (var openFileDialog = new OpenFileDialog())
             {
@@ -1455,7 +1208,7 @@ namespace ZeldaFullEditor
             MessageBox.Show($"There is too much text data in the {bankSTR} block to save.\r\nAvailable: {space:X4} | Used: {posOut:X4}");
         }
 
-        private void NumericUpDown1_ValueChanged(object sender, EventArgs e)
+        private void NumericUpDown1_ValueChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -1463,7 +1216,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void PictureBox2_MouseDown(object sender, MouseEventArgs e)
+        private void PictureBox2_MouseDown(object? sender, MouseEventArgs e)
         {
             selectedTile = (e.X / 16) + ((e.Y / 32) * 16);
 
@@ -1481,7 +1234,7 @@ namespace ZeldaFullEditor
             pictureBox3.Refresh();
         }
 
-        private void TextBox1_TextChanged(object sender, EventArgs e)
+        private void TextBox1_TextChanged(object? sender, EventArgs e)
         {
             // TODO is fromForm necessary?
             //if (!fromForm) 
@@ -1496,7 +1249,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void InsertCommandButton_Click_1(object sender, EventArgs e)
+        private void InsertCommandButton_Click_1(object? sender, EventArgs e)
         {
             InsertSelectedText(TextCommands[TextCommandList.SelectedIndex].GetParameterizedToken((byte) ParamsBox.HexValue));
         }
@@ -1506,7 +1259,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void InsertSpecialButton_Click(object sender, EventArgs e)
+        private void InsertSpecialButton_Click(object? sender, EventArgs e)
         {
             InsertSelectedText(SpecialChars[SpecialsList.SelectedIndex].GetParameterizedToken());
         }
@@ -1528,55 +1281,31 @@ namespace ZeldaFullEditor
         {
             if (textListbox.SelectedItem != null)
             {
-                CurrentMessage.SetMessage(textBox1.Text);
+                CurrentMessage.SetMessage(Regex.Replace(textBox1.Text, @"[\r\n]", string.Empty));
                 DrawMessagePreview();
                 pictureBox1.Refresh();
             }
         }
 
-        private void Button4_Click(object sender, EventArgs e)
+        private void Button4_Click(object? sender, EventArgs e)
         {
             var dictionariesForm = new DictionariesForm();
-
-            // reset counters
-            foreach (var dictEnt in AllDictionaries)
-            {
-                dictEnt.UsageCount = 0;
-            }
-
-            foreach (var msg in ListOfTexts)
-            {
-                var mlist = Regex.Matches(msg.RawString, @"\[D:(?<id>[\dA-F]{2})\]");
-
-                foreach (Match n in mlist)
-                {
-                    if (int.TryParse(n.Groups["id"].Value, NumberStyles.HexNumber, null, out int id))
-                    {
-                        var dictEnt = AllDictionaries.First(o => o.ID == id);
-                        dictEnt.UsageCount++;
-                    }
-                }
-            }
+            dictionariesForm.DictionaryTable.Items.Clear();
 
             foreach (var dictEnt in AllDictionaries)
             {
-                var d = new ListViewItem($"{dictEnt.ID:X2}");
-                d.SubItems.Add($"{dictEnt.RealID:X2}");
-                d.SubItems.Add($"{dictEnt.UsageCount:d}");
-                d.SubItems.Add($"{dictEnt.Contents.Replace(" ", "[Space]")}");
-
-                dictionariesForm.DictionaryTable.Items.Add(d);
+                dictionariesForm.DictionaryTable.Items.Insert(dictEnt.ID, dictEnt.ToPrettyString());
             }
 
             dictionariesForm.ShowDialog();
         }
 
-        private void DumpTextsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DumpTextsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             File.WriteAllLines("dump.txt", ListOfTexts.Select(msg => msg.GetDumpedContents()));
         }
 
-        private void Button5_Click(object sender, EventArgs e)
+        private void Button5_Click(object? sender, EventArgs e)
         {
             // TODO use Write(addr, byte[])
             for (int i = 0; i < NumberOfCharacters; i++)
@@ -1594,30 +1323,31 @@ namespace ZeldaFullEditor
         }
 
         // TODO: needs a rewrite.
-        private void ToolStripButton2_Click(object sender, EventArgs e)
+        private void ToolStripButton2_Click(object? sender, EventArgs e)
         {
-            using (OpenFileDialog of = new OpenFileDialog())
-            {
-                of.DefaultExt = ".txt";
-                if (of.ShowDialog() == DialogResult.OK)
-                {
-                    var masterText = string.Concat(File.ReadAllLines(of.FileName));
+            /*
+			using (OpenFileDialog of = new OpenFileDialog())
+			{
+				of.DefaultExt = ".txt";
+				if (of.ShowDialog() == DialogResult.OK)
+				{
+					string[] alltexts = File.ReadAllLines(of.FileName);
+					for (int i = 0; i < alltexts.Length; i++)
+					{
+						if (alltexts[i].Length > 3)
+						{
+							int id = int.Parse(alltexts[i].Substring(0, 3));
+							listOfTexts[id] = new StringKey(alltexts[i].Substring(5, alltexts[i].Length - 5), new byte[] { });
+						}
+					}
 
-                    var matches = Regex.Matches(masterText, @"%%% MESSAGE : (?<id>...) \| .*? %%%(?<text>[^%]+)", RegexOptions.Singleline);
-
-                    foreach (Match msg in matches)
-                    {
-                        if (int.TryParse(msg.Groups["id"].Value, NumberStyles.HexNumber, null, out int id))
-                        {
-                            var targMsg = ListOfTexts.FirstOrDefault(m => m.ID == id);
-                            targMsg?.SetMessage(msg.Groups["text"].Value);
-                        }
-                    }
-                }
-            }
+					sortText();
+				}
+			}
+			*/
         }
 
-        private void ToolStripButton1_Click(object sender, EventArgs e)
+        private void ToolStripButton1_Click(object? sender, EventArgs e)
         {
             using (var saveFileDialog = new SaveFileDialog())
             {
@@ -1626,12 +1356,12 @@ namespace ZeldaFullEditor
                 {
                     File.WriteAllLines(saveFileDialog.FileName,
                         ListOfTexts.Select(msg =>
-                        $"%%% MESSAGE : {msg.ID:X3} | {Constants.textsLocations[msg.ID]} %%% \r\n{AddNewLinesToCommands(msg.ContentsParsed)}\r\n\r\n"));
+                        $"{msg.ID:x3} : {msg.ContentsParsed}\r\n\r\n"));
                 }
             }
         }
 
-        private void ToolStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        private void ToolStrip1_ItemClicked(object? sender, ToolStripItemClickedEventArgs e)
         {
             // TODO: Add something here?
         }
@@ -1703,12 +1433,12 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ListBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void ListBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             ParamsBox.Enabled = TextCommands[TextCommandList.SelectedIndex].HasArgument;
         }
 
-        private void BytesDDD_Click(object sender, EventArgs e)
+        private void BytesDDD_Click(object? sender, EventArgs e)
         {
             if (textListbox.SelectedIndex < 0)
             {
@@ -1719,13 +1449,13 @@ namespace ZeldaFullEditor
             byter.ShowBytes(CurrentMessage);
         }
 
-        private void FontGridBox_CheckedChanged(object sender, EventArgs e)
+        private void FontGridBox_CheckedChanged(object? sender, EventArgs e)
         {
             pictureBox2.Refresh();
             pictureBox3.Refresh();
         }
 
-        private void PictureBox1_MouseWheel(object sender, MouseEventArgs e)
+        private void PictureBox1_MouseWheel(object? sender, MouseEventArgs e)
         {
             if (e.Delta > 1)
             {
@@ -1737,7 +1467,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void DownButton_Click(object sender, EventArgs e)
+        private void DownButton_Click(object? sender, EventArgs e)
         {
             ScrollTextPreviewDown();
         }
@@ -1752,7 +1482,7 @@ namespace ZeldaFullEditor
             pictureBox1.Refresh();
         }
 
-        private void UpButton_Click(object sender, EventArgs e)
+        private void UpButton_Click(object? sender, EventArgs e)
         {
             ScrollTextPreviewUp();
         }
@@ -1767,7 +1497,7 @@ namespace ZeldaFullEditor
             pictureBox1.Refresh();
         }
 
-        private void TextBox1_Leave(object sender, EventArgs e)
+        private void TextBox1_Leave(object? sender, EventArgs e)
         {
             if (!NeedRefresh)
             {
@@ -1780,7 +1510,7 @@ namespace ZeldaFullEditor
             NeedRefresh = false;
         }
 
-        private void textwrapButton_CheckStateChanged(object sender, EventArgs e)
+        private void textwrapButton_CheckStateChanged(object? sender, EventArgs e)
         {
             if (textwrapButton.Checked)
             {
@@ -1791,51 +1521,6 @@ namespace ZeldaFullEditor
                 textListbox.DrawMode = DrawMode.Normal;
             }
 
-        }
-
-        private void TextBox1_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyData == Keys.Enter)
-            {
-                if (AutoLinesBox.Checked)
-                {
-                    string temp = textBox1.Text;
-                    int loc = textBox1.SelectionStart;
-                    string temp2 = temp.Substring(0, loc);
-                    string temp3 = temp.Substring(loc);
-                    var lineCommands = Regex.Matches(temp2, @"\[[123V]\]");
-
-                    string addCommand = null;
-                    if (lineCommands.Count == 0)
-                    {
-                        addCommand = "[2]";
-                    }
-                    else
-                    {
-                        var last = lineCommands[lineCommands.Count - 1];
-                        switch (last.Value[1])
-                        {
-                            case '1':
-                                addCommand = "[2]";
-                                break;
-                            case '2':
-                                addCommand = "[3]";
-                                break;
-                            case '3':
-                            case 'V':
-                                addCommand = "[V]";
-                                break;
-                        }
-                    }
-
-                    if (addCommand != null)
-                    {
-                        textBox1.Text = string.Concat(temp2, "\r\n", addCommand, temp3);
-                        textBox1.SelectionStart = loc + 5;
-                        e.SuppressKeyPress = true;
-                    }
-                }
-            }
         }
     }
 }

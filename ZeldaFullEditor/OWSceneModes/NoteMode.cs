@@ -47,12 +47,12 @@ namespace ZeldaFullEditor.OWSceneModes
             }
         }
 
-        private void NoteModeDelete_Click(object sender, EventArgs e)
+        private void NoteModeDelete_Click(object? sender, EventArgs e)
         {
             Delete();
         }
 
-        private void NoteModeAdd_Click(object sender, EventArgs e)
+        private void NoteModeAdd_Click(object? sender, EventArgs e)
         {
             NoteAdd formAddNote = new NoteAdd();
             if (formAddNote.ShowDialog() == DialogResult.OK)

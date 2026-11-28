@@ -26,7 +26,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             InitializeComponent();
         }
 
-        private void AsmPlugin_Load(object sender, EventArgs e)
+        private void AsmPlugin_Load(object? sender, EventArgs e)
         {
             if (Directory.Exists("ZS_Patches"))
             {
@@ -36,7 +36,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             LoadPatches();
         }
 
-        private void patchFolderTabcontrol_SelectedIndexChanged(object sender, EventArgs e)
+        private void patchFolderTabcontrol_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (patchFolderTabcontrol.TabPages.Count > 0)
             {
@@ -56,7 +56,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void patchListbox_SelectedIndexChanged(object sender, EventArgs e)
+        private void patchListbox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             propertyGroupbox.Controls.Clear();
             selectedPatch = patchListbox.SelectedItem as AsmPatch;
@@ -203,7 +203,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void patchListbox_ItemCheck(object sender, ItemCheckEventArgs e)
+        private void patchListbox_ItemCheck(object? sender, ItemCheckEventArgs e)
         {
             (patchListbox.Items[e.Index] as AsmPatch).PatchEnabled = e.NewValue == 0 ? false : true;
         }
@@ -267,7 +267,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             propertyGroupbox.Controls.SetChildIndex(panel, 0);
         }
 
-        private void ByteHexbox_TextChanged(object sender, EventArgs e)
+        private void ByteHexbox_TextChanged(object? sender, EventArgs e)
         {
             selectedPatch.PatchDefines[(sender as Hexbox).Tag as string]["_VALUE"] = "$" + (sender as Hexbox).HexValue.ToString("X2");
         }
@@ -307,7 +307,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             propertyGroupbox.Controls.SetChildIndex(panel, 0);
         }
 
-        private void Choice_CheckedChanged(object sender, EventArgs e)
+        private void Choice_CheckedChanged(object? sender, EventArgs e)
         {
             object[] data = (sender as RadioButton).Tag as object[];
             if ((sender as RadioButton).Checked == true)
@@ -345,7 +345,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             propertyGroupbox.Controls.SetChildIndex(panel, 0);
         }
 
-        private void BoolCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void BoolCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             object[] data = (sender as CheckBox).Tag as object[];
             if ((sender as CheckBox).Checked)
@@ -384,7 +384,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             propertyGroupbox.Controls.SetChildIndex(panel, 0);
         }
 
-        private void ItemCombobox_SelectedIndexChanged(object sender, EventArgs e)
+        private void ItemCombobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             selectedPatch.PatchDefines[(sender as ComboBox).Tag as string]["_VALUE"] = "$" + (sender as ComboBox).SelectedIndex.ToString("X2");
         }
@@ -437,7 +437,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
 
         
 
-        private void AsmPlugin_BitfieldCheckedChanged(object sender, EventArgs e)
+        private void AsmPlugin_BitfieldCheckedChanged(object? sender, EventArgs e)
         {
             object[] data = (sender as CheckBox).Tag as object[];
             int value = 0;
@@ -489,7 +489,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void refreshPluginButton_Click(object sender, EventArgs e)
+        private void refreshPluginButton_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("Do you want to save your current changes before reloading patches?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
@@ -520,12 +520,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             File.WriteAllText(ProjectPath + "\\Patches\\generated.asm", generatedAsmFile.ToString());
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             
         }
 
-        private void UpdateButton_Click(object sender, EventArgs e)
+        private void UpdateButton_Click(object? sender, EventArgs e)
         {
             using (WebClient client = new WebClient())
             {
@@ -590,7 +590,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void AddDirectoryButton_Click(object sender, EventArgs e)
+        private void AddDirectoryButton_Click(object? sender, EventArgs e)
         {
             AddDirectoryForm form = new AddDirectoryForm();
             if (form.ShowDialog() == DialogResult.OK)
@@ -624,18 +624,18 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void AcceptButton_Click(object sender, EventArgs e)
+        private void AcceptButton_Click(object? sender, EventArgs e)
         {
             SavePatches();
             this.Close();
         }
 
-        private void CancelButton_Click(object sender, EventArgs e)
+        private void CancelButton_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void RemoveDirectoryButton_Click(object sender, EventArgs e)
+        private void RemoveDirectoryButton_Click(object? sender, EventArgs e)
         {
             if (patchFolderTabcontrol.TabPages.Count == 1)
             {
@@ -660,7 +660,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             UpdatePatchList();
         }
 
-        private void removePluginButton_Click(object sender, EventArgs e)
+        private void removePluginButton_Click(object? sender, EventArgs e)
         {
             if (selectedPatch != null)
             {
@@ -671,7 +671,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void addPluginButton_Click(object sender, EventArgs e)
+        private void addPluginButton_Click(object? sender, EventArgs e)
         {
             using (OpenFileDialog of = new OpenFileDialog())
             {
@@ -698,7 +698,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void morepatchButton_Click(object sender, EventArgs e)
+        private void morepatchButton_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("This will bring you to the ZScreamPatches github to download more patch", "Open in browser",MessageBoxButtons.OKCancel) == DialogResult.OK)
             {

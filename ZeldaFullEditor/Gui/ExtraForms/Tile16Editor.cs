@@ -380,7 +380,7 @@ namespace ZeldaFullEditor.Gui
             gfx16Pointer[index + r] = (byte)(((pixel >> 4) & 0x0F) + p * 16);
         }
 
-        private void pictureboxTile8_Paint(object sender, PaintEventArgs e)
+        private void pictureboxTile8_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighSpeed;
@@ -406,7 +406,7 @@ namespace ZeldaFullEditor.Gui
             e.Graphics.DrawRectangle(Pens.GreenYellow, new Rectangle(x * 16, y * 16, tiledrawsizeHexbox.HexValue*16, tiledrawsizeHexbox.HexValue * 16));
         }
 
-        private void mirrorXCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void mirrorXCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -424,7 +424,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void pictureboxTile16_Paint(object sender, PaintEventArgs e)
+        private void pictureboxTile16_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.Default;
@@ -509,7 +509,7 @@ namespace ZeldaFullEditor.Gui
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void pictureboxTile8_MouseDown(object sender, MouseEventArgs e)
+        private void pictureboxTile8_MouseDown(object? sender, MouseEventArgs e)
         {
             fromForm = true;
             int tid = (e.X / 16) + ((e.Y / 16) * 16);
@@ -532,7 +532,7 @@ namespace ZeldaFullEditor.Gui
             updateTiles();
         }
 
-        private void pictureboxTile8_MouseUp(object sender, MouseEventArgs e)
+        private void pictureboxTile8_MouseUp(object? sender, MouseEventArgs e)
         {
             fromForm = true;
 
@@ -554,7 +554,7 @@ namespace ZeldaFullEditor.Gui
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void pictureboxTile16_MouseDown(object sender, MouseEventArgs e)
+        private void pictureboxTile16_MouseDown(object? sender, MouseEventArgs e)
         {
             int offset = (e.X < 256) ? 0 : 1992;
             int yp = e.Y;
@@ -783,7 +783,7 @@ namespace ZeldaFullEditor.Gui
             gfx16Pointer[index + r] = (byte)(((pixel >> 4) & 0x0F) + tile.palette * 16);
         }
 
-        private void Tile16Editor_Load(object sender, EventArgs e)
+        private void Tile16Editor_Load(object? sender, EventArgs e)
         {
             for (int i = 0; i < 0xFF; i++)
             {
@@ -834,7 +834,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void OkButtonClick(object sender, EventArgs e)
+        private void OkButtonClick(object? sender, EventArgs e)
         {
             this.SaveChanges();
         }
@@ -898,12 +898,12 @@ namespace ZeldaFullEditor.Gui
             this.MadeChange = false;
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void tileTypeBox_SelectedIndexChanged(object sender, EventArgs e)
+        private void tileTypeBox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -917,13 +917,13 @@ namespace ZeldaFullEditor.Gui
             tileTypeBox.Items.AddRange(tilesTypesNames);
         }
 
-        private void gridcheckBox_CheckedChanged(object sender, EventArgs e)
+        private void gridcheckBox_CheckedChanged(object? sender, EventArgs e)
         {
             pictureboxTile16.Refresh();
             pictureboxTile8.Refresh();
         }
 
-        private void pictureboxTile8_MouseDoubleClick(object sender, MouseEventArgs e)
+        private void pictureboxTile8_MouseDoubleClick(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {
@@ -945,13 +945,13 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void Tile16Editor_Shown(object sender, EventArgs e)
+        private void Tile16Editor_Shown(object? sender, EventArgs e)
         {
             panel1.VerticalScroll.Value = ((scene.selectedTile[0] / 8) * 32);
             panel1.PerformLayout();
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void button3_Click(object? sender, EventArgs e)
         {
             ushort tsearch;
             ushort.TryParse(tile16searchTextbox.Text, System.Globalization.NumberStyles.HexNumber, null, out tsearch);
@@ -960,13 +960,13 @@ namespace ZeldaFullEditor.Gui
             panel1.PerformLayout();
         }
 
-        private void Tile16CopyBtn_Click(object sender, EventArgs e)
+        private void Tile16CopyBtn_Click(object? sender, EventArgs e)
         {
             copiedTileLabel.Text = "Copied Tile: " + scene.selectedTile[0].ToString("X4");
             copiedTile = allTiles[scene.selectedTile[0]];
         }
 
-        private void Tile16PasteBtn_Click(object sender, EventArgs e)
+        private void Tile16PasteBtn_Click(object? sender, EventArgs e)
         {
             allTiles[scene.selectedTile[0]] = copiedTile;
 
@@ -974,7 +974,7 @@ namespace ZeldaFullEditor.Gui
             pictureboxTile16.Refresh();
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void button4_Click(object? sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
             
@@ -1028,12 +1028,12 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void tiledrawsizeHexbox_TextChanged(object sender, EventArgs e)
+        private void tiledrawsizeHexbox_TextChanged(object? sender, EventArgs e)
         {
             pictureboxTile8.Refresh();
         }
 
-        private void Tile16Editor_FormClosing(object sender, FormClosingEventArgs e)
+        private void Tile16Editor_FormClosing(object? sender, FormClosingEventArgs e)
         {
             if (!this.MadeChange)
             {

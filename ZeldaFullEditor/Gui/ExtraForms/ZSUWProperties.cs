@@ -20,7 +20,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         public string chestItems = string.Empty;
         public string chestItemsInfos = string.Empty;
         public string chestItemsBasic = string.Empty;
-        private void ZSUWProperties_Load(object sender, EventArgs e)
+        private void ZSUWProperties_Load(object? sender, EventArgs e)
         {
             itemsInfosTextbox.Height = 1000;
             itemsInfosTextbox.Visible = false;
@@ -31,7 +31,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             basicchestLabel.Text = chestItemsBasic;
         }
 
-        private void detaiItems_CheckedChanged(object sender, EventArgs e)
+        private void detaiItems_CheckedChanged(object? sender, EventArgs e)
         {
             itemsInfosTextbox.Visible = detaiItems.Checked;
         }

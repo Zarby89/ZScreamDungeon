@@ -23,7 +23,7 @@ namespace ZeldaFullEditor.Gui
             this.BackColor = Color.FromKnownColor(KnownColor.Control);
         }
 
-        private void titleBarPanel_MouseDown(object sender, MouseEventArgs e)
+        private void titleBarPanel_MouseDown(object? sender, MouseEventArgs e)
         {
             Rectangle xRect = new Rectangle(titleBarPanel.Width - 16, 2, 20, 20);
             if (xRect.Contains(e.Location))
@@ -39,23 +39,23 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void titleBarPanel_Paint(object sender, PaintEventArgs e)
+        private void titleBarPanel_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.DrawString((Tag as string), Font, Brushes.Black, new Point(4, 4));
             e.Graphics.DrawString("X", Font, Brushes.Black, new Point(titleBarPanel.Width - 16, 4));
         }
 
-        private void titleBarPanel_MouseUp(object sender, MouseEventArgs e)
+        private void titleBarPanel_MouseUp(object? sender, MouseEventArgs e)
         {
             isMoving = false;
         }
 
-        private void titleBarPanel_MouseLeave(object sender, EventArgs e)
+        private void titleBarPanel_MouseLeave(object? sender, EventArgs e)
         {
             // TODO: Add something here?
         }
 
-        private void titleBarPanel_MouseMove(object sender, MouseEventArgs e)
+        private void titleBarPanel_MouseMove(object? sender, MouseEventArgs e)
         {
             if (isMoving)
             {

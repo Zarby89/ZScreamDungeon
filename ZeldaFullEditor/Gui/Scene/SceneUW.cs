@@ -44,7 +44,7 @@ namespace ZeldaFullEditor
             mainForm = f;
         }
 
-        private void SceneUW_MouseWheel(object sender, MouseEventArgs e)
+        private void SceneUW_MouseWheel(object? sender, MouseEventArgs e)
         {
             if (room.selectedObject.Count > 0)
             {
@@ -289,7 +289,7 @@ namespace ZeldaFullEditor
         }
 
         // TODO: FIND PROBLEM THAT IS INCREASING SAVE TIME!!
-        private void onMouseMove(object sender, MouseEventArgs e)
+        private void onMouseMove(object? sender, MouseEventArgs e)
         {
             this.mainForm.GetXYMouseBasedOnZoom(e, out int MX, out int MY);
 
@@ -590,7 +590,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private unsafe void SceneUW_Paint(object sender, PaintEventArgs e)
+        private unsafe void SceneUW_Paint(object? sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
 
@@ -857,7 +857,7 @@ namespace ZeldaFullEditor
             //graphics.Clear(this.BackColor);
         }
 
-        private void onMouseDown(object sender, MouseEventArgs e)
+        private void onMouseDown(object? sender, MouseEventArgs e)
         {
             if (room == null)
             {
@@ -1671,7 +1671,7 @@ namespace ZeldaFullEditor
 			}
         }
 
-        private unsafe void onMouseUp(object sender, MouseEventArgs e)
+        private unsafe void onMouseUp(object? sender, MouseEventArgs e)
         {
             resizing = false;
             if (mouse_down)
@@ -1789,7 +1789,7 @@ namespace ZeldaFullEditor
             Refresh();
         }
 
-        private void onMouseDoubleClick(object sender, MouseEventArgs e)
+        private void onMouseDoubleClick(object? sender, MouseEventArgs e)
         {
             rmx = e.X;
             rmy = e.Y;

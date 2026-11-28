@@ -165,17 +165,17 @@ namespace ZeldaFullEditor.OWSceneModes
             scene.mouse_down = false;
         }
 
-        private void deleteSprite_Click(object sender, EventArgs e)
+        private void deleteSprite_Click(object? sender, EventArgs e)
         {
             Delete();
         }
 
-        private void spriteProperties_Click(object sender, EventArgs e)
+        private void spriteProperties_Click(object? sender, EventArgs e)
         {
             // TODO: Nothing for now.
         }
 
-        private void addSprite_Click(object sender, EventArgs e)
+        private void addSprite_Click(object? sender, EventArgs e)
         {
             if (addspr.ShowDialog() == DialogResult.OK)
             {

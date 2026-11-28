@@ -306,12 +306,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             this.ResumeLayout(false);
         }
 
-        private void Hexbox_KeyUp(object sender, KeyEventArgs e)
+        private void Hexbox_KeyUp(object? sender, KeyEventArgs e)
         {
             this.OnKeyUp(e);
         }
 
-        private void Hexbox_Leave(object sender, EventArgs e)
+        private void Hexbox_Leave(object? sender, EventArgs e)
         {
             /*
             if (errorValue)
@@ -349,7 +349,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             this.OnLeave(e);
         }
 
-        private void Hexbox_KeyPress(object sender, KeyPressEventArgs e)
+        private void Hexbox_KeyPress(object? sender, KeyPressEventArgs e)
         {
             if (!Decimal)
             {
@@ -377,7 +377,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             this.OnKeyPress(e);
         }
 
-        private void Hexbox_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e)
+        private void Hexbox_PreviewKeyDown(object? sender, PreviewKeyDownEventArgs e)
         {
 
         }

@@ -121,19 +121,19 @@ namespace ZeldaFullEditor.Gui.ExtraForms
 
         }
 
-        private void ZsprImporter_Load(object sender, EventArgs e)
+        private void ZsprImporter_Load(object? sender, EventArgs e)
         {
 
         }
 
-        private void gfxPicturebox_Paint(object sender, PaintEventArgs e)
+        private void gfxPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
             e.Graphics.DrawImage(ptrImage.bitmap, new Rectangle(0, 0, 256, 896), new Rectangle(0, 0, 128, 448), GraphicsUnit.Pixel);
         }
 
-        private void palettePicturebox_Paint(object sender, PaintEventArgs e)
+        private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
         {
             for (int i = 0; i < 64; i++)
             {
@@ -141,12 +141,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             if (checkBox1.Checked)
             {

@@ -16,7 +16,7 @@ namespace ZeldaFullEditor
             InitializeComponent();
         }
 
-        private void OkButtonClick(object sender, EventArgs e) //OK Button
+        private void OkButtonClick(object? sender, EventArgs e) //OK Button
         {
             editingExit.IsAutomatic = automaticcheckBox.Checked;
             if (!automaticcheckBox.Checked)
@@ -71,7 +71,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void nodoorradioButton_CheckedChanged(object sender, EventArgs e)
+        private void nodoorradioButton_CheckedChanged(object? sender, EventArgs e)
         {
             doorxUpDown.Enabled = !nodoorradioButton.Checked;
             dooryUpDown.Enabled = !nodoorradioButton.Checked;
@@ -126,7 +126,7 @@ namespace ZeldaFullEditor
             settingValues = false;
         }
 
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        private void checkBox1_CheckedChanged(object? sender, EventArgs e)
         {
             //mapUpDown.Enabled = !automaticcheckBox.Checked;
             xPosUpDown.Enabled = !automaticcheckBox.Checked;
@@ -138,7 +138,7 @@ namespace ZeldaFullEditor
             editingExit.IsAutomatic = automaticcheckBox.Checked;
         }
 
-        private void xPosUpDown_ValueChanged(object sender, EventArgs e)
+        private void xPosUpDown_ValueChanged(object? sender, EventArgs e)
         {
             if (!settingValues)
             {
@@ -195,13 +195,13 @@ namespace ZeldaFullEditor
             //(byte)dooryUpDown.Value;
         }
 
-        private void setPositionButton_Click(object sender, EventArgs e)
+        private void setPositionButton_Click(object? sender, EventArgs e)
         {
             selectedExit.DoorType1 = editingExit.DoorType1;
             selectedExit.DoorType2 = editingExit.DoorType2;
         }
 
-        private void wooddoorradioButton_CheckedChanged(object sender, EventArgs e)
+        private void wooddoorradioButton_CheckedChanged(object? sender, EventArgs e)
         {
             if (!settingValues)
             {

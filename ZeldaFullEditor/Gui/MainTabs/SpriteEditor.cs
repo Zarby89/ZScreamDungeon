@@ -13,14 +13,14 @@ namespace ZeldaFullEditor.Gui.MainTabs
         
         private bool fromUser = false;
 
-        private void SpriteEditor_Load(object sender, EventArgs e)
+        private void SpriteEditor_Load(object? sender, EventArgs e)
         {
             spriteListbox.Items.AddRange(Sprites_Names.name);
             bumpDamagecombobox.SelectedIndex = 0;
             spriteListbox.SelectedIndex = 0;
         }
 
-        private void spriteListbox_SelectedIndexChanged(object sender, EventArgs e)
+        private void spriteListbox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             fromUser = false;
 
@@ -103,12 +103,12 @@ namespace ZeldaFullEditor.Gui.MainTabs
             fromUser = true;
         }
 
-        private void properties_CheckedChanged(object sender, EventArgs e)
+        private void properties_CheckedChanged(object? sender, EventArgs e)
         {
             updateAllProperties();
         }
 
-        private void properties_TextChanged(object sender, EventArgs e)
+        private void properties_TextChanged(object? sender, EventArgs e)
         {
             updateAllProperties();
         }
@@ -175,7 +175,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             selectedProperty.DamagesTaken[15] = (byte)damage0FHexBox.HexValue;
         }
 
-        private void bumpDamagecombobox_SelectedIndexChanged(object sender, EventArgs e)
+        private void bumpDamagecombobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             fromUser = false;
             bumpdamagemail1hexbox.HexValue = DungeonsData.BumpDamagesGroup[(bumpDamagecombobox.SelectedIndex * 3) + 0];
@@ -184,7 +184,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             fromUser = true;
         }
 
-        private void bumpdamagemail1hexbox_TextChanged(object sender, EventArgs e)
+        private void bumpdamagemail1hexbox_TextChanged(object? sender, EventArgs e)
         {
             if (fromUser) 
             {

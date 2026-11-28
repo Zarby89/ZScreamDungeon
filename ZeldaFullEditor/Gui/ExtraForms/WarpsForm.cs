@@ -17,17 +17,17 @@ namespace ZeldaFullEditor.Gui
             InitializeComponent();
         }
 
-        private void roomProperty_hole_TextChanged(object sender, EventArgs e)
+        private void roomProperty_hole_TextChanged(object? sender, EventArgs e)
         {
             // TODO: Add something here?
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }

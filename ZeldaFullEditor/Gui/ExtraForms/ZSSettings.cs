@@ -19,17 +19,17 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             InitializeComponent();
         }
 
-        private void ZSSettings_Load(object sender, EventArgs e)
+        private void ZSSettings_Load(object? sender, EventArgs e)
         {
             emulatorpathTextbox.Text = Settings.Default.emulatorPath;
         }
 
-        private void emulatorpathTextbox_TextChanged(object sender, EventArgs e)
+        private void emulatorpathTextbox_TextChanged(object? sender, EventArgs e)
         {
 
         }
 
-        private void okButton_Click(object sender, EventArgs e)
+        private void okButton_Click(object? sender, EventArgs e)
         {
             if (Settings.Default.emulatorPath != "")
             {
@@ -45,12 +45,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             this.Close();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void emulatorPathButton_Click(object sender, EventArgs e)
+        private void emulatorPathButton_Click(object? sender, EventArgs e)
         {
             using (OpenFileDialog of = new OpenFileDialog())
             {

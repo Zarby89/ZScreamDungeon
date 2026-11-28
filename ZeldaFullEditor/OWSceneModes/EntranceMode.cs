@@ -504,7 +504,7 @@ namespace ZeldaFullEditor.OWSceneModes
             }
         }
 
-        private void entranceAdd_Click(object sender, EventArgs e)
+        private void entranceAdd_Click(object? sender, EventArgs e)
         {
             string temp = sender.ToString();
 
@@ -518,7 +518,7 @@ namespace ZeldaFullEditor.OWSceneModes
             }
         }
 
-        private void insertEntrance_Click(object sender, EventArgs e)
+        private void insertEntrance_Click(object? sender, EventArgs e)
         {
             bool found = false;
             for (int i = 0; i < scene.ow.AllEntrances.Length; i++)
@@ -550,12 +550,12 @@ namespace ZeldaFullEditor.OWSceneModes
             }
         }
 
-        private void Delete_Click(object sender, EventArgs e)
+        private void Delete_Click(object? sender, EventArgs e)
         {
             Delete();
         }
 
-        private void entranceProperty_Click(object sender, EventArgs e)
+        private void entranceProperty_Click(object? sender, EventArgs e)
         {
             EntranceForm ef = new EntranceForm();
             ef.entranceId = lastselectedEntrance.EntranceID;

@@ -15,7 +15,7 @@ namespace ZeldaFullEditor.Gui
             this.MouseDown += CGRamViewer_MouseDown;
         }
 
-        private void CGRamViewer_MouseDown(object sender, MouseEventArgs e)
+        private void CGRamViewer_MouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
             {
@@ -26,7 +26,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void CGRamViewer_Click(object sender, EventArgs e)
+        private void CGRamViewer_Click(object? sender, EventArgs e)
         {
             SaveFileDialog sf = new SaveFileDialog();
             sf.DefaultExt = ".pal";
@@ -47,7 +47,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void CGRamViewer_Paint(object sender, PaintEventArgs e)
+        private void CGRamViewer_Paint(object? sender, PaintEventArgs e)
         {
             for (int i = 0; i < 256; i++)
             {

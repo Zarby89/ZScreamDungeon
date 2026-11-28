@@ -138,7 +138,7 @@ namespace ZeldaFullEditor.OWSceneModes
             }
         }
 
-        private void TransportProperty_Click(object sender, EventArgs e)
+        private void TransportProperty_Click(object? sender, EventArgs e)
         {
             TransportForm transportForm = new TransportForm();
             transportForm.mapDestinationBox.Text = lastselectedTransport.whirlpoolPos.ToString("X2");

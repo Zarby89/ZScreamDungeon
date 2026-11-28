@@ -17,7 +17,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             InitializeComponent();
         }
 
-        private void NamesEditorForm_Load(object sender, EventArgs e)
+        private void NamesEditorForm_Load(object? sender, EventArgs e)
         {
 
             ChestItemsSubPanel.Height = 0x4C * 24;

@@ -1,17 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.IO;
-using System.Linq;
-using System.Security.Policy;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
-using System.Windows.Forms;
+﻿using System.Text;
 using ZeldaFullEditor.Data;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace ZeldaFullEditor.Gui.ExtraForms
 {
@@ -34,12 +22,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
 
         }
 
-        private void AnimationSetting_Load(object sender, EventArgs e)
+        private void AnimationSetting_Load(object? sender, EventArgs e)
         {
 
         }
 
-        private void exportzsaToolStripMenuItem_Click(object sender, EventArgs e)
+        private void exportzsaToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.Filter = ".zsa ZS Animation (*.zsa)|*.zsa";
@@ -70,7 +58,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void listBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             fromForm = true;
             waitHexbox.HexValue = frames[listBox1.SelectedIndex].wait;
@@ -82,7 +70,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             fromForm = false;
         }
 
-        private void importzsaToolStripMenuItem_Click(object sender, EventArgs e)
+        private void importzsaToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.Filter = ".zsa ZS Animation (*.zsa)|*.zsa";
@@ -119,7 +107,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void generateASMInClipboardToolStripMenuItem_Click(object sender, EventArgs e)
+        private void generateASMInClipboardToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             StringBuilder stringBuilder = new StringBuilder();
 
@@ -279,7 +267,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             Clipboard.SetText(stringBuilder.ToString());
         }
 
-        private void numberframeHexbox_TextChanged(object sender, EventArgs e)
+        private void numberframeHexbox_TextChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -287,7 +275,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void persistCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void persistCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -295,7 +283,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void waitHexbox_TextChanged(object sender, EventArgs e)
+        private void waitHexbox_TextChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -303,7 +291,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void sfx1Combobox_SelectedIndexChanged(object sender, EventArgs e)
+        private void sfx1Combobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -311,7 +299,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void sfx2Combobox_SelectedIndexChanged(object sender, EventArgs e)
+        private void sfx2Combobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -319,7 +307,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void sfx3Combobox_SelectedIndexChanged(object sender, EventArgs e)
+        private void sfx3Combobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -327,7 +315,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void screenshakeCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void screenshakeCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -335,7 +323,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             }
         }
 
-        private void setTimerOfAllFramesToValueOfFrame00ToolStripMenuItem_Click(object sender, EventArgs e)
+        private void setTimerOfAllFramesToValueOfFrame00ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             for(int i = 0; i< frames.Length; i++) 
             {

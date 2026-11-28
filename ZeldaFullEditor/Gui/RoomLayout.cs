@@ -32,7 +32,7 @@ namespace ZeldaFullEditor
             scene.Enabled = false;
         }
 
-        private void RoomLayout_Load(object sender, EventArgs e)
+        private void RoomLayout_Load(object? sender, EventArgs e)
         {
             clearRoom();
             scene.DrawRoom();
@@ -57,7 +57,7 @@ namespace ZeldaFullEditor
             scene.room.selectedObject.Clear();
         }
 
-        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void listBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             clearRoom();
             // Add layout objects !
@@ -91,7 +91,7 @@ namespace ZeldaFullEditor
             scene.Refresh();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             // TODO: Add something here?
         }

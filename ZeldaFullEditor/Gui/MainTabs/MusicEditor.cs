@@ -21,7 +21,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         List<SongAddress> addresses = new List<SongAddress>();
         byte[] ARAM;
         Color[] ARAMInfos;
-        private void MusicEditor_Load(object sender, EventArgs e)
+        private void MusicEditor_Load(object? sender, EventArgs e)
         {
             addresses.Add(new SongAddress(1, 0xD036, "Title", 0xD1F2F, 77));
             addresses.Add(new SongAddress(1, 0xD0FF, "Light World", 0xD1FF8, 826));
@@ -71,7 +71,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         int posROM = 0xD1F2F;
         int count = 77;
         int nbrLine = 20;
-        private void hexPicturebox_Paint(object sender, PaintEventArgs e)
+        private void hexPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             if (songListbox.SelectedIndex != -1)
             {
@@ -103,7 +103,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void songListbox_SelectedIndexChanged(object sender, EventArgs e)
+        private void songListbox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             pos = addresses[songListbox.SelectedIndex].NSPCAddress;
             posROM = addresses[songListbox.SelectedIndex].PCOffset;

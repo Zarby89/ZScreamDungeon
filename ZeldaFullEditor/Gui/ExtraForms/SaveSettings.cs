@@ -27,7 +27,7 @@ namespace ZeldaFullEditor.Gui
         /// </summary>
         /// <param name="sender"> </param>
         /// <param name="e"> </param>
-        private void ApplyButtonClick(object sender, EventArgs e)
+        private void ApplyButtonClick(object? sender, EventArgs e)
         {
             this.saveArr[0] = this.checkBox1.Checked;   // Save dungeon sprites
             this.saveArr[1] = this.checkBox2.Checked;   // Save dungeon pot items
@@ -87,7 +87,7 @@ namespace ZeldaFullEditor.Gui
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void CancelButtonClick(object sender, EventArgs e)
+        private void CancelButtonClick(object? sender, EventArgs e)
         {
             this.Close();
         }
@@ -146,12 +146,12 @@ namespace ZeldaFullEditor.Gui
             this.checkBox48.Checked = this.saveArr[47]; // Animated tiles apply on transition
         }
 
-        private void SelectAllButtonClick(object sender, EventArgs e)
+        private void SelectAllButtonClick(object? sender, EventArgs e)
         {
             this.SetEveryBox(true);
         }
 
-        private void DeselectAllButtonClick(object sender, EventArgs e)
+        private void DeselectAllButtonClick(object? sender, EventArgs e)
         {
             this.SetEveryBox(false);
         }
@@ -207,7 +207,7 @@ namespace ZeldaFullEditor.Gui
             this.checkBox47.Checked = v; // Sprite properties
         }
 
-        private void checkBox35_CheckedChanged(object sender, EventArgs e)
+        private void checkBox35_CheckedChanged(object? sender, EventArgs e)
         {
 
         }

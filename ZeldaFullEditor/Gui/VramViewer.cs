@@ -19,7 +19,7 @@ namespace ZeldaFullEditor.Gui
             this.Controls.Add(vramBox);
         }
 
-        private void VramBox_Paint(object sender, PaintEventArgs e)
+        private void VramBox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             using (Bitmap tempBitmap = (Bitmap)GFX.currentgfx16Bitmap.Clone())

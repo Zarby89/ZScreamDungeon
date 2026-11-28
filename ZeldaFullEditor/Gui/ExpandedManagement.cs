@@ -10,7 +10,7 @@ namespace ZeldaFullEditor.Gui
             InitializeComponent();
         }
 
-        private void ExpandedManagement_Load(object sender, EventArgs e)
+        private void ExpandedManagement_Load(object? sender, EventArgs e)
         {
             dataGridView1.Rows.Add(new object[] { "Title screen tiles data", "108000" });
             dataGridView1.Rows.Add(new object[] { "Dungeon map expanded data", "109010" });

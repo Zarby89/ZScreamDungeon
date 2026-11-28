@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Drawing;
+﻿using System.ComponentModel;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
-using System.Runtime.Remoting.Metadata.W3cXsd2001;
-using System.Windows.Forms;
 using ZeldaFullEditor.Gui;
 using ZeldaFullEditor.OWSceneModes;
 using ZeldaFullEditor.Properties;
@@ -108,7 +103,7 @@ namespace ZeldaFullEditor
             //tileBitmap = new Bitmap(128, 8192, 128, PixelFormat.Format8bppIndexed, tileBitmapPtr);
         }
 
-        private void SceneOW_MouseWheel(object sender, MouseEventArgs e)
+        private void SceneOW_MouseWheel(object? sender, MouseEventArgs e)
         {
             if (selectedMode == ObjectMode.OverlayAnimation)
             {
@@ -301,7 +296,7 @@ namespace ZeldaFullEditor
         }
 
         // TODO: Switch statements.
-        private unsafe void onMouseUp(object sender, MouseEventArgs e)
+        private unsafe void onMouseUp(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Middle)
             {
@@ -472,7 +467,7 @@ namespace ZeldaFullEditor
             this.InvalidateHighEnd();
         }
 
-        private void ObjCombobox_SelectedIndexChangedSprite(object sender, EventArgs e)
+        private void ObjCombobox_SelectedIndexChangedSprite(object? sender, EventArgs e)
         {
             this.spriteMode.lastselectedSprite.id = (byte)this.owForm.objCombobox.SelectedIndex;
             this.spriteMode.lastselectedSprite.name = this.owForm.objCombobox.Text;
@@ -518,7 +513,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void ObjCombobox_SelectedIndexChangedItem(object sender, EventArgs e)
+        private void ObjCombobox_SelectedIndexChangedItem(object? sender, EventArgs e)
         {
             byte id = (byte)this.owForm.objCombobox.SelectedIndex;
             if (this.owForm.objCombobox.SelectedIndex >= 23)
@@ -531,7 +526,7 @@ namespace ZeldaFullEditor
             this.InvalidateHighEnd();
         }
 
-        private void onMouseMove(object sender, MouseEventArgs e)
+        private void onMouseMove(object? sender, MouseEventArgs e)
         {
             if (pan)
             {
@@ -1489,7 +1484,7 @@ namespace ZeldaFullEditor
             GFX.roomBgLayoutBitmap.Palette = palettes;
         }
 
-        private void onMouseDoubleClick(object sender, MouseEventArgs e)
+        private void onMouseDoubleClick(object? sender, MouseEventArgs e)
         {
             if (this.selectedMode == ObjectMode.Entrances)
             {

@@ -48,7 +48,7 @@ namespace ZeldaFullEditor.Gui.TextEditorExtra
 			SizeOfMessage.Text = string.Format("{0:D} bytes (0x{0:X3})", data.Count());
 		}
 
-		private void SeparatorChoose_SelectedIndexChanged(object sender, EventArgs e)
+		private void SeparatorChoose_SelectedIndexChanged(object? sender, EventArgs e)
 		{
 			switch (SeparatorChoose.SelectedIndex)
 			{
@@ -67,7 +67,7 @@ namespace ZeldaFullEditor.Gui.TextEditorExtra
 			UpdateTextBox();
 		}
 
-		private void PrefixChoose_SelectedIndexChanged(object sender, EventArgs e)
+		private void PrefixChoose_SelectedIndexChanged(object? sender, EventArgs e)
 		{
 			switch (PrefixChoose.SelectedIndex)
 			{
@@ -86,7 +86,7 @@ namespace ZeldaFullEditor.Gui.TextEditorExtra
 			UpdateTextBox();
 		}
 
-		private void FormatCheckedChanged(object sender, EventArgs e)
+		private void FormatCheckedChanged(object? sender, EventArgs e)
 		{
 			showParsed = radioButton2.Checked;
 			UpdateTextBox();

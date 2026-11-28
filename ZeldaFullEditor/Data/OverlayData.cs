@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Windows.Controls;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     /// <summary>
     ///     A data class containing all of the info for overlay data.

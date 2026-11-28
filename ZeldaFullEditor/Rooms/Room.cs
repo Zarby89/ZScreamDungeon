@@ -2826,23 +2826,17 @@ namespace ZeldaFullEditor
 
         public object Clone()
         {
-            using (var ms = new MemoryStream())
-            {
-                var formatter = new BinaryFormatter();
-                formatter.Serialize(ms, this);
-                ms.Position = 0;
-                Console.WriteLine("Size of serializing for room " + index.ToString() + " : " + ms.Length.ToString() + "Bytes");
-                return (Room)formatter.Deserialize(ms);
-            }
-        }
+            // TODO POST MIGRATION: REMOVE BINARYFORMATTER
+            return this;
 
-        public void CloneToFile(string file)
-        {
-            using (var ms = new FileStream(file, FileMode.OpenOrCreate, FileAccess.Write))
-            {
-                var formatter = new BinaryFormatter();
-                formatter.Serialize(ms, this);
-            }
+           //using (var ms = new MemoryStream())
+           //{
+           //    var formatter = new BinaryFormatter();
+           //    formatter.Serialize(ms, this);
+           //    ms.Position = 0;
+           //    Console.WriteLine("Size of serializing for room " + index.ToString() + " : " + ms.Length.ToString() + "Bytes");
+           //    return (Room)formatter.Deserialize(ms);
+           //}
         }
 
         public void Delete()

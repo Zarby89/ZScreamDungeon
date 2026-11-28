@@ -74,12 +74,12 @@ namespace ZeldaFullEditor
             );
         }
 
-        private void RoomNumber_TextChanged(object sender, EventArgs e)
+        private void RoomNumber_TextChanged(object? sender, EventArgs e)
         {
 
         }
 
-        private void ParseAsHex_CheckedChanged(object sender, EventArgs e)
+        private void ParseAsHex_CheckedChanged(object? sender, EventArgs e)
         {
             if (chkParseAsHex.Checked)
             {
@@ -91,7 +91,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void btnGo_Click(object sender, EventArgs e)
+        private void btnGo_Click(object? sender, EventArgs e)
         {
             _selectedRoom = tbxRoomNumber.HexValue;
         }

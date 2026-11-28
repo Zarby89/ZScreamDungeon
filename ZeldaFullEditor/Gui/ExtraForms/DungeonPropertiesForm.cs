@@ -15,7 +15,7 @@ namespace ZeldaFullEditor.Gui
         }
 
         // TODO move elsewhere for consistency
-        private void DungeonPropertiesForm_Load(object sender, EventArgs e)
+        private void DungeonPropertiesForm_Load(object? sender, EventArgs e)
         {
             listBox1.Items.Add("Pendant 1 - Green (Eastern)");
             listBox1.Items.Add("Pendant 2 - Blue (Desert)");
@@ -43,7 +43,7 @@ namespace ZeldaFullEditor.Gui
             listBox1.SelectedIndex = 0;
         }
 
-        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void listBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             changedFromForm = true;
             startroomTextbox.HexValue = properties[listBox1.SelectedIndex].startroom;
@@ -55,7 +55,7 @@ namespace ZeldaFullEditor.Gui
             changedFromForm = false;
         }
 
-        private void bossroomTextbox_TextChanged(object sender, EventArgs e)
+        private void bossroomTextbox_TextChanged(object? sender, EventArgs e)
         {
             if (!changedFromForm)
             {
@@ -65,7 +65,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void SaveButtonClick(object sender, EventArgs e)
+        private void SaveButtonClick(object? sender, EventArgs e)
         {
             for (int i = 0; i < properties.Length; i++)
             {
@@ -77,7 +77,7 @@ namespace ZeldaFullEditor.Gui
             this.Close();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }

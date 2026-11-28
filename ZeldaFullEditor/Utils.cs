@@ -175,7 +175,7 @@ namespace ZeldaFullEditor
                 FixNumericUpDownMouseWheel(child);
         }
 
-        private static void FixNumericUpDownMouseWheelHandler(object sender, MouseEventArgs e)
+        private static void FixNumericUpDownMouseWheelHandler(object? sender, MouseEventArgs e)
         {
             ((HandledMouseEventArgs)e).Handled = true;
             var self = (NumericUpDown)sender;

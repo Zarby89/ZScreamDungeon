@@ -127,12 +127,12 @@ namespace ZeldaFullEditor.OWSceneModes
             scene.mouse_down = false;
         }
 
-        private void deleteItem_Click(object sender, EventArgs e)
+        private void deleteItem_Click(object? sender, EventArgs e)
         {
             Delete();
         }
 
-        private void addItem_Click(object sender, EventArgs e)
+        private void addItem_Click(object? sender, EventArgs e)
         {
             RoomPotSaveEditor pitem = new RoomPotSaveEditor(0, (ushort)scene.ow.WorldOffset, 0, 0, false);
             scene.ow.AllItems.Add(pitem);

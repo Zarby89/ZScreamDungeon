@@ -543,7 +543,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void gfxGroupChanged(object sender, EventArgs e)
+        private void gfxGroupChanged(object? sender, EventArgs e)
         {
             if (stupidEventTrigger)
             {
@@ -736,7 +736,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             gfx16Pointer[index + r] = (byte)(((pixel >> 4) & 0x0F) + p * 16);
         }
 
-        private void pictureBox2_Paint(object sender, PaintEventArgs e)
+        private void pictureBox2_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
             e.Graphics.DrawImage(tiles8Bitmap, Constants.Rect_0_0_256_1024, Constants.Rect_0_0_128_512, GraphicsUnit.Pixel);
@@ -753,7 +753,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void mirrorXCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void mirrorXCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             updateTiles();
         }
@@ -829,7 +829,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void screenBox_Paint(object sender, PaintEventArgs e)
+        private void screenBox_Paint(object? sender, PaintEventArgs e)
         {
             // e.Graphics.Clear(Color.Black);
             DrawBGs(tilesBG1Ptr, tilesBG1Buffer);
@@ -937,12 +937,12 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void bg1checkbox_CheckedChanged(object sender, EventArgs e)
+        private void bg1checkbox_CheckedChanged(object? sender, EventArgs e)
         {
             screenBox.Refresh();
         }
 
-        private void tilesBox_MouseDown(object sender, MouseEventArgs e)
+        private void tilesBox_MouseDown(object? sender, MouseEventArgs e)
         {
             int sx = e.X / 16;
             int sy = e.Y / 16;
@@ -956,7 +956,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void screenBox_MouseDown(object sender, MouseEventArgs e)
+        private void screenBox_MouseDown(object? sender, MouseEventArgs e)
         {
             lastX = (byte)(e.X / 16);
             lastY = (byte)(e.Y / 16);
@@ -1028,7 +1028,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void screenBox_MouseMove(object sender, MouseEventArgs e)
+        private void screenBox_MouseMove(object? sender, MouseEventArgs e)
         {
             byte mX = (byte)(e.X / 16);
             byte mY = (byte)(e.Y / 16);
@@ -1111,7 +1111,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             // SelectedOamTile
         }
 
-        private void screenBox_MouseUp(object sender, MouseEventArgs e)
+        private void screenBox_MouseUp(object? sender, MouseEventArgs e)
         {
             mDown = false;
             if (selectedOamTile != null)
@@ -1279,7 +1279,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void paletteBox_Paint(object sender, PaintEventArgs e)
+        private void paletteBox_Paint(object? sender, PaintEventArgs e)
         {
             for (int i = 0; i < 256; i++)
             {
@@ -1291,7 +1291,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             e.Graphics.DrawRectangle(Pens.LimeGreen, new Rectangle(0, 16 * palSelected, 256, 16));
         }
 
-        private void paletteBox_MouseDown(object sender, MouseEventArgs e)
+        private void paletteBox_MouseDown(object? sender, MouseEventArgs e)
         {
             palSelected = (byte)(e.Y / 16);
             paletteBox.Refresh();
@@ -1308,7 +1308,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             screenBox.Refresh();
         }
 
-        private void owMapTilesBox_Paint(object sender, PaintEventArgs e)
+        private void owMapTilesBox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
 
@@ -1395,7 +1395,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void mapPicturebox_Paint(object sender, PaintEventArgs e)
+        private void mapPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
@@ -1439,7 +1439,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             // }
         }
 
-        private void mapPalettePicturebox_Paint(object sender, PaintEventArgs e)
+        private void mapPalettePicturebox_Paint(object? sender, PaintEventArgs e)
         {
             for (int i = 0; i < 256; i++)
             {
@@ -1447,7 +1447,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void owMapTilesBox_MouseDown(object sender, MouseEventArgs e)
+        private void owMapTilesBox_MouseDown(object? sender, MouseEventArgs e)
         {
             selectedMapTile = (byte)((e.X / 16) + ((e.Y / 16) * 16));
             owMapTilesBox.Refresh();
@@ -1542,7 +1542,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             ROM.Write(Constants.titleScreenExtraSpritesGFX, (byte)titleScreenExtraSpritesGFX, WriteType.GFX);
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             /*
             int pos = 0;
@@ -1574,12 +1574,12 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             mapPicturebox.Refresh();
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void button4_Click(object? sender, EventArgs e)
         {
             darkWorld = !darkWorld;
 
@@ -1590,7 +1590,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             mapPicturebox.Refresh();
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void button3_Click(object? sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = "all *.bin |*.bin";
@@ -1755,7 +1755,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         // DUNGEON MAP START
         // TODO ugly rom reads
-        private void dungmapPicturebox_Paint(object sender, PaintEventArgs e)
+        private void dungmapPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
@@ -1854,7 +1854,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void dungmapListbox_SelectedIndexChanged(object sender, EventArgs e)
+        private void dungmapListbox_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (currentDungeonChanged)
             {
@@ -1897,7 +1897,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             dungmapSelected = dungmapListbox.SelectedIndex;
         }
 
-        private void floorselectorPicturebox_Paint(object sender, PaintEventArgs e)
+        private void floorselectorPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
@@ -2087,7 +2087,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void dungmaptilesPicturebox_Paint(object sender, PaintEventArgs e)
+        private void dungmaptilesPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
             e.Graphics.SmoothingMode = SmoothingMode.None;
@@ -2100,7 +2100,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        private void tabControl1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             this.ReLoadPalettes();
 
@@ -2122,7 +2122,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         }
 
         // TODO: Magic color.
-        private void dungmaproomgfxPicturebox_Paint(object sender, PaintEventArgs e)
+        private void dungmaproomgfxPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
@@ -2140,12 +2140,12 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void floorselectorPicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void floorselectorPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             // TODO: Add something here?
         }
 
-        private void button1_Click_1(object sender, EventArgs e)
+        private void button1_Click_1(object? sender, EventArgs e)
         {
             currentFloor++;
             if (currentFloor >= totalFloors)
@@ -2157,7 +2157,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             floorselectorPicturebox.Refresh();
         }
 
-        private void button5_Click(object sender, EventArgs e)
+        private void button5_Click(object? sender, EventArgs e)
         {
             if (currentFloor == 0)
             {
@@ -2172,20 +2172,20 @@ namespace ZeldaFullEditor.Gui.MainTabs
             floorselectorPicturebox.Refresh();
         }
 
-        private void roomidshowCheckbox_CheckedChanged(object sender, EventArgs e)
+        private void roomidshowCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             dungmapPicturebox.Refresh();
             floorselectorPicturebox.Refresh();
         }
 
-        private void dungmaproomgfxPicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void dungmaproomgfxPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             currentFloorGfx[currentFloor][dungmapSelectedTile] = (byte)((((e.Y) / 32) * 16) + ((e.X / 32)));
             dungmapPicturebox.Refresh();
             floorselectorPicturebox.Refresh();
         }
 
-        private void dungmapPicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void dungmapPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             dungmapSelectedTile = (((e.Y - 12) / 32) * 5) + ((e.X - 10) / 32);
             editedFromEditor = true;
@@ -2195,7 +2195,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             floorselectorPicturebox.Refresh();
         }
 
-        private void dungmaproomidTextbox_TextChanged(object sender, EventArgs e)
+        private void dungmaproomidTextbox_TextChanged(object? sender, EventArgs e)
         {
             if (!editedFromEditor)
             {
@@ -2215,7 +2215,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void dungmapbossTextbox_TextChanged(object sender, EventArgs e)
+        private void dungmapbossTextbox_TextChanged(object? sender, EventArgs e)
         {
             if (!editedFromEditor)
             {
@@ -2406,7 +2406,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             int nbrFloorShift = (byte)((ROM.ReadShort(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF0) >> 4);
         }
 
-        private void dungmapaddfloorButton_Click(object sender, EventArgs e)
+        private void dungmapaddfloorButton_Click(object? sender, EventArgs e)
         {
             if (dungmaps[dungmapListbox.SelectedIndex].NumberOfFloors >= 8)
             {
@@ -2428,7 +2428,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             updateDungMap();
         }
 
-        private void button6_Click_1(object sender, EventArgs e)
+        private void button6_Click_1(object? sender, EventArgs e)
         {
             OpenFileDialog of = new OpenFileDialog();
 
@@ -2447,7 +2447,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             LoadTitleScreen(true);
         }
 
-        private void dungmapaddbaseButton_Click(object sender, EventArgs e)
+        private void dungmapaddbaseButton_Click(object? sender, EventArgs e)
         {
             if (dungmaps[dungmapListbox.SelectedIndex].NumberOfBasements >= 8)
             {
@@ -2470,7 +2470,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             updateDungMap();
         }
 
-        private void dungmaprembaseButton_Click(object sender, EventArgs e)
+        private void dungmaprembaseButton_Click(object? sender, EventArgs e)
         {
             if (dungmaps[dungmapListbox.SelectedIndex].NumberOfBasements == 0)
             {
@@ -2483,7 +2483,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             updateDungMap();
         }
 
-        private void dungmapremfloorButton_Click(object sender, EventArgs e)
+        private void dungmapremfloorButton_Click(object? sender, EventArgs e)
         {
             if (dungmaps[dungmapListbox.SelectedIndex].NumberOfFloors == 0)
             {
@@ -2496,7 +2496,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             updateDungMap();
         }
 
-        private void button8_Click(object sender, EventArgs e)
+        private void button8_Click(object? sender, EventArgs e)
         {
             for (int i = 0; i < 25; i++)
             {
@@ -2507,7 +2507,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             updateDungMap();
         }
 
-        private void button9_Click(object sender, EventArgs e)
+        private void button9_Click(object? sender, EventArgs e)
         {
             for (int i = 0; i < 25; i++)
             {
@@ -2518,7 +2518,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             updateDungMap();
         }
 
-        private void button10_Click(object sender, EventArgs e)
+        private void button10_Click(object? sender, EventArgs e)
         {
             /*
             if (File.Exists("temp.sfc"))
@@ -2535,7 +2535,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             */
         }
 
-        private void mapPicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void mapPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             selectedMapIcon = null;
             mxClick = (e.X - 256) / 2;
@@ -2577,7 +2577,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             mouseDown = true;
         }
 
-        private void mapPicturebox_MouseUp(object sender, MouseEventArgs e)
+        private void mapPicturebox_MouseUp(object? sender, MouseEventArgs e)
         {
             if (overworldCombobox.SelectedIndex == 9)
             {
@@ -2618,7 +2618,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             mouseDown = false;
         }
 
-        public void insertMapIcon(Object sender, EventArgs e)
+        public void insertMapIcon(object? sender, EventArgs e)
         {
             if (allMapIcons[overworldCombobox.SelectedIndex].Count < 8)
             {
@@ -2631,13 +2631,13 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        public void deleteMapIcon(Object sender, EventArgs e)
+        public void deleteMapIcon(object? sender, EventArgs e)
         {
             allMapIcons[overworldCombobox.SelectedIndex].Remove(selectedMapIcon);
             mapPicturebox.Refresh();
         }
 
-        private void mapPicturebox_MouseMove(object sender, MouseEventArgs e)
+        private void mapPicturebox_MouseMove(object? sender, MouseEventArgs e)
         {
             if (mouseDown)
             {
@@ -2679,7 +2679,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void gfxiconTextbox_TextChanged(object sender, EventArgs e)
+        private void gfxiconTextbox_TextChanged(object? sender, EventArgs e)
         {
             if (!editedFromEditor && selectedMapIcon != null)
             {
@@ -2694,7 +2694,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void button11_Click(object sender, EventArgs e)
+        private void button11_Click(object? sender, EventArgs e)
         {
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.Filter = UIText.BMP8Type;
@@ -2705,7 +2705,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private unsafe void button12_Click(object sender, EventArgs e)
+        private unsafe void button12_Click(object? sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = UIText.BMP8Type;
@@ -2754,7 +2754,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void triforcebox1_Paint(object sender, PaintEventArgs e)
+        private void triforcebox1_Paint(object? sender, PaintEventArgs e)
         {
             for (int i = 0; i < 6; i++)
             {
@@ -2777,7 +2777,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void triforcebox2_Paint(object sender, PaintEventArgs e)
+        private void triforcebox2_Paint(object? sender, PaintEventArgs e)
         {
             for (int i = 0; i < 6; i++)
             {
@@ -2800,7 +2800,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void triforcebox3_Paint(object sender, PaintEventArgs e)
+        private void triforcebox3_Paint(object? sender, PaintEventArgs e)
         {
             for (int i = 0; i < 6; i++)
             {
@@ -2825,7 +2825,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void triforcebox1_MouseDown(object sender, MouseEventArgs e)
+        private void triforcebox1_MouseDown(object? sender, MouseEventArgs e)
         {
             for (int i = 0; i < 6; i++)
             {
@@ -2859,7 +2859,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             mdown = true;
         }
 
-        private void triforcebox1_MouseMove(object sender, MouseEventArgs e)
+        private void triforcebox1_MouseMove(object? sender, MouseEventArgs e)
         {
             if (mdown)
             {
@@ -2871,12 +2871,12 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void triforcebox1_MouseUp(object sender, MouseEventArgs e)
+        private void triforcebox1_MouseUp(object? sender, MouseEventArgs e)
         {
             mdown = false;
         }
 
-        private void triforcebox2_MouseDown(object sender, MouseEventArgs e)
+        private void triforcebox2_MouseDown(object? sender, MouseEventArgs e)
         {
             if (triforceRadio.Checked)
             {
@@ -2913,7 +2913,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             mdown = true;
         }
 
-        private void triforcebox3_MouseDown(object sender, MouseEventArgs e)
+        private void triforcebox3_MouseDown(object? sender, MouseEventArgs e)
         {
             for (int i = 0; i < 6; i++)
             {
@@ -2948,17 +2948,17 @@ namespace ZeldaFullEditor.Gui.MainTabs
         }
 
         // TODO: Merge these and other identical events.
-        private void triforcebox2_MouseUp(object sender, MouseEventArgs e)
+        private void triforcebox2_MouseUp(object? sender, MouseEventArgs e)
         {
             mdown = false;
         }
 
-        private void triforcebox3_MouseUp(object sender, MouseEventArgs e)
+        private void triforcebox3_MouseUp(object? sender, MouseEventArgs e)
         {
             mdown = false;
         }
 
-        private void triforcebox2_MouseMove(object sender, MouseEventArgs e)
+        private void triforcebox2_MouseMove(object? sender, MouseEventArgs e)
         {
             if (mdown)
             {
@@ -2970,7 +2970,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void triforcebox3_MouseMove(object sender, MouseEventArgs e)
+        private void triforcebox3_MouseMove(object? sender, MouseEventArgs e)
         {
             if (mdown)
             {
@@ -2986,7 +2986,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         {
         }
 
-        private void crystalRadio_CheckedChanged(object sender, EventArgs e)
+        private void crystalRadio_CheckedChanged(object? sender, EventArgs e)
         {
             triforcebox1.Refresh();
             triforcebox2.Refresh();
@@ -2998,7 +2998,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void grid1CheckBox_CheckedChanged(object sender, EventArgs e)
+        private void grid1CheckBox_CheckedChanged(object? sender, EventArgs e)
         {
             this.showBG1Grid = !this.showBG1Grid;
 
@@ -3022,7 +3022,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void grid2CheckBox_CheckedChanged(object sender, EventArgs e)
+        private void grid2CheckBox_CheckedChanged(object? sender, EventArgs e)
         {
             this.showBG2Grid = !this.showBG2Grid;
 
@@ -3046,7 +3046,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void grid3CheckBox_CheckedChanged(object sender, EventArgs e)
+        private void grid3CheckBox_CheckedChanged(object? sender, EventArgs e)
         {
             this.showBG3Grid = !this.showBG3Grid;
 
@@ -3065,7 +3065,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             this.screenBox.Refresh();
         }
 
-        private void exportObjButton_Click(object sender, EventArgs e)
+        private void exportObjButton_Click(object? sender, EventArgs e)
         {
             StringBuilder sb = new StringBuilder();
             if (triforceRadio.Checked)
@@ -3119,7 +3119,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
 
-        private void importObjButton_Click(object sender, EventArgs e)
+        private void importObjButton_Click(object? sender, EventArgs e)
         {
             byte vCount = 0;
             byte fCount = 0;
@@ -3216,7 +3216,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             }
         }
         
-        private void overworldpreviewPicturebox_Paint(object sender, PaintEventArgs e)
+        private void overworldpreviewPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             if (selectedMapIcon != null)
             {

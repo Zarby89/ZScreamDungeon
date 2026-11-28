@@ -30,7 +30,7 @@ namespace ZeldaFullEditor.Gui
             InitializeComponent();
         }
 
-        private void pictureBox1_Paint(object sender, PaintEventArgs e)
+        private void pictureBox1_Paint(object? sender, PaintEventArgs e)
         {
             mainscreenPicturebox.Width = 128 * zoomLevel;
             mainscreenPicturebox.Height = 7136 * zoomLevel;
@@ -42,19 +42,19 @@ namespace ZeldaFullEditor.Gui
             //e.Graphics.DrawImage(GFX.allgfxEDITBitmap, new Rectangle(4, 4, 128 * zoomLevel, 7136*zoomLevel),new Rectangle(0,0,128, 7136),GraphicsUnit.Pixel);
         }
 
-        private void toolStripComboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void toolStripComboBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             zoomLevel = zoomValues[toolStripComboBox1.SelectedIndex];
             mainscreenPicturebox.Refresh();
         }
 
-        private void mainscreenPicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void mainscreenPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             mDown = true;
             mainscreenPicturebox.Invalidate();
         }
 
-        private void pictureBox2_Paint(object sender, PaintEventArgs e)
+        private void pictureBox2_Paint(object? sender, PaintEventArgs e)
         {
             // Dungeons Palettes
             for (int i = 0; i < bigPalettes.Length; i++)
@@ -68,7 +68,7 @@ namespace ZeldaFullEditor.Gui
             e.Graphics.DrawRectangle(Pens.Red, new Rectangle(0, selectedPal * 8, 128, 8));
         }
 
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBox2_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (comboBox2.SelectedIndex == 0) // Dungeons
             {
@@ -161,7 +161,7 @@ namespace ZeldaFullEditor.Gui
             palettesPicturebox.Refresh();
         }
 
-        private void palettesPicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void palettesPicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             selectedPal = (e.Y / 8);
             //ColorPalette cp = GFX.allgfxEDITBitmap.Palette;
@@ -178,7 +178,7 @@ namespace ZeldaFullEditor.Gui
             mainscreenPicturebox.Refresh();
         }
 
-        private void mainpalettePicturebox_Paint(object sender, PaintEventArgs e)
+        private void mainpalettePicturebox_Paint(object? sender, PaintEventArgs e)
         {
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             for (int i = 0; i < selectedPalette.Length; i++)
@@ -192,13 +192,13 @@ namespace ZeldaFullEditor.Gui
             e.Graphics.DrawRectangle(Constants.LimeGreenPen2, new Rectangle((32 * selectedColor) + 1, 1, 31, 31));
         }
 
-        private void mainpalettePicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void mainpalettePicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             selectedColor = (e.X / 32);
             mainpalettePicturebox.Refresh();
         }
 
-        private void mainscreenPicturebox_MouseMove(object sender, MouseEventArgs e)
+        private void mainscreenPicturebox_MouseMove(object? sender, MouseEventArgs e)
         {
             if (mDown)
             {
@@ -213,7 +213,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void mainscreenPicturebox_MouseUp(object sender, MouseEventArgs e)
+        private void mainscreenPicturebox_MouseUp(object? sender, MouseEventArgs e)
         {
             mDown = false;
         }

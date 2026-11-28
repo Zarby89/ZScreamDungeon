@@ -19,7 +19,7 @@ namespace ZeldaFullEditor
             InitializeComponent();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             OpenFileDialog of = new OpenFileDialog();
             of.Filter = UIText.USROMType;
@@ -31,7 +31,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void RoomMover_Load(object sender, EventArgs e)
+        private void RoomMover_Load(object? sender, EventArgs e)
         {
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
@@ -39,7 +39,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }

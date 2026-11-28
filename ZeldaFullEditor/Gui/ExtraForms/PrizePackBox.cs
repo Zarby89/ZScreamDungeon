@@ -73,39 +73,39 @@ namespace ZeldaFullEditor.Gui.ExtraForms {
 			public override string ToString() => text;
 		}
 
-		private void DroprateBox_SelectedIndexChanged(object sender, EventArgs e) {
+		private void DroprateBox_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackRarities[index] = (DroprateBox.SelectedItem as _DropRateItem)?.mask ?? 1;
 		}
 
-		private void PackItem0_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem0_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 0] = (byte) PackItem0.SelectedIndex;
 		}
 
-		private void PackItem1_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem1_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 1] = (byte) PackItem1.SelectedIndex;
 		}
 
-		private void PackItem2_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem2_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 2] = (byte) PackItem2.SelectedIndex;
 		}
 
-		private void PackItem3_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem3_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 3] = (byte) PackItem3.SelectedIndex;
 		}
 
-		private void PackItem4_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem4_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 4] = (byte) PackItem4.SelectedIndex;
 		}
 
-		private void PackItem5_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem5_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 5] = (byte) PackItem5.SelectedIndex;
 		}
 
-		private void PackItem6_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem6_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 6] = (byte) PackItem6.SelectedIndex;
 		}
 
-		private void PackItem7_SelectedIndexChanged(object sender, EventArgs e) {
+		private void PackItem7_SelectedIndexChanged(object? sender, EventArgs e) {
 			PrizePacks.PrizePackPrizes[index, 7] = (byte) PackItem7.SelectedIndex;
 		}
 	}

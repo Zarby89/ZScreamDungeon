@@ -27,7 +27,7 @@ namespace ZeldaFullEditor.Gui
             this.BackColor = Color.FromKnownColor(KnownColor.Control);
         }
 
-        private void cancelButton_Click(object sender, EventArgs e)
+        private void cancelButton_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("This will restore groups to the previously applied changes\r\n" +
                 "Are you sure you want to restore Gfx Groups?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
@@ -41,7 +41,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void GfxGroupsForm_Load(object sender, EventArgs e)
+        private void GfxGroupsForm_Load(object? sender, EventArgs e)
         {
             // TODO: Add something here?
         }
@@ -150,7 +150,7 @@ namespace ZeldaFullEditor.Gui
             return r;
         }
 
-        private void allBox_TextChanged(object sender, EventArgs e)
+        private void allBox_TextChanged(object? sender, EventArgs e)
         {
             if (!this.editedFromForm)
             {
@@ -185,7 +185,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void okButton_Click(object sender, EventArgs e)
+        private void okButton_Click(object? sender, EventArgs e)
         {
             GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][0] = this.getTextBoxValue(this.main1Box);
             GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][1] = this.getTextBoxValue(this.main2Box);
@@ -214,18 +214,18 @@ namespace ZeldaFullEditor.Gui
             this.CreateTempGfx();
         }
 
-        private void GfxGroupsForm_Shown(object sender, EventArgs e)
+        private void GfxGroupsForm_Shown(object? sender, EventArgs e)
         {
             // TODO: Add something here?
         }
 
-        private void blocksetchanged(object sender, EventArgs e)
+        private void blocksetchanged(object? sender, EventArgs e)
         {
             this.LoadGfx();
             this.reloadGfx();
         }
 
-        private void allbox_click(object sender, EventArgs e)
+        private void allbox_click(object? sender, EventArgs e)
         {
             // TODO: Add something here?
             //(sender as TextBox).SelectionStart = (sender as TextBox).Text.Length;
@@ -307,7 +307,7 @@ namespace ZeldaFullEditor.Gui
             this.pictureBox4.Refresh();
         }
 
-        private void allpreviewPaint(object sender, PaintEventArgs e)
+        private void allpreviewPaint(object? sender, PaintEventArgs e)
         {
             if (this.grayscaleRadioButton.Checked)
             {
@@ -336,7 +336,7 @@ namespace ZeldaFullEditor.Gui
             e.Graphics.DrawImage(GFX.currentEditingfx16Bitmap, 0, 0);
         }
 
-        private void palettepreviewPaint(object sender, PaintEventArgs e)
+        private void palettepreviewPaint(object? sender, PaintEventArgs e)
         {
             this.createPalette();
 
@@ -647,12 +647,12 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        private void tabControl1_SelectedIndexChanged(object? sender, EventArgs e)
         {
             this.reloadGfx();
         }
 
-        private void GfxGroupsForm_VisibleChanged(object sender, EventArgs e)
+        private void GfxGroupsForm_VisibleChanged(object? sender, EventArgs e)
         {
             this.CreateTempGfx();
             this.createPalette();

@@ -21,7 +21,7 @@ namespace ZeldaFullEditor.Gui
         }
 
 
-        private void AdvancedChestEditorForm_Load_1(object sender, EventArgs e)
+        private void AdvancedChestEditorForm_Load_1(object? sender, EventArgs e)
         {
             for (int i = 0; i < 76; i++)
             {
@@ -44,7 +44,7 @@ namespace ZeldaFullEditor.Gui
             listBox1.SelectedIndex = 0;
         }
 
-        private void listBox1_SelectedIndexChanged_1(object sender, EventArgs e)
+        private void listBox1_SelectedIndexChanged_1(object? sender, EventArgs e)
         {
             if (prevSelected != -1)
             {
@@ -75,7 +75,7 @@ namespace ZeldaFullEditor.Gui
             prevSelected = listBox1.SelectedIndex;
         }
 
-        private void button1_Click_1(object sender, EventArgs e)
+        private void button1_Click_1(object? sender, EventArgs e)
         {
 
             if (prevSelected != -1)
@@ -109,7 +109,7 @@ namespace ZeldaFullEditor.Gui
             this.Close();
         }
 
-        private void button2_Click_1(object sender, EventArgs e)
+        private void button2_Click_1(object? sender, EventArgs e)
         {
             this.Close();
         }

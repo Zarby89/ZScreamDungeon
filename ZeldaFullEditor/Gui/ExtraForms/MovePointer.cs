@@ -18,7 +18,7 @@ namespace ZeldaFullEditor
             this.textBox1.Text = this.address.ToString("X2");
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             int.TryParse(textBox1.Text, NumberStyles.HexNumber, CultureInfo.CurrentCulture, out this.address);
             this.Close();

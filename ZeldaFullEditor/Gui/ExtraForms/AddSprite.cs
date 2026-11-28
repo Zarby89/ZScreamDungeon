@@ -17,17 +17,17 @@ namespace ZeldaFullEditor.Gui
             InitializeComponent();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object? sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void AddSprite_Load(object sender, EventArgs e)
+        private void AddSprite_Load(object? sender, EventArgs e)
         {
             spriteListBox.Items.Clear();
             spriteListBox.Items.AddRange(Sprites_Names.name);

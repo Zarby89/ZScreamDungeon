@@ -205,24 +205,24 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void PaletteEditor_VisibleChanged(object sender, EventArgs e)
+        private void PaletteEditor_VisibleChanged(object? sender, EventArgs e)
         {
             this.BackColor = Color.FromKnownColor(KnownColor.Control);
         }
 
-        private void applyButton_Click(object sender, EventArgs e)
+        private void applyButton_Click(object? sender, EventArgs e)
         {
             CreateTempPalettes();
 
             // Recreate temp of all palettes.
         }
 
-        private void PaletteEditor_Load(object sender, EventArgs e)
+        private void PaletteEditor_Load(object? sender, EventArgs e)
         {
             // TODO: Add something here?
         }
 
-        private void RestoreAllButton_Click(object sender, EventArgs e)
+        private void RestoreAllButton_Click(object? sender, EventArgs e)
         {
             // Restore temp of all palettes.
             if (MessageBox.Show("Are you sure you want to restore all palettes " +
@@ -246,7 +246,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void RestoreSelectedlButton_Click(object sender, EventArgs e)
+        private void RestoreSelectedlButton_Click(object? sender, EventArgs e)
         {
             this.RestoreSelected();
 
@@ -590,7 +590,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void palettesTreeView_AfterSelect(object sender, TreeViewEventArgs e)
+        private void palettesTreeView_AfterSelect(object? sender, TreeViewEventArgs e)
         {
             selectedIndex = 0;
             if (palettesTreeView.SelectedNode.Parent == palettesTreeView.Nodes[Constants.PalName_HUD])
@@ -787,7 +787,7 @@ namespace ZeldaFullEditor.Gui
             this.palettePicturebox.Refresh();
         }
 
-        private void palettePicturebox_Paint(object sender, PaintEventArgs e)
+        private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
         {
             if (selectedPalette != null)
             {
@@ -1052,7 +1052,7 @@ namespace ZeldaFullEditor.Gui
             refreshallGfx();
         }
 
-        private void palettePicturebox_MouseDown(object sender, MouseEventArgs e)
+        private void palettePicturebox_MouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
             {
@@ -1107,7 +1107,7 @@ namespace ZeldaFullEditor.Gui
             refreshallGfx();
         }
 
-        private void palettePicturebox_MouseUp(object sender, MouseEventArgs e)
+        private void palettePicturebox_MouseUp(object? sender, MouseEventArgs e)
         {
             if (this.tempIndex != -1)
             {
@@ -1123,7 +1123,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void palettePicturebox_MouseDoubleClick(object sender, MouseEventArgs e)
+        private void palettePicturebox_MouseDoubleClick(object? sender, MouseEventArgs e)
         {
             int cindex = -1;
             if ((e.X / 16) < selectedX && ((e.Y / 16) * selectedX) < selectedPalette.Length)
@@ -1152,7 +1152,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void RGBHexBoxChanged(object sender, EventArgs e)
+        private void RGBHexBoxChanged(object? sender, EventArgs e)
         {
             if (!fromForm)
             {
@@ -1171,7 +1171,7 @@ namespace ZeldaFullEditor.Gui
         }
 
         // Is called when the export palettes button is clicked, writes a .zpd file with all the palette colors.
-        private void exportAllPalettes(object sender, EventArgs e)
+        private void exportAllPalettes(object? sender, EventArgs e)
         {
             byte[] colorArrayData = new byte[Constants.NumberOfColors * 4]; // 3415 total colors * 4 for 4 bytes
             using (SaveFileDialog sfd = new SaveFileDialog())
@@ -1383,7 +1383,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void importAllPalettes(object sender, EventArgs e)
+        private void importAllPalettes(object? sender, EventArgs e)
         {
             byte[] colorArrayData = new byte[Constants.NumberOfColors * 4]; // 3415 total colors * 4 for 4 bytes
             using (OpenFileDialog sfd = new OpenFileDialog())
@@ -1561,7 +1561,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void button3_Click(object? sender, EventArgs e)
         {
             SaveFileDialog fd = new SaveFileDialog();
             byte[] selectedcolorbytes = new byte[selectedPalette.Length*3];
@@ -1582,7 +1582,7 @@ namespace ZeldaFullEditor.Gui
             }
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void button4_Click(object? sender, EventArgs e)
         {
             OpenFileDialog fd = new OpenFileDialog();
             byte[] selectedcolorbytes = new byte[selectedPalette.Length * 3];
