@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.Serialization.Formatters.Binary;
 using ZeldaFullEditor.Rooms;
 using static ZeldaFullEditor.Room_Object;
@@ -52,21 +53,17 @@ namespace ZeldaFullEditor
 
         public EffectKey effect { get; set; }
 
-        private byte _holewarp;
-        private byte _holewarp_plane;
-
-        private short _messageid;
-
         public bool damagepit { get; set; }
 
         public bool sortsprites { get; set; }
 
-        public byte[] staircase_rooms = new byte[4];
+        public Span<byte> staircase_rooms => _staircase_rooms;
+        public Span<byte> staircase_plane => _staircase_plane;
+        public InlineArray4<byte> _staircase_rooms;
+        public InlineArray4<byte> _staircase_plane;
 
-        private byte[] staircase_plane = new byte[4];
-
-        short[] stairsObjects = new short[] { 0x139, 0x138, 0x13B, 0x12E, 0x12D };
-        public List<StaircaseRoom> staircaseRooms = new List<StaircaseRoom>();
+        public static ReadOnlySpan<short> stairsObjects => [ 0x139, 0x138, 0x13B, 0x12E, 0x12D ];
+        public List<StaircaseRoom> staircaseRooms = new();
 
         public int roomSize = 0;
 
@@ -74,46 +71,46 @@ namespace ZeldaFullEditor
 
         public byte layout
         {
-            get => _layout;
-            set => _layout = Utils.Clamp(value, 0, 7);
+            get;
+            set => field = Utils.Clamp(value, 0, 7);
         }
 
         public byte floor1
         {
-            get => _floor1;
-            set => _floor1 = Utils.Clamp(value, 0, 15);
+            get;
+            set => field = Utils.Clamp(value, 0, 15);
         }
 
         public byte floor2
         {
-            get => _floor2;
-            set => _floor2 = Utils.Clamp(value, 0, 15);
+            get;
+            set => field = Utils.Clamp(value, 0, 15);
         }
 
         public byte blockset
         {
-            get => _blockset;
-            set => _blockset = Utils.Clamp(value, 0, 23);
+            get;
+            set => field = Utils.Clamp(value, 0, 23);
         }
 
         public byte spriteset
         {
-            get => _spriteset;
-            set => _spriteset = Utils.Clamp(value, 0, 64);
+            get;
+            set => field = Utils.Clamp(value, 0, 64);
         }
 
         public byte palette
         {
-            get => _palette;
-            set => _palette = Utils.Clamp(value, 0, 71);
+            get;
+            set => field = Utils.Clamp(value, 0, 71);
         }
 
         public Background2 bg2
         {
-            get => _bg2;
+            get;
             set
             {
-                _bg2 = value;
+                field = value;
                 if (_bg2 == Background2.DarkRoom)
                 {
                     light = true;
@@ -127,45 +124,37 @@ namespace ZeldaFullEditor
 
         public short messageid
         {
-            get => _messageid;
-            set => _messageid = Utils.Clamp(value, 0, 397);
+            get;
+            set => field = Utils.Clamp(value, 0, 397);
         }
 
-        public byte holewarp
-        {
-            get => _holewarp;
-            set => _holewarp = Utils.Clamp(value, 0, 255);
-        }
+        public byte holewarp { get; set; }
 
         public byte staircase1
         {
             get => staircase_rooms[0];
-            set => staircase_rooms[0] = Utils.Clamp(value, 0, 255);
+            set => staircase_rooms[0] = value;
         }
 
         public byte staircase2
         {
             get => staircase_rooms[1];
-            set => staircase_rooms[1] = Utils.Clamp(value, 0, 255);
+            set => staircase_rooms[1];
         }
 
         public byte staircase3
         {
             get => staircase_rooms[2];
-            set => staircase_rooms[2] = Utils.Clamp(value, 0, 255);
+            set => staircase_rooms[2] = value;
         }
 
         public byte staircase4
         {
             get => staircase_rooms[3];
-            set => staircase_rooms[3] = Utils.Clamp(value, 0, 255);
+            set => staircase_rooms[3] = value;
         }
 
-        public byte holewarp_plane
-        {
-            get => _holewarp_plane;
-            set => _holewarp_plane = value;
-        }
+        public byte holewarp_plane { get; set; }
 
         public byte staircase1Plane
         {
@@ -273,9 +262,6 @@ namespace ZeldaFullEditor
             }
         }
 
-
-        // @author: scawful
-        // @brief: Data structure for storing rectangles of tile data 
         [Serializable]
         public struct CollisionRectangle
         {
@@ -307,8 +293,6 @@ namespace ZeldaFullEditor
             }
         }
 
-        // @author: scawful
-        // @brief: Creates a list of valid rectangles from user inputted collision 
         public void loadCollisionLayout(bool output = false)
         {
             Dictionary<int, bool> collision_validity = new Dictionary<int, bool>();
