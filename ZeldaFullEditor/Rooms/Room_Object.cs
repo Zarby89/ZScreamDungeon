@@ -90,15 +90,15 @@ namespace ZeldaFullEditor
 
         public Room_Object(ushort id, byte x, byte y, byte size, byte layer = 0)
         {
-            this.X = x;
-            this.Y = y;
-            this.Size = size;
+            X = x;
+            Y = y;
+            Size = size;
             this.id = id;
-            this.Layer = (LayerType)layer;
-            this.nx = x;
-            this.ny = y;
-            this.ox = x;
-            this.oy = y;
+            Layer = (LayerType)layer;
+            nx = x;
+            ny = y;
+            ox = x;
+            oy = y;
             width = 8;
             height = 8;
             uniqueID = ROM.uniqueRoomObjectID++;
@@ -246,7 +246,7 @@ namespace ZeldaFullEditor
 
                     collisionPoint.Add(new Point(xx + ((nx + offsetX) * 8), yy + ((ny + +offsetY) * 8)));
 
-                    if (this.Layer == 0 || (byte)this.Layer == 2 || this.allBgs)
+                    if (Layer == 0 || (byte)Layer == 2 || allBgs)
                     {
                         if (tileUnder == GFX.tilesBg1Buffer[((xx / 8) + offsetX + nx) + ((ny + offsetY + (yy / 8)) * 64)])
                         {
@@ -256,7 +256,7 @@ namespace ZeldaFullEditor
                         GFX.tilesBg1Buffer[((xx / 8) + offsetX + nx) + ((ny + offsetY + (yy / 8)) * 64)] = td;
                     }
 
-                    if ((byte)this.Layer == 1 || this.allBgs)
+                    if ((byte)Layer == 1 || allBgs)
                     {
                         if (tileUnder == GFX.tilesBg2Buffer[((xx / 8) + nx + offsetX) + ((ny + offsetY + (yy / 8)) * 64)])
                         {

@@ -25,7 +25,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms {
 		[Browsable(false)]
 		public override string Text {
 			get => text;
-			set => this.groupBox1.Text = base.Text = text = value;
+			set => groupBox1.Text = base.Text = text = value;
 		}
 
 		private readonly _DropRateItem[] droprates = {

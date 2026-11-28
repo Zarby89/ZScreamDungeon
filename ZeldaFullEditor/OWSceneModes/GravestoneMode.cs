@@ -53,22 +53,22 @@ namespace ZeldaFullEditor.OWSceneModes
 
             int tempMapHover = mapX + (mapY * 8);
 
-            this.scene.mapHover = this.scene.ow.AllMaps[tempMapHover].ParentID;
+            scene.mapHover = scene.ow.AllMaps[tempMapHover].ParentID;
 
-            if (this.scene.mouse_down)
+            if (scene.mouse_down)
             {
-                if (this.selectedGrave != null)
+                if (selectedGrave != null)
                 {
-                    this.selectedGrave.XTilePos = (ushort)e.X.Clamp(0, 4088);
-                    this.selectedGrave.YTilePos = (ushort)e.Y.Clamp(0, 4088);
-                    if (this.scene.snapToGrid)
+                    selectedGrave.XTilePos = (ushort)e.X.Clamp(0, 4088);
+                    selectedGrave.YTilePos = (ushort)e.Y.Clamp(0, 4088);
+                    if (scene.snapToGrid)
                     {
-                        this.selectedGrave.XTilePos = (ushort)((e.X / 8) * 8).Clamp(0, 4088);
-                        this.selectedGrave.YTilePos = (ushort)((e.Y / 8) * 8).Clamp(0, 4088);
+                        selectedGrave.XTilePos = (ushort)((e.X / 8) * 8).Clamp(0, 4088);
+                        selectedGrave.YTilePos = (ushort)((e.Y / 8) * 8).Clamp(0, 4088);
                     }
                 }
 
-                Console.WriteLine("Grave:    0x" + this.selectedGrave.UniqueID.ToString("X2") + " TilemapPos: 0x" + this.selectedGrave.TilemapPos.ToString("X2") + " X: " + this.selectedGrave.XTilePos + " Y: " + this.selectedGrave.YTilePos);
+                Console.WriteLine("Grave:    0x" + selectedGrave.UniqueID.ToString("X2") + " TilemapPos: 0x" + selectedGrave.TilemapPos.ToString("X2") + " X: " + selectedGrave.XTilePos + " Y: " + selectedGrave.YTilePos);
             }
         }
 
@@ -80,25 +80,25 @@ namespace ZeldaFullEditor.OWSceneModes
         {
             if (e.Button == MouseButtons.Left)
             {
-                if (this.selectedGrave != null)
+                if (selectedGrave != null)
                 {
-                    if (this.scene.mapHover >= 64)
+                    if (scene.mapHover >= 64)
                     {
-                        this.scene.mapHover -= 64;
+                        scene.mapHover -= 64;
                     }
 
-                    int mx = this.scene.mapHover - ((this.scene.mapHover / 8) * 8);
-                    int my = this.scene.mapHover / 8;
+                    int mx = scene.mapHover - ((scene.mapHover / 8) * 8);
+                    int my = scene.mapHover / 8;
 
-                    byte xx = (byte)((this.selectedGrave.XTilePos - (mx * 512)) / 16);
-                    byte yy = (byte)((this.selectedGrave.YTilePos - (my * 512)) / 16);
+                    byte xx = (byte)((selectedGrave.XTilePos - (mx * 512)) / 16);
+                    byte yy = (byte)((selectedGrave.YTilePos - (my * 512)) / 16);
 
-                    this.selectedGrave.TilemapPos = (ushort)(((yy << 6) | (xx & 0x3F)) << 1);
+                    selectedGrave.TilemapPos = (ushort)(((yy << 6) | (xx & 0x3F)) << 1);
 
-                    this.lastselectedGrave = this.selectedGrave;
-                    this.SendGraveData(this.lastselectedGrave);
+                    lastselectedGrave = selectedGrave;
+                    SendGraveData(lastselectedGrave);
                     // this.selectedGrave = null;
-                    this.scene.mouse_down = false;
+                    scene.mouse_down = false;
                 }
             }
         }

@@ -28,7 +28,7 @@
         /// <summary>
         ///     Gets the 1st 8x8 tile of the Tile16.
         /// </summary>
-        public TileInfo[] TileInfoArray => new[] { this.Tile0, this.Tile1, this.Tile2, this.Tile3 };
+        public TileInfo[] TileInfoArray => new[] { Tile0, Tile1, Tile2, Tile3 };
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="Tile16"/> class.
@@ -41,10 +41,10 @@
         /// <param name="tile3"> The 4th tile. </param>
         public Tile16(TileInfo tile0, TileInfo tile1, TileInfo tile2, TileInfo tile3)
         {
-            this.Tile0 = tile0;
-            this.Tile1 = tile1;
-            this.Tile2 = tile2;
-            this.Tile3 = tile3;
+            Tile0 = tile0;
+            Tile1 = tile1;
+            Tile2 = tile2;
+            Tile3 = tile3;
         }
 
         /// <summary>
@@ -53,10 +53,10 @@
         /// <param name="tiles"> All 4 tiles together as a ulong. </param>
         public Tile16(ulong tiles)
         {
-            this.Tile0 = GFX.gettilesinfo((ushort)tiles);
-            this.Tile1 = GFX.gettilesinfo((ushort)(tiles >> 16));
-            this.Tile2 = GFX.gettilesinfo((ushort)(tiles >> 32));
-            this.Tile3 = GFX.gettilesinfo((ushort)(tiles >> 48));
+            Tile0 = GFX.gettilesinfo((ushort)tiles);
+            Tile1 = GFX.gettilesinfo((ushort)(tiles >> 16));
+            Tile2 = GFX.gettilesinfo((ushort)(tiles >> 32));
+            Tile3 = GFX.gettilesinfo((ushort)(tiles >> 48));
         }
 
         /// <summary>
@@ -65,7 +65,7 @@
         /// <returns> A long. </returns>
         public ulong GetLongData()
         {
-            return ((ulong)this.Tile3.toShort()) << 48 | (((ulong)this.Tile2.toShort()) << 32) | (((ulong)this.Tile1.toShort()) << 16) | this.Tile0.toShort();
+            return ((ulong)Tile3.toShort()) << 48 | (((ulong)Tile2.toShort()) << 32) | (((ulong)Tile1.toShort()) << 16) | Tile0.toShort();
         }
     }
 }

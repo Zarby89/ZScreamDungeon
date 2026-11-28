@@ -11,12 +11,12 @@ namespace ZeldaFullEditor.Gui
         public VramViewer()
         {
             InitializeComponent();
-            this.AutoScroll = true;
-            this.Size = new Size(274, 512);
+            AutoScroll = true;
+            Size = new Size(274, 512);
             vramBox.Location = new Point(0, 0);
             vramBox.Size = new Size(256, 1024);
             vramBox.Paint += VramBox_Paint;
-            this.Controls.Add(vramBox);
+            Controls.Add(vramBox);
         }
 
         private void VramBox_Paint(object? sender, PaintEventArgs e)

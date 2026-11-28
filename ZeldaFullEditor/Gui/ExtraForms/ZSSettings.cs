@@ -42,12 +42,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
                     MessageBox.Show("Emulator cannot be found");
                 }
             }
-            this.Close();
+            Close();
         }
 
         private void button1_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void emulatorPathButton_Click(object? sender, EventArgs e)

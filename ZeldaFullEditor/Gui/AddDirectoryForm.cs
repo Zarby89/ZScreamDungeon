@@ -22,12 +22,12 @@ namespace ZeldaFullEditor.Gui
         private void AcceptButton_Click(object? sender, EventArgs e)
         {
             DirName = directoryTextbox.Text;
-            this.Close();
+            Close();
         }
 
         private void button1_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
     }
 }

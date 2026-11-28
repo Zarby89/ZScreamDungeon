@@ -627,12 +627,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         private void AcceptButton_Click(object? sender, EventArgs e)
         {
             SavePatches();
-            this.Close();
+            Close();
         }
 
         private void CancelButton_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void RemoveDirectoryButton_Click(object? sender, EventArgs e)

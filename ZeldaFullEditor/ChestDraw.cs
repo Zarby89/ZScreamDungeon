@@ -2,15 +2,18 @@
 {
     class ChestDraw
     {
-        public int x, y;
-        public bool mx, my;
+        public int X { get; set; }
+        public int Y { get; set; }
+
+        public bool MX { get; set; }
+        public bool MY { get; set; }
 
         public ChestDraw(int x, int y, bool mx = false, bool my = false)
         {
-            this.x = x;
-            this.y = y;
-            this.mx = mx;
-            this.my = my;
+            X = x;
+            Y = y;
+            MX = mx;
+            MY = my;
         }
     }
 }

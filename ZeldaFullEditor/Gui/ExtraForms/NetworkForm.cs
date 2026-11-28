@@ -20,9 +20,9 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         public string port = "14242";
         private void button1_Click(object? sender, EventArgs e)
         {
-            this.ip = textBox1.Text;
-            this.port = textBox2.Text;
-            this.Close();
+            ip = textBox1.Text;
+            port = textBox2.Text;
+            Close();
         }
     }
 }

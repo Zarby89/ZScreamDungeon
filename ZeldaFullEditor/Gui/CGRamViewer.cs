@@ -11,8 +11,8 @@ namespace ZeldaFullEditor.Gui
         public CGRamViewer()
         {
             InitializeComponent();
-            this.Paint += CGRamViewer_Paint;
-            this.MouseDown += CGRamViewer_MouseDown;
+            Paint += CGRamViewer_Paint;
+            MouseDown += CGRamViewer_MouseDown;
         }
 
         private void CGRamViewer_MouseDown(object? sender, MouseEventArgs e)

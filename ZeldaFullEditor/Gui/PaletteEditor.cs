@@ -36,39 +36,39 @@ namespace ZeldaFullEditor.Gui
         int selectedIndex = 0;
         public PaletteEditor(DungeonMain mainForm)
         {
-            this.InitializeComponent();
+            InitializeComponent();
             Utils.FixNumericUpDownMouseWheel(this);
 
             this.mainForm = mainForm;
 
-            this.HudPal = new Color[Constants.HudPalettesMax][];
-            this.OverworldMainPal = new Color[Constants.OverworldMainPalettesMax][];
-            this.OverworldAuxPal = new Color[Constants.OverworldAuxPalettesMax][];
-            this.OverworldAnimatedPal = new Color[Constants.OverworldAnimatedPalettesMax][];
-            this.DungeonMainPal = new Color[Constants.DungeonsMainPalettesMax][];
-            this.GlobalSpritesPal = new Color[Constants.GlobalSpritePalettesMax][];
-            this.SpritesAux1Pal = new Color[Constants.SpritesAux1PalettesMax][];
-            this.SpritesAux2Pal = new Color[Constants.SpritesAux2PalettesMax][];
-            this.SpritesAux3Pal = new Color[Constants.SpritesAux3PalettesMax][];
-            this.ShieldsPal = new Color[Constants.ShieldsPalettesMax][];
-            this.SwordsPal = new Color[Constants.SwordsPalettesMax][];
-            this.ArmorsPal = new Color[Constants.ArmorPalettesMax][];
+            HudPal = new Color[Constants.HudPalettesMax][];
+            OverworldMainPal = new Color[Constants.OverworldMainPalettesMax][];
+            OverworldAuxPal = new Color[Constants.OverworldAuxPalettesMax][];
+            OverworldAnimatedPal = new Color[Constants.OverworldAnimatedPalettesMax][];
+            DungeonMainPal = new Color[Constants.DungeonsMainPalettesMax][];
+            GlobalSpritesPal = new Color[Constants.GlobalSpritePalettesMax][];
+            SpritesAux1Pal = new Color[Constants.SpritesAux1PalettesMax][];
+            SpritesAux2Pal = new Color[Constants.SpritesAux2PalettesMax][];
+            SpritesAux3Pal = new Color[Constants.SpritesAux3PalettesMax][];
+            ShieldsPal = new Color[Constants.ShieldsPalettesMax][];
+            SwordsPal = new Color[Constants.SwordsPalettesMax][];
+            ArmorsPal = new Color[Constants.ArmorPalettesMax][];
 
-            this.overworld_GrassPal = new Color[Constants.OverworldGrassPalettesMax];
-            this.object3D_Pal = new Color[Constants.Object3DPalettesMax][];
-            this.overworld_Maps_Pal = new Color[Constants.OverworldMiniMapPalettesMax][];
+            overworld_GrassPal = new Color[Constants.OverworldGrassPalettesMax];
+            object3D_Pal = new Color[Constants.Object3DPalettesMax][];
+            overworld_Maps_Pal = new Color[Constants.OverworldMiniMapPalettesMax][];
 
             // Create temp of all palettes.
-            this.CreateTempPalettes();
+            CreateTempPalettes();
 
-            this.RedoPaletteTreeNodes();
+            RedoPaletteTreeNodes();
         }
 
         public void ResetTreeNodes()
         {
-            this.palettesTreeView.BeginUpdate();
+            palettesTreeView.BeginUpdate();
 
-            this.palettesTreeView.Nodes.Clear();
+            palettesTreeView.Nodes.Clear();
 
             var treeNode1 = new TreeNode(Constants.PalDisplayName_HUD);
             var treeNode2 = new TreeNode(Constants.PalDisplayName_OWMain);
@@ -102,28 +102,28 @@ namespace ZeldaFullEditor.Gui
             treeNode14.Name = Constants.PalName_Obj3D;
             treeNode15.Name = Constants.PalName_OWMap;
 
-            this.palettesTreeView.Nodes.Add(treeNode1);
-            this.palettesTreeView.Nodes.Add(treeNode2);
-            this.palettesTreeView.Nodes.Add(treeNode3);
-            this.palettesTreeView.Nodes.Add(treeNode4);
-            this.palettesTreeView.Nodes.Add(treeNode5);
-            this.palettesTreeView.Nodes.Add(treeNode6);
-            this.palettesTreeView.Nodes.Add(treeNode7);
-            this.palettesTreeView.Nodes.Add(treeNode8);
-            this.palettesTreeView.Nodes.Add(treeNode9);
-            this.palettesTreeView.Nodes.Add(treeNode10);
-            this.palettesTreeView.Nodes.Add(treeNode11);
-            this.palettesTreeView.Nodes.Add(treeNode12);
-            this.palettesTreeView.Nodes.Add(treeNode13);
-            this.palettesTreeView.Nodes.Add(treeNode14);
-            this.palettesTreeView.Nodes.Add(treeNode15);
+            palettesTreeView.Nodes.Add(treeNode1);
+            palettesTreeView.Nodes.Add(treeNode2);
+            palettesTreeView.Nodes.Add(treeNode3);
+            palettesTreeView.Nodes.Add(treeNode4);
+            palettesTreeView.Nodes.Add(treeNode5);
+            palettesTreeView.Nodes.Add(treeNode6);
+            palettesTreeView.Nodes.Add(treeNode7);
+            palettesTreeView.Nodes.Add(treeNode8);
+            palettesTreeView.Nodes.Add(treeNode9);
+            palettesTreeView.Nodes.Add(treeNode10);
+            palettesTreeView.Nodes.Add(treeNode11);
+            palettesTreeView.Nodes.Add(treeNode12);
+            palettesTreeView.Nodes.Add(treeNode13);
+            palettesTreeView.Nodes.Add(treeNode14);
+            palettesTreeView.Nodes.Add(treeNode15);
 
-            this.RedoPaletteTreeNodes();
+            RedoPaletteTreeNodes();
 
-            this.palettesTreeView.EndUpdate();
+            palettesTreeView.EndUpdate();
 
-            this.palettesTreeView.Refresh();
-            this.palettePicturebox.Refresh();
+            palettesTreeView.Refresh();
+            palettePicturebox.Refresh();
         }
 
         public void RedoPaletteTreeNodes()
@@ -207,7 +207,7 @@ namespace ZeldaFullEditor.Gui
 
         private void PaletteEditor_VisibleChanged(object? sender, EventArgs e)
         {
-            this.BackColor = Color.FromKnownColor(KnownColor.Control);
+            BackColor = Color.FromKnownColor(KnownColor.Control);
         }
 
         private void applyButton_Click(object? sender, EventArgs e)
@@ -228,7 +228,7 @@ namespace ZeldaFullEditor.Gui
             if (MessageBox.Show("Are you sure you want to restore all palettes " +
                 "to the last applied values?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                this.RestoreallPalettes();
+                RestoreallPalettes();
 
                 fromForm = true;
                 redHex.Value = selectedPalette[selectedIndex].R / 8;
@@ -248,7 +248,7 @@ namespace ZeldaFullEditor.Gui
 
         private void RestoreSelectedlButton_Click(object? sender, EventArgs e)
         {
-            this.RestoreSelected();
+            RestoreSelected();
 
             fromForm = true;
             redHex.Value = selectedPalette[selectedIndex].R / 8;
@@ -264,19 +264,19 @@ namespace ZeldaFullEditor.Gui
 
             mainForm.overworldEditor.scene.Refresh();
 
-            this.refreshallGfx();
+            refreshallGfx();
 
             // Restore the temp selected palette only.
         }
 
         private void refreshallGfx()
         {
-            GFX.loadedPalettes = GFX.LoadDungeonPalette(this.mainForm.activeScene.room.palette);
-            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.mainForm.activeScene.room.palette);
-            this.mainForm.activeScene.room.reloadGfx();
-            this.mainForm.activeScene.DrawRoom();
-            this.mainForm.activeScene.Refresh();
-            this.palettePicturebox.Refresh();
+            GFX.loadedPalettes = GFX.LoadDungeonPalette(mainForm.activeScene.room.palette);
+            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(mainForm.activeScene.room.palette);
+            mainForm.activeScene.room.reloadGfx();
+            mainForm.activeScene.DrawRoom();
+            mainForm.activeScene.Refresh();
+            palettePicturebox.Refresh();
         }
 
         public void VerifyPaletteSizes()
@@ -683,7 +683,7 @@ namespace ZeldaFullEditor.Gui
                 return;
             }
 
-            this.VerifyPaletteSizes();
+            VerifyPaletteSizes();
 
             if (palettesTreeView.SelectedNode.Parent == palettesTreeView.Nodes[Constants.PalName_HUD])
             {
@@ -784,7 +784,7 @@ namespace ZeldaFullEditor.Gui
                 }
             }
 
-            this.palettePicturebox.Refresh();
+            palettePicturebox.Refresh();
         }
 
         private void palettePicturebox_Paint(object? sender, PaintEventArgs e)
@@ -804,7 +804,7 @@ namespace ZeldaFullEditor.Gui
 
         private void CreateTempPalettes()
         {
-            this.VerifyPaletteSizes();
+            VerifyPaletteSizes();
 
             for (int i = 0; i < Palettes.HudPalettes.Length; i++)
             {
@@ -935,7 +935,7 @@ namespace ZeldaFullEditor.Gui
 
         private void RestoreallPalettes()
         {
-            this.VerifyPaletteSizes();
+            VerifyPaletteSizes();
 
             for (int i = 0; i < Palettes.HudPalettes.Length; i++)
             {
@@ -1109,17 +1109,17 @@ namespace ZeldaFullEditor.Gui
 
         private void palettePicturebox_MouseUp(object? sender, MouseEventArgs e)
         {
-            if (this.tempIndex != -1)
+            if (tempIndex != -1)
             {
-                this.selectedPalette[tempIndex] = this.tempColor;
+                selectedPalette[tempIndex] = tempColor;
                 for (int i = 0; i < 159; i++)
                 {
-                    this.mainForm.overworldEditor.overworld.AllMaps[i].LoadPalette();
+                    mainForm.overworldEditor.overworld.AllMaps[i].LoadPalette();
                 }
 
-                this.mainForm.overworldEditor.scene.Refresh();
-                this.refreshallGfx();
-                this.tempIndex = -1;
+                mainForm.overworldEditor.scene.Refresh();
+                refreshallGfx();
+                tempIndex = -1;
             }
         }
 

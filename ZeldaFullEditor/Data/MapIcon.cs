@@ -28,9 +28,9 @@
         /// <param name="gfx"> The GFX index. </param>
         public MapIcon(short x, short y, ushort gfx)
         {
-            this.X = x;
-            this.Y = y;
-            this.GFX = gfx;
+            X = x;
+            Y = y;
+            GFX = gfx;
         }
     }
 }

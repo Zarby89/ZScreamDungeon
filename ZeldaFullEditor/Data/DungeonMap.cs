@@ -42,11 +42,11 @@ namespace ZeldaFullEditor
         /// <param name="floorGFX"> The floor GFX. </param>
         public DungeonMap(ushort bossRoom, byte numberOfFloors, byte numberOfBasements, List<byte[]> floorRooms, List<byte[]> floorGFX)
         {
-            this.BossRoom = bossRoom;
-            this.NumberOfFloors = numberOfFloors;
-            this.NumberOfBasements = numberOfBasements;
-            this.FloorRooms = new List<byte[]>(floorRooms);
-            this.FloorGFX = new List<byte[]>(floorGFX);
+            BossRoom = bossRoom;
+            NumberOfFloors = numberOfFloors;
+            NumberOfBasements = numberOfBasements;
+            FloorRooms = new List<byte[]>(floorRooms);
+            FloorGFX = new List<byte[]>(floorGFX);
         }
     }
 }

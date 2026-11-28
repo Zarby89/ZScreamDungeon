@@ -174,16 +174,16 @@ namespace ZeldaFullEditor
         /// <param name="overworld"> The containing Overworld. </param>
         public OverworldMap(byte index, Overworld overworld)
         {
-            this.Index = index;
+            Index = index;
             this.overworld = overworld;
-            this.ParentID = index;
-            this.AreaSizeQuadrant = 0;
-            this.GFXBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, this.GFXPointer);
+            ParentID = index;
+            AreaSizeQuadrant = 0;
+            GFXBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, GFXPointer);
             byte asmVersion = ROM.DATA[Constants.OverworldCustomASMHasBeenApplied];
 
             if (asmVersion < 3 || asmVersion == 0xFF)
             {
-                this.MessageID = (short)ROM.ReadShort(Constants.overworldMessages + (this.ParentID * 2));
+                MessageID = (short)ROM.ReadShort(Constants.overworldMessages + (ParentID * 2));
 
                 if (index < 0x80)
                 {
@@ -191,112 +191,112 @@ namespace ZeldaFullEditor
                     switch (ROM.DATA[Constants.overworldScreenSize + (index & 0x3F)])
                     {
                         case 0:
-                            this.AreaSize = AreaSizeEnum.LargeArea;
+                            AreaSize = AreaSizeEnum.LargeArea;
                             break;
 
                         case 1:
                         default:
-                            this.AreaSize = AreaSizeEnum.SmallArea;
+                            AreaSize = AreaSizeEnum.SmallArea;
                             break;
 
                         // These values shouldn't be possible at this point, but just in case.
                         case 2:
-                            this.AreaSize = AreaSizeEnum.WideArea;
+                            AreaSize = AreaSizeEnum.WideArea;
                             break;
 
                         case 3:
-                            this.AreaSize = AreaSizeEnum.TallArea;
+                            AreaSize = AreaSizeEnum.TallArea;
                             break;
                     }
                 }
                 else
                 {
                     // Before ASM version 3, SW areas were also hardcoded.
-                    this.AreaSize = index == 0x81 || index == 0x82 || index == 0x89 || index == 0x81 ? AreaSizeEnum.LargeArea : AreaSizeEnum.SmallArea;
+                    AreaSize = index == 0x81 || index == 0x82 || index == 0x89 || index == 0x81 ? AreaSizeEnum.LargeArea : AreaSizeEnum.SmallArea;
                 }
             }
             else
             {
-                this.MessageID = (short)ROM.ReadShort(Constants.overworldMessagesExpanded + (this.ParentID * 2));
-                this.AreaSize = (AreaSizeEnum)ROM.DATA[Constants.overworldScreenSize + index];
+                MessageID = (short)ROM.ReadShort(Constants.overworldMessagesExpanded + (ParentID * 2));
+                AreaSize = (AreaSizeEnum)ROM.DATA[Constants.overworldScreenSize + index];
             }
 
             if (index < 0x40)
             {
-                this.SpriteGFX[0] = ROM.DATA[Constants.overworldSpriteset + this.ParentID];
-                this.SpriteGFX[1] = ROM.DATA[Constants.overworldSpriteset + this.ParentID + 0x40];
-                this.SpriteGFX[2] = ROM.DATA[Constants.overworldSpriteset + this.ParentID + 0x80];
-                this.GFX = ROM.DATA[Constants.mapGfx + this.ParentID];
-                this.AuxPalette = ROM.DATA[Constants.overworldPalettesScreenToSetNew + this.ParentID];
-                this.SpritePalette[0] = ROM.DATA[Constants.overworldSpritePalette + this.ParentID];
-                this.SpritePalette[1] = ROM.DATA[Constants.overworldSpritePalette + this.ParentID + 0x40];
-                this.SpritePalette[2] = ROM.DATA[Constants.overworldSpritePalette + this.ParentID + 0x80];
+                SpriteGFX[0] = ROM.DATA[Constants.overworldSpriteset + ParentID];
+                SpriteGFX[1] = ROM.DATA[Constants.overworldSpriteset + ParentID + 0x40];
+                SpriteGFX[2] = ROM.DATA[Constants.overworldSpriteset + ParentID + 0x80];
+                GFX = ROM.DATA[Constants.mapGfx + ParentID];
+                AuxPalette = ROM.DATA[Constants.overworldPalettesScreenToSetNew + ParentID];
+                SpritePalette[0] = ROM.DATA[Constants.overworldSpritePalette + ParentID];
+                SpritePalette[1] = ROM.DATA[Constants.overworldSpritePalette + ParentID + 0x40];
+                SpritePalette[2] = ROM.DATA[Constants.overworldSpritePalette + ParentID + 0x80];
 
-                this.Music[0] = ROM.DATA[Constants.overworldMusicBegining + this.ParentID];
-                this.Music[1] = ROM.DATA[Constants.overworldMusicZelda + this.ParentID];
-                this.Music[2] = ROM.DATA[Constants.overworldMusicMasterSword + this.ParentID];
-                this.Music[3] = ROM.DATA[Constants.overworldMusicAgahim + this.ParentID];
+                Music[0] = ROM.DATA[Constants.overworldMusicBegining + ParentID];
+                Music[1] = ROM.DATA[Constants.overworldMusicZelda + ParentID];
+                Music[2] = ROM.DATA[Constants.overworldMusicMasterSword + ParentID];
+                Music[3] = ROM.DATA[Constants.overworldMusicAgahim + ParentID];
 
                 if (asmVersion < 3 || asmVersion == 0xFF)
                 {
-                    this.AuxPalette = ROM.DATA[Constants.overworldMapPalette + this.ParentID];
+                    AuxPalette = ROM.DATA[Constants.overworldMapPalette + ParentID];
                 }
             }
             else if (index < 0x80)
             {
-                this.SpriteGFX[0] = ROM.DATA[Constants.overworldSpriteset + this.ParentID + 0x80];
-                this.SpriteGFX[1] = ROM.DATA[Constants.overworldSpriteset + this.ParentID + 0x80];
-                this.SpriteGFX[2] = ROM.DATA[Constants.overworldSpriteset + this.ParentID + 0x80];
-                this.GFX = ROM.DATA[Constants.mapGfx + this.ParentID];
-                this.AuxPalette = ROM.DATA[Constants.overworldPalettesScreenToSetNew + this.ParentID];
-                this.SpritePalette[0] = ROM.DATA[Constants.overworldSpritePalette + this.ParentID + 0x80];
-                this.SpritePalette[1] = ROM.DATA[Constants.overworldSpritePalette + this.ParentID + 0x80];
-                this.SpritePalette[2] = ROM.DATA[Constants.overworldSpritePalette + this.ParentID + 0x80];
+                SpriteGFX[0] = ROM.DATA[Constants.overworldSpriteset + ParentID + 0x80];
+                SpriteGFX[1] = ROM.DATA[Constants.overworldSpriteset + ParentID + 0x80];
+                SpriteGFX[2] = ROM.DATA[Constants.overworldSpriteset + ParentID + 0x80];
+                GFX = ROM.DATA[Constants.mapGfx + ParentID];
+                AuxPalette = ROM.DATA[Constants.overworldPalettesScreenToSetNew + ParentID];
+                SpritePalette[0] = ROM.DATA[Constants.overworldSpritePalette + ParentID + 0x80];
+                SpritePalette[1] = ROM.DATA[Constants.overworldSpritePalette + ParentID + 0x80];
+                SpritePalette[2] = ROM.DATA[Constants.overworldSpritePalette + ParentID + 0x80];
 
-                this.Music[0] = ROM.DATA[Constants.overworldMusicDW + (this.ParentID - 0x40)];
+                Music[0] = ROM.DATA[Constants.overworldMusicDW + (ParentID - 0x40)];
 
                 if (asmVersion < 3 || asmVersion == 0xFF)
                 {
-                    this.AuxPalette = ROM.DATA[Constants.overworldMapPalette + this.ParentID];
+                    AuxPalette = ROM.DATA[Constants.overworldMapPalette + ParentID];
                 }
             }
             else
             {
-                this.MessageID = ROM.DATA[Constants.overworldMessages + this.ParentID];
+                MessageID = ROM.DATA[Constants.overworldMessages + ParentID];
 
-                this.SpriteGFX[0] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroupExpandedTemp + this.ParentID - 0x80];
-                this.SpriteGFX[1] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroupExpandedTemp + this.ParentID - 0x80];
-                this.SpriteGFX[2] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroupExpandedTemp + this.ParentID - 0x80];
-                this.SpritePalette[0] = ROM.DATA[Constants.overworldSpecialSpritePaletteExpandedTemp + this.ParentID - 0x80];
-                this.SpritePalette[1] = ROM.DATA[Constants.overworldSpecialSpritePaletteExpandedTemp + this.ParentID - 0x80];
-                this.SpritePalette[2] = ROM.DATA[Constants.overworldSpecialSpritePaletteExpandedTemp + this.ParentID - 0x80];
+                SpriteGFX[0] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroupExpandedTemp + ParentID - 0x80];
+                SpriteGFX[1] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroupExpandedTemp + ParentID - 0x80];
+                SpriteGFX[2] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroupExpandedTemp + ParentID - 0x80];
+                SpritePalette[0] = ROM.DATA[Constants.overworldSpecialSpritePaletteExpandedTemp + ParentID - 0x80];
+                SpritePalette[1] = ROM.DATA[Constants.overworldSpecialSpritePaletteExpandedTemp + ParentID - 0x80];
+                SpritePalette[2] = ROM.DATA[Constants.overworldSpecialSpritePaletteExpandedTemp + ParentID - 0x80];
 
-                this.GFX = ROM.DATA[Constants.mapGfx + this.ParentID];
-                this.AuxPalette = ROM.DATA[Constants.overworldPalettesScreenToSetNew + this.ParentID];
+                GFX = ROM.DATA[Constants.mapGfx + ParentID];
+                AuxPalette = ROM.DATA[Constants.overworldPalettesScreenToSetNew + ParentID];
 
                 if (asmVersion < 3 || asmVersion == 0xFF)
                 {
-                    this.SpriteGFX[0] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroup + this.ParentID - 0x80];
-                    this.SpriteGFX[1] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroup + this.ParentID - 0x80];
-                    this.SpriteGFX[2] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroup + this.ParentID - 0x80];
-                    this.SpritePalette[0] = ROM.DATA[Constants.overworldSpecialSpritePalette + this.ParentID - 0x80];
-                    this.SpritePalette[1] = ROM.DATA[Constants.overworldSpecialSpritePalette + this.ParentID - 0x80];
-                    this.SpritePalette[2] = ROM.DATA[Constants.overworldSpecialSpritePalette + this.ParentID - 0x80];
+                    SpriteGFX[0] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroup + ParentID - 0x80];
+                    SpriteGFX[1] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroup + ParentID - 0x80];
+                    SpriteGFX[2] = ROM.DATA[Constants.overworldSpecialSpriteGFXGroup + ParentID - 0x80];
+                    SpritePalette[0] = ROM.DATA[Constants.overworldSpecialSpritePalette + ParentID - 0x80];
+                    SpritePalette[1] = ROM.DATA[Constants.overworldSpecialSpritePalette + ParentID - 0x80];
+                    SpritePalette[2] = ROM.DATA[Constants.overworldSpecialSpritePalette + ParentID - 0x80];
 
-                    this.AuxPalette = ROM.DATA[Constants.overworldMapPalette + this.ParentID];
+                    AuxPalette = ROM.DATA[Constants.overworldMapPalette + ParentID];
 
                     switch (index)
                     {
                         case 0x88:
                         case 0x93:
-                            this.GFX = 81;
-                            this.AuxPalette = 0;
+                            GFX = 81;
+                            AuxPalette = 0;
 
                             break;
 
                         case 0x80:
-                            this.GFX = ROM.DATA[Constants.overworldSpecialGFXGroup + (this.ParentID - 0x80)];
-                            this.AuxPalette = ROM.DATA[Constants.overworldSpecialPALGroup + 1];
+                            GFX = ROM.DATA[Constants.overworldSpecialGFXGroup + (ParentID - 0x80)];
+                            AuxPalette = ROM.DATA[Constants.overworldSpecialPALGroup + 1];
 
                             break;
 
@@ -305,46 +305,46 @@ namespace ZeldaFullEditor
                         case 0x89:
                         case 0x8A:
                             // The stupid vanilla value for Zora's Domain is wrong, see the second value in the table at $016811 in the dissasembly.
-                            this.SpriteGFX[0] = 0x0E;
-                            this.SpriteGFX[1] = 0x0E;
-                            this.SpriteGFX[2] = 0x0E;
+                            SpriteGFX[0] = 0x0E;
+                            SpriteGFX[1] = 0x0E;
+                            SpriteGFX[2] = 0x0E;
 
-                            this.GFX = ROM.DATA[Constants.overworldSpecialGFXGroup + (this.ParentID - 0x80)];
-                            this.AuxPalette = ROM.DATA[Constants.overworldSpecialPALGroup + 1];
+                            GFX = ROM.DATA[Constants.overworldSpecialGFXGroup + (ParentID - 0x80)];
+                            AuxPalette = ROM.DATA[Constants.overworldSpecialPALGroup + 1];
 
                             break;
 
                         case 0x94:
                             // Make this the same GFX and the true master sword area.
-                            this.GFX = ROM.DATA[Constants.overworldSpecialGFXGroup + (0x80 - 0x80)];
-                            this.AuxPalette = ROM.DATA[Constants.overworldSpecialPALGroup + 1];
+                            GFX = ROM.DATA[Constants.overworldSpecialGFXGroup + (0x80 - 0x80)];
+                            AuxPalette = ROM.DATA[Constants.overworldSpecialPALGroup + 1];
 
                             break;
 
                         case 0x95:
                             // Make this the same GFX and the LW death mountain areas.
-                            this.GFX = ROM.DATA[Constants.mapGfx + 0x03];
-                            this.AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x03];
+                            GFX = ROM.DATA[Constants.mapGfx + 0x03];
+                            AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x03];
 
                             break;
 
                         case 0x96:
                             // Make this the same GFX and the pyramid areas.
-                            this.GFX = ROM.DATA[Constants.mapGfx + 0x5B];
-                            this.AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x5B];
+                            GFX = ROM.DATA[Constants.mapGfx + 0x5B];
+                            AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x5B];
 
                             break;
 
                         case 0x9C:
                             // Make this the same GFX and the DW death mountain areas.
-                            this.GFX = ROM.DATA[Constants.mapGfx + 0x43];
-                            this.AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x43];
+                            GFX = ROM.DATA[Constants.mapGfx + 0x43];
+                            AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x43];
 
                             break;
 
                         default:
-                            this.GFX = ROM.DATA[Constants.mapGfx + 0x00];
-                            this.AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x00];
+                            GFX = ROM.DATA[Constants.mapGfx + 0x00];
+                            AuxPalette = ROM.DATA[Constants.overworldMapPalette + 0x00];
 
                             break;
                     }
@@ -357,28 +357,28 @@ namespace ZeldaFullEditor
                 // Set the main palette values.
                 if (index < 0x40 || index == 0x95) // LW
                 {
-                    this.MainPalette = 0;
+                    MainPalette = 0;
                 }
                 else if ((index >= 0x40 && index < 0x80) || index == 0x96) // DW
                 {
-                    this.MainPalette = 1;
+                    MainPalette = 1;
                 }
                 else if (index >= 0x80 && index < 0xA0) // SW
                 {
-                    this.MainPalette = 0;
+                    MainPalette = 0;
                 }
 
                 if (index == 0x03 || index == 0x05 || index == 0x07) // LW Death Mountain
                 {
-                    this.MainPalette = 2;
+                    MainPalette = 2;
                 }
                 else if (index == 0x43 || index == 0x45 || index == 0x47) // DW Death Mountain
                 {
-                    this.MainPalette = 3;
+                    MainPalette = 3;
                 }
                 else if (index == 0x88 || index == 0x93) // Triforce room
                 {
-                    this.MainPalette = 4;
+                    MainPalette = 4;
                 }
 
                 // Set the mosaic values.
@@ -386,7 +386,7 @@ namespace ZeldaFullEditor
                 {
                     case 0x00: // Leaving Skull Woods / Lost Woods
                     case 0x40:
-                        this.Mosaic = (false, true, false, true);
+                        Mosaic = (false, true, false, true);
 
                         break;
 
@@ -394,7 +394,7 @@ namespace ZeldaFullEditor
                     case 0x0A:
                     case 0x42:
                     case 0x4A:
-                        this.Mosaic = (false, false, true, false);
+                        Mosaic = (false, false, true, false);
 
                         break;
 
@@ -403,223 +403,223 @@ namespace ZeldaFullEditor
                     case 0x11:
                     case 0x50:
                     case 0x51:
-                        this.Mosaic = (true, false, false, false);
+                        Mosaic = (true, false, false, false);
 
                         break;
 
                     case 0x80: // Leaving Zora's Domain, the Master Sword area, and the Triforce area
                     case 0x81:
                     case 0x88:
-                        this.Mosaic = (false, true, false, false);
+                        Mosaic = (false, true, false, false);
 
                         break;
                 }
 
                 int indexWorld = 0x20;
 
-                if (this.ParentID >= 0x40 && this.ParentID < 0x80) // DW
+                if (ParentID >= 0x40 && ParentID < 0x80) // DW
                 {
                     indexWorld = 0x21;
                 }
-                else if (this.ParentID == 0x88 || this.ParentID == 0x93) // Triforce room
+                else if (ParentID == 0x88 || ParentID == 0x93) // Triforce room
                 {
                     indexWorld = 0x24;
                 }
 
                 // Main Blocksets
-                this.TileGFX0 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 0];
-                this.TileGFX1 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 1];
-                this.TileGFX2 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 2];
-                this.TileGFX3 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 3];
-                this.TileGFX4 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 4];
-                this.TileGFX5 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 5];
-                this.TileGFX6 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 6];
-                this.TileGFX7 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 7];
+                TileGFX0 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 0];
+                TileGFX1 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 1];
+                TileGFX2 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 2];
+                TileGFX3 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 3];
+                TileGFX4 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 4];
+                TileGFX5 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 5];
+                TileGFX6 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 6];
+                TileGFX7 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 7];
 
                 // Replace the variable tiles with the variable ones.
-                byte temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4) + 0];
+                byte temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 0];
                 if (temp != 0)
                 {
-                    this.TileGFX3 = temp;
+                    TileGFX3 = temp;
                 }
                 else
                 {
-                    this.TileGFX3 = 0xFF;
+                    TileGFX3 = 0xFF;
                 }
 
-                temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4) + 1];
+                temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 1];
                 if (temp != 0)
                 {
-                    this.TileGFX4 = temp;
+                    TileGFX4 = temp;
                 }
                 else
                 {
-                    this.TileGFX4 = 0xFF;
+                    TileGFX4 = 0xFF;
                 }
 
-                temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4) + 2];
+                temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 2];
                 if (temp != 0)
                 {
-                    this.TileGFX5 = temp;
+                    TileGFX5 = temp;
                 }
                 else
                 {
-                    this.TileGFX5 = 0xFF;
+                    TileGFX5 = 0xFF;
                 }
 
-                temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4) + 3];
+                temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 3];
                 if (temp != 0)
                 {
-                    this.TileGFX6 = temp;
+                    TileGFX6 = temp;
                 }
                 else
                 {
-                    this.TileGFX6 = 0xFF;
+                    TileGFX6 = 0xFF;
                 }
 
                 // Set the animated GFX values.
                 if (index == 0x03 || index == 0x05 || index == 0x07 || index == 0x43 || index == 0x45 || index == 0x47 || index == 0x95)
                 {
-                    this.AnimatedGFX = 0x59;
+                    AnimatedGFX = 0x59;
                 }
                 else
                 {
-                    this.AnimatedGFX = 0x5B;
+                    AnimatedGFX = 0x5B;
                 }
 
                 // Set the subscreen overlay values.
-                this.SubscreenOverlay = 0x00FF;
+                SubscreenOverlay = 0x00FF;
 
                 if (index == 0x00 || index == 0x01 || index == 0x08 || index == 0x09 || index == 0x40 || index == 0x41 || index == 0x48 || index == 0x49) // Add fog 2 to the lost woods and skull woods.
                 {
-                    this.SubscreenOverlay = 0x009D;
+                    SubscreenOverlay = 0x009D;
                 }
                 else if (index == 0x03 || index == 0x04 || index == 0x0B || index == 0x0C || index == 0x05 || index == 0x06 || index == 0x0D || index == 0x0E || index == 0x07) // Add the sky BG to LW death mountain.
                 {
-                    this.SubscreenOverlay = 0x0095;
+                    SubscreenOverlay = 0x0095;
                 }
                 else if (index == 0x43 || index == 0x44 || index == 0x4B || index == 0x4C || index == 0x45 || index == 0x46 || index == 0x4D || index == 0x4E || index == 0x47) // Add the lava to DW death mountain.
                 {
-                    this.SubscreenOverlay = 0x009C;
+                    SubscreenOverlay = 0x009C;
                 }
                 else if (index == 0x5B || index == 0x5C || index == 0x63 || index == 0x64) // TODO: Might need this one too "index == 0x1B" but for now I don't think so.
                 {
-                    this.SubscreenOverlay = 0x0096;
+                    SubscreenOverlay = 0x0096;
                 }
                 else if (index == 0x80) // Add fog 1 to the master sword area.
                 {
-                    this.SubscreenOverlay = 0x0097;
+                    SubscreenOverlay = 0x0097;
                 }
                 else if (index == 0x88) // Add the triforce room curtains to the triforce room.
                 {
-                    this.SubscreenOverlay = 0x0093;
+                    SubscreenOverlay = 0x0093;
                 }
             }
             else if (asmVersion == 0xFF)
             {
                 // This is just to load the GFX groups for ROMs that have an older version of the Overworld ASM already applied.
 
-                this.MainPalette = ROM.DATA[Constants.OverworldCustomMainPaletteArray + index];
+                MainPalette = ROM.DATA[Constants.OverworldCustomMainPaletteArray + index];
 
                 byte mosaicByte = ROM.DATA[Constants.OverworldCustomMosaicArray + index];
                 // .... udlr
-                this.Mosaic = ((mosaicByte & 0x08) != 0x00, (mosaicByte & 0x04) != 0x00, (mosaicByte & 0x02) != 0x00, (mosaicByte & 0x01) != 0x00);
+                Mosaic = ((mosaicByte & 0x08) != 0x00, (mosaicByte & 0x04) != 0x00, (mosaicByte & 0x02) != 0x00, (mosaicByte & 0x01) != 0x00);
 
                 int indexWorld = 0x20;
 
-                if (this.ParentID >= 0x40 && this.ParentID < 0x80) // DW
+                if (ParentID >= 0x40 && ParentID < 0x80) // DW
                 {
                     indexWorld = 0x21;
                 }
-                else if (this.ParentID == 0x88 || this.ParentID == 0x93) // Triforce room
+                else if (ParentID == 0x88 || ParentID == 0x93) // Triforce room
                 {
                     indexWorld = 0x24;
                 }
 
                 // Main Blocksets
-                this.TileGFX0 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 0];
-                this.TileGFX1 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 1];
-                this.TileGFX2 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 2];
-                this.TileGFX3 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 3];
-                this.TileGFX4 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 4];
-                this.TileGFX5 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 5];
-                this.TileGFX6 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 6];
-                this.TileGFX7 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 7];
+                TileGFX0 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 0];
+                TileGFX1 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 1];
+                TileGFX2 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 2];
+                TileGFX3 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 3];
+                TileGFX4 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 4];
+                TileGFX5 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 5];
+                TileGFX6 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 6];
+                TileGFX7 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 7];
 
                 // Replace the variable tiles with the variable ones.
                 // If the variable is 00 set it to 0xFF which is the new "don't load anything" value.
-                byte temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4)];
+                byte temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4)];
                 if (temp != 0x00)
                 {
-                    this.TileGFX3 = temp;
+                    TileGFX3 = temp;
                 }
                 else
                 {
-                    this.TileGFX3 = 0xFF;
+                    TileGFX3 = 0xFF;
                 }
 
-                temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4) + 1];
+                temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 1];
                 if (temp != 0x00)
                 {
-                    this.TileGFX4 = temp;
+                    TileGFX4 = temp;
                 }
                 else
                 {
-                    this.TileGFX4 = 0xFF;
+                    TileGFX4 = 0xFF;
                 }
 
-                temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4) + 2];
+                temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 2];
                 if (temp != 0x00)
                 {
-                    this.TileGFX5 = temp;
+                    TileGFX5 = temp;
                 }
                 else
                 {
-                    this.TileGFX5 = 0xFF;
+                    TileGFX5 = 0xFF;
                 }
 
-                temp = ROM.DATA[Constants.overworldgfxGroups + (this.GFX * 4) + 3];
+                temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 3];
                 if (temp != 0x00)
                 {
-                    this.TileGFX6 = temp;
+                    TileGFX6 = temp;
                 }
                 else
                 {
-                    this.TileGFX6 = 0xFF;
+                    TileGFX6 = 0xFF;
                 }
 
                 // Set the animated GFX values.
                 if (index == 0x03 || index == 0x05 || index == 0x07 || index == 0x43 || index == 0x45 || index == 0x47)
                 {
-                    this.AnimatedGFX = 0x59;
+                    AnimatedGFX = 0x59;
                 }
                 else
                 {
-                    this.AnimatedGFX = 0x5B;
+                    AnimatedGFX = 0x5B;
                 }
 
-                this.SubscreenOverlay = ROM.DATA[Constants.OverworldCustomSubscreenOverlayArray + (index * 2)];
+                SubscreenOverlay = ROM.DATA[Constants.OverworldCustomSubscreenOverlayArray + (index * 2)];
             }
             else
             {
-                this.MainPalette = ROM.DATA[Constants.OverworldCustomMainPaletteArray + index];
+                MainPalette = ROM.DATA[Constants.OverworldCustomMainPaletteArray + index];
 
                 byte mosaicByte = ROM.DATA[Constants.OverworldCustomMosaicArray + index];
                 // .... udlr
-                this.Mosaic = ((mosaicByte & 0x08) != 0x00, (mosaicByte & 0x04) != 0x00, (mosaicByte & 0x02) != 0x00, (mosaicByte & 0x01) != 0x00);
+                Mosaic = ((mosaicByte & 0x08) != 0x00, (mosaicByte & 0x04) != 0x00, (mosaicByte & 0x02) != 0x00, (mosaicByte & 0x01) != 0x00);
 
-                this.TileGFX0 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 0];
-                this.TileGFX1 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 1];
-                this.TileGFX2 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 2];
-                this.TileGFX3 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 3];
-                this.TileGFX4 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 4];
-                this.TileGFX5 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 5];
-                this.TileGFX6 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 6];
-                this.TileGFX7 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 7];
+                TileGFX0 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 0];
+                TileGFX1 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 1];
+                TileGFX2 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 2];
+                TileGFX3 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 3];
+                TileGFX4 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 4];
+                TileGFX5 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 5];
+                TileGFX6 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 6];
+                TileGFX7 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 7];
 
-                this.AnimatedGFX = ROM.DATA[Constants.OverworldCustomAnimatedGFXArray + index];
+                AnimatedGFX = ROM.DATA[Constants.OverworldCustomAnimatedGFXArray + index];
 
-                this.SubscreenOverlay = ROM.DATA[Constants.OverworldCustomSubscreenOverlayArray + (index * 2)];
+                SubscreenOverlay = ROM.DATA[Constants.OverworldCustomSubscreenOverlayArray + (index * 2)];
             }
         }
 
@@ -629,35 +629,35 @@ namespace ZeldaFullEditor
         /// </summary>
         public void BuildMap()
         {
-            this.Buildtileset();
-            this.BuildTiles16Gfx(); // Build on GFX.mapgfx16Ptr
-            this.LoadPalette();
+            Buildtileset();
+            BuildTiles16Gfx(); // Build on GFX.mapgfx16Ptr
+            LoadPalette();
 
             int world = 0;
 
-            if (this.Index < 0x40)
+            if (Index < 0x40)
             {
-                this.TilesUsed = this.overworld.AllMapTile32LW;
+                TilesUsed = overworld.AllMapTile32LW;
             }
-            else if (this.Index < 0x80 && this.Index >= 0x40)
+            else if (Index < 0x80 && Index >= 0x40)
             {
-                this.TilesUsed = this.overworld.AllMapTile32DW;
+                TilesUsed = overworld.AllMapTile32DW;
                 world = 1;
             }
             else
             {
-                this.TilesUsed = this.overworld.AllMapTile32SW;
+                TilesUsed = overworld.AllMapTile32SW;
                 world = 2;
             }
 
-            int superY = (this.Index - (world * 0x40)) / 8;
-            int superX = (this.Index - (world * 0x40)) - (superY * 8);
+            int superY = (Index - (world * 0x40)) / 8;
+            int superX = (Index - (world * 0x40)) - (superY * 8);
 
             for (int y = 0; y < 32; y++)
             {
                 for (int x = 0; x < 32; x++)
                 {
-                    this.CopyTile8bpp16(x * 16, y * 16, this.TilesUsed[x + (superX * 32), y + (superY * 32)], this.GFXPointer, ZeldaFullEditor.GFX.mapblockset16);
+                    CopyTile8bpp16(x * 16, y * 16, TilesUsed[x + (superX * 32), y + (superY * 32)], GFXPointer, ZeldaFullEditor.GFX.mapblockset16);
                 }
             }
 
@@ -707,28 +707,28 @@ namespace ZeldaFullEditor
 
             int previousPalId = 0;
             int previousSprPalId = 0;
-            if (this.Index > 0)
+            if (Index > 0)
             {
                 if (asmVersion < 3 || asmVersion == 0xFF)
                 {
-                    previousPalId = ROM.DATA[Constants.overworldMapPalette + this.ParentID - 1];
+                    previousPalId = ROM.DATA[Constants.overworldMapPalette + ParentID - 1];
                 }
                 else
                 {
-                    previousPalId = ROM.DATA[Constants.overworldPalettesScreenToSetNew + this.ParentID - 1];
+                    previousPalId = ROM.DATA[Constants.overworldPalettesScreenToSetNew + ParentID - 1];
                 }
                 
-                previousSprPalId = ROM.DATA[Constants.overworldSpritePalette + this.ParentID - 1];
+                previousSprPalId = ROM.DATA[Constants.overworldSpritePalette + ParentID - 1];
             }
 
-            this.AuxPalette = this.AuxPalette.Clamp(0x00, 0xA3);
+            AuxPalette = AuxPalette.Clamp(0x00, 0xA3);
 
-            byte pal1 = ROM.DATA[Constants.overworldMapPaletteGroup + (this.AuxPalette * 4)]; // aux1
-            byte pal2 = ROM.DATA[Constants.overworldMapPaletteGroup + (this.AuxPalette * 4) + 1]; // aux2
-            byte pal3 = ROM.DATA[Constants.overworldMapPaletteGroup + (this.AuxPalette * 4) + 2]; // animated
+            byte pal1 = ROM.DATA[Constants.overworldMapPaletteGroup + (AuxPalette * 4)]; // aux1
+            byte pal2 = ROM.DATA[Constants.overworldMapPaletteGroup + (AuxPalette * 4) + 1]; // aux2
+            byte pal3 = ROM.DATA[Constants.overworldMapPaletteGroup + (AuxPalette * 4) + 2]; // animated
 
-            byte pal4 = ROM.DATA[Constants.overworldSpritePaletteGroup + (this.SpritePalette[this.overworld.GameState] * 2)]; // spr3
-            byte pal5 = ROM.DATA[Constants.overworldSpritePaletteGroup + (this.SpritePalette[this.overworld.GameState] * 2) + 1]; // spr4
+            byte pal4 = ROM.DATA[Constants.overworldSpritePaletteGroup + (SpritePalette[overworld.GameState] * 2)]; // spr3
+            byte pal5 = ROM.DATA[Constants.overworldSpritePaletteGroup + (SpritePalette[overworld.GameState] * 2) + 1]; // spr4
 
             Color[] aux1, aux2, main, animated, hud, spr, spr2;
             Color bgr = Palettes.OverworldGrassPalettes[0];
@@ -776,33 +776,33 @@ namespace ZeldaFullEditor
                 pal3 = ROM.DATA[Constants.overworldMapPaletteGroup + (previousPalId * 4) + 2];
             }
 
-            if (this.ParentID < 0x40)
+            if (ParentID < 0x40)
             {
                 if (OverworldEditor.UseAreaSpecificBgColor)
                 {
-                    bgr = Palettes.OverworldBackgroundPalette[this.ParentID];
+                    bgr = Palettes.OverworldBackgroundPalette[ParentID];
                 }
                 else
                 {
                     bgr = Palettes.OverworldGrassPalettes[0];
                 }
             }
-            else if (this.ParentID >= 0x40 && this.ParentID < 0x80)
+            else if (ParentID >= 0x40 && ParentID < 0x80)
             {
                 if (OverworldEditor.UseAreaSpecificBgColor)
                 {
-                    bgr = Palettes.OverworldBackgroundPalette[this.ParentID];
+                    bgr = Palettes.OverworldBackgroundPalette[ParentID];
                 }
                 else
                 {
                     bgr = Palettes.OverworldGrassPalettes[1];
                 }
             }
-            else if (this.ParentID >= 0x80 && this.ParentID < Constants.NumberOfOWMaps)
+            else if (ParentID >= 0x80 && ParentID < Constants.NumberOfOWMaps)
             {
                 if (OverworldEditor.UseAreaSpecificBgColor)
                 {
-                    bgr = Palettes.OverworldBackgroundPalette[this.ParentID];
+                    bgr = Palettes.OverworldBackgroundPalette[ParentID];
                 }
                 else
                 {
@@ -810,7 +810,7 @@ namespace ZeldaFullEditor
                 }
             }
 
-            int mainPalette = this.overworld.AllMaps[this.ParentID].MainPalette;
+            int mainPalette = overworld.AllMaps[ParentID].MainPalette;
             if (mainPalette >= 0)
             {
                 if (mainPalette < Palettes.OverworldMainPalettes.Length)
@@ -869,7 +869,7 @@ namespace ZeldaFullEditor
 
             spr2 = Palettes.SpritesAux3Palettes[pal5];
 
-            this.SetColorsPalette(main, animated, aux1, aux2, hud, bgr, spr, spr2);
+            SetColorsPalette(main, animated, aux1, aux2, hud, bgr, spr, spr2);
         }
 
         /// <summary>
@@ -878,45 +878,45 @@ namespace ZeldaFullEditor
         public void Buildtileset()
         {
             // Replace the animated tiles with the custom set ones.
-            this.StaticGFX[0] = this.overworld.AllMaps[this.ParentID].TileGFX0;
-            this.StaticGFX[1] = this.overworld.AllMaps[this.ParentID].TileGFX1;
-            this.StaticGFX[2] = this.overworld.AllMaps[this.ParentID].TileGFX2;
-            this.StaticGFX[3] = this.overworld.AllMaps[this.ParentID].TileGFX3;
-            this.StaticGFX[4] = this.overworld.AllMaps[this.ParentID].TileGFX4;
-            this.StaticGFX[5] = this.overworld.AllMaps[this.ParentID].TileGFX5;
-            this.StaticGFX[6] = this.overworld.AllMaps[this.ParentID].TileGFX6;
-            this.StaticGFX[7] = this.overworld.AllMaps[this.ParentID].TileGFX7;
+            StaticGFX[0] = overworld.AllMaps[ParentID].TileGFX0;
+            StaticGFX[1] = overworld.AllMaps[ParentID].TileGFX1;
+            StaticGFX[2] = overworld.AllMaps[ParentID].TileGFX2;
+            StaticGFX[3] = overworld.AllMaps[ParentID].TileGFX3;
+            StaticGFX[4] = overworld.AllMaps[ParentID].TileGFX4;
+            StaticGFX[5] = overworld.AllMaps[ParentID].TileGFX5;
+            StaticGFX[6] = overworld.AllMaps[ParentID].TileGFX6;
+            StaticGFX[7] = overworld.AllMaps[ParentID].TileGFX7;
 
-            this.StaticGFX[16] = this.overworld.AllMaps[this.ParentID].AnimatedGFX;
+            StaticGFX[16] = overworld.AllMaps[ParentID].AnimatedGFX;
 
             // If the GFX are 0xFF they need to show the default GFX instead.
             int world = 0;
-            if (this.ParentID >= 0x40 && this.ParentID < 0x80)
+            if (ParentID >= 0x40 && ParentID < 0x80)
             {
                 world = 8;
             }
-            else if (this.ParentID >= 0x80)
+            else if (ParentID >= 0x80)
             {
                 world = 16;
             }
 
             for (int i = 0; i <  8; i++)
             {
-                if (this.StaticGFX[i] == 0xFF)
+                if (StaticGFX[i] == 0xFF)
                 {
-                    this.StaticGFX[i] = (byte)Constants.OverworldCustomDefaultTileGFX[i + world];
+                    StaticGFX[i] = (byte)Constants.OverworldCustomDefaultTileGFX[i + world];
                 }
             }
 
             // Sprites Blocksets
-            this.StaticGFX[8] = 115 + 0;
-            this.StaticGFX[9] = 115 + 1;
-            this.StaticGFX[10] = 115 + 6;
-            this.StaticGFX[11] = 115 + 7;
+            StaticGFX[8] = 115 + 0;
+            StaticGFX[9] = 115 + 1;
+            StaticGFX[10] = 115 + 6;
+            StaticGFX[11] = 115 + 7;
 
             for (int i = 0; i < 4; i++)
             {
-                this.StaticGFX[12 + i] = (byte)(ROM.DATA[Constants.sprite_blockset_pointer + (this.SpriteGFX[this.overworld.GameState] * 4) + i] + 115);
+                StaticGFX[12 + i] = (byte)(ROM.DATA[Constants.sprite_blockset_pointer + (SpriteGFX[overworld.GameState] * 4) + i] + 115);
             }
 
             /*
@@ -936,7 +936,7 @@ namespace ZeldaFullEditor
                 {
                     for (int j = 0; j < 2048; j++)
                     {
-                        byte mapByte = allgfxData[j + (this.StaticGFX[i] * 2048)];
+                        byte mapByte = allgfxData[j + (StaticGFX[i] * 2048)];
                         switch (i)
                         {
                             case 0:
@@ -950,7 +950,7 @@ namespace ZeldaFullEditor
                             case 7:
                                 if (j < 1024)
                                 {
-                                    mapByte = allgfxData[j + (this.StaticGFX[16] * 2048)];
+                                    mapByte = allgfxData[j + (StaticGFX[16] * 2048)];
                                 }
 
                                 break;
@@ -972,15 +972,15 @@ namespace ZeldaFullEditor
         {
             if (parentIndex == null)
             {
-                this.ParentID = this.Index;
+                ParentID = Index;
             }
             else
             {
-                this.ParentID = (byte)parentIndex;
+                ParentID = (byte)parentIndex;
             }
 
-            this.AreaSizeQuadrant = largeIndex;
-            this.AreaSize = areaSize;
+            AreaSizeQuadrant = largeIndex;
+            AreaSize = areaSize;
         }
 
         private unsafe void BuildTiles16Gfx()
@@ -998,14 +998,14 @@ namespace ZeldaFullEditor
                 // Var tiles = ow.tiles16[i];
                 for (var tile = 0; tile < 4; tile++)
                 {
-                    TileInfo info = this.overworld.Tile16List[i].TileInfoArray[tile];
+                    TileInfo info = overworld.Tile16List[i].TileInfoArray[tile];
                     int offset = offsets[tile];
 
                     for (var y = 0; y < 8; y++)
                     {
                         for (var x = 0; x < 4; x++)
                         {
-                            this.CopyTile(x, y, xx, yy, offset, info, gfx16Data, gfx8Data);
+                            CopyTile(x, y, xx, yy, offset, info, gfx16Data, gfx8Data);
                         }
                     }
                 }
@@ -1213,7 +1213,7 @@ namespace ZeldaFullEditor
                 }
                 */
 
-                this.GFXBitmap.Palette = pal;
+                GFXBitmap.Palette = pal;
             }
             catch (Exception)
             {
@@ -1246,7 +1246,7 @@ namespace ZeldaFullEditor
             var gfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Ptr.ToPointer(); // (byte*)allgfx16Ptr.ToPointer();
             int[] offsets = { 0, 8, 4096, 4104 };
 
-            var tiles = this.overworld.Tile16List[tileID];
+            var tiles = overworld.Tile16List[tileID];
 
             for (var tile = 0; tile < 4; tile++)
             {
@@ -1257,7 +1257,7 @@ namespace ZeldaFullEditor
                 {
                     for (var x = 0; x < 4; x++)
                     {
-                        this.CopyTileToMap(x, y, xP, yP, offset, info, gfx16Data, gfx8Data);
+                        CopyTileToMap(x, y, xP, yP, offset, info, gfx16Data, gfx8Data);
                     }
                 }
             }

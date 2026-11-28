@@ -14,14 +14,14 @@ namespace ZeldaFullEditor
         {
             InitializeComponent();
 
-            this.address = Constants.room_header_expanded_default;
-            this.textBox1.Text = this.address.ToString("X2");
+            address = Constants.room_header_expanded_default;
+            textBox1.Text = address.ToString("X2");
         }
 
         private void button1_Click(object? sender, EventArgs e)
         {
-            int.TryParse(textBox1.Text, NumberStyles.HexNumber, CultureInfo.CurrentCulture, out this.address);
-            this.Close();
+            int.TryParse(textBox1.Text, NumberStyles.HexNumber, CultureInfo.CurrentCulture, out address);
+            Close();
         }
     }
 }

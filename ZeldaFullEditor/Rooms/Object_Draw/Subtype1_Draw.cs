@@ -17,9 +17,9 @@ namespace ZeldaFullEditor
         public override void Draw()
         {
             base.Draw();
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 32;
+                Size = 32;
             }
 
             for (int s = 0; s < Size; s++)
@@ -44,9 +44,9 @@ namespace ZeldaFullEditor
         public override void Draw()
         {
             base.Draw();
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)
@@ -73,9 +73,9 @@ namespace ZeldaFullEditor
         public override void Draw()
         {
             base.Draw();
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)
@@ -2304,9 +2304,9 @@ namespace ZeldaFullEditor
         {
             base.Draw();
 
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 32;
+                Size = 32;
             }
 
             for (int s = 0; s < Size; s++)
@@ -2332,9 +2332,9 @@ namespace ZeldaFullEditor
         {
             base.Draw();
 
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)
@@ -2360,9 +2360,9 @@ namespace ZeldaFullEditor
         {
             base.Draw();
 
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)
@@ -3556,9 +3556,9 @@ namespace ZeldaFullEditor
         {
             base.Draw();
 
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)
@@ -3584,9 +3584,9 @@ namespace ZeldaFullEditor
         {
             base.Draw();
 
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)
@@ -4542,9 +4542,9 @@ namespace ZeldaFullEditor
         public override void Draw()
         {
             base.Draw();
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)
@@ -4576,9 +4576,9 @@ namespace ZeldaFullEditor
         public override void Draw()
         {
             base.Draw();
-            if (this.Size == 0)
+            if (Size == 0)
             {
-                this.Size = 26;
+                Size = 26;
             }
 
             for (int s = 0; s < Size; s++)

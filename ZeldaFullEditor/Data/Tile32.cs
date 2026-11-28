@@ -36,10 +36,10 @@
         /// <param name="tile3"> The 4th tile. </param>
         public Tile32(ushort tile0, ushort tile1, ushort tile2, ushort tile3)
         {
-            this.Tile0 = tile0;
-            this.Tile1 = tile1;
-            this.Tile2 = tile2;
-            this.Tile3 = tile3;
+            Tile0 = tile0;
+            Tile1 = tile1;
+            Tile2 = tile2;
+            Tile3 = tile3;
         }
 
         /// <summary>
@@ -48,10 +48,10 @@
         /// <param name="tiles"> All 4 tiles together as a ulong. </param>
         public Tile32(ulong tiles)
         {
-            this.Tile0 = (ushort)tiles;
-            this.Tile1 = (ushort)(tiles >> 16);
-            this.Tile2 = (ushort)(tiles >> 32);
-            this.Tile3 = (ushort)(tiles >> 48);
+            Tile0 = (ushort)tiles;
+            Tile1 = (ushort)(tiles >> 16);
+            Tile2 = (ushort)(tiles >> 32);
+            Tile3 = (ushort)(tiles >> 48);
         }
 
         /// <summary>
@@ -60,7 +60,7 @@
         /// <returns> A long. </returns>
         public ulong GetLongValue()
         {
-            return ((ulong)this.Tile3) << 48 | (((ulong)this.Tile2) << 32) | (((ulong)this.Tile1) << 16) | this.Tile0;
+            return ((ulong)Tile3) << 48 | (((ulong)Tile2) << 32) | (((ulong)Tile1) << 16) | Tile0;
         }
     }
 }

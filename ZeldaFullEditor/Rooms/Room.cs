@@ -239,7 +239,7 @@ namespace ZeldaFullEditor
             byte aux2 = (byte)ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 2];
             byte aux3 = (byte)ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 3];
 
-            this.name = ROMStructure.roomsNames[index];
+            name = ROMStructure.roomsNames[index];
             messageid = (short)((ROM.DATA[Constants.messages_id_dungeon + (index * 2) + 1] << 8) + ROM.DATA[Constants.messages_id_dungeon + (index * 2)]);
 
             LoadCustomCollisionFromRom();
@@ -286,15 +286,15 @@ namespace ZeldaFullEditor
 
             public CollisionRectangle(byte w, byte h, ushort id, ushort[] td)
             {
-                this.width = w;
-                this.height = h;
-                this.index_data = id;
-                this.tile_data = td;
+                width = w;
+                height = h;
+                index_data = id;
+                tile_data = td;
             }
 
             public string ToString()
             {
-                string temp = "[width: " + this.width + " height: " + this.height + " index_data: " + this.index_data + " TileData: ";
+                string temp = "[width: " + width + " height: " + height + " index_data: " + index_data + " TileData: ";
                 foreach (ushort u in tile_data)
                 {
                     temp += u + ", ";

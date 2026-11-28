@@ -35,11 +35,11 @@ namespace ZeldaFullEditor.Gui
                 {
                     if (DungeonsData.GlobalDamages[i + (j * 8)] != origDamages[i + (j * 8)])
                     {
-                        e.Graphics.DrawString(DungeonsData.GlobalDamages[i + (j * 8)].ToString("X2"), this.Font, Brushes.Blue, new Point(48 + (i * 32), 18 + (j * 16)));
+                        e.Graphics.DrawString(DungeonsData.GlobalDamages[i + (j * 8)].ToString("X2"), Font, Brushes.Blue, new Point(48 + (i * 32), 18 + (j * 16)));
                     }
                     else
                     {
-                        e.Graphics.DrawString(DungeonsData.GlobalDamages[i + (j * 8)].ToString("X2"), this.Font, Brushes.Black, new Point(48 + (i * 32), 18 + (j * 16)));
+                        e.Graphics.DrawString(DungeonsData.GlobalDamages[i + (j * 8)].ToString("X2"), Font, Brushes.Black, new Point(48 + (i * 32), 18 + (j * 16)));
                     }
                 }
             }
@@ -107,13 +107,13 @@ namespace ZeldaFullEditor.Gui
                 lastselectedIndex = selectedIndex;
                 if (selectedIndex >= 128)
                 {
-                    this.Invalidate(new Rectangle(selectedX, selectedY - 8, 16, 32));
-                    this.Invalidate(new Rectangle(prevselectedX, prevselectedY - 8, 16, 32));
+                    Invalidate(new Rectangle(selectedX, selectedY - 8, 16, 32));
+                    Invalidate(new Rectangle(prevselectedX, prevselectedY - 8, 16, 32));
                 }
                 else
                 {
-                    this.Invalidate(new Rectangle(selectedX - 32, selectedY - 32, 64, 64));
-                    this.Invalidate(new Rectangle(prevselectedX - 32, prevselectedY - 32, 64, 64));
+                    Invalidate(new Rectangle(selectedX - 32, selectedY - 32, 64, 64));
+                    Invalidate(new Rectangle(prevselectedX - 32, prevselectedY - 32, 64, 64));
                 }
 
                 prevselectedX = selectedX;
@@ -130,12 +130,12 @@ namespace ZeldaFullEditor.Gui
                 if (((selectedIndex - 128) & 1) == 1)
                 {
                     DungeonsData.GlobalDamages[(selectedIndex - 128) / 2] -= 1;
-                    this.Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
+                    Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
                 }
                 else
                 {
                     DungeonsData.GlobalDamages[(selectedIndex - 128) / 2] += 1;
-                    this.Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
+                    Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
                 }
             }
         }
@@ -146,7 +146,7 @@ namespace ZeldaFullEditor.Gui
             if (selectedIndex >= 128)
             {
                 index = (selectedIndex - 128) / 2;
-                this.Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
+                Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
             }
 
             if (index < 0)
@@ -164,7 +164,7 @@ namespace ZeldaFullEditor.Gui
                 DungeonsData.GlobalDamages[index] -= 1;
             }
 
-            this.Invalidate(new Rectangle(selectedX, selectedY, 32, 28));
+            Invalidate(new Rectangle(selectedX, selectedY, 32, 28));
         }
 
         private void DamageClassControl_MouseUp(object? sender, MouseEventArgs e)
@@ -188,12 +188,12 @@ namespace ZeldaFullEditor.Gui
                     if (((selectedIndex - 128) & 1) == 1)
                     {
                         DungeonsData.GlobalDamages[(selectedIndex - 128) / 2] -= 1;
-                        this.Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
+                        Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
                     }
                     else
                     {
                         DungeonsData.GlobalDamages[(selectedIndex - 128) / 2] += 1;
-                        this.Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
+                        Invalidate(new Rectangle(selectedX - 32, selectedY - 12, 32, 28));
                     }
                 }
             }
@@ -203,7 +203,7 @@ namespace ZeldaFullEditor.Gui
         {
             buttonTimer.Enabled = false;
             buttonStartTimer.Enabled = false;
-            this.Refresh();
+            Refresh();
         }
 
         private void DamageClassControl_Load(object? sender, EventArgs e)

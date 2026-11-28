@@ -37,7 +37,7 @@ namespace ZeldaFullEditor
         protected override void OnPaint(PaintEventArgs e)
         {
             e.Graphics.Clear(Color.Black);
-            int w = (this.Size.Width / 64);
+            int w = (Size.Width / 64);
             int h = (((items.Count / w) + 1) * 64);
             int xpos = 0;
             int ypos = 0;
@@ -63,11 +63,11 @@ namespace ZeldaFullEditor
                 e.Graphics.DrawRectangle(Pens.DarkGray, new Rectangle(xpos * 64, ypos * 64, 64, 64));
                 if (!showName)
                 {
-                    e.Graphics.DrawString(o.id.ToString("X3"), this.Font, Brushes.White, new Rectangle(xpos * 64, (ypos * 64) + 48, 64, 64));
+                    e.Graphics.DrawString(o.id.ToString("X3"), Font, Brushes.White, new Rectangle(xpos * 64, (ypos * 64) + 48, 64, 64));
                 }
                 else
                 {
-                    e.Graphics.DrawString(o.id.ToString("X3") + o.name.ToString(), this.Font, Brushes.White, new Rectangle(xpos * 64, (ypos * 64) + 24, 64, 40));
+                    e.Graphics.DrawString(o.id.ToString("X3") + o.name.ToString(), Font, Brushes.White, new Rectangle(xpos * 64, (ypos * 64) + 24, 64, 40));
                 }
 
                 xpos++;
@@ -98,9 +98,9 @@ namespace ZeldaFullEditor
 
         public void updateSize()
         {
-            int w = (this.Size.Width / 64);
+            int w = (Size.Width / 64);
             int h = (((items.Count / w) + 1) * 64);
-            this.Size = new Size(this.Size.Width, h);
+            Size = new Size(Size.Width, h);
 
             if (items.Count > 0)
             {
@@ -162,12 +162,12 @@ namespace ZeldaFullEditor
 
         private void ObjectViewer_MouseClick(object? sender, MouseEventArgs e)
         {
-            int w = (this.Size.Width / 64);
+            int w = (Size.Width / 64);
             int h = (((items.Count / w) + 1) * 64);
             int xpos = 0;
             int ypos = 0;
             int index = 0;
-            this.Size = new Size(this.Size.Width, h);
+            Size = new Size(Size.Width, h);
             foreach (Room_Object o in items)
             {
                 if (index < items.Count)

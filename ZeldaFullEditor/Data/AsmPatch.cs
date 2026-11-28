@@ -58,8 +58,8 @@ namespace ZeldaFullEditor.Data
         {
             // filename provided contains path, but FileName contains only file name without path
             Dictionary<string, string> tempDefineData = new Dictionary<string, string>();
-            this.PatchFolder = subfolder;
-            this.FileName = Path.GetFileName(filePath);
+            PatchFolder = subfolder;
+            FileName = Path.GetFileName(filePath);
             WholePatch = File.ReadAllText(filePath);
             string[] allLines = WholePatch.Split('\n');
 

@@ -129,7 +129,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 int x = (i % 8) * 512;
                 int y = (i / 8) * 512;
 
-                int k = this.oweditor.scene.ow.AllMaps[i].ParentID;
+                int k = oweditor.scene.ow.AllMaps[i].ParentID;
                 g.FillRectangle(new SolidBrush(Palettes.OverworldBackgroundPalette[k]), new Rectangle(x, y, 512, 512));
             }
 
@@ -138,7 +138,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 int x = (i % 8) * 512;
                 int y = (i / 8) * 512;
 
-                g.DrawImage(this.oweditor.scene.ow.AllMaps[i].GFXBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
+                g.DrawImage(oweditor.scene.ow.AllMaps[i].GFXBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
             }
         }
 
@@ -870,7 +870,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 }
             }
 
-            if (this.showBG1Grid)
+            if (showBG1Grid)
             {
                 int gridsizeX = 512;
                 int gridsizeY = 448;
@@ -892,7 +892,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 }
             }
 
-            if (this.showBG2Grid)
+            if (showBG2Grid)
             {
                 int gridsizeX = 512;
                 int gridsizeY = 448;
@@ -914,7 +914,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 }
             }
 
-            if (this.showBG3Grid)
+            if (showBG3Grid)
             {
                 int gridsizeX = 512;
                 int gridsizeY = 448;
@@ -2102,7 +2102,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// <param name="e"></param>
         private void tabControl1_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            this.ReLoadPalettes();
+            ReLoadPalettes();
 
             if (tabControl1.SelectedIndex == 0)
             {
@@ -3000,21 +3000,21 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// <param name="e"></param>
         private void grid1CheckBox_CheckedChanged(object? sender, EventArgs e)
         {
-            this.showBG1Grid = !this.showBG1Grid;
+            showBG1Grid = !showBG1Grid;
 
-            this.grid2CheckBox.CheckedChanged -= new System.EventHandler(this.grid2CheckBox_CheckedChanged);
-            this.grid3CheckBox.CheckedChanged -= new System.EventHandler(this.grid3CheckBox_CheckedChanged);
+            grid2CheckBox.CheckedChanged -= new System.EventHandler(grid2CheckBox_CheckedChanged);
+            grid3CheckBox.CheckedChanged -= new System.EventHandler(grid3CheckBox_CheckedChanged);
 
-            this.showBG2Grid = false;
-            this.showBG3Grid = false;
+            showBG2Grid = false;
+            showBG3Grid = false;
 
-            this.grid2CheckBox.Checked = false;
-            this.grid3CheckBox.Checked = false;
+            grid2CheckBox.Checked = false;
+            grid3CheckBox.Checked = false;
 
-            this.grid2CheckBox.CheckedChanged += new System.EventHandler(this.grid2CheckBox_CheckedChanged);
-            this.grid3CheckBox.CheckedChanged += new System.EventHandler(this.grid3CheckBox_CheckedChanged);
+            grid2CheckBox.CheckedChanged += new System.EventHandler(grid2CheckBox_CheckedChanged);
+            grid3CheckBox.CheckedChanged += new System.EventHandler(grid3CheckBox_CheckedChanged);
 
-            this.screenBox.Refresh();
+            screenBox.Refresh();
         }
 
         /// <summary>
@@ -3024,21 +3024,21 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// <param name="e"></param>
         private void grid2CheckBox_CheckedChanged(object? sender, EventArgs e)
         {
-            this.showBG2Grid = !this.showBG2Grid;
+            showBG2Grid = !showBG2Grid;
 
-            this.grid1CheckBox.CheckedChanged -= new System.EventHandler(this.grid1CheckBox_CheckedChanged);
-            this.grid3CheckBox.CheckedChanged -= new System.EventHandler(this.grid3CheckBox_CheckedChanged);
+            grid1CheckBox.CheckedChanged -= new System.EventHandler(grid1CheckBox_CheckedChanged);
+            grid3CheckBox.CheckedChanged -= new System.EventHandler(grid3CheckBox_CheckedChanged);
 
-            this.showBG1Grid = false;
-            this.showBG3Grid = false;
+            showBG1Grid = false;
+            showBG3Grid = false;
 
-            this.grid1CheckBox.Checked = false;
-            this.grid3CheckBox.Checked = false;
+            grid1CheckBox.Checked = false;
+            grid3CheckBox.Checked = false;
 
-            this.grid1CheckBox.CheckedChanged += new System.EventHandler(this.grid1CheckBox_CheckedChanged);
-            this.grid3CheckBox.CheckedChanged += new System.EventHandler(this.grid3CheckBox_CheckedChanged);
+            grid1CheckBox.CheckedChanged += new System.EventHandler(grid1CheckBox_CheckedChanged);
+            grid3CheckBox.CheckedChanged += new System.EventHandler(grid3CheckBox_CheckedChanged);
 
-            this.screenBox.Refresh();
+            screenBox.Refresh();
         }
 
         /// <summary>
@@ -3048,21 +3048,21 @@ namespace ZeldaFullEditor.Gui.MainTabs
         /// <param name="e"></param>
         private void grid3CheckBox_CheckedChanged(object? sender, EventArgs e)
         {
-            this.showBG3Grid = !this.showBG3Grid;
+            showBG3Grid = !showBG3Grid;
 
-            this.grid1CheckBox.CheckedChanged -= new System.EventHandler(this.grid1CheckBox_CheckedChanged);
-            this.grid2CheckBox.CheckedChanged -= new System.EventHandler(this.grid2CheckBox_CheckedChanged);
+            grid1CheckBox.CheckedChanged -= new System.EventHandler(grid1CheckBox_CheckedChanged);
+            grid2CheckBox.CheckedChanged -= new System.EventHandler(grid2CheckBox_CheckedChanged);
 
-            this.showBG1Grid = false;
-            this.showBG2Grid = false;
+            showBG1Grid = false;
+            showBG2Grid = false;
 
-            this.grid1CheckBox.Checked = false;
-            this.grid2CheckBox.Checked = false;
+            grid1CheckBox.Checked = false;
+            grid2CheckBox.Checked = false;
 
-            this.grid1CheckBox.CheckedChanged += new System.EventHandler(this.grid1CheckBox_CheckedChanged);
-            this.grid2CheckBox.CheckedChanged += new System.EventHandler(this.grid2CheckBox_CheckedChanged);
+            grid1CheckBox.CheckedChanged += new System.EventHandler(grid1CheckBox_CheckedChanged);
+            grid2CheckBox.CheckedChanged += new System.EventHandler(grid2CheckBox_CheckedChanged);
 
-            this.screenBox.Refresh();
+            screenBox.Refresh();
         }
 
         private void exportObjButton_Click(object? sender, EventArgs e)

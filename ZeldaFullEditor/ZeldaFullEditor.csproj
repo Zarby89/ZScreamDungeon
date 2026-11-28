@@ -88,12 +88,6 @@
   </PropertyGroup>
 	
   <ItemGroup>
-    <Reference Include="Lidgren.Network, Version=2012.1.7.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Lidgren.Network.1.0.2\lib\net451\Lidgren.Network.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-	
-  <ItemGroup>
     <None Include="ScratchPad.dat">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -217,5 +211,10 @@
 
   <ItemGroup>
     <Folder Include="ZS_Patches\UNPATCHED\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SpaceWizards.Lidgren.Network" Version="0.3.1" />
+    <PackageReference Include="Spannerisms.Sheeter" Version="1.1.0" />
   </ItemGroup>
 </Project>

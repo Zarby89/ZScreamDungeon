@@ -65,12 +65,12 @@ namespace ZeldaFullEditor
         /// <param name="sprite"> The sprite. </param>
         public SaveObject(Sprite sprite) // Sprite Format
         {
-            this.X = sprite.x;
-            this.Y = sprite.y;
-            this.ID = sprite.id;
-            this.Layer = sprite.layer;
-            this.Subtype = sprite.subtype;
-            this.Type = typeof(Sprite);
+            X = sprite.x;
+            Y = sprite.y;
+            ID = sprite.id;
+            Layer = sprite.layer;
+            Subtype = sprite.subtype;
+            Type = typeof(Sprite);
         }
 
         /// <summary>
@@ -79,13 +79,13 @@ namespace ZeldaFullEditor
         /// <param name="roomObject"> The room object. </param>
         public SaveObject(Room_Object roomObject) // Room_Object
         {
-            this.X = roomObject.X;
-            this.Y = roomObject.Y;
-            this.TileID = roomObject.id;
-            this.Layer = (byte)roomObject.Layer;
-            this.Size = roomObject.Size;
-            this.Options = roomObject.options;
-            this.Type = typeof(Room_Object);
+            X = roomObject.X;
+            Y = roomObject.Y;
+            TileID = roomObject.id;
+            Layer = (byte)roomObject.Layer;
+            Size = roomObject.Size;
+            Options = roomObject.options;
+            Type = typeof(Room_Object);
         }
 
         /// <summary>
@@ -94,11 +94,11 @@ namespace ZeldaFullEditor
         /// <param name="potItem"> The pot item. </param>
         public SaveObject(PotItem potItem) // Pot Item
         {
-            this.X = potItem.x;
-            this.Y = potItem.y;
-            this.TileID = potItem.id;
-            this.Layer = (byte)(potItem.bg2 ? 1 : 0);
-            this.Type = typeof(PotItem);
+            X = potItem.x;
+            Y = potItem.y;
+            TileID = potItem.id;
+            Layer = (byte)(potItem.bg2 ? 1 : 0);
+            Type = typeof(PotItem);
         }
 
         /// <summary>
@@ -108,13 +108,13 @@ namespace ZeldaFullEditor
         /// <param name="type"> The type of object. </param>
         public SaveObject(BinaryReader br, Type type) // From file
         {
-            this.TileID = (ushort)br.ReadInt16();
-            this.X = br.ReadByte();
-            this.Y = br.ReadByte();
-            this.Layer = br.ReadByte();
-            this.Size = br.ReadByte();
-            this.Options = (ObjectOption)br.ReadByte();
-            this.Type = type;
+            TileID = (ushort)br.ReadInt16();
+            X = br.ReadByte();
+            Y = br.ReadByte();
+            Layer = br.ReadByte();
+            Size = br.ReadByte();
+            Options = (ObjectOption)br.ReadByte();
+            Type = type;
         }
 
         /// <summary>
@@ -123,14 +123,14 @@ namespace ZeldaFullEditor
         /// <param name="bw"> A BinaryWriter that handles the writing to ROM. </param>
         public void SaveToFile(BinaryWriter bw)
         {
-            if (this.Type == typeof(Room_Object))
+            if (Type == typeof(Room_Object))
             {
-                bw.Write(this.TileID);
-                bw.Write(this.X);
-                bw.Write(this.Y);
-                bw.Write(this.Layer);
-                bw.Write(this.Size);
-                bw.Write((byte)this.Options);
+                bw.Write(TileID);
+                bw.Write(X);
+                bw.Write(Y);
+                bw.Write(Layer);
+                bw.Write(Size);
+                bw.Write((byte)Options);
             }
         }
 
@@ -143,33 +143,33 @@ namespace ZeldaFullEditor
         public override string ToString()
         {
             string a = "NULLDAT";
-            if (this.Type == typeof(Sprite))
+            if (Type == typeof(Sprite))
             {
                 a += "S";
-                a += (char)this.ID;
-                a += (char)this.X;
-                a += (char)this.Y;
-                a += (char)this.Layer;
-                a += (char)this.Subtype;
+                a += (char)ID;
+                a += (char)X;
+                a += (char)Y;
+                a += (char)Layer;
+                a += (char)Subtype;
                 a += "Z";
             }
-            else if (this.Type == typeof(Room_Object))
+            else if (Type == typeof(Room_Object))
             {
                 a += "O";
-                a += (char)(this.TileID & 0xFF);
-                a += (char)(this.TileID >> 8);
-                a += (char)this.X;
-                a += (char)this.Y;
-                a += (char)this.Layer;
-                a += (char)this.Size;
+                a += (char)(TileID & 0xFF);
+                a += (char)(TileID >> 8);
+                a += (char)X;
+                a += (char)Y;
+                a += (char)Layer;
+                a += (char)Size;
             }
-            else if (this.Type == typeof(PotItem))
+            else if (Type == typeof(PotItem))
             {
                 a += "P";
-                a += (char)this.TileID;
-                a += (char)this.X;
-                a += (char)this.Y;
-                a += (char)this.Layer;
+                a += (char)TileID;
+                a += (char)X;
+                a += (char)Y;
+                a += (char)Layer;
                 a += "ZZ";
             }
 
@@ -184,30 +184,30 @@ namespace ZeldaFullEditor
         {
             if (s[0] == 'S')
             {
-                this.ID = (byte)s[1];
-                this.X = (byte)s[2];
-                this.Y = (byte)s[3];
-                this.Layer = (byte)s[4];
-                this.Subtype = (byte)s[5];
+                ID = (byte)s[1];
+                X = (byte)s[2];
+                Y = (byte)s[3];
+                Layer = (byte)s[4];
+                Subtype = (byte)s[5];
             }
 
             if (s[0] == 'O')
             {
                 ushort tempId = (ushort)((byte)s[2] << 8);
                 tempId += (byte)s[1];
-                this.TileID = tempId;
-                this.X = (byte)s[3];
-                this.Y = (byte)s[4];
-                this.Layer = (byte)s[5];
-                this.Size = (byte)s[6];
+                TileID = tempId;
+                X = (byte)s[3];
+                Y = (byte)s[4];
+                Layer = (byte)s[5];
+                Size = (byte)s[6];
             }
 
             if (s[0] == 'P')
             {
-                this.TileID = (byte)s[1];
-                this.X = (byte)s[2];
-                this.Y = (byte)s[3];
-                this.Layer = (byte)s[4];
+                TileID = (byte)s[1];
+                X = (byte)s[2];
+                Y = (byte)s[3];
+                Layer = (byte)s[4];
             }
         }
 

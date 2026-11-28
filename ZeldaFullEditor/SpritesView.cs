@@ -24,7 +24,7 @@ namespace ZeldaFullEditor
         protected override void OnPaint(PaintEventArgs e)
         {
             e.Graphics.Clear(Color.FromArgb(48, 48, 48));
-            int w = (this.Size.Width / 62);
+            int w = (Size.Width / 62);
             int h = (((items.Count / w) + 1) * 68);
             int xpos = 0;
             int ypos = 0;
@@ -58,7 +58,7 @@ namespace ZeldaFullEditor
                 }
                 else
                 {
-                    e.Graphics.DrawString((o.id).ToString("X2"), this.Font, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + (ypos * 4), 64, 24));
+                    e.Graphics.DrawString((o.id).ToString("X2"), Font, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + (ypos * 4), 64, 24));
                     e.Graphics.DrawString(Sprites_Names.overlordnames[o.id - 1], Constants.Arial7, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + 40 + (ypos * 4), 64, 24));
                 }
 
@@ -90,9 +90,9 @@ namespace ZeldaFullEditor
 
         public void updateSize()
         {
-            int w = (this.Size.Width / 62);
+            int w = (Size.Width / 62);
             int h = (((items.Count / w) + 1) * 68);
-            this.Size = new Size(this.Size.Width, h);
+            Size = new Size(Size.Width, h);
 
             if (items.Count > 0)
             {
@@ -135,7 +135,7 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.Refresh();
+            Refresh();
         }
 
         private void ObjectViewer_Load(object? sender, EventArgs e)
@@ -145,12 +145,12 @@ namespace ZeldaFullEditor
 
         private void ObjectViewer_MouseClick(object? sender, MouseEventArgs e)
         {
-            int w = (this.Size.Width / 62);
+            int w = (Size.Width / 62);
             int h = (((items.Count / w) + 1) * 68);
             int xpos = 0;
             int ypos = 0;
             int index = 0;
-            this.Size = new Size(this.Size.Width, h);
+            Size = new Size(Size.Width, h);
 
             foreach (Sprite o in items)
             {

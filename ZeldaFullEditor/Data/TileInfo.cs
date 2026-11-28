@@ -75,18 +75,18 @@
         {
             this.id = id;
             this.palette = palette;
-            this.V = v;
-            this.H = h;
-            this.O = o;
+            V = v;
+            H = h;
+            O = o;
         }
 
         public TileInfo(ushort wholetile)
         {
-            this.id = (ushort)(wholetile & 0x3FF);
-            this.palette = (byte)((wholetile & 0x1C00) >> 10);
-            this.V = ((wholetile & 0x8000) == 0x8000);
-            this.H = ((wholetile & 0x4000) == 0x4000);
-            this.O = ((wholetile & 0x2000) == 0x2000);
+            id = (ushort)(wholetile & 0x3FF);
+            palette = (byte)((wholetile & 0x1C00) >> 10);
+            V = ((wholetile & 0x8000) == 0x8000);
+            H = ((wholetile & 0x4000) == 0x4000);
+            O = ((wholetile & 0x2000) == 0x2000);
         }
 
         public ushort toShort()
@@ -94,11 +94,11 @@
             ushort value = 0;
 
             // vhopppcc cccccccc
-            if (this.o) { value |= Constants.TilePriorityBit; };
-            if (this.h) { value |= Constants.TileHFlipBit; };
-            if (this.v) { value |= Constants.TileVFlipBit; };
-            value |= (ushort)((this.palette << 10) & 0x1C00);
-            value |= (ushort)(this.id & Constants.TileNameMask);
+            if (o) { value |= Constants.TilePriorityBit; };
+            if (h) { value |= Constants.TileHFlipBit; };
+            if (v) { value |= Constants.TileVFlipBit; };
+            value |= (ushort)((palette << 10) & 0x1C00);
+            value |= (ushort)(id & Constants.TileNameMask);
             return value;
         }
     }

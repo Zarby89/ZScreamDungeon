@@ -14,7 +14,7 @@
             this.id = id;
             this.x = x;
             this.y = y;
-            this.name = Sprites_Names.name[id];
+            name = Sprites_Names.name[id];
             this.overlord = overlord;
             this.subtype = subtype;
             this.roomMapId = roomMapId;
@@ -22,7 +22,7 @@
 
         public void updateMapStuff(short mapId)
         {
-            this.roomMapId = (ushort)mapId;
+            roomMapId = (ushort)mapId;
             int mx = mapId - ((mapId / 8) * 8);
             int my = mapId / 8;
 

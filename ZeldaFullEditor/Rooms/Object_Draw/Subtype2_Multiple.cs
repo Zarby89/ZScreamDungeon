@@ -356,7 +356,7 @@ namespace ZeldaFullEditor
                     tiles.Add(new Tile(480, 3, false, true, false));
                     tiles.Add(new Tile(496, 3, false, true, false));
                     options |= ObjectOption.Torch;
-                    this.name = "Torch";
+                    name = "Torch";
 					LimitClass = DungeonLimits.GeneralManipulable;
 					tx = 2;
                     ty = 2;
@@ -443,7 +443,7 @@ namespace ZeldaFullEditor
             this.name = name;
             this.tx = tx;
             this.ty = ty;
-            this.allBgs = allbg;
+            allBgs = allbg;
         }
     }
 }

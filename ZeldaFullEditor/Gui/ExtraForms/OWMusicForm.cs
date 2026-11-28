@@ -73,12 +73,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
 
         private void button1_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void button2_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void music1Box_SelectedIndexChanged(object? sender, EventArgs e)

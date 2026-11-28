@@ -165,8 +165,8 @@ namespace ZeldaFullEditor
         {
             for (int i = 0; i < 0x2B; i++)
             {
-                this.LeftTileEntrance[i] = ROM.ReadShort(Constants.overworldEntranceAllowedTilesLeft + (i * 2));
-                this.RightTileEntrance[i] = ROM.ReadShort(Constants.overworldEntranceAllowedTilesRight + (i * 2));
+                LeftTileEntrance[i] = ROM.ReadShort(Constants.overworldEntranceAllowedTilesLeft + (i * 2));
+                RightTileEntrance[i] = ROM.ReadShort(Constants.overworldEntranceAllowedTilesRight + (i * 2));
 
                 /* Console.WriteLine(tileLeftEntrance[i].ToString("D4") + " , " + tileRightEntrance[i].ToString("D4")); */
             }
@@ -176,15 +176,15 @@ namespace ZeldaFullEditor
                 usedTiles16[i] = true;
             }
 
-            this.UniqueTile32List = this.AssembleMap32Tiles();
-            this.Tile16List = this.AssembleMap16Tiles();
-            (ushort[,] tilesLW, ushort[,] tilesDW, ushort[,] tilesSW) = this.DecompressAllMapTiles();
-            this.AllMapTile32LW = tilesLW;
-            this.AllMapTile32DW = tilesDW;
-            this.AllMapTile32SW = tilesSW;
+            UniqueTile32List = AssembleMap32Tiles();
+            Tile16List = AssembleMap16Tiles();
+            (ushort[,] tilesLW, ushort[,] tilesDW, ushort[,] tilesSW) = DecompressAllMapTiles();
+            AllMapTile32LW = tilesLW;
+            AllMapTile32DW = tilesDW;
+            AllMapTile32SW = tilesSW;
 
-            this.AllOverlays = this.LoadOverlays();
-            this.AllAnimationOverlays = new OverlayAnimationData[this.AllAnimationOverlays.Length]; // one for each map
+            AllOverlays = LoadOverlays();
+            AllAnimationOverlays = new OverlayAnimationData[AllAnimationOverlays.Length]; // one for each map
             for (int i = 0; i < AllAnimationOverlays.Length; i++)
             {
                 AllAnimationOverlays[i] = new OverlayAnimationData();
@@ -194,23 +194,23 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.AllTileTypes = this.LoadTileTypes();
-            this.AllGraves = this.LoadGraves();
+            AllTileTypes = LoadTileTypes();
+            AllGraves = LoadGraves();
 
             // Map Initialization:
             for (int i = 0; i < Constants.NumberOfOWMaps; i++)
             {
-                this.AllMaps[i] = new OverworldMap((byte)i, this);
+                AllMaps[i] = new OverworldMap((byte)i, this);
             }
 
-            this.AllMaps = this.AssignMapSizes(this.AllMaps);
+            AllMaps = AssignMapSizes(AllMaps);
 
-            this.AllExits = this.LoadExits();
-            this.AllEntrances = this.LoadEntrances();
-            this.AllHoles = this.LoadHoles();
-            this.AllItems = this.LoadItems();
-            this.AllWhirlpools = this.LoadWhirlpools();
-            this.AllSprites = this.LoadSprites();
+            AllExits = LoadExits();
+            AllEntrances = LoadEntrances();
+            AllHoles = LoadHoles();
+            AllItems = LoadItems();
+            AllWhirlpools = LoadWhirlpools();
+            AllSprites = LoadSprites();
             GFX.LoadOverworldMap();
 
             new Thread(() =>
@@ -218,11 +218,11 @@ namespace ZeldaFullEditor
                 Thread.CurrentThread.IsBackground = true;
                 for (int i = 0; i < Constants.NumberOfOWMaps; i++)
                 {
-                    this.AllMaps[i].BuildMap();
+                    AllMaps[i].BuildMap();
                 }
             }).Start();
 
-            this.IsLoaded = true;
+            IsLoaded = true;
         }
 
         /// <summary>
@@ -277,13 +277,13 @@ namespace ZeldaFullEditor
             int tpos = Constants.map16TilesEx;
             for (int i = 0; i < Constants.NumberOfMap16Ex; i += 1) // 4096
             {
-                ROM.WriteShort(tpos, this.Tile16List[i].Tile0.toShort(), WriteType.Tile16);
+                ROM.WriteShort(tpos, Tile16List[i].Tile0.toShort(), WriteType.Tile16);
                 tpos += 2;
-                ROM.WriteShort(tpos, this.Tile16List[i].Tile1.toShort(), WriteType.Tile16);
+                ROM.WriteShort(tpos, Tile16List[i].Tile1.toShort(), WriteType.Tile16);
                 tpos += 2;
-                ROM.WriteShort(tpos, this.Tile16List[i].Tile2.toShort(), WriteType.Tile16);
+                ROM.WriteShort(tpos, Tile16List[i].Tile2.toShort(), WriteType.Tile16);
                 tpos += 2;
-                ROM.WriteShort(tpos, this.Tile16List[i].Tile3.toShort(), WriteType.Tile16);
+                ROM.WriteShort(tpos, Tile16List[i].Tile3.toShort(), WriteType.Tile16);
                 tpos += 2;
             }
         }
@@ -390,8 +390,8 @@ namespace ZeldaFullEditor
 
         public bool CreateTile32Tilemap(bool onlyShow = false)
         {
-            this.UniqueTile32List.Clear();
-            this.Tile32List.Clear();
+            UniqueTile32List.Clear();
+            Tile32List.Clear();
 
             List<ulong> allTile16 = new List<ulong>();
             
@@ -405,15 +405,15 @@ namespace ZeldaFullEditor
                 ushort[,] tilesused;
                 if (i < 0x40)
                 {
-                    tilesused = this.AllMapTile32LW;
+                    tilesused = AllMapTile32LW;
                 }
                 else if (i < 0x80 && i >= 0x40)
                 {
-                    tilesused = this.AllMapTile32DW;
+                    tilesused = AllMapTile32DW;
                 }
                 else
                 {
-                    tilesused = this.AllMapTile32SW;
+                    tilesused = AllMapTile32SW;
                 }
 
                 for (int y = 0; y < 32; y += 2)
@@ -462,20 +462,20 @@ namespace ZeldaFullEditor
             {
                 // Add all tiles32 from all maps.
                 // Convert all tiles32 non-unique IDs into unique array of IDs.
-                this.Tile32List.Add(alltilesIndexed[allTile16[i]]);
+                Tile32List.Add(alltilesIndexed[allTile16[i]]);
             }
 
             // For each uniques tile32.
             for (int i = 0; i < uniqueTiles.Count; i++)
             {
                 // Create new tileunique.
-                this.UniqueTile32List.Add(new Tile32(uniqueTiles[i]));
+                UniqueTile32List.Add(new Tile32(uniqueTiles[i]));
             }
 
             // Prevents a bug if tilecount is not a multiple of 4.
-            while (this.UniqueTile32List.Count % 4 != 0)
+            while (UniqueTile32List.Count % 4 != 0)
             {
-                this.UniqueTile32List.Add(new Tile32(0));
+                UniqueTile32List.Add(new Tile32(0));
             }
 
             allTile16.Clear();
@@ -490,7 +490,7 @@ namespace ZeldaFullEditor
             {
                 MessageBox.Show($"Unique Tiles32 count: {uniqueTiles.Count} | Max: {limit}");
             }
-            else if (this.UniqueTile32List.Count > limit)
+            else if (UniqueTile32List.Count > limit)
             {
                 UIText.CryAboutSaving(
                     $"There are too many unique Tile32 definitions.\r\n" +
@@ -507,11 +507,11 @@ namespace ZeldaFullEditor
             Console.WriteLine($"Unique Tiles32 count: {uniqueTiles.Count} | Saved: {UniqueTile32List.Count} | Max: {limit}");
 
             // Fill any extra space with some blank tiles.
-            int v = this.UniqueTile32List.Count;
+            int v = UniqueTile32List.Count;
             for (int i = v; i < limit; i++)
             {
                 // Create new tileunique.
-                this.UniqueTile32List.Add(new Tile32(420, 420, 420, 420));
+                UniqueTile32List.Add(new Tile32(420, 420, 420, 420));
             }
 
             return false;
@@ -561,7 +561,7 @@ namespace ZeldaFullEditor
             ROM.WriteLong(0x01779A, Utils.PcToSnes(Constants.map32TilesBREx + 5));
 
             int index = 0;
-            int c = this.UniqueTile32List.Count;
+            int c = UniqueTile32List.Count;
             for (int i = 0; i < c; i += 6)
             {
                 if (index >= limit) // 3C87??
@@ -576,8 +576,8 @@ namespace ZeldaFullEditor
                 ROM.Write(Constants.map32TilesTL + (i + 2), (byte) UniqueTile32List[index + 2].Tile0, WriteType.Tile32);
                 ROM.Write(Constants.map32TilesTL + (i + 3), (byte) UniqueTile32List[index + 3].Tile0, WriteType.Tile32);
 
-                ROM.Write(Constants.map32TilesTL + (i + 4), (byte)(((this.UniqueTile32List[index].Tile0 >> 4) & 0xF0) + ((this.UniqueTile32List[index + 1].Tile0 >> 8) & 0x0F)), WriteType.Tile32);
-                ROM.Write(Constants.map32TilesTL + (i + 5), (byte)(((this.UniqueTile32List[index + 2].Tile0 >> 4) & 0xF0) + ((this.UniqueTile32List[index + 3].Tile0 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(Constants.map32TilesTL + (i + 4), (byte)(((UniqueTile32List[index].Tile0 >> 4) & 0xF0) + ((UniqueTile32List[index + 1].Tile0 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(Constants.map32TilesTL + (i + 5), (byte)(((UniqueTile32List[index + 2].Tile0 >> 4) & 0xF0) + ((UniqueTile32List[index + 3].Tile0 >> 8) & 0x0F)), WriteType.Tile32);
 
                 // Top Right.
                 ROM.Write(topRight + i, (byte) UniqueTile32List[index].Tile1, WriteType.Tile32);
@@ -585,8 +585,8 @@ namespace ZeldaFullEditor
                 ROM.Write(topRight + (i + 2), (byte) UniqueTile32List[index + 2].Tile1, WriteType.Tile32);
                 ROM.Write(topRight + (i + 3), (byte) UniqueTile32List[index + 3].Tile1, WriteType.Tile32);
 
-                ROM.Write(topRight + (i + 4), (byte)(((this.UniqueTile32List[index].Tile1 >> 4) & 0xF0) | ((this.UniqueTile32List[index + 1].Tile1 >> 8) & 0x0F)), WriteType.Tile32);
-                ROM.Write(topRight + (i + 5), (byte)(((this.UniqueTile32List[index + 2].Tile1 >> 4) & 0xF0) | ((this.UniqueTile32List[index + 3].Tile1 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(topRight + (i + 4), (byte)(((UniqueTile32List[index].Tile1 >> 4) & 0xF0) | ((UniqueTile32List[index + 1].Tile1 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(topRight + (i + 5), (byte)(((UniqueTile32List[index + 2].Tile1 >> 4) & 0xF0) | ((UniqueTile32List[index + 3].Tile1 >> 8) & 0x0F)), WriteType.Tile32);
 
                 // Bottom Left.
                 ROM.Write(bottomLeft + i, (byte)UniqueTile32List[index].Tile2, WriteType.Tile32);
@@ -594,8 +594,8 @@ namespace ZeldaFullEditor
                 ROM.Write(bottomLeft + (i + 2), (byte) UniqueTile32List[index + 2].Tile2, WriteType.Tile32);
                 ROM.Write(bottomLeft + (i + 3), (byte) UniqueTile32List[index + 3].Tile2, WriteType.Tile32);
 
-                ROM.Write(bottomLeft + (i + 4), (byte)(((this.UniqueTile32List[index].Tile2 >> 4) & 0xF0) | ((this.UniqueTile32List[index + 1].Tile2 >> 8) & 0x0F)), WriteType.Tile32);
-                ROM.Write(bottomLeft + (i + 5), (byte)(((this.UniqueTile32List[index + 2].Tile2 >> 4) & 0xF0) | ((this.UniqueTile32List[index + 3].Tile2 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(bottomLeft + (i + 4), (byte)(((UniqueTile32List[index].Tile2 >> 4) & 0xF0) | ((UniqueTile32List[index + 1].Tile2 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(bottomLeft + (i + 5), (byte)(((UniqueTile32List[index + 2].Tile2 >> 4) & 0xF0) | ((UniqueTile32List[index + 3].Tile2 >> 8) & 0x0F)), WriteType.Tile32);
 
                 // Bottom Right.
                 ROM.Write(bottomRight + i, (byte) UniqueTile32List[index].Tile3, WriteType.Tile32);
@@ -603,8 +603,8 @@ namespace ZeldaFullEditor
                 ROM.Write(bottomRight + (i + 2), (byte) UniqueTile32List[index + 2].Tile3, WriteType.Tile32);
                 ROM.Write(bottomRight + (i + 3), (byte) UniqueTile32List[index + 3].Tile3, WriteType.Tile32);
 
-                ROM.Write(bottomRight + (i + 4), (byte)(((this.UniqueTile32List[index].Tile3 >> 4) & 0xF0) | ((this.UniqueTile32List[index + 1].Tile3 >> 8) & 0x0F)), WriteType.Tile32);
-                ROM.Write(bottomRight + (i + 5), (byte)(((this.UniqueTile32List[index + 2].Tile3 >> 4) & 0xF0) | ((this.UniqueTile32List[index + 3].Tile3 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(bottomRight + (i + 4), (byte)(((UniqueTile32List[index].Tile3 >> 4) & 0xF0) | ((UniqueTile32List[index + 1].Tile3 >> 8) & 0x0F)), WriteType.Tile32);
+                ROM.Write(bottomRight + (i + 5), (byte)(((UniqueTile32List[index + 2].Tile3 >> 4) & 0xF0) | ((UniqueTile32List[index + 3].Tile3 >> 8) & 0x0F)), WriteType.Tile32);
 
                 index += 4;
                 c += 2;
@@ -618,7 +618,7 @@ namespace ZeldaFullEditor
         private byte[] LoadTileTypes()
         {
             var tileTypes = new List<byte>();
-            for (int i = 0; i < this.AllTileTypes.Length; i++)
+            for (int i = 0; i < AllTileTypes.Length; i++)
             {
                 tileTypes.Add(ROM.DATA[Constants.overworldTilesType + i]);
             }
@@ -633,7 +633,7 @@ namespace ZeldaFullEditor
         private Gravestone[] LoadGraves()
         {
             var graves = new List<Gravestone>();
-            for (int i = 0; i < this.AllGraves.Length; i++)
+            for (int i = 0; i < AllGraves.Length; i++)
             {
                 ushort x = ROM.ReadShort(Constants.GravesXTilePos + (i * 2));
                 ushort y = ROM.ReadShort(Constants.GravesYTilePos + (i * 2));
@@ -719,10 +719,10 @@ namespace ZeldaFullEditor
 
                     for (int k = 0; k < 4; k++)
                     {
-                        tl = this.ReadTile32(i, k, Constants.map32TilesTL);
-                        tr = this.ReadTile32(i, k, Constants.map32TilesTR);
-                        bl = this.ReadTile32(i, k, Constants.map32TilesBL);
-                        br = this.ReadTile32(i, k, Constants.map32TilesBR);
+                        tl = ReadTile32(i, k, Constants.map32TilesTL);
+                        tr = ReadTile32(i, k, Constants.map32TilesTR);
+                        bl = ReadTile32(i, k, Constants.map32TilesBL);
+                        br = ReadTile32(i, k, Constants.map32TilesBR);
                         tile32List.Add(new Tile32(tl, tr, bl, br));
                     }
                 }
@@ -735,10 +735,10 @@ namespace ZeldaFullEditor
 
                     for (int k = 0; k < 4; k++)
                     {
-                        tl = this.ReadTile32(i, k, Constants.map32TilesTL);
-                        tr = this.ReadTile32(i, k, Constants.map32TilesTREx);
-                        bl = this.ReadTile32(i, k, Constants.map32TilesBLEx);
-                        br = this.ReadTile32(i, k, Constants.map32TilesBREx);
+                        tl = ReadTile32(i, k, Constants.map32TilesTL);
+                        tr = ReadTile32(i, k, Constants.map32TilesTREx);
+                        bl = ReadTile32(i, k, Constants.map32TilesBLEx);
+                        br = ReadTile32(i, k, Constants.map32TilesBREx);
                         tile32List.Add(new Tile32(tl, tr, bl, br));
                     }
                 }
@@ -845,30 +845,30 @@ namespace ZeldaFullEditor
                         ushort tidD = (ushort)((bytes2[ttpos] << 8) + bytes[ttpos]);
 
                         int tpos = tidD;
-                        if (tpos < this.UniqueTile32List.Count)
+                        if (tpos < UniqueTile32List.Count)
                         {
                             /* map16tiles[npos] = new Tile32(tiles32[tpos].tile0, tiles32[tpos].tile1, tiles32[tpos].tile2, tiles32[tpos].tile3); */
 
                             if (i < 0x40)
                             {
-                                allMapTile32_LW[(x * 2) + (sx * 32), (y * 2) + (sy * 32)] = this.UniqueTile32List[tpos].Tile0;
-                                allMapTile32_LW[(x * 2) + 1 + (sx * 32), (y * 2) + (sy * 32)] = this.UniqueTile32List[tpos].Tile1;
-                                allMapTile32_LW[(x * 2) + (sx * 32), (y * 2) + 1 + (sy * 32)] = this.UniqueTile32List[tpos].Tile2;
-                                allMapTile32_LW[(x * 2) + 1 + (sx * 32), (y * 2) + 1 + (sy * 32)] = this.UniqueTile32List[tpos].Tile3;
+                                allMapTile32_LW[(x * 2) + (sx * 32), (y * 2) + (sy * 32)] = UniqueTile32List[tpos].Tile0;
+                                allMapTile32_LW[(x * 2) + 1 + (sx * 32), (y * 2) + (sy * 32)] = UniqueTile32List[tpos].Tile1;
+                                allMapTile32_LW[(x * 2) + (sx * 32), (y * 2) + 1 + (sy * 32)] = UniqueTile32List[tpos].Tile2;
+                                allMapTile32_LW[(x * 2) + 1 + (sx * 32), (y * 2) + 1 + (sy * 32)] = UniqueTile32List[tpos].Tile3;
                             }
                             else if (i < 0x80 && i >= 0x40)
                             {
-                                allMapTile32_DW[(x * 2) + (sx * 32), (y * 2) + (sy * 32)] = this.UniqueTile32List[tpos].Tile0;
-                                allMapTile32_DW[(x * 2) + 1 + (sx * 32), (y * 2) + (sy * 32)] = this.UniqueTile32List[tpos].Tile1;
-                                allMapTile32_DW[(x * 2) + (sx * 32), (y * 2) + 1 + (sy * 32)] = this.UniqueTile32List[tpos].Tile2;
-                                allMapTile32_DW[(x * 2) + 1 + (sx * 32), (y * 2) + 1 + (sy * 32)] = this.UniqueTile32List[tpos].Tile3;
+                                allMapTile32_DW[(x * 2) + (sx * 32), (y * 2) + (sy * 32)] = UniqueTile32List[tpos].Tile0;
+                                allMapTile32_DW[(x * 2) + 1 + (sx * 32), (y * 2) + (sy * 32)] = UniqueTile32List[tpos].Tile1;
+                                allMapTile32_DW[(x * 2) + (sx * 32), (y * 2) + 1 + (sy * 32)] = UniqueTile32List[tpos].Tile2;
+                                allMapTile32_DW[(x * 2) + 1 + (sx * 32), (y * 2) + 1 + (sy * 32)] = UniqueTile32List[tpos].Tile3;
                             }
                             else
                             {
-                                allMapTile32_SP[(x * 2) + (sx * 32), (y * 2) + (sy * 32)] = this.UniqueTile32List[tpos].Tile0;
-                                allMapTile32_SP[(x * 2) + 1 + (sx * 32), (y * 2) + (sy * 32)] = this.UniqueTile32List[tpos].Tile1;
-                                allMapTile32_SP[(x * 2) + (sx * 32), (y * 2) + 1 + (sy * 32)] = this.UniqueTile32List[tpos].Tile2;
-                                allMapTile32_SP[(x * 2) + 1 + (sx * 32), (y * 2) + 1 + (sy * 32)] = this.UniqueTile32List[tpos].Tile3;
+                                allMapTile32_SP[(x * 2) + (sx * 32), (y * 2) + (sy * 32)] = UniqueTile32List[tpos].Tile0;
+                                allMapTile32_SP[(x * 2) + 1 + (sx * 32), (y * 2) + (sy * 32)] = UniqueTile32List[tpos].Tile1;
+                                allMapTile32_SP[(x * 2) + (sx * 32), (y * 2) + 1 + (sy * 32)] = UniqueTile32List[tpos].Tile2;
+                                allMapTile32_SP[(x * 2) + 1 + (sx * 32), (y * 2) + 1 + (sy * 32)] = UniqueTile32List[tpos].Tile3;
                             }
                         }
 
@@ -905,7 +905,7 @@ namespace ZeldaFullEditor
         private ExitOW[] LoadExits()
         {
             var exits = new List<ExitOW>();
-            for (int i = 0; i < this.AllExits.Count(); i++)
+            for (int i = 0; i < AllExits.Count(); i++)
             {
                 ushort exitRoomID = (ushort)((ROM.DATA[Constants.OWExitRoomId + (i * 2) + 1] << 8) + ROM.DATA[Constants.OWExitRoomId + (i * 2)]);
                 byte exitMapID = ROM.DATA[Constants.OWExitMapId + i];
@@ -973,7 +973,7 @@ namespace ZeldaFullEditor
         /// <returns> An array of EntranceOW. </returns>
         private EntranceOW[] LoadEntrances()
         {
-            var allEntrances = new EntranceOW[this.AllEntrances.Length];
+            var allEntrances = new EntranceOW[AllEntrances.Length];
             for (int i = 0; i < 129; i++)
             {
                 short mapId = (short)((ROM.DATA[Constants.OWEntranceMap + (i * 2) + 1] << 8) + ROM.DATA[Constants.OWEntranceMap + (i * 2)]);
@@ -1001,7 +1001,7 @@ namespace ZeldaFullEditor
         /// <returns> An array of EntranceOW. </returns>
         private EntranceOW[] LoadHoles()
         {
-            var allHoles = new EntranceOW[this.AllHoles.Length];
+            var allHoles = new EntranceOW[AllHoles.Length];
             for (int i = 0; i < 0x13; i++)
             {
                 short mapId = (short)((ROM.DATA[Constants.OWHoleArea + (i * 2) + 1] << 8) + ROM.DATA[Constants.OWHoleArea + (i * 2)]);
@@ -1039,19 +1039,19 @@ namespace ZeldaFullEditor
             int maxOW = asmVersion >= 0x03 && asmVersion != 0xFF ? Constants.NumberOfOWMaps : 0x80;
 
             int pointerSNES = ROM.ReadLong(Constants.overworldItemsAddress);
-            this.ItemPointerAddress = Utils.SnesToPc(pointerSNES); // 0x1BC2F9 -> 0x0DC2F9
+            ItemPointerAddress = Utils.SnesToPc(pointerSNES); // 0x1BC2F9 -> 0x0DC2F9
             for (int i = 0; i < maxOW; i++)
             {
                 int bank = ROM.DATA[Constants.overworldItemsAddressBank] & 0x7F;
                 int addr = (bank<<16) + // 1B
-                            (ROM.DATA[this.ItemPointerAddress + (i * 2) + 1] << 8) + // F9
-                            ROM.DATA[this.ItemPointerAddress + (i * 2)]; // 3C
+                            (ROM.DATA[ItemPointerAddress + (i * 2) + 1] << 8) + // F9
+                            ROM.DATA[ItemPointerAddress + (i * 2)]; // 3C
 
                 addr = Utils.SnesToPc(addr);
 
-                if (this.AllMaps[i].AreaSize != AreaSizeEnum.SmallArea)
+                if (AllMaps[i].AreaSize != AreaSizeEnum.SmallArea)
                 {
-                    if (this.AllMaps[i].ParentID != (byte)i)
+                    if (AllMaps[i].ParentID != (byte)i)
                     {
                         continue;
                     }
@@ -1099,13 +1099,13 @@ namespace ZeldaFullEditor
                 22 9C 87 00 EA ;JSL long jump table
             */
 
-            var allOverlays = new OverlayData[this.AllOverlays.Length];
+            var allOverlays = new OverlayData[AllOverlays.Length];
 
             byte asmVersion = ROM.DATA[Constants.OverworldCustomASMHasBeenApplied];
-            int maxOW = asmVersion >= 0x03 && asmVersion != 0xFF ? this.AllOverlays.Length : 0x80;
+            int maxOW = asmVersion >= 0x03 && asmVersion != 0xFF ? AllOverlays.Length : 0x80;
 
             // Even if the overlays for the SW areas don't exist, still create an OverlayData object for them.
-            for (int index = 0; index < this.AllOverlays.Length; index++)
+            for (int index = 0; index < AllOverlays.Length; index++)
             {
                 allOverlays[index] = new OverlayData();
             }
@@ -1291,7 +1291,7 @@ namespace ZeldaFullEditor
             {
                 for (int i = 0; i < 0xA0; i++)
                 {
-                    if (this.AllMaps[i].ParentID != i)
+                    if (AllMaps[i].ParentID != i)
                     {
                         continue;
                     }
@@ -1376,7 +1376,7 @@ namespace ZeldaFullEditor
             {
                 for (int i = 0; i < 0x40; i++)
                 {
-                    if (this.AllMaps[i].ParentID != i)
+                    if (AllMaps[i].ParentID != i)
                     {
                         continue;
                     }
@@ -1408,7 +1408,7 @@ namespace ZeldaFullEditor
 
                 for (int i = 0; i < 0x90; i++)
                 {
-                    if (this.AllMaps[i].ParentID != i)
+                    if (AllMaps[i].ParentID != i)
                     {
                         continue;
                     }
@@ -1521,15 +1521,15 @@ namespace ZeldaFullEditor
                 ushort[,] tilesused;
                 if (i < 0x40)
                 {
-                    tilesused = this.AllMapTile32LW;
+                    tilesused = AllMapTile32LW;
                 }
                 else if (i < 0x80 && i >= 0x40)
                 {
-                    tilesused = this.AllMapTile32DW;
+                    tilesused = AllMapTile32DW;
                 }
                 else
                 {
-                    tilesused = this.AllMapTile32SW;
+                    tilesused = AllMapTile32SW;
                 }
 
                 for (int y = 0; y < 32; y++)
@@ -1564,7 +1564,7 @@ namespace ZeldaFullEditor
                 }
 
                 bw.Close();
-                this.AllMaps[i].BuildMap();
+                AllMaps[i].BuildMap();
             }
         }
 
@@ -1600,15 +1600,15 @@ namespace ZeldaFullEditor
                 ushort[,] tilesused;
                 if (i < 0x40)
                 {
-                    tilesused = this.AllMapTile32LW;
+                    tilesused = AllMapTile32LW;
                 }
                 else if (i < 0x80 && i >= 0x40)
                 {
-                    tilesused = this.AllMapTile32DW;
+                    tilesused = AllMapTile32DW;
                 }
                 else
                 {
-                    tilesused = this.AllMapTile32SW;
+                    tilesused = AllMapTile32SW;
                 }
 
                 for (int y = 0; y < 32; y++)
@@ -1661,7 +1661,7 @@ namespace ZeldaFullEditor
             {
                 for (int x = 0; x < 16; x++)
                 {
-                    this.Map16Tiles[tpos] = new Tile32(tiles[x * 2, y * 2], tiles[(x * 2) + 1, y * 2], tiles[x * 2, (y * 2) + 1], tiles[(x * 2) + 1, (y * 2) + 1]);
+                    Map16Tiles[tpos] = new Tile32(tiles[x * 2, y * 2], tiles[(x * 2) + 1, y * 2], tiles[x * 2, (y * 2) + 1], tiles[(x * 2) + 1, (y * 2) + 1]);
                     /* s += "[" + map16tiles[tpos].tile0.ToString("D4") + "," + map16tiles[tpos].tile1.ToString("D4") + "," + map16tiles[tpos].tile2.ToString("D4") + "," + map16tiles[tpos].tile3.ToString("D4") + "] "; */
                     tpos++;
                 }
@@ -1678,7 +1678,7 @@ namespace ZeldaFullEditor
         /// </summary>
         public void CreateMap32TilesFrom16()
         {
-            this.Tile32List.Clear();
+            Tile32List.Clear();
             int tile32Count = 0;
 
             const int nullVal = -1;
@@ -1687,10 +1687,10 @@ namespace ZeldaFullEditor
                 short foundIndex = nullVal;
                 for (int j = 0; j < tile32Count; j++)
                 {
-                    if (this.UniqueTile32List[j].Tile0 == this.Map16Tiles[i].Tile0 &&
-                        this.UniqueTile32List[j].Tile1 == this.Map16Tiles[i].Tile1 &&
-                        this.UniqueTile32List[j].Tile2 == this.Map16Tiles[i].Tile2 &&
-                        this.UniqueTile32List[j].Tile3 == this.Map16Tiles[i].Tile3)
+                    if (UniqueTile32List[j].Tile0 == Map16Tiles[i].Tile0 &&
+                        UniqueTile32List[j].Tile1 == Map16Tiles[i].Tile1 &&
+                        UniqueTile32List[j].Tile2 == Map16Tiles[i].Tile2 &&
+                        UniqueTile32List[j].Tile3 == Map16Tiles[i].Tile3)
                     {
                         foundIndex = (short)j;
                         break;
@@ -1699,13 +1699,13 @@ namespace ZeldaFullEditor
 
                 if (foundIndex == nullVal)
                 {
-                    this.UniqueTile32List[tile32Count] = new Tile32(this.Map16Tiles[i].Tile0, this.Map16Tiles[i].Tile1, this.Map16Tiles[i].Tile2, this.Map16Tiles[i].Tile3);
-                    this.Tile32List.Add((ushort)tile32Count);
+                    UniqueTile32List[tile32Count] = new Tile32(Map16Tiles[i].Tile0, Map16Tiles[i].Tile1, Map16Tiles[i].Tile2, Map16Tiles[i].Tile3);
+                    Tile32List.Add((ushort)tile32Count);
                     tile32Count++;
                 }
                 else
                 {
-                    this.Tile32List.Add((ushort)foundIndex);
+                    Tile32List.Add((ushort)foundIndex);
                 }
             }
 
@@ -1745,15 +1745,15 @@ namespace ZeldaFullEditor
                 TileInfo[,] tilesused;
                 if (i < 0x40)
                 {
-                    tilesused = this.TempTile8ArrayLW;
+                    tilesused = TempTile8ArrayLW;
                 }
                 else if (i < 0x80 && i >= 0x40)
                 {
-                    tilesused = this.TempTile8ArrayDW;
+                    tilesused = TempTile8ArrayDW;
                 }
                 else
                 {
-                    tilesused = this.TempTile8ArraySP;
+                    tilesused = TempTile8ArraySP;
                 }
 
                 for (int y = 0; y < 64; y += 2)
@@ -1825,11 +1825,11 @@ namespace ZeldaFullEditor
                 return true;
             }
 
-            this.Tile16List.Clear();
+            Tile16List.Clear();
             for (int i = 0; i < uniqueTile16List.Count; i++)
             {
                 ulong t = uniqueTile16List[i].GetLongData();
-                this.Tile16List.Add(new Tile16(t));
+                Tile16List.Add(new Tile16(t));
             }
 
             alltiles8.Clear();

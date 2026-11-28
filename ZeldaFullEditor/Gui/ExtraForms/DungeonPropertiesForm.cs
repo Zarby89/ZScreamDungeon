@@ -74,12 +74,12 @@ namespace ZeldaFullEditor.Gui
                 ROM.WriteShort(Constants.dungeons_bossrooms + (i * 2), properties[i].bossroom, WriteType.DungeonPrize);
             }
 
-            this.Close();
+            Close();
         }
 
         private void button2_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
     }
 

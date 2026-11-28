@@ -29,9 +29,9 @@
         /// <param name="option"> Aditional info. </param>
 		public SelectedObject(ushort id, string name, byte option = 0)
         {
-            this.Name = name;
-            this.ID = id;
-            this.Option = option;
+            Name = name;
+            ID = id;
+            Option = option;
         }
     }
 }

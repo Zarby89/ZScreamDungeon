@@ -71,21 +71,21 @@ namespace ZeldaFullEditor
         /// <param name="hole"> Whether the entrance is a hole or not. </param>
         public EntranceOW(int x, int y, byte entranceId, short mapId, ushort mapPos, bool hole)
         {
-            this.X = x;
-            this.Y = y;
-            this.EntranceID = entranceId;
-            this.MapID = mapId;
-            this.MapPos = mapPos;
+            X = x;
+            Y = y;
+            EntranceID = entranceId;
+            MapID = mapId;
+            MapPos = mapPos;
 
             int mapX = mapId - ((mapId / 8) * 8);
             int mapY = mapId / 8;
 
-            this.AreaX = (byte)(Math.Abs(x - (mapX * 512)) / 16);
-            this.AreaY = (byte)(Math.Abs(y - (mapY * 512)) / 16);
+            AreaX = (byte)(Math.Abs(x - (mapX * 512)) / 16);
+            AreaY = (byte)(Math.Abs(y - (mapY * 512)) / 16);
 
-            this.IsHole = hole;
+            IsHole = hole;
 
-            this.UniqueID = ROM.uniqueEntranceID;
+            UniqueID = ROM.uniqueEntranceID;
             ROM.uniqueEntranceID += 1;
         }
 
@@ -95,7 +95,7 @@ namespace ZeldaFullEditor
         /// <returns> A copy of this entrance. </returns>
         public EntranceOW Copy()
         {
-            return new EntranceOW(this.X, this.Y, this.EntranceID, this.MapID, this.MapPos, this.IsHole);
+            return new EntranceOW(X, Y, EntranceID, MapID, MapPos, IsHole);
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace ZeldaFullEditor
         /// <param name="mapID"> The ID of the area map. </param>
         public void UpdateMapStuff(short mapID, AreaSizeEnum areaSize)
         {
-            this.MapID = mapID;
+            MapID = mapID;
 
             // The map position need to be reguardless of the current world.
             mapID %= 0x40;
@@ -112,30 +112,30 @@ namespace ZeldaFullEditor
             int mapX = mapID - ((mapID / 8) * 8);
             int mapY = mapID / 8;
 
-            this.AreaX = (byte)(Math.Abs(this.X - (mapX * 512)) / 16);
-            this.AreaY = (byte)(Math.Abs(this.Y - (mapY * 512)) / 16);
+            AreaX = (byte)(Math.Abs(X - (mapX * 512)) / 16);
+            AreaY = (byte)(Math.Abs(Y - (mapY * 512)) / 16);
 
-            this.AreaX = this.AreaX.Clamp(0, 63);
-            this.AreaY = this.AreaY.Clamp(0, 63);
+            AreaX = AreaX.Clamp(0, 63);
+            AreaY = AreaY.Clamp(0, 63);
 
             // If we are on a large map:
             switch (areaSize)
             {
                 case AreaSizeEnum.SmallArea:
-                    this.AreaX = this.AreaX.Clamp(0, 31);
-                    this.AreaY = this.AreaY.Clamp(0, 31);
+                    AreaX = AreaX.Clamp(0, 31);
+                    AreaY = AreaY.Clamp(0, 31);
                     break;
 
                 case AreaSizeEnum.WideArea:
-                    this.AreaY = this.AreaY.Clamp(0, 31);
+                    AreaY = AreaY.Clamp(0, 31);
                     break;
 
                 case AreaSizeEnum.TallArea:
-                    this.AreaX = this.AreaX.Clamp(0, 31);
+                    AreaX = AreaX.Clamp(0, 31);
                     break;
             }
 
-            this.MapPos = (ushort)(((this.AreaY << 6) | (this.AreaX & 0x3F)) << 1);
+            MapPos = (ushort)(((AreaY << 6) | (AreaX & 0x3F)) << 1);
             /*
                 int mx = mapId - ((mapId / 8) * 8);
                 int my = mapId / 8;
@@ -144,13 +144,13 @@ namespace ZeldaFullEditor
                 Console.WriteLine(xx + ", " + yy + ", " + mapPos);
             */
 
-            if (this.IsHole)
+            if (IsHole)
             {
-                Console.WriteLine("Hole:      0x" + this.EntranceID.ToString("X2") + " MapId: 0x" + mapID.ToString("X2") + " X: " + this.AreaX + " Y: " + this.AreaY);
+                Console.WriteLine("Hole:      0x" + EntranceID.ToString("X2") + " MapId: 0x" + mapID.ToString("X2") + " X: " + AreaX + " Y: " + AreaY);
             }
             else
             {
-                Console.WriteLine("Entrance:  0x" + this.EntranceID.ToString("X2") + " MapId: 0x" + mapID.ToString("X2") + " X: " + this.AreaX + " Y: " + this.AreaY);
+                Console.WriteLine("Entrance:  0x" + EntranceID.ToString("X2") + " MapId: 0x" + mapID.ToString("X2") + " X: " + AreaX + " Y: " + AreaY);
             }
         }
     }

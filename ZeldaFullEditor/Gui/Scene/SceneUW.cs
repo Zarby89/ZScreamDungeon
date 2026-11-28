@@ -35,12 +35,12 @@ namespace ZeldaFullEditor
         {
             //graphics = Graphics.FromImage(scene_bitmap);
 
-            this.MouseDown += new MouseEventHandler(onMouseDown);
-            this.MouseUp += new MouseEventHandler(onMouseUp);
-            this.MouseMove += new MouseEventHandler(onMouseMove);
-            this.MouseDoubleClick += new MouseEventHandler(onMouseDoubleClick);
-            this.MouseWheel += SceneUW_MouseWheel;
-            this.Paint += SceneUW_Paint;
+            MouseDown += new MouseEventHandler(onMouseDown);
+            MouseUp += new MouseEventHandler(onMouseUp);
+            MouseMove += new MouseEventHandler(onMouseMove);
+            MouseDoubleClick += new MouseEventHandler(onMouseDoubleClick);
+            MouseWheel += SceneUW_MouseWheel;
+            Paint += SceneUW_Paint;
             mainForm = f;
         }
 
@@ -93,8 +93,8 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.DrawRoom();
-            this.Refresh();
+            DrawRoom();
+            Refresh();
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
@@ -291,28 +291,28 @@ namespace ZeldaFullEditor
         // TODO: FIND PROBLEM THAT IS INCREASING SAVE TIME!!
         private void onMouseMove(object? sender, MouseEventArgs e)
         {
-            this.mainForm.GetXYMouseBasedOnZoom(e, out int MX, out int MY);
+            mainForm.GetXYMouseBasedOnZoom(e, out int MX, out int MY);
 
-            this.Cursor = Cursors.Default;
-            if (this.room == null)
+            Cursor = Cursors.Default;
+            if (room == null)
             {
                 return;
             }
 
-            if (this.room.selectedObject.Count == 1)
+            if (room.selectedObject.Count == 1)
             {
-                if (this.room.selectedObject[0] is Room_Object lastElement)
+                if (room.selectedObject[0] is Room_Object lastElement)
                 {
-                    if (this.resizing && this.resizeType != SceneResizing.none)
+                    if (resizing && resizeType != SceneResizing.none)
                     {
-                        this.ResizeObject(lastElement, MX, MY);
-                        this.updateSelectionObject(lastElement); // That is just updating the texts/options on form
-                        this.DrawRoom();
-                        this.Refresh();
+                        ResizeObject(lastElement, MX, MY);
+                        updateSelectionObject(lastElement); // That is just updating the texts/options on form
+                        DrawRoom();
+                        Refresh();
                         return;
                     }
 
-                    this.resizeType = SceneResizing.none;
+                    resizeType = SceneResizing.none;
 
                     if ((lastElement.sort & Sorting.Horizontal) == Sorting.Horizontal)
                     {
@@ -321,7 +321,7 @@ namespace ZeldaFullEditor
                             e.Y >= (lastElement.Y * 8) - 2 &&
                             e.Y <= (lastElement.Y * 8) + lastElement.height + 2)
                         {
-                            this.resizeType |= SceneResizing.left;
+                            resizeType |= SceneResizing.left;
                         }
 
                         if (e.X >= (lastElement.X * 8) + lastElement.width - 2 &&
@@ -329,7 +329,7 @@ namespace ZeldaFullEditor
                             e.Y >= (lastElement.Y * 8) - 2 &&
                             e.Y <= (lastElement.Y * 8) + lastElement.height + 2)
                         {
-                            this.resizeType |= SceneResizing.right;
+                            resizeType |= SceneResizing.right;
                         }
                     }
 
@@ -340,7 +340,7 @@ namespace ZeldaFullEditor
                             e.X >= (lastElement.X * 8) - 2 &&
                             e.X <= (lastElement.X * 8) + lastElement.width + 2)
                         {
-                            this.resizeType |= SceneResizing.up;
+                            resizeType |= SceneResizing.up;
                         }
 
                         if (e.Y >= ((lastElement.Y * 8) + lastElement.height) - 2 &&
@@ -348,59 +348,59 @@ namespace ZeldaFullEditor
                                                     e.X >= (lastElement.X * 8) - 2 &&
                             e.X <= (lastElement.X * 8) + lastElement.width + 2)
                         {
-                            this.resizeType |= SceneResizing.down;
+                            resizeType |= SceneResizing.down;
                         }
                     }
 
                     /* debugVariable = (int)resizeType; */
 
-                    if (this.resizeType == (SceneResizing.left | SceneResizing.down))
+                    if (resizeType == (SceneResizing.left | SceneResizing.down))
                     {
-                        this.Cursor = Cursors.SizeNESW;
+                        Cursor = Cursors.SizeNESW;
                     }
-                    else if (this.resizeType == (SceneResizing.up | SceneResizing.right))
+                    else if (resizeType == (SceneResizing.up | SceneResizing.right))
                     {
-                        this.Cursor = Cursors.SizeNESW;
+                        Cursor = Cursors.SizeNESW;
                     }
-                    else if (this.resizeType == (SceneResizing.up | SceneResizing.left))
+                    else if (resizeType == (SceneResizing.up | SceneResizing.left))
                     {
-                        this.Cursor = Cursors.SizeNWSE;
+                        Cursor = Cursors.SizeNWSE;
                     }
-                    else if (this.resizeType == (SceneResizing.down | SceneResizing.right))
+                    else if (resizeType == (SceneResizing.down | SceneResizing.right))
                     {
-                        this.Cursor = Cursors.SizeNWSE;
+                        Cursor = Cursors.SizeNWSE;
                     }
-                    else if (this.resizeType == SceneResizing.left || this.resizeType == SceneResizing.right)
+                    else if (resizeType == SceneResizing.left || resizeType == SceneResizing.right)
                     {
-                        this.Cursor = Cursors.SizeWE;
+                        Cursor = Cursors.SizeWE;
                     }
-                    else if (this.resizeType == SceneResizing.up || this.resizeType == SceneResizing.down)
+                    else if (resizeType == SceneResizing.up || resizeType == SceneResizing.down)
                     {
-                        this.Cursor = Cursors.SizeNS;
+                        Cursor = Cursors.SizeNS;
                     }
                     else
                     {
-                        this.Cursor = Cursors.Default;
+                        Cursor = Cursors.Default;
                     }
 
-                    if (this.resizeType != SceneResizing.none)
+                    if (resizeType != SceneResizing.none)
                     {
                         return;
                     }
                 }
             }
 
-            if (this.selectedMode == ObjectMode.EntrancePlacing)
+            if (selectedMode == ObjectMode.EntrancePlacing)
             {
-                if (this.mainForm.selectedEntrance != null)
+                if (mainForm.selectedEntrance != null)
                 {
-                    int ey = 512 * (this.room.index >> 4);
-                    int ex = 512 * (this.room.index & 0xF);
+                    int ey = 512 * (room.index >> 4);
+                    int ex = 512 * (room.index & 0xF);
                     int adjustedMouseX = MX;
                     int adjustedMouseY = MY;
 
-                    Entrance sel = this.mainForm.selectedEntrance;
-                    if (this.mainForm.gridEntranceCheckbox.Checked)
+                    Entrance sel = mainForm.selectedEntrance;
+                    if (mainForm.gridEntranceCheckbox.Checked)
                     {
                         // Limit the positions to multiples of 8.
                         adjustedMouseX &= ~0x7;
@@ -454,29 +454,29 @@ namespace ZeldaFullEditor
                         sel.CameraY = (ushort)(sel.XPosition - 128);
                     }
 
-                    this.mainForm.selectedEntrance.CameraBoundaryQN = (byte)(this.mainForm.selectedEntrance.CameraX >> 8);
-                    this.mainForm.selectedEntrance.CameraBoundaryFN = (byte)(this.mainForm.selectedEntrance.CameraX >> 8 & 0xFE);
-                    this.mainForm.selectedEntrance.CameraBoundaryQS = (byte)(this.mainForm.selectedEntrance.CameraX >> 8);
-                    this.mainForm.selectedEntrance.CameraBoundaryFS = (byte)(this.mainForm.selectedEntrance.CameraX >> 8 | 0x01);
-                    this.mainForm.selectedEntrance.CameraBoundaryQW = (byte)(this.mainForm.selectedEntrance.CameraY >> 8);
-                    this.mainForm.selectedEntrance.CameraBoundaryFW = (byte)(this.mainForm.selectedEntrance.CameraY >> 8 & 0xFE);
-                    this.mainForm.selectedEntrance.CameraBoundaryQE = (byte)(this.mainForm.selectedEntrance.CameraY >> 8);
-                    this.mainForm.selectedEntrance.CameraBoundaryFE = (byte)(this.mainForm.selectedEntrance.CameraY >> 8 | 0x01);
+                    mainForm.selectedEntrance.CameraBoundaryQN = (byte)(mainForm.selectedEntrance.CameraX >> 8);
+                    mainForm.selectedEntrance.CameraBoundaryFN = (byte)(mainForm.selectedEntrance.CameraX >> 8 & 0xFE);
+                    mainForm.selectedEntrance.CameraBoundaryQS = (byte)(mainForm.selectedEntrance.CameraX >> 8);
+                    mainForm.selectedEntrance.CameraBoundaryFS = (byte)(mainForm.selectedEntrance.CameraX >> 8 | 0x01);
+                    mainForm.selectedEntrance.CameraBoundaryQW = (byte)(mainForm.selectedEntrance.CameraY >> 8);
+                    mainForm.selectedEntrance.CameraBoundaryFW = (byte)(mainForm.selectedEntrance.CameraY >> 8 & 0xFE);
+                    mainForm.selectedEntrance.CameraBoundaryQE = (byte)(mainForm.selectedEntrance.CameraY >> 8);
+                    mainForm.selectedEntrance.CameraBoundaryFE = (byte)(mainForm.selectedEntrance.CameraY >> 8 | 0x01);
 
-                    this.DrawRoom();
-                    this.Refresh();
+                    DrawRoom();
+                    Refresh();
                     return;
                 }
             }
 
             bool colliding_chest = false;
-            if (this.selectedMode == ObjectMode.Chestmode)
+            if (selectedMode == ObjectMode.Chestmode)
             {
-                foreach (Chest c in this.room.chest_list)
+                foreach (Chest c in room.chest_list)
                 {
                     if (MX >= (c.x * 8) && MY >= (c.y * 8) - 16 && MX <= (c.x * 8) + 16 && MY <= (c.y * 8) + 16)
                     {
-                        this.mainForm.toolTip1.Show(ChestItems_Name.name[c.item] + " " + c.item.ToString("X2"), this, new Point(e.X, e.Y + 16));
+                        mainForm.toolTip1.Show(ChestItems_Name.name[c.item] + " " + c.item.ToString("X2"), this, new Point(e.X, e.Y + 16));
                         colliding_chest = true;
                     }
                 }
@@ -484,42 +484,42 @@ namespace ZeldaFullEditor
 
             if (!colliding_chest)
             {
-                this.mainForm.toolTip1.Hide(this);
+                mainForm.toolTip1.Hide(this);
             }
 
-            if (this.mouse_down) // Slowdown problem in save caused by something here
+            if (mouse_down) // Slowdown problem in save caused by something here
             {
                 /* updating_info = true; */
 
-                this.setMouseSizeMode(e); // Define the size of mx,my for each mode
-                if (this.selectedMode != ObjectMode.Doormode)
+                setMouseSizeMode(e); // Define the size of mx,my for each mode
+                if (selectedMode != ObjectMode.Doormode)
                 {
-                    if (this.mx != this.last_mx || this.my != this.last_my)
+                    if (mx != last_mx || my != last_my)
                     {
-                        this.need_refresh = true;
+                        need_refresh = true;
 
-                        if (this.room.selectedObject.Count > 0)
+                        if (room.selectedObject.Count > 0)
                         {
-                            this.move_objects();
-                            this.room.has_changed = true;
-                            this.last_mx = this.mx;
-                            this.last_my = this.my;
-                            this.updateSelectionObject(this.room.selectedObject[0]);
+                            move_objects();
+                            room.has_changed = true;
+                            last_mx = mx;
+                            last_my = my;
+                            updateSelectionObject(room.selectedObject[0]);
                         }
                     }
                 }
                 else // If it is a door
                 {
-                    if (this.room.selectedObject.Count > 0 &&
-                        this.room.selectedObject[0] is object_door dobj &&
-                        this.doorArray != null)
+                    if (room.selectedObject.Count > 0 &&
+                        room.selectedObject[0] is object_door dobj &&
+                        doorArray != null)
                     {
                         for (int i = 0; i < 48; i++)
                         {
-                            Rectangle r = this.doorArray[i];
-                            if (this.lastSelectedRectangle != r && new Rectangle(MX, MY, 1, 1).IntersectsWith(r))
+                            Rectangle r = doorArray[i];
+                            if (lastSelectedRectangle != r && new Rectangle(MX, MY, 1, 1).IntersectsWith(r))
                             {
-                                this.lastSelectedRectangle = r;
+                                lastSelectedRectangle = r;
                                 int doordir = i / 12;
                                 if (dobj.door_pos != (byte)((i * 2) - (doordir * 12)) ||
                                     dobj.door_dir != (byte)doordir)
@@ -527,7 +527,7 @@ namespace ZeldaFullEditor
                                     dobj.door_pos = (byte)((i - (doordir * 12)) * 2);
                                     dobj.door_dir = (byte)doordir;
                                     dobj.Draw();
-                                    this.room.has_changed = true;
+                                    room.has_changed = true;
                                 }
 
                                 break;
@@ -536,8 +536,8 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                this.DrawRoom();
-                this.Refresh();
+                DrawRoom();
+                Refresh();
             }
         }
 
@@ -596,7 +596,7 @@ namespace ZeldaFullEditor
 
             if (room == null)
             {
-                g.Clear(this.BackColor);
+                g.Clear(BackColor);
 
                 return;
             }
@@ -2470,7 +2470,7 @@ namespace ZeldaFullEditor
                     {
                         room.selectedObject.Add(o);
                     }
-                    else if ((byte)this.selectedMode == (byte)o.Layer)
+                    else if ((byte)selectedMode == (byte)o.Layer)
                     {
                         room.selectedObject.Add(o);
                     }
@@ -2609,7 +2609,7 @@ namespace ZeldaFullEditor
                                         }
                                         else // If it actually a layer set the roomobject on the current selected layer
                                         {
-                                            ro.Layer = (Room_Object.LayerType)this.selectedMode;
+                                            ro.Layer = (Room_Object.LayerType)selectedMode;
                                         }
 
                                         ro.setRoom(room);
@@ -2840,7 +2840,7 @@ namespace ZeldaFullEditor
                     ro.setRoom(room);
                     ro.options = ObjectOption.Door;
                     room.tilesObjects.Add(ro);
-                    this.Focus();
+                    Focus();
                     mainForm.activeScene = this;
                     //room.selectedObject.Add(ro);
                 }
@@ -2945,9 +2945,9 @@ namespace ZeldaFullEditor
         private void InitializeComponent()
         {
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
-            this.SuspendLayout();
+            SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
-            this.ResumeLayout(false);
+            ResumeLayout(false);
         }
 
         public void updateRoomInfos(DungeonMain mainForm)

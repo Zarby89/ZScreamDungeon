@@ -106,12 +106,12 @@ namespace ZeldaFullEditor.Gui
                 ROM.WriteShort(Constants.chests_msgid + (i * 2), (ushort)(chestsdata[i].msgid), WriteType.ChestData);
             }
 
-            this.Close();
+            Close();
         }
 
         private void button2_Click_1(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
     }
 
@@ -129,14 +129,14 @@ namespace ZeldaFullEditor.Gui
 
         public ChestAdvancedData(byte b, byte y, byte x, byte gfx, byte wide, byte p, ushort addr, byte v, short msgid)
         {
-            this.backupitems = b;
-            this.yoffset = y;
-            this.xoffset = x;
-            this.itemsgfx = gfx;
-            this.itemswide = wide;
-            this.itemsproperties = p;
-            this.sramaddress = addr;
-            this.sramvalue = v;
+            backupitems = b;
+            yoffset = y;
+            xoffset = x;
+            itemsgfx = gfx;
+            itemswide = wide;
+            itemsproperties = p;
+            sramaddress = addr;
+            sramvalue = v;
             this.msgid = msgid;
         }
     }

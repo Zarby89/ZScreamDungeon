@@ -53,8 +53,8 @@ namespace ZeldaFullEditor
 		// TODO zarby stop making magic numbers
 		public const int IDKZarby = 0x054727;
 
-        public static byte[] FontSpacings = new byte[]
-        {
+        public static byte[] FontSpacings =
+        [
             4, 3, 5, 7, 5, 6, 5, 3,
             4, 4, 5, 5, 3, 5, 3, 5,
             5, 5, 5, 5, 5, 5, 5, 5,
@@ -64,7 +64,7 @@ namespace ZeldaFullEditor
             5, 5, 5, 5, 5, 5, 5, 7,
             5, 5, 5, 4, 5, 4, 6, 6,
             6, 6,
-        };
+        ];
 
         // ===========================================================================================
         // Geometry - shapes and points we don't need to constantly reinstantiate
@@ -554,10 +554,10 @@ namespace ZeldaFullEditor
         public static int entrance_exitEXP = 0x079D00;
         public static int entrance_musicEXP = 0x079F00;
         public static int entrance_ExtraEXP = 0x07A000;
-        public static int entrance_TotalEXP = 0xFF;
-        public static int entrance_Total = 0x84;
-        public static int entrance_LinkSpawn = 0x00;
-        public static int entrance_NorthTavern = 0x43;
+        public const int entrance_TotalEXP = 0xFF;
+        public const int entrance_Total = 0x84;
+        public const int entrance_LinkSpawn = 0x00;
+        public const int entrance_NorthTavern = 0x43;
 
         public static int entrance_EXP = 0x07F000;
 

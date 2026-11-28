@@ -20,7 +20,7 @@ namespace ZeldaFullEditor.Gui
         public WindowPanel()
         {
             InitializeComponent();
-            this.BackColor = Color.FromKnownColor(KnownColor.Control);
+            BackColor = Color.FromKnownColor(KnownColor.Control);
         }
 
         private void titleBarPanel_MouseDown(object? sender, MouseEventArgs e)
@@ -59,8 +59,8 @@ namespace ZeldaFullEditor.Gui
         {
             if (isMoving)
             {
-                int x = this.Location.X;
-                int y = this.Location.Y;
+                int x = Location.X;
+                int y = Location.Y;
                 int mx = e.X;
                 int my = e.Y;
                 while (mx < xDragOffset - 2)
@@ -92,7 +92,7 @@ namespace ZeldaFullEditor.Gui
                     x = 0;
                 }
 
-                this.Location = new Point(x, y);
+                Location = new Point(x, y);
             }
         }
     }

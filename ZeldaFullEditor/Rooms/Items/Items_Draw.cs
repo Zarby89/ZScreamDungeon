@@ -16,10 +16,10 @@ namespace ZeldaFullEditor
             this.id = id;
             this.x = x;
             this.y = y;
-            this.nx = x;
-            this.ny = y;
+            nx = x;
+            ny = y;
             this.bg2 = bg2;
-            this.uniqueID = ROM.uniqueItemID++;
+            uniqueID = ROM.uniqueItemID++;
         }
 
         // Pots items

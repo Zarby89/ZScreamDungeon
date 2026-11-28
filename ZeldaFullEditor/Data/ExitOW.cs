@@ -128,41 +128,41 @@ namespace ZeldaFullEditor
         /// <param name="doorType2"> The 2nd door type. </param>
         public ExitOW(ushort roomID, byte mapID, ushort vramLocation, ushort yScroll, ushort xScroll, ushort playerY, ushort playerX, ushort cameraY, ushort cameraX, byte scrollModY, byte scrollModX, ushort doorType1, ushort doorType2)
         {
-            this.RoomID = roomID;
-            this.MapID = mapID;
-            this.VRAMLocation = vramLocation;
-            this.XScroll = xScroll;
-            this.YScroll = yScroll;
-            this.PlayerX = playerX;
-            this.PlayerY = playerY;
-            this.CameraX = cameraX;
-            this.CameraY = cameraY;
-            this.ScrollModY = scrollModY;
-            this.ScrollModX = scrollModX;
-            this.DoorType1 = doorType1;
-            this.DoorType2 = doorType2;
+            RoomID = roomID;
+            MapID = mapID;
+            VRAMLocation = vramLocation;
+            XScroll = xScroll;
+            YScroll = yScroll;
+            PlayerX = playerX;
+            PlayerY = playerY;
+            CameraX = cameraX;
+            CameraY = cameraY;
+            ScrollModY = scrollModY;
+            ScrollModX = scrollModX;
+            DoorType1 = doorType1;
+            DoorType2 = doorType2;
 
             if (doorType1 != 0)
             {
                 int p = (doorType1 & 0x7FFF) >> 1;
-                this.DoorXEditor = (byte)(p % 64);
-                this.DoorYEditor = (byte)(p >> 6);
+                DoorXEditor = (byte)(p % 64);
+                DoorYEditor = (byte)(p >> 6);
             }
 
             if (doorType2 != 0)
             {
                 int p = (doorType2 & 0x7FFF) >> 1;
-                this.DoorXEditor = (byte)(p % 64);
-                this.DoorYEditor = (byte)(p >> 6);
+                DoorXEditor = (byte)(p % 64);
+                DoorYEditor = (byte)(p >> 6);
             }
 
             int mapX = mapID - ((mapID / 8) * 8);
             int mapY = mapID / 8;
 
-            this.AreaX = (byte)(Math.Abs(playerX - (mapX * 512)) / 16);
-            this.AreaY = (byte)(Math.Abs(playerY - (mapY * 512)) / 16);
+            AreaX = (byte)(Math.Abs(playerX - (mapX * 512)) / 16);
+            AreaY = (byte)(Math.Abs(playerY - (mapY * 512)) / 16);
 
-            this.UniqueID = ROM.uniqueExitID;
+            UniqueID = ROM.uniqueExitID;
             ROM.uniqueExitID += 1;
         }
 
@@ -173,29 +173,29 @@ namespace ZeldaFullEditor
         public ExitOW Copy()
         {
             return new ExitOW(
-            this.RoomID,
-            this.MapID,
-            this.VRAMLocation,
-            this.XScroll,
-            this.YScroll,
-            this.PlayerX,
-            this.PlayerY,
-            this.CameraX,
-            this.CameraY,
-            this.ScrollModY,
-            this.ScrollModX,
-            this.DoorType1,
-            this.DoorType2);
+            RoomID,
+            MapID,
+            VRAMLocation,
+            XScroll,
+            YScroll,
+            PlayerX,
+            PlayerY,
+            CameraX,
+            CameraY,
+            ScrollModY,
+            ScrollModX,
+            DoorType1,
+            DoorType2);
         }
 
         public void SpecialUpdatePosition(Overworld overworld)
         {
-            this.PlayerX = (ushort)((this.PlayerX / 8) * 8).Clamp(0, 4088);
-            this.PlayerY = (ushort)((this.PlayerY / 8) * 8).Clamp(0, 4088);
+            PlayerX = (ushort)((PlayerX / 8) * 8).Clamp(0, 4088);
+            PlayerY = (ushort)((PlayerY / 8) * 8).Clamp(0, 4088);
 
-            this.UpdateMapStuff(this.MapID, overworld);
+            UpdateMapStuff(MapID, overworld);
 
-            this.YScroll = (ushort)(this.YScroll - 2);
+            YScroll = (ushort)(YScroll - 2);
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace ZeldaFullEditor
         /// <param name="overworld"> The current Overworld. </param>
         public void UpdateMapStuff(byte mapID, Overworld overworld)
         {
-            this.MapID = mapID;
+            MapID = mapID;
 
             AreaSizeEnum areaSize = overworld.AllMaps[mapID].AreaSize;
             int areaSizeX = areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.WideArea ? 768 : 256;
@@ -216,27 +216,27 @@ namespace ZeldaFullEditor
             int mapX = mapID - ((mapID / 8) * 8);
             int mapY = mapID / 8;
 
-            this.AreaX = (byte)(Math.Abs(this.PlayerX - (mapX * 512)) / 16);
-            this.AreaY = (byte)(Math.Abs(this.PlayerY - (mapY * 512)) / 16);
+            AreaX = (byte)(Math.Abs(PlayerX - (mapX * 512)) / 16);
+            AreaY = (byte)(Math.Abs(PlayerY - (mapY * 512)) / 16);
 
-            this.AreaX = this.AreaX.Clamp(0, 63);
-            this.AreaY = this.AreaY.Clamp(0, 63);
+            AreaX = AreaX.Clamp(0, 63);
+            AreaY = AreaY.Clamp(0, 63);
 
             // If we are on a small area, reduce the area sizes.
             if (areaSizeX == 256)
             {
-                this.AreaX = this.AreaX.Clamp(0, 31);
+                AreaX = AreaX.Clamp(0, 31);
             }
 
             if (areaSizeY == 256)
             {
-                this.AreaY = this.AreaY.Clamp(0, 31);
+                AreaY = AreaY.Clamp(0, 31);
             }
 
             // mapx, mapy = "super map" position on the grid *512.
             int mapx = (mapID & 7) << 9;
             int mapy = (mapID & 56) << 6;
-            if (this.IsAutomatic)
+            if (IsAutomatic)
             {
                 /*
 				Zarby:
@@ -253,68 +253,68 @@ namespace ZeldaFullEditor
 				completly centered is -120 and -80.
 				*/
 
-                this.XScroll = (ushort)(this.PlayerX - 120);
-                this.YScroll = (ushort)(this.PlayerY - 80);
-                if (this.XScroll > 0xFF80)
+                XScroll = (ushort)(PlayerX - 120);
+                YScroll = (ushort)(PlayerY - 80);
+                if (XScroll > 0xFF80)
                 {
                     XScroll = (ushort)mapx;
                 }
 
-                if (this.XScroll < mapx)
+                if (XScroll < mapx)
                 {
-                    this.XScroll = (ushort)mapx;
+                    XScroll = (ushort)mapx;
                 }
 
-                if (this.YScroll > 0xFF80)
+                if (YScroll > 0xFF80)
                 {
                     YScroll = (ushort)mapy;
                 }
 
-                if (this.YScroll < mapy)
+                if (YScroll < mapy)
                 {
-                    this.YScroll = (ushort)mapy;
+                    YScroll = (ushort)mapy;
                 }
 
-                if (this.XScroll > mapx + areaSizeX)
+                if (XScroll > mapx + areaSizeX)
                 {
-                    this.XScroll = (ushort)(mapx + areaSizeX);
+                    XScroll = (ushort)(mapx + areaSizeX);
                 }
 
-                if (this.YScroll > mapy + areaSizeY + 32)
+                if (YScroll > mapy + areaSizeY + 32)
                 {
-                    this.YScroll = (ushort)(mapy + areaSizeY + 32);
+                    YScroll = (ushort)(mapy + areaSizeY + 32);
                 }
 
-                this.CameraX = (ushort)(this.PlayerX + 0x07);
-                this.CameraY = (ushort)(this.PlayerY + 0x1F);
+                CameraX = (ushort)(PlayerX + 0x07);
+                CameraY = (ushort)(PlayerY + 0x1F);
 
-                if (this.CameraX < mapx + 127)
+                if (CameraX < mapx + 127)
                 {
-                    this.CameraX = (ushort)(mapx + 127);
+                    CameraX = (ushort)(mapx + 127);
                 }
 
-                if (this.CameraY < mapy + 111)
+                if (CameraY < mapy + 111)
                 {
-                    this.CameraY = (ushort)(mapy + 111);
+                    CameraY = (ushort)(mapy + 111);
                 }
 
-                if (this.CameraX > mapx + 127 + areaSizeX)
+                if (CameraX > mapx + 127 + areaSizeX)
                 {
-                    this.CameraX = (ushort)(mapx + 127 + areaSizeX);
+                    CameraX = (ushort)(mapx + 127 + areaSizeX);
                 }
 
-                if (this.CameraY > mapy + 143 + areaSizeY)
+                if (CameraY > mapy + 143 + areaSizeY)
                 {
-                    this.CameraY = (ushort)(mapy + 143 + areaSizeY);
+                    CameraY = (ushort)(mapy + 143 + areaSizeY);
                 }
             }
 
-            short vramXScroll = (short)(this.XScroll - mapx);
-            short vramYScroll = (short)(this.YScroll - mapy);
+            short vramXScroll = (short)(XScroll - mapx);
+            short vramYScroll = (short)(YScroll - mapy);
 
-            this.VRAMLocation = (ushort)(((vramYScroll & 0xFFF0) << 3) | ((vramXScroll & 0xFFF0) >> 3));
+            VRAMLocation = (ushort)(((vramYScroll & 0xFFF0) << 3) | ((vramXScroll & 0xFFF0) >> 3));
 
-            Console.WriteLine("Exit:      0x" + this.RoomID.ToString("X2") + " MapId: 0x" + mapID.ToString("X2") + " X: " + this.AreaX + " Y: " + this.AreaY + " CameraX: " + this.CameraX + " CameraY: " + this.CameraY + " XScroll: " + this.XScroll + " YScroll: " + this.YScroll + " PlayerX: " + this.PlayerX + " PlayerY: " + this.PlayerY);
+            Console.WriteLine("Exit:      0x" + RoomID.ToString("X2") + " MapId: 0x" + mapID.ToString("X2") + " X: " + AreaX + " Y: " + AreaY + " CameraX: " + CameraX + " CameraY: " + CameraY + " XScroll: " + XScroll + " YScroll: " + YScroll + " PlayerX: " + PlayerX + " PlayerY: " + PlayerY);
         }
     }
 }

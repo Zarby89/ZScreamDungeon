@@ -22,8 +22,8 @@
         /// <param name="name"> The name. </param>
         public EntityName(int id, string name)
         {
-            this.ID = id;
-            this.Name = name;
+            ID = id;
+            Name = name;
         }
 
         /// <summary>
@@ -114,7 +114,7 @@
         /// <returns> A string. </returns>
         public override string ToString()
         {
-            return this.Name;
+            return Name;
         }
     }
 
@@ -139,7 +139,7 @@
         /// <returns> A string. </returns>
         public override string ToString()
         {
-            return this.Name;
+            return Name;
         }
     }
 }

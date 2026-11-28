@@ -33,8 +33,8 @@ namespace ZeldaFullEditor
 
         public Save(Room[] allRooms, DungeonMain mainForm)
         {
-            this.AllRooms = allRooms;
-            this.MainForm = mainForm;
+            AllRooms = allRooms;
+            MainForm = mainForm;
         }
 
         public bool SaveEntrances(Entrance[] entrances, Entrance[] startingentrances)
@@ -82,7 +82,7 @@ namespace ZeldaFullEditor
             // ROM.SaveLogs();
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
-                ROM.WriteShort(Constants.messages_id_dungeon + (i * 2), this.AllRooms[i].messageid, true, "Message Room ID : " + i.ToString("D3"));
+                ROM.WriteShort(Constants.messages_id_dungeon + (i * 2), AllRooms[i].messageid, true, "Message Room ID : " + i.ToString("D3"));
             }
 
             ROM.EndBlockLogWriting();
@@ -105,7 +105,7 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
-                foreach (Room_Object rooom in this.AllRooms[i].tilesObjects)
+                foreach (Room_Object rooom in AllRooms[i].tilesObjects)
                 {
                     if ((rooom.options & ObjectOption.Block) == ObjectOption.Block) // If we find a block save it.
                     {
@@ -176,7 +176,7 @@ namespace ZeldaFullEditor
             int lastRoom = -1;
 
             // for ( int i = 0; i < Constants.NumberOfRooms; i++ )
-            foreach (Room room in this.AllRooms)
+            foreach (Room room in AllRooms)
             {
                 // @zarby: for each room -> ROM.WriteLong(0x100000), Utils.PcToSnes(ptrsCounter))
                 //         write pointers where data start + previous room data length.
@@ -439,7 +439,7 @@ namespace ZeldaFullEditor
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
                 bool foundTorchInRoom = false;
-                foreach (Room_Object room in this.AllRooms[i].tilesObjects)
+                foreach (Room_Object room in AllRooms[i].tilesObjects)
                 {
                     // If we find a torch.
                     if ((room.options & ObjectOption.Torch) == ObjectOption.Torch)
@@ -491,20 +491,20 @@ namespace ZeldaFullEditor
         {
             byte[] headerData = new byte[14]
             {
-                (byte)((((byte)this.AllRooms[i].bg2 & 0x07) << 5) + ((int)this.AllRooms[i].collision << 2) + (this.AllRooms[i].light ? 1 : 0)),
-                this.AllRooms[i].palette,
-                this.AllRooms[i].blockset,
-                this.AllRooms[i].spriteset,
-                ((byte)this.AllRooms[i].effect),
-                ((byte)this.AllRooms[i].tag1),
-                ((byte)this.AllRooms[i].tag2),
-                (byte)(this.AllRooms[i].holewarp_plane + (this.AllRooms[i].staircase1Plane << 2) + (this.AllRooms[i].staircase2Plane << 4) + (this.AllRooms[i].staircase3Plane << 6)),
-                this.AllRooms[i].staircase4Plane,
-                this.AllRooms[i].holewarp,
-                this.AllRooms[i].staircase1,
-                this.AllRooms[i].staircase2,
-                this.AllRooms[i].staircase3,
-                this.AllRooms[i].staircase4,
+                (byte)((((byte)AllRooms[i].bg2 & 0x07) << 5) + ((int)AllRooms[i].collision << 2) + (AllRooms[i].light ? 1 : 0)),
+                AllRooms[i].palette,
+                AllRooms[i].blockset,
+                AllRooms[i].spriteset,
+                ((byte)AllRooms[i].effect),
+                ((byte)AllRooms[i].tag1),
+                ((byte)AllRooms[i].tag2),
+                (byte)(AllRooms[i].holewarp_plane + (AllRooms[i].staircase1Plane << 2) + (AllRooms[i].staircase2Plane << 4) + (AllRooms[i].staircase3Plane << 6)),
+                AllRooms[i].staircase4Plane,
+                AllRooms[i].holewarp,
+                AllRooms[i].staircase1,
+                AllRooms[i].staircase2,
+                AllRooms[i].staircase3,
+                AllRooms[i].staircase4,
             };
 
             ROM.Write(pos + (i * 14), headerData, true, "Room Header " + i.ToString("D3"));
@@ -639,12 +639,12 @@ namespace ZeldaFullEditor
             {
                 if (listofrooms.Contains((short)i))
                 {
-                    var roomBytes = this.AllRooms[i].getTilesBytes();
+                    var roomBytes = AllRooms[i].getTilesBytes();
                     int doorPos = roomBytes.Length - 2;
 
                     if (roomBytes.Length < 10)
                     {
-                        SaveObjectBytes2(this.AllRooms[i].index, 0x50000, roomBytes, doorPos); // Empty room pointer.
+                        SaveObjectBytes2(AllRooms[i].index, 0x50000, roomBytes, doorPos); // Empty room pointer.
                         continue;
                     }
 
@@ -669,35 +669,35 @@ namespace ZeldaFullEditor
                     if (section1Index + roomBytes.Length <= Constants.DungeonSection1EndIndex) // 0x50000 to 0x5374F.
                     {
                         // Write the room.
-                        SaveObjectBytes2(this.AllRooms[i].index, section1Index, roomBytes, doorPos);
+                        SaveObjectBytes2(AllRooms[i].index, section1Index, roomBytes, doorPos);
                         section1Index += roomBytes.Length;
                         continue;
                     }
                     else if (section2Index + roomBytes.Length <= Constants.DungeonSection2EndIndex) // 0xF878A to 0xFFFF7.
                     {
                         // Write the room.
-                        SaveObjectBytes2(this.AllRooms[i].index, section2Index, roomBytes, doorPos);
+                        SaveObjectBytes2(AllRooms[i].index, section2Index, roomBytes, doorPos);
                         section2Index += roomBytes.Length;
                         continue;
                     }
                     else if (section3Index + roomBytes.Length <= Constants.DungeonSection3EndIndex) // 0x1EB90 to 0x1FFFF.
                     {
                         // Write the room.
-                        SaveObjectBytes2(this.AllRooms[i].index, section3Index, roomBytes, doorPos);
+                        SaveObjectBytes2(AllRooms[i].index, section3Index, roomBytes, doorPos);
                         section3Index += roomBytes.Length;
                         continue;
                     }
                     else if (section4Index + roomBytes.Length <= Constants.DungeonSection4EndIndex) // 0x138000 to 0x13FFFF.
                     {
                         // Write the room.
-                        this.SaveObjectBytes2(this.AllRooms[i].index, section4Index, roomBytes, doorPos);
+                        SaveObjectBytes2(AllRooms[i].index, section4Index, roomBytes, doorPos);
                         section4Index += roomBytes.Length;
                         continue;
                     }
                     else if (section5Index + roomBytes.Length <= Constants.DungeonSection5EndIndex) // 0x148000 to 0x14FFFF.
                     {
                         // Write the room.
-                        this.SaveObjectBytes2(this.AllRooms[i].index, section5Index, roomBytes, doorPos);
+                        SaveObjectBytes2(AllRooms[i].index, section5Index, roomBytes, doorPos);
                         section5Index += roomBytes.Length;
                         continue;
                     }
@@ -711,7 +711,7 @@ namespace ZeldaFullEditor
 
                     if (roomBytes.Length < 10)
                     {
-                        this.SaveObjectBytes2(DungeonsData.AllRoomsMoved[i].index, 0x50000, roomBytes, doorPos); // Empty room pointer
+                        SaveObjectBytes2(DungeonsData.AllRoomsMoved[i].index, 0x50000, roomBytes, doorPos); // Empty room pointer
                         continue;
                     }
 
@@ -757,14 +757,14 @@ namespace ZeldaFullEditor
                     else if (section4Index + roomBytes.Length <= Constants.DungeonSection4EndIndex) // 0x138000 to 0x13FFFF.
                     {
                         // Write the room.
-                        this.SaveObjectBytes2(DungeonsData.AllRoomsMoved[i].index, section4Index, roomBytes, doorPos);
+                        SaveObjectBytes2(DungeonsData.AllRoomsMoved[i].index, section4Index, roomBytes, doorPos);
                         section4Index += roomBytes.Length;
                         continue;
                     }
                     else if (section5Index + roomBytes.Length <= Constants.DungeonSection5EndIndex) // 0x148000 to 0x14FFFF.
                     {
                         // Write the room.
-                        this.SaveObjectBytes2(DungeonsData.AllRoomsMoved[i].index, section5Index, roomBytes, doorPos);
+                        SaveObjectBytes2(DungeonsData.AllRoomsMoved[i].index, section5Index, roomBytes, doorPos);
                         section5Index += roomBytes.Length;
                         continue;
                     }
@@ -798,10 +798,10 @@ namespace ZeldaFullEditor
             // TODO: This line was unused. Figure out if its actually unused.
             /* int objectPointer = Utils.SnesToPc(ROM.ReadLong(Constants.room_object_pointer)); */
 
-            this.saddr = Utils.PcToSnes(position);
-            this.roomTilesPointers[roomId] = this.saddr;
+            saddr = Utils.PcToSnes(position);
+            roomTilesPointers[roomId] = saddr;
             int daddr = Utils.PcToSnes(position + doorOffset);
-            this.roomDoorsPointers[roomId] = daddr;
+            roomDoorsPointers[roomId] = daddr;
 
             // Update the index.
             ROM.StartBlockLogWriting("Room " + roomId.ToString("D3") + " Tiles Data", position);
@@ -838,7 +838,7 @@ namespace ZeldaFullEditor
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
                 // Number of possible chests.
-                foreach (Chest chest in this.AllRooms[i].chest_list)
+                foreach (Chest chest in AllRooms[i].chest_list)
                 {
                     ushort room_index = (ushort)i;
                     if (chest.bigChest)
@@ -882,7 +882,7 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
-                if (this.AllRooms[i].pot_items.Count == 0)
+                if (AllRooms[i].pot_items.Count == 0)
                 {
                     ROM.WriteShort(ptrOfPointers + (i * 2), Utils.PcToSnes(emptyroom), true, "Items Pointer for Room " + i.ToString("D3"));
                     continue;
@@ -890,24 +890,24 @@ namespace ZeldaFullEditor
 
                 // Pointer.
                 ROM.WriteShort(ptrOfPointers + (i * 2), Utils.PcToSnes(pos), true, "Items Pointer for Room " + i.ToString("D3"));
-                for (int j = 0; j < this.AllRooms[i].pot_items.Count; j++)
+                for (int j = 0; j < AllRooms[i].pot_items.Count; j++)
                 {
-                    if (this.AllRooms[i].pot_items[j].layer == 0)
+                    if (AllRooms[i].pot_items[j].layer == 0)
                     {
-                        this.AllRooms[i].pot_items[j].bg2 = false;
+                        AllRooms[i].pot_items[j].bg2 = false;
                     }
                     else
                     {
-                        this.AllRooms[i].pot_items[j].bg2 = true;
+                        AllRooms[i].pot_items[j].bg2 = true;
                     }
 
-                    int xy = ((this.AllRooms[i].pot_items[j].y * 64) + this.AllRooms[i].pot_items[j].x) << 1;
+                    int xy = ((AllRooms[i].pot_items[j].y * 64) + AllRooms[i].pot_items[j].x) << 1;
 
                     byte[] data = new byte[3]
                     {
                        (byte)(xy & 0xFF),
-                       (byte)(((xy >> 8) & 0xFF) + (this.AllRooms[i].pot_items[j].bg2 ? 0x20 : 0x00)),
-                       this.AllRooms[i].pot_items[j].id,
+                       (byte)(((xy >> 8) & 0xFF) + (AllRooms[i].pot_items[j].bg2 ? 0x20 : 0x00)),
+                       AllRooms[i].pot_items[j].id,
                     };
 
                     ROM.Write(pos, data, true, "Items Data for Room " + i.ToString("D3"));
@@ -994,7 +994,7 @@ namespace ZeldaFullEditor
 
                 for (int i = 0; i < Constants.NumberOfRooms; i++)
                 {
-                    if (i >= Constants.NumberOfRooms || this.AllRooms[i].sprites.Count <= 0)
+                    if (i >= Constants.NumberOfRooms || AllRooms[i].sprites.Count <= 0)
                     {
                         sprites_buffer[i * 2] = (byte)(Utils.PcToSnes(Utils.SnesToPc(spritePointer + 0x250)) & 0xFF);
                         sprites_buffer[(i * 2) + 1] = (byte)((Utils.SnesToPc(spritePointer + 0x250) >> 8) & 0xFF);
@@ -1005,9 +1005,9 @@ namespace ZeldaFullEditor
                         sprites_buffer[i * 2] = (byte)(Utils.PcToSnes(Utils.SnesToPc(spritePointer + pos)) & 0xFF);
                         sprites_buffer[(i * 2) + 1] = (byte)((Utils.PcToSnes(Utils.SnesToPc(spritePointer + pos)) >> 8) & 0xFF);
 
-                        sprites_buffer[pos++] = (byte)(this.AllRooms[i].sortsprites ? 0x01 : 0x00); // Unknown byte??
+                        sprites_buffer[pos++] = (byte)(AllRooms[i].sortsprites ? 0x01 : 0x00); // Unknown byte??
 
-                        foreach (Sprite spr in this.AllRooms[i].sprites) // 3bytes
+                        foreach (Sprite spr in AllRooms[i].sprites) // 3bytes
                         {
                             sprites_buffer[pos++] = (byte)((spr.layer << 7) + ((spr.subtype & 0x18) << 2) + spr.y);
                             sprites_buffer[pos++] = (byte)(((spr.subtype & 0x07) << 5) + spr.x);
@@ -1175,7 +1175,7 @@ namespace ZeldaFullEditor
                         break;
                     }
 
-                    if (this.CompareItemsArrays(roomItems[i].ToArray(), roomItems[ci].ToArray()))
+                    if (CompareItemsArrays(roomItems[i].ToArray(), roomItems[ci].ToArray()))
                     {
                         itemPointersReuse[i] = ci;
                         break;
@@ -1639,8 +1639,8 @@ namespace ZeldaFullEditor
         {
             for (int i = 0; i < Constants.NumberOfOWMaps; i++)
             {
-                this.mapPointers1id[i] = -1;
-                this.mapPointers2id[i] = -1;
+                mapPointers1id[i] = -1;
+                mapPointers2id[i] = -1;
             }
 
             int pos = 0x058000;
@@ -1675,8 +1675,8 @@ namespace ZeldaFullEditor
                     return true;
                 }
 
-                this.mapDatap1[i] = new byte[a.Length];
-                this.mapDatap2[i] = new byte[b.Length];
+                mapDatap1[i] = new byte[a.Length];
+                mapDatap2[i] = new byte[b.Length];
                 if (i == 0x54)
                 {
                     // Console.WriteLine((pos + a.Length).ToString("X6"));
@@ -1700,25 +1700,25 @@ namespace ZeldaFullEditor
 
                 for (int j = 0; j < i; j++)
                 {
-                    if (this.CompareArray(a, this.mapDatap1[j]))
+                    if (CompareArray(a, mapDatap1[j]))
                     {
                         // Reuse pointer id j for P1 (a)
-                        this.mapPointers1id[i] = j;
+                        mapPointers1id[i] = j;
                     }
 
-                    if (this.CompareArray(b, this.mapDatap2[j]))
+                    if (CompareArray(b, mapDatap2[j]))
                     {
                         // Reuse pointer id j for P2 (b)
-                        this.mapPointers2id[i] = j;
+                        mapPointers2id[i] = j;
                     }
                 }
 
                 // Before Saving it to the ROM check if it match an existing map already
-                if (this.mapPointers1id[i] == -1)
+                if (mapPointers1id[i] == -1)
                 {
                     a.CopyTo(mapDatap1[i], 0);
                     int snesPos = Utils.PcToSnes(pos);
-                    this.mapPointers1[i] = snesPos;
+                    mapPointers1[i] = snesPos;
                     ROM.Write(Constants.compressedAllMap32PointersLow + 0 + (3 * i), (byte)(snesPos & 0xFF), WriteType.OverworldMapPointer);
                     ROM.Write(Constants.compressedAllMap32PointersLow + 1 + (3 * i), (byte)((snesPos >> 8) & 0xFF), WriteType.OverworldMapPointer);
                     ROM.Write(Constants.compressedAllMap32PointersLow + 2 + (3 * i), (byte)((snesPos >> 16) & 0xFF), WriteType.OverworldMapPointer);
@@ -1738,7 +1738,7 @@ namespace ZeldaFullEditor
                 }
                 else
                 {
-                    int snesPos = this.mapPointers1[mapPointers1id[i]];
+                    int snesPos = mapPointers1[mapPointers1id[i]];
                     ROM.Write(Constants.compressedAllMap32PointersLow + 0 + (3 * i), (byte)(snesPos & 0xFF), WriteType.OverworldMapPointer);
                     ROM.Write(Constants.compressedAllMap32PointersLow + 1 + (3 * i), (byte)((snesPos >> 8) & 0xFF), WriteType.OverworldMapPointer);
                     ROM.Write(Constants.compressedAllMap32PointersLow + 2 + (3 * i), (byte)((snesPos >> 16) & 0xFF), WriteType.OverworldMapPointer);
@@ -1765,7 +1765,7 @@ namespace ZeldaFullEditor
                 {
                     b.CopyTo(mapDatap2[i], 0);
                     int snesPos = Utils.PcToSnes(pos);
-                    this.mapPointers2[i] = snesPos;
+                    mapPointers2[i] = snesPos;
 
                     ROM.Write(Constants.compressedAllMap32PointersHigh + 0 + (3 * i), (byte)(snesPos & 0xFF), WriteType.OverworldMapPointer);
                     ROM.Write(Constants.compressedAllMap32PointersHigh + 1 + (3 * i), (byte)((snesPos >> 8) & 0xFF), WriteType.OverworldMapPointer);
@@ -1781,7 +1781,7 @@ namespace ZeldaFullEditor
                 }
                 else
                 {
-                    int snesPos = this.mapPointers2[mapPointers2id[i]];
+                    int snesPos = mapPointers2[mapPointers2id[i]];
                     /*
                     ROM.DATA[(Constants.compressedAllMap32PointersHigh) + 0 + (int)(3 * i)] = (byte)(snesPos & 0xFF);
                     ROM.DATA[(Constants.compressedAllMap32PointersHigh) + 1 + (int)(3 * i)] = (byte)((snesPos >> 8) & 0xFF);
@@ -3162,24 +3162,24 @@ namespace ZeldaFullEditor
 
         public bool SaveTitleScreen()
         {
-            this.MainForm.screenEditor.Save();
+            MainForm.screenEditor.Save();
             return false;
         }
 
         public bool SaveDungeonMaps()
         {
-            return this.MainForm.screenEditor.dungmapSaveAllCurrentDungeon();
+            return MainForm.screenEditor.dungmapSaveAllCurrentDungeon();
         }
 
         public bool SaveOverworldMiniMap()
         {
-            _ = this.MainForm.screenEditor.saveOverworldMap();
+            _ = MainForm.screenEditor.saveOverworldMap();
             return false;
         }
 
         public bool SaveTriforce()
         {
-            this.MainForm.screenEditor.saveTriforce();
+            MainForm.screenEditor.saveTriforce();
             return false;
         }
 
@@ -3206,7 +3206,7 @@ namespace ZeldaFullEditor
             {
                 int newPointerAddress = Utils.PcToSnes((headerPointer + 640) + (i * 14));
                 ROM.WriteShort2(headerPointer + (i * 2), newPointerAddress, true, "Header " + i.ToString("D3") + " Pointer");
-                this.SaveHeader2(headerPointer + 640, i);
+                SaveHeader2(headerPointer + 640, i);
             }
 
             ROM.EndBlockLogWriting();
@@ -3216,7 +3216,7 @@ namespace ZeldaFullEditor
             // ROM.SaveLogs();
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
-                ROM.WriteShort2(Constants.messages_id_dungeon + (i * 2), this.AllRooms[i].messageid, true, "Message Room ID : " + i.ToString("D3"));
+                ROM.WriteShort2(Constants.messages_id_dungeon + (i * 2), AllRooms[i].messageid, true, "Message Room ID : " + i.ToString("D3"));
             }
 
             ROM.EndBlockLogWriting();
@@ -3227,20 +3227,20 @@ namespace ZeldaFullEditor
         {
             byte[] headerData = new byte[14]
             {
-                (byte)((((byte)this.AllRooms[i].bg2 & 0x07) << 5) + ((int)this.AllRooms[i].collision << 2) + (this.AllRooms[i].light ? 1 : 0)),
-                this.AllRooms[i].palette,
-                this.AllRooms[i].blockset,
-                this.AllRooms[i].spriteset,
-                (byte)this.AllRooms[i].effect,
-                (byte)this.AllRooms[i].tag1,
-                (byte)this.AllRooms[i].tag2,
-                (byte)(this.AllRooms[i].holewarp_plane + (this.AllRooms[i].staircase1Plane << 2) + (this.AllRooms[i].staircase2Plane << 4) + (this.AllRooms[i].staircase3Plane << 6)),
-                this.AllRooms[i].staircase4Plane,
-                this.AllRooms[i].holewarp,
-                this.AllRooms[i].staircase1,
-                this.AllRooms[i].staircase2,
-                this.AllRooms[i].staircase3,
-                this.AllRooms[i].staircase4,
+                (byte)((((byte)AllRooms[i].bg2 & 0x07) << 5) + ((int)AllRooms[i].collision << 2) + (AllRooms[i].light ? 1 : 0)),
+                AllRooms[i].palette,
+                AllRooms[i].blockset,
+                AllRooms[i].spriteset,
+                (byte)AllRooms[i].effect,
+                (byte)AllRooms[i].tag1,
+                (byte)AllRooms[i].tag2,
+                (byte)(AllRooms[i].holewarp_plane + (AllRooms[i].staircase1Plane << 2) + (AllRooms[i].staircase2Plane << 4) + (AllRooms[i].staircase3Plane << 6)),
+                AllRooms[i].staircase4Plane,
+                AllRooms[i].holewarp,
+                AllRooms[i].staircase1,
+                AllRooms[i].staircase2,
+                AllRooms[i].staircase3,
+                AllRooms[i].staircase4,
             };
 
             ROM.Write2(pos + (i * 14), headerData, true, "Room Header " + i.ToString("D3"));
@@ -3254,7 +3254,7 @@ namespace ZeldaFullEditor
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
                 // Number of possible chests.
-                foreach (Chest c in this.AllRooms[i].chest_list)
+                foreach (Chest c in AllRooms[i].chest_list)
                 {
                     ushort room_index = (ushort)i;
                     if (c.bigChest)
@@ -3306,7 +3306,7 @@ namespace ZeldaFullEditor
                 {
                     if (listofrooms.Contains((short)i))
                     {
-                        if (i >= Constants.NumberOfRooms || this.AllRooms[i].sprites.Count <= 0)
+                        if (i >= Constants.NumberOfRooms || AllRooms[i].sprites.Count <= 0)
                         {
                             sprites_buffer[i * 2] = (byte)(Utils.PcToSnes(Utils.SnesToPc(spritePointer + 0x280)) & 0xFF);
                             sprites_buffer[(i * 2) + 1] = (byte)((Utils.SnesToPc(spritePointer + 0x280) >> 8) & 0xFF);
@@ -3317,9 +3317,9 @@ namespace ZeldaFullEditor
                             sprites_buffer[i * 2] = (byte)(Utils.PcToSnes(Utils.SnesToPc(spritePointer + pos)) & 0xFF);
                             sprites_buffer[(i * 2) + 1] = (byte)((Utils.PcToSnes(Utils.SnesToPc(spritePointer + pos)) >> 8) & 0xFF);
 
-                            sprites_buffer[pos] = (byte)(this.AllRooms[i].sortsprites ? 0x01 : 0x00); // Unknown byte??
+                            sprites_buffer[pos] = (byte)(AllRooms[i].sortsprites ? 0x01 : 0x00); // Unknown byte??
                             pos++;
-                            foreach (Sprite spr in this.AllRooms[i].sprites) // 3bytes
+                            foreach (Sprite spr in AllRooms[i].sprites) // 3bytes
                             {
                                 byte b1 = (byte)((spr.layer << 7) + ((spr.subtype & 0x18) << 2) + spr.y);
                                 byte b2 = (byte)(((spr.subtype & 0x07) << 5) + spr.x);
@@ -3444,8 +3444,8 @@ namespace ZeldaFullEditor
 
         private void SaveObjectBytes2(int roomId, int position, byte[] bytes, int doorOffset)
         {
-            this.roomTilesPointers[roomId] = Utils.PcToSnes(position);
-            this.roomDoorsPointers[roomId] = Utils.PcToSnes(position + doorOffset);
+            roomTilesPointers[roomId] = Utils.PcToSnes(position);
+            roomDoorsPointers[roomId] = Utils.PcToSnes(position + doorOffset);
 
             // Update the index.
             ROM.StartBlockLogWriting("Room " + roomId.ToString("D3") + " Tiles Data", position);
@@ -3487,7 +3487,7 @@ namespace ZeldaFullEditor
             {
                 if (listofrooms.Contains((short)i))
                 {
-                    if (this.AllRooms[i].pot_items.Count == 0)
+                    if (AllRooms[i].pot_items.Count == 0)
                     {
                         ROM.WriteShort2(ptrOfPointers + (i * 2), Utils.PcToSnes(emptyroom), true, "Items Pointer for Room " + i.ToString("D3"));
 
@@ -3496,24 +3496,24 @@ namespace ZeldaFullEditor
 
                     // Pointer:
                     ROM.WriteShort2(ptrOfPointers + (i * 2), Utils.PcToSnes(pos), true, "Items Pointer for Room " + i.ToString("D3"));
-                    for (int j = 0; j < this.AllRooms[i].pot_items.Count; j++)
+                    for (int j = 0; j < AllRooms[i].pot_items.Count; j++)
                     {
-                        if (this.AllRooms[i].pot_items[j].layer == 0)
+                        if (AllRooms[i].pot_items[j].layer == 0)
                         {
-                            this.AllRooms[i].pot_items[j].bg2 = false;
+                            AllRooms[i].pot_items[j].bg2 = false;
                         }
                         else
                         {
-                            this.AllRooms[i].pot_items[j].bg2 = true;
+                            AllRooms[i].pot_items[j].bg2 = true;
                         }
 
-                        int xy = ((this.AllRooms[i].pot_items[j].y * 64) + this.AllRooms[i].pot_items[j].x) << 1;
+                        int xy = ((AllRooms[i].pot_items[j].y * 64) + AllRooms[i].pot_items[j].x) << 1;
 
                         byte[] data = new byte[3]
                         {
                            (byte)(xy & 0xFF),
-                           (byte)(((xy >> 8) & 0xFF) + (this.AllRooms[i].pot_items[j].bg2 ? 0x20 : 0x00)),
-                           this.AllRooms[i].pot_items[j].id,
+                           (byte)(((xy >> 8) & 0xFF) + (AllRooms[i].pot_items[j].bg2 ? 0x20 : 0x00)),
+                           AllRooms[i].pot_items[j].id,
                         };
 
                         ROM.Write2(pos, data, true, "Items Data for Room " + i.ToString("D3"));
@@ -3598,7 +3598,7 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
-                foreach (Room_Object room in this.AllRooms[i].tilesObjects)
+                foreach (Room_Object room in AllRooms[i].tilesObjects)
                 {
                     if ((room.options & ObjectOption.Block) == ObjectOption.Block) // If we find a block save it.
                     {
@@ -3661,7 +3661,7 @@ namespace ZeldaFullEditor
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
                 bool torchInRoom = false;
-                foreach (Room_Object room in this.AllRooms[i].tilesObjects)
+                foreach (Room_Object room in AllRooms[i].tilesObjects)
                 {
                     if ((room.options & ObjectOption.Torch) == ObjectOption.Torch) // If we find a torch.
                     {

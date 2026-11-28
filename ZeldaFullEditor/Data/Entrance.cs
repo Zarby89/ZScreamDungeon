@@ -215,60 +215,60 @@ namespace ZeldaFullEditor
                 {
                     if (entranceID > Constants.entrance_Total)
                     {
-                        this.Room = 0;
-                        this.YPosition = 0;
-                        this.XPosition = 0;
-                        this.CameraX = 0;
-                        this.CameraY = 0;
-                        this.CameraTriggerY = 0;
-                        this.CameraTriggerX = 0;
-                        this.Blockset = 0;
-                        this.Music = 0;
-                        this.DungeonID = 0;
-                        this.Floor = 0;
-                        this.Door = 0;
-                        this.LadderBG = 0;
-                        this.Scrolling = 0;
-                        this.ScrollQuadrant = 0;
-                        this.Exit = 0;
+                        Room = 0;
+                        YPosition = 0;
+                        XPosition = 0;
+                        CameraX = 0;
+                        CameraY = 0;
+                        CameraTriggerY = 0;
+                        CameraTriggerX = 0;
+                        Blockset = 0;
+                        Music = 0;
+                        DungeonID = 0;
+                        Floor = 0;
+                        Door = 0;
+                        LadderBG = 0;
+                        Scrolling = 0;
+                        ScrollQuadrant = 0;
+                        Exit = 0;
 
-                        this.CameraBoundaryQN = 0;
-                        this.CameraBoundaryFN = 0;
-                        this.CameraBoundaryQS = 0;
-                        this.CameraBoundaryFS = 0;
-                        this.CameraBoundaryQW = 0;
-                        this.CameraBoundaryFW = 0;
-                        this.CameraBoundaryQE = 0;
-                        this.CameraBoundaryFE = 0;
+                        CameraBoundaryQN = 0;
+                        CameraBoundaryFN = 0;
+                        CameraBoundaryQS = 0;
+                        CameraBoundaryFS = 0;
+                        CameraBoundaryQW = 0;
+                        CameraBoundaryFW = 0;
+                        CameraBoundaryQE = 0;
+                        CameraBoundaryFE = 0;
 
                         FaceDown = false;
                     }
 
-                    this.Room = (short)((ROM.DATA[Constants.entrance_room + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_room + (entranceID * 2)]);
-                    this.YPosition = (ushort)((ROM.DATA[Constants.entrance_yposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_yposition + (entranceID * 2)]);
-                    this.XPosition = (ushort)((ROM.DATA[Constants.entrance_xposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_xposition + (entranceID * 2)]);
-                    this.CameraX = (ushort)((ROM.DATA[Constants.entrance_camerax + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_camerax + (entranceID * 2)]);
-                    this.CameraY = (ushort)((ROM.DATA[Constants.entrance_cameray + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_cameray + (entranceID * 2)]);
-                    this.CameraTriggerY = (ushort)((ROM.DATA[(Constants.entrance_cameraytrigger + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraytrigger + (entranceID * 2)]);
-                    this.CameraTriggerX = (ushort)((ROM.DATA[(Constants.entrance_cameraxtrigger + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraxtrigger + (entranceID * 2)]);
-                    this.Blockset = ROM.DATA[Constants.entrance_blockset + entranceID];
-                    this.Music = ROM.DATA[Constants.entrance_music + entranceID];
-                    this.DungeonID = ROM.DATA[Constants.entrance_dungeon + entranceID];
-                    this.Floor = ROM.DATA[Constants.entrance_floor + entranceID];
-                    this.Door = ROM.DATA[Constants.entrance_door + entranceID];
-                    this.LadderBG = ROM.DATA[Constants.entrance_ladderbg + entranceID];
-                    this.Scrolling = ROM.DATA[Constants.entrance_scrolling + entranceID];
-                    this.ScrollQuadrant = ROM.DATA[Constants.entrance_scrollquadrant + entranceID];
-                    this.Exit = (short)((ROM.DATA[Constants.entrance_exit + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_exit + (entranceID * 2)]);
+                    Room = (short)((ROM.DATA[Constants.entrance_room + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_room + (entranceID * 2)]);
+                    YPosition = (ushort)((ROM.DATA[Constants.entrance_yposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_yposition + (entranceID * 2)]);
+                    XPosition = (ushort)((ROM.DATA[Constants.entrance_xposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_xposition + (entranceID * 2)]);
+                    CameraX = (ushort)((ROM.DATA[Constants.entrance_camerax + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_camerax + (entranceID * 2)]);
+                    CameraY = (ushort)((ROM.DATA[Constants.entrance_cameray + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_cameray + (entranceID * 2)]);
+                    CameraTriggerY = (ushort)((ROM.DATA[(Constants.entrance_cameraytrigger + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraytrigger + (entranceID * 2)]);
+                    CameraTriggerX = (ushort)((ROM.DATA[(Constants.entrance_cameraxtrigger + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraxtrigger + (entranceID * 2)]);
+                    Blockset = ROM.DATA[Constants.entrance_blockset + entranceID];
+                    Music = ROM.DATA[Constants.entrance_music + entranceID];
+                    DungeonID = ROM.DATA[Constants.entrance_dungeon + entranceID];
+                    Floor = ROM.DATA[Constants.entrance_floor + entranceID];
+                    Door = ROM.DATA[Constants.entrance_door + entranceID];
+                    LadderBG = ROM.DATA[Constants.entrance_ladderbg + entranceID];
+                    Scrolling = ROM.DATA[Constants.entrance_scrolling + entranceID];
+                    ScrollQuadrant = ROM.DATA[Constants.entrance_scrollquadrant + entranceID];
+                    Exit = (short)((ROM.DATA[Constants.entrance_exit + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_exit + (entranceID * 2)]);
 
-                    this.CameraBoundaryQN = ROM.DATA[Constants.entrance_scrolledge + 0 + (entranceID * 8)];
-                    this.CameraBoundaryFN = ROM.DATA[Constants.entrance_scrolledge + 1 + (entranceID * 8)];
-                    this.CameraBoundaryQS = ROM.DATA[Constants.entrance_scrolledge + 2 + (entranceID * 8)];
-                    this.CameraBoundaryFS = ROM.DATA[Constants.entrance_scrolledge + 3 + (entranceID * 8)];
-                    this.CameraBoundaryQW = ROM.DATA[Constants.entrance_scrolledge + 4 + (entranceID * 8)];
-                    this.CameraBoundaryFW = ROM.DATA[Constants.entrance_scrolledge + 5 + (entranceID * 8)];
-                    this.CameraBoundaryQE = ROM.DATA[Constants.entrance_scrolledge + 6 + (entranceID * 8)];
-                    this.CameraBoundaryFE = ROM.DATA[Constants.entrance_scrolledge + 7 + (entranceID * 8)];
+                    CameraBoundaryQN = ROM.DATA[Constants.entrance_scrolledge + 0 + (entranceID * 8)];
+                    CameraBoundaryFN = ROM.DATA[Constants.entrance_scrolledge + 1 + (entranceID * 8)];
+                    CameraBoundaryQS = ROM.DATA[Constants.entrance_scrolledge + 2 + (entranceID * 8)];
+                    CameraBoundaryFS = ROM.DATA[Constants.entrance_scrolledge + 3 + (entranceID * 8)];
+                    CameraBoundaryQW = ROM.DATA[Constants.entrance_scrolledge + 4 + (entranceID * 8)];
+                    CameraBoundaryFW = ROM.DATA[Constants.entrance_scrolledge + 5 + (entranceID * 8)];
+                    CameraBoundaryQE = ROM.DATA[Constants.entrance_scrolledge + 6 + (entranceID * 8)];
+                    CameraBoundaryFE = ROM.DATA[Constants.entrance_scrolledge + 7 + (entranceID * 8)];
 
                     if (entranceID == Constants.entrance_NorthTavern || entranceID == Constants.entrance_LinkSpawn)
                     {
@@ -283,31 +283,31 @@ namespace ZeldaFullEditor
                 }
                 else
                 {
-                    this.Room = (short)((ROM.DATA[Constants.entrance_roomEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_roomEXP + (entranceID * 2)]);
-                    this.YPosition = (ushort)((ROM.DATA[Constants.entrance_ypositionEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_ypositionEXP + (entranceID * 2)]);
-                    this.XPosition = (ushort)((ROM.DATA[Constants.entrance_xpositionEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_xpositionEXP + (entranceID * 2)]);
-                    this.CameraX = (ushort)((ROM.DATA[Constants.entrance_cameraxEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_cameraxEXP + (entranceID * 2)]);
-                    this.CameraY = (ushort)((ROM.DATA[Constants.entrance_camerayEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_camerayEXP + (entranceID * 2)]);
-                    this.CameraTriggerY = (ushort)((ROM.DATA[(Constants.entrance_cameraytriggerEXP + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraytriggerEXP + (entranceID * 2)]);
-                    this.CameraTriggerX = (ushort)((ROM.DATA[(Constants.entrance_cameraxtriggerEXP + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraxtriggerEXP + (entranceID * 2)]);
-                    this.Blockset = ROM.DATA[Constants.entrance_blocksetEXP + entranceID];
-                    this.Music = ROM.DATA[Constants.entrance_musicEXP + entranceID];
-                    this.DungeonID = ROM.DATA[Constants.entrance_dungeonEXP + entranceID];
-                    this.Floor = ROM.DATA[Constants.entrance_floorEXP + entranceID];
-                    this.Door = ROM.DATA[Constants.entrance_doorEXP + entranceID];
-                    this.LadderBG = ROM.DATA[Constants.entrance_ladderbgEXP + entranceID];
-                    this.Scrolling = ROM.DATA[Constants.entrance_scrollingEXP + entranceID];
-                    this.ScrollQuadrant = ROM.DATA[Constants.entrance_scrollquadrantEXP + entranceID];
-                    this.Exit = (short)((ROM.DATA[Constants.entrance_exitEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_exitEXP + (entranceID * 2)]);
+                    Room = (short)((ROM.DATA[Constants.entrance_roomEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_roomEXP + (entranceID * 2)]);
+                    YPosition = (ushort)((ROM.DATA[Constants.entrance_ypositionEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_ypositionEXP + (entranceID * 2)]);
+                    XPosition = (ushort)((ROM.DATA[Constants.entrance_xpositionEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_xpositionEXP + (entranceID * 2)]);
+                    CameraX = (ushort)((ROM.DATA[Constants.entrance_cameraxEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_cameraxEXP + (entranceID * 2)]);
+                    CameraY = (ushort)((ROM.DATA[Constants.entrance_camerayEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_camerayEXP + (entranceID * 2)]);
+                    CameraTriggerY = (ushort)((ROM.DATA[(Constants.entrance_cameraytriggerEXP + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraytriggerEXP + (entranceID * 2)]);
+                    CameraTriggerX = (ushort)((ROM.DATA[(Constants.entrance_cameraxtriggerEXP + (entranceID * 2)) + 1] << 8) + ROM.DATA[Constants.entrance_cameraxtriggerEXP + (entranceID * 2)]);
+                    Blockset = ROM.DATA[Constants.entrance_blocksetEXP + entranceID];
+                    Music = ROM.DATA[Constants.entrance_musicEXP + entranceID];
+                    DungeonID = ROM.DATA[Constants.entrance_dungeonEXP + entranceID];
+                    Floor = ROM.DATA[Constants.entrance_floorEXP + entranceID];
+                    Door = ROM.DATA[Constants.entrance_doorEXP + entranceID];
+                    LadderBG = ROM.DATA[Constants.entrance_ladderbgEXP + entranceID];
+                    Scrolling = ROM.DATA[Constants.entrance_scrollingEXP + entranceID];
+                    ScrollQuadrant = ROM.DATA[Constants.entrance_scrollquadrantEXP + entranceID];
+                    Exit = (short)((ROM.DATA[Constants.entrance_exitEXP + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.entrance_exitEXP + (entranceID * 2)]);
 
-                    this.CameraBoundaryQN = ROM.DATA[Constants.entrance_scrolledgeEXP + 0 + (entranceID * 8)];
-                    this.CameraBoundaryFN = ROM.DATA[Constants.entrance_scrolledgeEXP + 1 + (entranceID * 8)];
-                    this.CameraBoundaryQS = ROM.DATA[Constants.entrance_scrolledgeEXP + 2 + (entranceID * 8)];
-                    this.CameraBoundaryFS = ROM.DATA[Constants.entrance_scrolledgeEXP + 3 + (entranceID * 8)];
-                    this.CameraBoundaryQW = ROM.DATA[Constants.entrance_scrolledgeEXP + 4 + (entranceID * 8)];
-                    this.CameraBoundaryFW = ROM.DATA[Constants.entrance_scrolledgeEXP + 5 + (entranceID * 8)];
-                    this.CameraBoundaryQE = ROM.DATA[Constants.entrance_scrolledgeEXP + 6 + (entranceID * 8)];
-                    this.CameraBoundaryFE = ROM.DATA[Constants.entrance_scrolledgeEXP + 7 + (entranceID * 8)];
+                    CameraBoundaryQN = ROM.DATA[Constants.entrance_scrolledgeEXP + 0 + (entranceID * 8)];
+                    CameraBoundaryFN = ROM.DATA[Constants.entrance_scrolledgeEXP + 1 + (entranceID * 8)];
+                    CameraBoundaryQS = ROM.DATA[Constants.entrance_scrolledgeEXP + 2 + (entranceID * 8)];
+                    CameraBoundaryFS = ROM.DATA[Constants.entrance_scrolledgeEXP + 3 + (entranceID * 8)];
+                    CameraBoundaryQW = ROM.DATA[Constants.entrance_scrolledgeEXP + 4 + (entranceID * 8)];
+                    CameraBoundaryFW = ROM.DATA[Constants.entrance_scrolledgeEXP + 5 + (entranceID * 8)];
+                    CameraBoundaryQE = ROM.DATA[Constants.entrance_scrolledgeEXP + 6 + (entranceID * 8)];
+                    CameraBoundaryFE = ROM.DATA[Constants.entrance_scrolledgeEXP + 7 + (entranceID * 8)];
 
                     byte extraByte = ROM.DATA[Constants.entrance_ExtraEXP + entranceID];
                     if ((extraByte & 0x01) == 0x01)
@@ -318,30 +318,30 @@ namespace ZeldaFullEditor
             }
             else
             {
-                this.Room = (short)((ROM.DATA[Constants.startingentrance_room + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_room + (entranceID * 2)]);
-                this.YPosition = (ushort)((ROM.DATA[Constants.startingentrance_yposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_yposition + (entranceID * 2)]);
-                this.XPosition = (ushort)((ROM.DATA[Constants.startingentrance_xposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_xposition + (entranceID * 2)]);
-                this.CameraX = (ushort)((ROM.DATA[Constants.startingentrance_camerax + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_camerax + (entranceID * 2)]);
-                this.CameraY = (ushort)((ROM.DATA[Constants.startingentrance_cameray + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_cameray + (entranceID * 2)]);
-                this.CameraTriggerY = (ushort)((ROM.DATA[Constants.startingentrance_cameraytrigger + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_cameraytrigger + (entranceID * 2)]);
-                this.CameraTriggerX = (ushort)((ROM.DATA[Constants.startingentrance_cameraxtrigger + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_cameraxtrigger + (entranceID * 2)]);
-                this.Blockset = ROM.DATA[Constants.startingentrance_blockset + entranceID];
-                this.Music = ROM.DATA[Constants.startingentrance_music + entranceID];
-                this.DungeonID = ROM.DATA[Constants.startingentrance_dungeon + entranceID];
-                this.Floor = ROM.DATA[Constants.startingentrance_floor + entranceID];
-                this.Door = ROM.DATA[Constants.startingentrance_door + entranceID];
-                this.LadderBG = ROM.DATA[Constants.startingentrance_ladderbg + entranceID];
-                this.Scrolling = ROM.DATA[Constants.startingentrance_scrolling + entranceID];
-                this.ScrollQuadrant = ROM.DATA[Constants.startingentrance_scrollquadrant + entranceID];
-                this.Exit = (short)(((ROM.DATA[Constants.startingentrance_exit + (entranceID * 2) + 1] & 0x01) << 8) + ROM.DATA[Constants.startingentrance_exit + (entranceID * 2)]);
-                this.CameraBoundaryQN = ROM.DATA[Constants.startingentrance_scrolledge + 0 + (entranceID * 8)];
-                this.CameraBoundaryFN = ROM.DATA[Constants.startingentrance_scrolledge + 1 + (entranceID * 8)];
-                this.CameraBoundaryQS = ROM.DATA[Constants.startingentrance_scrolledge + 2 + (entranceID * 8)];
-                this.CameraBoundaryFS = ROM.DATA[Constants.startingentrance_scrolledge + 3 + (entranceID * 8)];
-                this.CameraBoundaryQW = ROM.DATA[Constants.startingentrance_scrolledge + 4 + (entranceID * 8)];
-                this.CameraBoundaryFW = ROM.DATA[Constants.startingentrance_scrolledge + 5 + (entranceID * 8)];
-                this.CameraBoundaryQE = ROM.DATA[Constants.startingentrance_scrolledge + 6 + (entranceID * 8)];
-                this.CameraBoundaryFE = ROM.DATA[Constants.startingentrance_scrolledge + 7 + (entranceID * 8)];
+                Room = (short)((ROM.DATA[Constants.startingentrance_room + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_room + (entranceID * 2)]);
+                YPosition = (ushort)((ROM.DATA[Constants.startingentrance_yposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_yposition + (entranceID * 2)]);
+                XPosition = (ushort)((ROM.DATA[Constants.startingentrance_xposition + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_xposition + (entranceID * 2)]);
+                CameraX = (ushort)((ROM.DATA[Constants.startingentrance_camerax + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_camerax + (entranceID * 2)]);
+                CameraY = (ushort)((ROM.DATA[Constants.startingentrance_cameray + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_cameray + (entranceID * 2)]);
+                CameraTriggerY = (ushort)((ROM.DATA[Constants.startingentrance_cameraytrigger + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_cameraytrigger + (entranceID * 2)]);
+                CameraTriggerX = (ushort)((ROM.DATA[Constants.startingentrance_cameraxtrigger + (entranceID * 2) + 1] << 8) + ROM.DATA[Constants.startingentrance_cameraxtrigger + (entranceID * 2)]);
+                Blockset = ROM.DATA[Constants.startingentrance_blockset + entranceID];
+                Music = ROM.DATA[Constants.startingentrance_music + entranceID];
+                DungeonID = ROM.DATA[Constants.startingentrance_dungeon + entranceID];
+                Floor = ROM.DATA[Constants.startingentrance_floor + entranceID];
+                Door = ROM.DATA[Constants.startingentrance_door + entranceID];
+                LadderBG = ROM.DATA[Constants.startingentrance_ladderbg + entranceID];
+                Scrolling = ROM.DATA[Constants.startingentrance_scrolling + entranceID];
+                ScrollQuadrant = ROM.DATA[Constants.startingentrance_scrollquadrant + entranceID];
+                Exit = (short)(((ROM.DATA[Constants.startingentrance_exit + (entranceID * 2) + 1] & 0x01) << 8) + ROM.DATA[Constants.startingentrance_exit + (entranceID * 2)]);
+                CameraBoundaryQN = ROM.DATA[Constants.startingentrance_scrolledge + 0 + (entranceID * 8)];
+                CameraBoundaryFN = ROM.DATA[Constants.startingentrance_scrolledge + 1 + (entranceID * 8)];
+                CameraBoundaryQS = ROM.DATA[Constants.startingentrance_scrolledge + 2 + (entranceID * 8)];
+                CameraBoundaryFS = ROM.DATA[Constants.startingentrance_scrolledge + 3 + (entranceID * 8)];
+                CameraBoundaryQW = ROM.DATA[Constants.startingentrance_scrolledge + 4 + (entranceID * 8)];
+                CameraBoundaryFW = ROM.DATA[Constants.startingentrance_scrolledge + 5 + (entranceID * 8)];
+                CameraBoundaryQE = ROM.DATA[Constants.startingentrance_scrolledge + 6 + (entranceID * 8)];
+                CameraBoundaryFE = ROM.DATA[Constants.startingentrance_scrolledge + 7 + (entranceID * 8)];
             }
         }
 
@@ -355,15 +355,15 @@ namespace ZeldaFullEditor
             // Always save in expanded region
             if (!isSpawnPoint)
             {
-                ROM.WriteShort(Constants.entrance_roomEXP + (entranceID * 2), this.Room, WriteType.EntranceProperties);
-                ROM.WriteShort(Constants.entrance_ypositionEXP + (entranceID * 2), this.YPosition, WriteType.EntranceProperties);
-                ROM.WriteShort(Constants.entrance_xpositionEXP + (entranceID * 2), this.XPosition, WriteType.EntranceProperties);
-                ROM.WriteShort(Constants.entrance_camerayEXP + (entranceID * 2), this.CameraY, WriteType.EntranceProperties);
-                ROM.WriteShort(Constants.entrance_cameraxEXP + (entranceID * 2), this.CameraX, WriteType.EntranceProperties);
-                ROM.WriteShort(Constants.entrance_cameraxtriggerEXP + (entranceID * 2), this.CameraTriggerX, WriteType.EntranceProperties);
-                ROM.WriteShort(Constants.entrance_cameraytriggerEXP + (entranceID * 2), this.CameraTriggerY, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_roomEXP + (entranceID * 2), Room, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_ypositionEXP + (entranceID * 2), YPosition, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_xpositionEXP + (entranceID * 2), XPosition, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_camerayEXP + (entranceID * 2), CameraY, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_cameraxEXP + (entranceID * 2), CameraX, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_cameraxtriggerEXP + (entranceID * 2), CameraTriggerX, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_cameraytriggerEXP + (entranceID * 2), CameraTriggerY, WriteType.EntranceProperties);
 
-                ROM.WriteShort(Constants.entrance_exitEXP + (entranceID * 2), this.Exit, WriteType.EntranceProperties);
+                ROM.WriteShort(Constants.entrance_exitEXP + (entranceID * 2), Exit, WriteType.EntranceProperties);
                 ROM.Write(Constants.entrance_blocksetEXP + entranceID, Blockset, WriteType.EntranceProperties);
                 ROM.Write(Constants.entrance_musicEXP + entranceID, Music, WriteType.EntranceProperties);
                 ROM.Write(Constants.entrance_dungeonEXP + entranceID, DungeonID, WriteType.EntranceProperties);
@@ -373,14 +373,14 @@ namespace ZeldaFullEditor
                 ROM.Write(Constants.entrance_scrollingEXP + entranceID, Scrolling, WriteType.EntranceProperties);
                 ROM.Write(Constants.entrance_scrollquadrantEXP + entranceID, ScrollQuadrant, WriteType.EntranceProperties);
 
-                ROM.Write(Constants.entrance_scrolledgeEXP + 0 + (entranceID * 8), this.CameraBoundaryQN, WriteType.EntranceProperties);
-                ROM.Write(Constants.entrance_scrolledgeEXP + 1 + (entranceID * 8), this.CameraBoundaryFN, WriteType.EntranceProperties);
-                ROM.Write(Constants.entrance_scrolledgeEXP + 2 + (entranceID * 8), this.CameraBoundaryQS, WriteType.EntranceProperties);
-                ROM.Write(Constants.entrance_scrolledgeEXP + 3 + (entranceID * 8), this.CameraBoundaryFS, WriteType.EntranceProperties);
-                ROM.Write(Constants.entrance_scrolledgeEXP + 4 + (entranceID * 8), this.CameraBoundaryQW, WriteType.EntranceProperties);
-                ROM.Write(Constants.entrance_scrolledgeEXP + 5 + (entranceID * 8), this.CameraBoundaryFW, WriteType.EntranceProperties);
-                ROM.Write(Constants.entrance_scrolledgeEXP + 6 + (entranceID * 8), this.CameraBoundaryQE, WriteType.EntranceProperties);
-                ROM.Write(Constants.entrance_scrolledgeEXP + 7 + (entranceID * 8), this.CameraBoundaryFE, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 0 + (entranceID * 8), CameraBoundaryQN, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 1 + (entranceID * 8), CameraBoundaryFN, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 2 + (entranceID * 8), CameraBoundaryQS, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 3 + (entranceID * 8), CameraBoundaryFS, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 4 + (entranceID * 8), CameraBoundaryQW, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 5 + (entranceID * 8), CameraBoundaryFW, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 6 + (entranceID * 8), CameraBoundaryQE, WriteType.EntranceProperties);
+                ROM.Write(Constants.entrance_scrolledgeEXP + 7 + (entranceID * 8), CameraBoundaryFE, WriteType.EntranceProperties);
 
                 byte ExtraByte = 0;
                 if (FaceDown)
@@ -392,14 +392,14 @@ namespace ZeldaFullEditor
             }
             else
             {
-                ROM.WriteShort(Constants.startingentrance_room + (entranceID * 2), this.Room, WriteType.SpawnProperties);
-                ROM.WriteShort(Constants.startingentrance_yposition + (entranceID * 2), this.YPosition, WriteType.SpawnProperties);
-                ROM.WriteShort(Constants.startingentrance_xposition + (entranceID * 2), this.XPosition, WriteType.SpawnProperties);
-                ROM.WriteShort(Constants.startingentrance_cameray + (entranceID * 2), this.CameraY, WriteType.SpawnProperties);
-                ROM.WriteShort(Constants.startingentrance_camerax + (entranceID * 2), this.CameraX, WriteType.SpawnProperties);
-                ROM.WriteShort(Constants.startingentrance_cameraxtrigger + (entranceID * 2), this.CameraTriggerX, WriteType.SpawnProperties);
-                ROM.WriteShort(Constants.startingentrance_cameraytrigger + (entranceID * 2), this.CameraTriggerY, WriteType.SpawnProperties);
-                ROM.WriteShort(Constants.startingentrance_exit + (entranceID * 2), this.Exit, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_room + (entranceID * 2), Room, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_yposition + (entranceID * 2), YPosition, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_xposition + (entranceID * 2), XPosition, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_cameray + (entranceID * 2), CameraY, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_camerax + (entranceID * 2), CameraX, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_cameraxtrigger + (entranceID * 2), CameraTriggerX, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_cameraytrigger + (entranceID * 2), CameraTriggerY, WriteType.SpawnProperties);
+                ROM.WriteShort(Constants.startingentrance_exit + (entranceID * 2), Exit, WriteType.SpawnProperties);
 
                 ROM.Write(Constants.startingentrance_blockset + entranceID, Blockset, WriteType.SpawnProperties);
                 ROM.Write(Constants.startingentrance_music + entranceID, Music, WriteType.SpawnProperties);
@@ -408,15 +408,15 @@ namespace ZeldaFullEditor
                 ROM.Write(Constants.startingentrance_floor + entranceID, Floor, WriteType.SpawnProperties);
                 ROM.Write(Constants.startingentrance_ladderbg + entranceID, LadderBG, WriteType.SpawnProperties);
                 ROM.Write(Constants.startingentrance_scrolling + entranceID, Scrolling , WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrollquadrant + entranceID, this.ScrollQuadrant, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 0 + (entranceID * 8), this.CameraBoundaryQN, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 1 + (entranceID * 8), this.CameraBoundaryFN, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 2 + (entranceID * 8), this.CameraBoundaryQS, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 3 + (entranceID * 8), this.CameraBoundaryFS, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 4 + (entranceID * 8), this.CameraBoundaryQW, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 5 + (entranceID * 8), this.CameraBoundaryFW, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 6 + (entranceID * 8), this.CameraBoundaryQE, WriteType.SpawnProperties);
-                ROM.Write(Constants.startingentrance_scrolledge + 7 + (entranceID * 8), this.CameraBoundaryFE, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrollquadrant + entranceID, ScrollQuadrant, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 0 + (entranceID * 8), CameraBoundaryQN, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 1 + (entranceID * 8), CameraBoundaryFN, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 2 + (entranceID * 8), CameraBoundaryQS, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 3 + (entranceID * 8), CameraBoundaryFS, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 4 + (entranceID * 8), CameraBoundaryQW, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 5 + (entranceID * 8), CameraBoundaryFW, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 6 + (entranceID * 8), CameraBoundaryQE, WriteType.SpawnProperties);
+                ROM.Write(Constants.startingentrance_scrolledge + 7 + (entranceID * 8), CameraBoundaryFE, WriteType.SpawnProperties);
             }
         }
     }

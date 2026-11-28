@@ -21,12 +21,12 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         private void button1_Click(object? sender, EventArgs e)
         {
             port = portBox.Text;
-            this.Close();
+            Close();
         }
 
         private void button2_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
     }
 }

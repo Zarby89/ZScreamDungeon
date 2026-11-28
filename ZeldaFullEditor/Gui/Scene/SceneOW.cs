@@ -72,29 +72,29 @@ namespace ZeldaFullEditor
 
         public SceneOW(OverworldEditor f, Overworld ow, DungeonMain mform)
         {
-            this.owForm = f;
-            this.mainForm = mform;
+            owForm = f;
+            mainForm = mform;
             this.ow = ow;
             //graphics = Graphics.FromImage(scene_bitmap);
             //this.Image = new Bitmap(4096, 4096);
-            this.MouseUp += new MouseEventHandler(this.onMouseUp);
-            this.MouseMove += new MouseEventHandler(this.onMouseMove);
-            this.MouseDoubleClick += new MouseEventHandler(this.onMouseDoubleClick);
-            this.MouseWheel += SceneOW_MouseWheel;
+            MouseUp += new MouseEventHandler(onMouseUp);
+            MouseMove += new MouseEventHandler(onMouseMove);
+            MouseDoubleClick += new MouseEventHandler(onMouseDoubleClick);
+            MouseWheel += SceneOW_MouseWheel;
             
-            this.tilesgfxBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, this.temptilesgfxPtr);
-            this.tilemode = new TileMode(this);
-            this.exitmode = new ExitMode(this);
-            this.doorMode = new DoorMode(this);
-            this.entranceMode = new EntranceMode(this);
-            this.selectedMode = ObjectMode.Tile;
-            this.itemMode = new ItemMode(this);
-            this.spriteMode = new SpriteMode(this);
-            this.transportMode = new TransportMode(this);
-            this.overlayMode = new OverlayMode(this);
-            this.gravestoneMode = new GravestoneMode(this);
-            this.overlayAnimationMode = new OverlayAnimationMode(this);
-            this.noteMode = new NoteMode(this);
+            tilesgfxBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, temptilesgfxPtr);
+            tilemode = new TileMode(this);
+            exitmode = new ExitMode(this);
+            doorMode = new DoorMode(this);
+            entranceMode = new EntranceMode(this);
+            selectedMode = ObjectMode.Tile;
+            itemMode = new ItemMode(this);
+            spriteMode = new SpriteMode(this);
+            transportMode = new TransportMode(this);
+            overlayMode = new OverlayMode(this);
+            gravestoneMode = new GravestoneMode(this);
+            overlayAnimationMode = new OverlayAnimationMode(this);
+            noteMode = new NoteMode(this);
         }
 
         public void CreateScene()
@@ -122,15 +122,15 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                this.InvalidateHighEnd();
+                InvalidateHighEnd();
                 ((HandledMouseEventArgs)e).Handled = true;
 
                 return;
             }
 
             ((HandledMouseEventArgs)e).Handled = true;
-            int xPos = this.owForm.splitContainer1.Panel2.HorizontalScroll.Value;
-            int yPos = this.owForm.splitContainer1.Panel2.VerticalScroll.Value;
+            int xPos = owForm.splitContainer1.Panel2.HorizontalScroll.Value;
+            int yPos = owForm.splitContainer1.Panel2.VerticalScroll.Value;
 
             if (ModifierKeys == Keys.Shift)
             {
@@ -169,39 +169,39 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.owForm.splitContainer1.Panel2.AutoScrollPosition = new Point(xPos, yPos);
+            owForm.splitContainer1.Panel2.AutoScrollPosition = new Point(xPos, yPos);
 
             //e.Delta
         }
 
         public void updateMapGfx()
         {
-            if (this.selectedMap <= 159)
+            if (selectedMap <= 159)
             {
-                this.owForm.propertiesChangedFromForm = true;
-                OverworldMap map = this.ow.AllMaps[this.selectedMap];
+                owForm.propertiesChangedFromForm = true;
+                OverworldMap map = ow.AllMaps[selectedMap];
                 if (map.NeedRefresh)
                 {
                     map.BuildMap();
                     map.NeedRefresh = false;
                 }
 
-                this.owForm.mapGroupbox.Text = string.Format(
-                    this.mainForm.showMapIndexInHexToolStripMenuItem.Checked ? "Selected map: {0}" : "Selected map: {0}",
+                owForm.mapGroupbox.Text = string.Format(
+                    mainForm.showMapIndexInHexToolStripMenuItem.Checked ? "Selected map: {0}" : "Selected map: {0}",
                     map.ParentID.ToString("X2"));
 
-                this.owForm.OWProperty_MessageID.HexValue = this.ow.AllMaps[map.ParentID].MessageID;
+                owForm.OWProperty_MessageID.HexValue = ow.AllMaps[map.ParentID].MessageID;
 
-                this.owForm.UpdateGUIProperties(this.ow.AllMaps[map.ParentID], this.ow.WorldOffset >= 64 ? 0 : this.ow.GameState);
+                owForm.UpdateGUIProperties(ow.AllMaps[map.ParentID], ow.WorldOffset >= 64 ? 0 : ow.GameState);
 
-                this.owForm.propertiesChangedFromForm = false;
-                this.owForm.tilePictureBox.Refresh();
+                owForm.propertiesChangedFromForm = false;
+                owForm.tilePictureBox.Refresh();
 
-                this.owForm.areaBGColorPictureBox.Refresh();
+                owForm.areaBGColorPictureBox.Refresh();
             }
 
-            this.owForm.BuildScratchTilesGfx();
-            this.owForm.scratchPicturebox.Refresh();
+            owForm.BuildScratchTilesGfx();
+            owForm.scratchPicturebox.Refresh();
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
@@ -220,77 +220,77 @@ namespace ZeldaFullEditor
             int superY = tileY / 32;
             int mapId = (superY * 8) + superX;
 
-            if (mapId + this.ow.WorldOffset >= this.ow.AllMaps.Length)
+            if (mapId + ow.WorldOffset >= ow.AllMaps.Length)
             {
                 Console.WriteLine("Invalid area selected");
 
                 return;
             }
 
-            this.selectedMap = mapId + this.ow.WorldOffset;
+            selectedMap = mapId + ow.WorldOffset;
 
-            this.globalmouseTileDownX = tileX;
-            this.globalmouseTileDownY = tileY;
+            globalmouseTileDownX = tileX;
+            globalmouseTileDownY = tileY;
 
-            this.mainForm.anychange = true;
+            mainForm.anychange = true;
 
-            this.selectedMapParent = this.ow.AllMaps[this.selectedMap].ParentID;
+            selectedMapParent = ow.AllMaps[selectedMap].ParentID;
 
-            this.owForm.previewTextPicturebox.Visible = false;
-            this.updateMapGfx();
-            this.owForm.UpdateTiles();
+            owForm.previewTextPicturebox.Visible = false;
+            updateMapGfx();
+            owForm.UpdateTiles();
 
-            switch (this.selectedMode)
+            switch (selectedMode)
             {
                 case ObjectMode.Tile:
-                    this.tilemode.OnMouseDown(e);
+                    tilemode.OnMouseDown(e);
                     break;
                 case ObjectMode.FillTile:
-                    this.tilemode.OnMouseDownFill(e);
+                    tilemode.OnMouseDownFill(e);
                     break;
 
                 case ObjectMode.Overlay:
-                    this.overlayMode.OnMouseDown(e);
+                    overlayMode.OnMouseDown(e);
                     break;
 
                 case ObjectMode.OverlayAnimation:
-                    this.overlayAnimationMode.OnMouseDown(e);
+                    overlayAnimationMode.OnMouseDown(e);
                     break;
 
                 case ObjectMode.Exits:
-                    this.exitmode.onMouseDown(e);
+                    exitmode.onMouseDown(e);
                     break;
 
                 case ObjectMode.OWDoor:
-                    this.doorMode.OnMouseDown(e);
+                    doorMode.OnMouseDown(e);
                     break;
 
                 case ObjectMode.Entrances:
-                    this.entranceMode.onMouseDown(e);
+                    entranceMode.onMouseDown(e);
                     break;
 
                 case ObjectMode.Itemmode:
-                    this.itemMode.onMouseDown(e);
+                    itemMode.onMouseDown(e);
                     break;
 
                 case ObjectMode.Spritemode:
-                    this.spriteMode.onMouseDown(e);
+                    spriteMode.onMouseDown(e);
                     break;
 
                 case ObjectMode.Flute:
-                    this.transportMode.onMouseDown(e);
+                    transportMode.onMouseDown(e);
                     break;
 
                 case ObjectMode.Gravestone:
-                    this.gravestoneMode.onMouseDown(e);
+                    gravestoneMode.onMouseDown(e);
                     break;
 
                 case ObjectMode.Notemode:
-                    this.noteMode.onMouseDown(e);
+                    noteMode.onMouseDown(e);
                     break;
             }
 
-            this.InvalidateHighEnd();
+            InvalidateHighEnd();
 
             base.OnMouseDown(e);
         }
@@ -303,227 +303,227 @@ namespace ZeldaFullEditor
                 pan = false;
             }
 
-            this.owForm.objCombobox.Items.Clear();
-            this.owForm.objCombobox.Text = string.Empty;
-            this.owForm.objCombobox.SelectedIndexChanged -= this.ObjCombobox_SelectedIndexChangedSprite;
-            this.owForm.objCombobox.SelectedIndexChanged -= this.ObjCombobox_SelectedIndexChangedItem;
+            owForm.objCombobox.Items.Clear();
+            owForm.objCombobox.Text = string.Empty;
+            owForm.objCombobox.SelectedIndexChanged -= ObjCombobox_SelectedIndexChangedSprite;
+            owForm.objCombobox.SelectedIndexChanged -= ObjCombobox_SelectedIndexChangedItem;
             string text = "Selected object: ";
 
-            if (this.selectedMode == ObjectMode.Tile || this.selectedMode == ObjectMode.FillTile)
+            if (selectedMode == ObjectMode.Tile || selectedMode == ObjectMode.FillTile)
             {
-                this.tilemode.OnMouseUp(e);
+                tilemode.OnMouseUp(e);
 
                 text = "Selected Tile: " + selectedTile[0].ToString("X4") + "   Selected Map " + ow.AllMaps[selectedMap].ParentID.ToString("X2");
 
-                this.owForm.SetSelectedObjectLabels(
+                owForm.SetSelectedObjectLabels(
                         selectedTile[0].ToString("X4"),
                         (e.X / 16).ToString("X2"),
                         (e.Y / 16).ToString("X2"));
             }
-            else if (this.selectedMode == ObjectMode.Overlay)
+            else if (selectedMode == ObjectMode.Overlay)
             {
                 text += "Overlay";
 
-                this.owForm.SetSelectedObjectLabels(
+                owForm.SetSelectedObjectLabels(
                         selectedTile[0].ToString("X4"),
                         (e.X / 16).ToString("X2"),
                         (e.Y / 16).ToString("X2"));
 
-                this.overlayMode.OnMouseUp(e);
+                overlayMode.OnMouseUp(e);
             }
-            else if (this.selectedMode == ObjectMode.OverlayAnimation)
+            else if (selectedMode == ObjectMode.OverlayAnimation)
             {
                 text += "Overlay Animation";
 
-                this.owForm.SetSelectedObjectLabels(string.Empty, string.Empty, string.Empty);
+                owForm.SetSelectedObjectLabels(string.Empty, string.Empty, string.Empty);
 
-                this.overlayAnimationMode.OnMouseUp(e);
+                overlayAnimationMode.OnMouseUp(e);
             }
-            else if (this.selectedMode == ObjectMode.Exits)
+            else if (selectedMode == ObjectMode.Exits)
             {
                 text += "Exit";
 
-                this.exitmode.onMouseUp(e);
+                exitmode.onMouseUp(e);
 
-                if (this.exitmode.lastselectedExit != null)
+                if (exitmode.lastselectedExit != null)
                 {
-                    this.owForm.SetSelectedObjectLabels(
-                        this.exitmode.lastselectedExit.MapID,
-                        this.exitmode.lastselectedExit.PlayerX,
-                        this.exitmode.lastselectedExit.PlayerY);
+                    owForm.SetSelectedObjectLabels(
+                        exitmode.lastselectedExit.MapID,
+                        exitmode.lastselectedExit.PlayerX,
+                        exitmode.lastselectedExit.PlayerY);
                 } 
             }
-            else if (this.selectedMode == ObjectMode.OWDoor)
+            else if (selectedMode == ObjectMode.OWDoor)
             {
                 text += "Door";
 
-                this.owForm.SetSelectedObjectLabels(string.Empty, string.Empty, string.Empty);
+                owForm.SetSelectedObjectLabels(string.Empty, string.Empty, string.Empty);
 
                 //doorMode.onMouseUp(e);
             }
-            else if (this.selectedMode == ObjectMode.Entrances)
+            else if (selectedMode == ObjectMode.Entrances)
             {
                 text += "Entrance";
 
-                this.entranceMode.onMouseUp(e);
+                entranceMode.onMouseUp(e);
 
-                if (this.entranceMode.lastselectedEntrance != null)
+                if (entranceMode.lastselectedEntrance != null)
                 {
-                    this.owForm.SetSelectedObjectLabels(
-                        this.entranceMode.lastselectedEntrance.EntranceID,
-                        this.entranceMode.lastselectedEntrance.X,
-                        this.entranceMode.lastselectedEntrance.Y);
+                    owForm.SetSelectedObjectLabels(
+                        entranceMode.lastselectedEntrance.EntranceID,
+                        entranceMode.lastselectedEntrance.X,
+                        entranceMode.lastselectedEntrance.Y);
                 }  
             }
-            else if (this.selectedMode == ObjectMode.Itemmode)
+            else if (selectedMode == ObjectMode.Itemmode)
             {
                 text += "Item";
 
-                this.itemMode.onMouseUp(e);
+                itemMode.onMouseUp(e);
 
-                if (this.itemMode.lastselectedItem != null)
+                if (itemMode.lastselectedItem != null)
                 {
-                    this.owForm.SetSelectedObjectLabels(
-                        this.itemMode.lastselectedItem.ID,
-                        this.itemMode.lastselectedItem.X,
-                        this.itemMode.lastselectedItem.Y);
+                    owForm.SetSelectedObjectLabels(
+                        itemMode.lastselectedItem.ID,
+                        itemMode.lastselectedItem.X,
+                        itemMode.lastselectedItem.Y);
 
-                    this.owForm.objCombobox.Items.AddRange(ItemsNames.name);
+                    owForm.objCombobox.Items.AddRange(ItemsNames.name);
 
-                    if ((this.itemMode.lastselectedItem.ID & 0x80) == 0x80)
+                    if ((itemMode.lastselectedItem.ID & 0x80) == 0x80)
                     {
-                        this.owForm.objCombobox.SelectedIndex = (23 + ((this.itemMode.lastselectedItem.ID - 0x80) / 2));
+                        owForm.objCombobox.SelectedIndex = (23 + ((itemMode.lastselectedItem.ID - 0x80) / 2));
                     }
                     else
                     {
-                        this.owForm.objCombobox.SelectedIndex = this.itemMode.lastselectedItem.ID;
+                        owForm.objCombobox.SelectedIndex = itemMode.lastselectedItem.ID;
                     }
 
-                    this.owForm.objCombobox.SelectedIndexChanged += this.ObjCombobox_SelectedIndexChangedItem;
+                    owForm.objCombobox.SelectedIndexChanged += ObjCombobox_SelectedIndexChangedItem;
                 }
             }
-            else if (this.selectedMode == ObjectMode.Spritemode)
+            else if (selectedMode == ObjectMode.Spritemode)
             {
                 text += "Sprite";
 
-                this.spriteMode.onMouseUp(e);
+                spriteMode.onMouseUp(e);
 
-                if (this.spriteMode.lastselectedSprite != null)
+                if (spriteMode.lastselectedSprite != null)
                 {
-                    this.owForm.SetSelectedObjectLabels(
-                        this.spriteMode.lastselectedSprite.id,
-                        this.spriteMode.lastselectedSprite.x,
-                        this.spriteMode.lastselectedSprite.y);
-                    this.owForm.objCombobox.Items.AddRange(Sprites_Names.name);
-                    this.owForm.objCombobox.SelectedIndex = this.spriteMode.lastselectedSprite.id;
+                    owForm.SetSelectedObjectLabels(
+                        spriteMode.lastselectedSprite.id,
+                        spriteMode.lastselectedSprite.x,
+                        spriteMode.lastselectedSprite.y);
+                    owForm.objCombobox.Items.AddRange(Sprites_Names.name);
+                    owForm.objCombobox.SelectedIndex = spriteMode.lastselectedSprite.id;
 
-                    this.owForm.objCombobox.SelectedIndexChanged += this.ObjCombobox_SelectedIndexChangedSprite;
+                    owForm.objCombobox.SelectedIndexChanged += ObjCombobox_SelectedIndexChangedSprite;
                 }
             }
-            else if (this.selectedMode == ObjectMode.Flute)
+            else if (selectedMode == ObjectMode.Flute)
             {
                 text += "Transport";
 
-                this.transportMode.onMouseUp(e);
+                transportMode.onMouseUp(e);
 
-                if (this.transportMode.lastselectedTransport != null)
+                if (transportMode.lastselectedTransport != null)
                 {
-                    this.owForm.SetSelectedObjectLabels(
-                        this.transportMode.lastselectedTransport.MapID,
-                        this.transportMode.lastselectedTransport.playerX,
-                        this.transportMode.lastselectedTransport.playerY);
+                    owForm.SetSelectedObjectLabels(
+                        transportMode.lastselectedTransport.MapID,
+                        transportMode.lastselectedTransport.playerX,
+                        transportMode.lastselectedTransport.playerY);
                 }
             }
-            else if (this.selectedMode == ObjectMode.Gravestone)
+            else if (selectedMode == ObjectMode.Gravestone)
             {
                 text += "Grave";
 
-                this.gravestoneMode.OnMouseUp(e);
+                gravestoneMode.OnMouseUp(e);
 
-                if (this.gravestoneMode.selectedGrave != null)
+                if (gravestoneMode.selectedGrave != null)
                 {
-                    this.owForm.SetSelectedObjectLabels(
-                        this.gravestoneMode.selectedGrave.UniqueID,
-                        this.gravestoneMode.selectedGrave.XTilePos,
-                        this.gravestoneMode.selectedGrave.YTilePos);
+                    owForm.SetSelectedObjectLabels(
+                        gravestoneMode.selectedGrave.UniqueID,
+                        gravestoneMode.selectedGrave.XTilePos,
+                        gravestoneMode.selectedGrave.YTilePos);
                 }
             }
-            else if (this.selectedMode == ObjectMode.Notemode)
+            else if (selectedMode == ObjectMode.Notemode)
             {
                 text += "Note";
 
-                this.noteMode.onMouseUp(e);
+                noteMode.onMouseUp(e);
 
-                if (this.noteMode.selectedNote != null)
+                if (noteMode.selectedNote != null)
                 {
-                    this.owForm.SetSelectedObjectLabels(
-                            this.noteMode.selectedNote.ID,
-                            this.noteMode.selectedNote.x,
-                            this.noteMode.selectedNote.y);
+                    owForm.SetSelectedObjectLabels(
+                            noteMode.selectedNote.ID,
+                            noteMode.selectedNote.x,
+                            noteMode.selectedNote.y);
                 }
             }
 
-            this.owForm.objectGroupbox.Text = text;
-            this.InvalidateHighEnd();
+            owForm.objectGroupbox.Text = text;
+            InvalidateHighEnd();
         }
 
         private void ObjCombobox_SelectedIndexChangedSprite(object? sender, EventArgs e)
         {
-            this.spriteMode.lastselectedSprite.id = (byte)this.owForm.objCombobox.SelectedIndex;
-            this.spriteMode.lastselectedSprite.name = this.owForm.objCombobox.Text;
+            spriteMode.lastselectedSprite.id = (byte)owForm.objCombobox.SelectedIndex;
+            spriteMode.lastselectedSprite.name = owForm.objCombobox.Text;
 
-            this.InvalidateHighEnd();
+            InvalidateHighEnd();
         }
 
         private void InvalidateHighEnd()
         {
-            if (this.lowEndMode)
+            if (lowEndMode)
             {
-                int x = this.ow.AllMaps[this.selectedMap].ParentID % 8;
-                int y = this.ow.AllMaps[this.selectedMap].ParentID / 8;
-                switch (this.ow.AllMaps[this.ow.AllMaps[this.selectedMap].ParentID].AreaSize)
+                int x = ow.AllMaps[selectedMap].ParentID % 8;
+                int y = ow.AllMaps[selectedMap].ParentID / 8;
+                switch (ow.AllMaps[ow.AllMaps[selectedMap].ParentID].AreaSize)
                 {
                     case AreaSizeEnum.SmallArea:
                     default:
-                        this.Invalidate(new Rectangle(x * 512, y * 512, 512, 512));
+                        Invalidate(new Rectangle(x * 512, y * 512, 512, 512));
                         break;
 
                     case AreaSizeEnum.LargeArea:
-                        this.Invalidate(new Rectangle(x * 512, y * 512, 1024, 1024));
+                        Invalidate(new Rectangle(x * 512, y * 512, 1024, 1024));
                         break;
 
                     case AreaSizeEnum.WideArea:
-                        this.Invalidate(new Rectangle(x * 512, y * 512, 1024, 512));
+                        Invalidate(new Rectangle(x * 512, y * 512, 1024, 512));
                         break;
 
                     case AreaSizeEnum.TallArea:
-                        this.Invalidate(new Rectangle(x * 512, y * 512, 512, 1024));
+                        Invalidate(new Rectangle(x * 512, y * 512, 512, 1024));
                         break;
                 }
             }
             else
             {
-                this.Invalidate(
+                Invalidate(
                     new Rectangle(
-                        this.owForm.splitContainer1.Panel2.HorizontalScroll.Value,
-                        this.owForm.splitContainer1.Panel2.VerticalScroll.Value,
-                        this.owForm.splitContainer1.Panel2.Width,
-                        this.owForm.splitContainer1.Panel2.Height)
+                        owForm.splitContainer1.Panel2.HorizontalScroll.Value,
+                        owForm.splitContainer1.Panel2.VerticalScroll.Value,
+                        owForm.splitContainer1.Panel2.Width,
+                        owForm.splitContainer1.Panel2.Height)
                 );
             }
         }
 
         private void ObjCombobox_SelectedIndexChangedItem(object? sender, EventArgs e)
         {
-            byte id = (byte)this.owForm.objCombobox.SelectedIndex;
-            if (this.owForm.objCombobox.SelectedIndex >= 23)
+            byte id = (byte)owForm.objCombobox.SelectedIndex;
+            if (owForm.objCombobox.SelectedIndex >= 23)
             {
-                id = (byte)(((this.owForm.objCombobox.SelectedIndex - 23) * 2) + 0x80);
+                id = (byte)(((owForm.objCombobox.SelectedIndex - 23) * 2) + 0x80);
             }
 
-            this.itemMode.lastselectedItem.ID = id;
-            this.itemMode.SendItemData(this.itemMode.lastselectedItem);
-            this.InvalidateHighEnd();
+            itemMode.lastselectedItem.ID = id;
+            itemMode.SendItemData(itemMode.lastselectedItem);
+            InvalidateHighEnd();
         }
 
         private void onMouseMove(object? sender, MouseEventArgs e)
@@ -557,63 +557,63 @@ namespace ZeldaFullEditor
                 return; // prevent running extra code
             }
 
-            switch (this.selectedMode)
+            switch (selectedMode)
             {
                 case ObjectMode.Tile:
                 case ObjectMode.FillTile:
-                    this.tilemode.OnMouseMove(e);
+                    tilemode.OnMouseMove(e);
                     break;
 
                 case ObjectMode.Overlay:
-                    this.overlayMode.OnMouseMove(e);
+                    overlayMode.OnMouseMove(e);
                     break;
 
                 case ObjectMode.OverlayAnimation:
-                    this.overlayAnimationMode.OnMouseMove(e);
+                    overlayAnimationMode.OnMouseMove(e);
                     break;
 
                 case ObjectMode.Exits:
-                    this.exitmode.onMouseMove(e);
+                    exitmode.onMouseMove(e);
                     break;
 
                 case ObjectMode.OWDoor:
-                    this.doorMode.onMouseMove(e);
+                    doorMode.onMouseMove(e);
                     break;
 
                 case ObjectMode.Entrances:
-                    this.entranceMode.onMouseMove(e);
+                    entranceMode.onMouseMove(e);
                     break;
 
                 case ObjectMode.Itemmode:
-                    this.itemMode.onMouseMove(e);
+                    itemMode.onMouseMove(e);
                     break;
 
                 case ObjectMode.Spritemode:
-                    this.spriteMode.onMouseMove(e);
+                    spriteMode.onMouseMove(e);
                     break;
 
                 case ObjectMode.Flute:
-                    this.transportMode.onMouseMove(e);
+                    transportMode.onMouseMove(e);
                     break;
 
                 case ObjectMode.Gravestone:
-                    this.gravestoneMode.OnMouseMove(e);
+                    gravestoneMode.OnMouseMove(e);
                     break;
 
                 case ObjectMode.Notemode:
-                    this.noteMode.onMouseMove(e);
+                    noteMode.onMouseMove(e);
                     break;
             }
 
-            this.InvalidateHighEnd();
+            InvalidateHighEnd();
         }
 
         public void Undo()
         {
             if (!NetZS.connected)
             {
-                this.tilemode.Undo();
-                this.InvalidateHighEnd();
+                tilemode.Undo();
+                InvalidateHighEnd();
             }
         }
 
@@ -621,18 +621,18 @@ namespace ZeldaFullEditor
         {
             if (!NetZS.connected)
             {
-                this.tilemode.Redo();
-                this.InvalidateHighEnd();
+                tilemode.Redo();
+                InvalidateHighEnd();
             }
         }
 
         public override void paste()
         {
-            switch (this.selectedMode)
+            switch (selectedMode)
             {
                 case ObjectMode.Tile:
                 case ObjectMode.FillTile:
-                    this.tilemode.Paste();
+                    tilemode.Paste();
                     break;
 
                 case ObjectMode.Overlay:
@@ -640,7 +640,7 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Exits:
-                    this.exitmode.Paste();
+                    exitmode.Paste();
                     break;
 
                 case ObjectMode.OWDoor:
@@ -648,15 +648,15 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Entrances:
-                    this.entranceMode.Paste();
+                    entranceMode.Paste();
                     break;
 
                 case ObjectMode.Itemmode:
-                    this.itemMode.Paste();
+                    itemMode.Paste();
                     break;
 
                 case ObjectMode.Spritemode:
-                    this.spriteMode.Paste();
+                    spriteMode.Paste();
                     break;
 
                 case ObjectMode.Flute:
@@ -668,16 +668,16 @@ namespace ZeldaFullEditor
                     break;
             }
 
-            this.InvalidateHighEnd();
+            InvalidateHighEnd();
         }
 
         public override void copy()
         {
-            switch (this.selectedMode)
+            switch (selectedMode)
             {
                 case ObjectMode.Tile:
                 case ObjectMode.FillTile:
-                    this.tilemode.Copy();
+                    tilemode.Copy();
                     break;
 
                 case ObjectMode.Overlay:
@@ -685,7 +685,7 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Exits:
-                    this.exitmode.Copy();
+                    exitmode.Copy();
                     break;
 
                 case ObjectMode.OWDoor:
@@ -693,15 +693,15 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Entrances:
-                    this.entranceMode.Copy();
+                    entranceMode.Copy();
                     break;
 
                 case ObjectMode.Itemmode:
-                    this.itemMode.Copy();
+                    itemMode.Copy();
                     break;
 
                 case ObjectMode.Spritemode:
-                    this.spriteMode.Copy();
+                    spriteMode.Copy();
                     break;
 
                 case ObjectMode.Flute:
@@ -713,12 +713,12 @@ namespace ZeldaFullEditor
                     break;
             }
 
-            this.InvalidateHighEnd();
+            InvalidateHighEnd();
         }
 
         public override void cut()
         {
-            switch (this.selectedMode)
+            switch (selectedMode)
             {
                 case ObjectMode.Tile:
                 case ObjectMode.FillTile:
@@ -730,7 +730,7 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Exits:
-                    this.exitmode.Cut();
+                    exitmode.Cut();
                     break;
 
                 case ObjectMode.OWDoor:
@@ -738,15 +738,15 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Entrances:
-                    this.entranceMode.Cut();
+                    entranceMode.Cut();
                     break;
 
                 case ObjectMode.Itemmode:
-                    this.itemMode.Cut();
+                    itemMode.Cut();
                     break;
 
                 case ObjectMode.Spritemode:
-                    this.spriteMode.Cut();
+                    spriteMode.Cut();
                     break;
 
                 case ObjectMode.Flute:
@@ -758,7 +758,7 @@ namespace ZeldaFullEditor
                     break;
             }
 
-            this.InvalidateHighEnd();
+            InvalidateHighEnd();
         }
 
         /// <summary>
@@ -767,11 +767,11 @@ namespace ZeldaFullEditor
         /// <returns> True if saving failed. For example if the unique tile32 limit was passed. </returns>
         public bool SaveTiles()
         {
-            if (!this.ow.CreateTile32Tilemap())
+            if (!ow.CreateTile32Tilemap())
             {
-                this.ow.Save32Tiles();
+                ow.Save32Tiles();
                 //this.ow.savemapstorom();
-                this.ow.SaveMap16Tiles();
+                ow.SaveMap16Tiles();
 
                 return false;
             }
@@ -795,7 +795,7 @@ namespace ZeldaFullEditor
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
             g.PixelOffsetMode = PixelOffsetMode.Half;
 
-            if (!this.initialized)
+            if (!initialized)
             {
                 return;
             }
@@ -836,7 +836,7 @@ namespace ZeldaFullEditor
                         // 0x93 is the second triforce room, 0x94 is the second master sword/ bridge area, 0x97 is the first fog, 0x9D is the second fog, 0x9E is the tree canopy, 0x9F is the rain.
                         if (subscreenOverlay != 0x95 && subscreenOverlay != 0x96 && subscreenOverlay != 0x9C && subscreenOverlay < 0xA0)
                         {
-                            g.DrawImage(this.ow.AllMaps[subscreenOverlay].GFXBitmap, new Rectangle(x * 512, y * 512, 512, 512), 0, 0, 512, 512, GraphicsUnit.Pixel, ia);
+                            g.DrawImage(ow.AllMaps[subscreenOverlay].GFXBitmap, new Rectangle(x * 512, y * 512, 512, 512), 0, 0, 512, 512, GraphicsUnit.Pixel, ia);
                         }
                     }
                 }
@@ -851,33 +851,33 @@ namespace ZeldaFullEditor
 
             g.CompositingMode = CompositingMode.SourceOver;
 
-            int MouseRealXScaled = (this.mouseX_Real / 16);
-            int MouseRealYScaled = (this.mouseY_Real / 16);
+            int MouseRealXScaled = (mouseX_Real / 16);
+            int MouseRealYScaled = (mouseY_Real / 16);
 
-            if (this.selecting)
+            if (selecting)
             {
-                int leftMost = this.globalmouseTileDownX <= MouseRealXScaled ? this.globalmouseTileDownX : MouseRealXScaled;
-                int topMost = this.globalmouseTileDownY <= MouseRealYScaled ? this.globalmouseTileDownY : MouseRealYScaled;
-                g.DrawRectangle(Pens.White, new Rectangle(leftMost * 16, topMost * 16, Math.Abs(((MouseRealXScaled - this.globalmouseTileDownX) * 16) + 16), Math.Abs(((MouseRealYScaled - this.globalmouseTileDownY) * 16) + 16)));
+                int leftMost = globalmouseTileDownX <= MouseRealXScaled ? globalmouseTileDownX : MouseRealXScaled;
+                int topMost = globalmouseTileDownY <= MouseRealYScaled ? globalmouseTileDownY : MouseRealYScaled;
+                g.DrawRectangle(Pens.White, new Rectangle(leftMost * 16, topMost * 16, Math.Abs(((MouseRealXScaled - globalmouseTileDownX) * 16) + 16), Math.Abs(((MouseRealYScaled - globalmouseTileDownY) * 16) + 16)));
             }
 
-            if (this.selectedMode == ObjectMode.OWDoor || this.selectedMode == ObjectMode.Tile)
+            if (selectedMode == ObjectMode.OWDoor || selectedMode == ObjectMode.Tile)
             {
-                g.DrawImage(this.tilesgfxBitmap, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16), 0, 0, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
-                g.DrawRectangle(Pens.LightGreen, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16));
+                g.DrawImage(tilesgfxBitmap, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+                g.DrawRectangle(Pens.LightGreen, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16));
             }
 
             if (showLinkCamera)
             {
-                int my = (this.ow.AllMaps[this.mapHover].ParentID) / 8;
-                int mx = (this.ow.AllMaps[this.mapHover].ParentID) - (my * 8);
+                int my = (ow.AllMaps[mapHover].ParentID) / 8;
+                int mx = (ow.AllMaps[mapHover].ParentID) - (my * 8);
                 int camX = mouseX_Real - (mx * 512) - 120;
                 int camY = mouseY_Real - (my * 512) - 104;
 
                 int maxSizeX = 512;
                 int maxSizeY = 512;
 
-                switch (this.ow.AllMaps[this.ow.AllMaps[this.mapHover].ParentID].AreaSize)
+                switch (ow.AllMaps[ow.AllMaps[mapHover].ParentID].AreaSize)
                 {
                     case AreaSizeEnum.LargeArea:
                         maxSizeX = 1024;
@@ -915,25 +915,25 @@ namespace ZeldaFullEditor
             }
 
             int offset = 0;
-            if (this.selectedMap >= 0x40 && this.selectedMap < 0x80)
+            if (selectedMap >= 0x40 && selectedMap < 0x80)
             {
                 offset = 0x40;
             }
-            else if (this.selectedMap >= 0x80)
+            else if (selectedMap >= 0x80)
             {
                 offset = 0x80;
             }
 
-            if ((this.mapHover + offset) < this.ow.AllMaps.Length)
+            if ((mapHover + offset) < ow.AllMaps.Length)
             {
-                int parentID = this.ow.AllMaps[this.mapHover + offset].ParentID;
+                int parentID = ow.AllMaps[mapHover + offset].ParentID;
                 int my = (parentID - offset) / 8;
                 int mx = (parentID - offset) - (my * 8);
 
                 int maxSizeX = 512;
                 int maxSizeY = 512;
 
-                switch (this.ow.AllMaps[parentID].AreaSize)
+                switch (ow.AllMaps[parentID].AreaSize)
                 {
                     case AreaSizeEnum.LargeArea:
                         maxSizeX = 1024;
@@ -953,56 +953,56 @@ namespace ZeldaFullEditor
                 g.DrawRectangle(Pens.Orange, new Rectangle(mx * 512, my * 512, maxSizeX, maxSizeY));
             }
 
-            if (this.showExits)
+            if (showExits)
             {
-                this.exitmode.Draw(g);
+                exitmode.Draw(g);
             }
 
-            if (this.showEntrances)
+            if (showEntrances)
             {
-                this.entranceMode.Draw(g);
+                entranceMode.Draw(g);
             }
 
-            if (this.showItems)
+            if (showItems)
             {
-                this.itemMode.Draw(g);
+                itemMode.Draw(g);
             }
 
             // TODO: Only draw the graves on the LW for now but this should be changed later.
-            if (this.ow.WorldOffset == 0)
+            if (ow.WorldOffset == 0)
             {
-                this.gravestoneMode.Draw(g);
+                gravestoneMode.Draw(g);
             }
 
-            if (this.showSprites)
+            if (showSprites)
             {
-                this.spriteMode.Draw(g);
+                spriteMode.Draw(g);
             }
 
-            if (this.showFlute)
+            if (showFlute)
             {
-                this.transportMode.Draw(g);
+                transportMode.Draw(g);
             }
 
-            if (this.showOverlayText)
+            if (showOverlayText)
             {
-                this.noteMode.Draw(g);
+                noteMode.Draw(g);
             }
 
-            if (this.entrancePreview)
+            if (entrancePreview)
             {
                 if (selectedMode == ObjectMode.Entrances)
                 {
-                    if (this.entranceMode.selectedEntrance != null)
+                    if (entranceMode.selectedEntrance != null)
                     {
-                        g.DrawImage(this.owForm.tmpPreviewBitmap, this.entranceMode.selectedEntrance.X + 16, this.entranceMode.selectedEntrance.Y + 16);
+                        g.DrawImage(owForm.tmpPreviewBitmap, entranceMode.selectedEntrance.X + 16, entranceMode.selectedEntrance.Y + 16);
                     }
                 }
                 else if (selectedMode == ObjectMode.Exits)
                 {
-                    if (this.exitmode.selectedExit != null)
+                    if (exitmode.selectedExit != null)
                     {
-                        g.DrawImage(this.owForm.tmpPreviewBitmap, this.exitmode.selectedExit.PlayerX + 16, this.exitmode.selectedExit.PlayerY + 16);
+                        g.DrawImage(owForm.tmpPreviewBitmap, exitmode.selectedExit.PlayerX + 16, exitmode.selectedExit.PlayerY + 16);
                     }
                 }
             }
@@ -1064,32 +1064,32 @@ namespace ZeldaFullEditor
                 }
             }
 
-            if (this.selectedMode == ObjectMode.Overlay)
+            if (selectedMode == ObjectMode.Overlay)
             {
-                int mid = this.ow.AllMaps[this.selectedMap].ParentID;
+                int mid = ow.AllMaps[selectedMap].ParentID;
 
-                if (mid < this.ow.AllOverlays.Length)
+                if (mid < ow.AllOverlays.Length)
                 {
-                    int msy = (this.ow.AllMaps[this.selectedMap].ParentID - this.ow.WorldOffset) / 8;
-                    int msx = (this.ow.AllMaps[this.selectedMap].ParentID - this.ow.WorldOffset) - (msy * 8);
+                    int msy = (ow.AllMaps[selectedMap].ParentID - ow.WorldOffset) / 8;
+                    int msx = (ow.AllMaps[selectedMap].ParentID - ow.WorldOffset) - (msy * 8);
                     if (showOverlayText)
                     {
-                        this.drawText(g, (msx * 512) + 4, (msy * 512) + 64, "Selected Map : " + this.selectedMap.ToString("X2"));
-                        this.drawText(g, (msx * 512) + 4, (msy * 512) + 80, "Selected Map PARENT : " + this.ow.AllMaps[this.selectedMap].ParentID.ToString("X2"));
-                        this.drawText(g, (msx * 512) + 4, (msy * 512) + 4, "use ctrl key + click to delete overlay tiles");
+                        drawText(g, (msx * 512) + 4, (msy * 512) + 64, "Selected Map : " + selectedMap.ToString("X2"));
+                        drawText(g, (msx * 512) + 4, (msy * 512) + 80, "Selected Map PARENT : " + ow.AllMaps[selectedMap].ParentID.ToString("X2"));
+                        drawText(g, (msx * 512) + 4, (msy * 512) + 4, "use ctrl key + click to delete overlay tiles");
                     }
 
-                    for (int i = 0; i < this.ow.AllOverlays[mid].TileDataList.Count; i++)
+                    for (int i = 0; i < ow.AllOverlays[mid].TileDataList.Count; i++)
                     {
-                        int xo = this.ow.AllOverlays[mid].TileDataList[i].x * 16;
-                        int yo = this.ow.AllOverlays[mid].TileDataList[i].y * 16;
-                        int to = this.ow.AllOverlays[mid].TileDataList[i].tileId;
+                        int xo = ow.AllOverlays[mid].TileDataList[i].x * 16;
+                        int yo = ow.AllOverlays[mid].TileDataList[i].y * 16;
+                        int to = ow.AllOverlays[mid].TileDataList[i].tileId;
                         int toy = (to / 8) * 16;
                         int tox = (to % 8) * 16;
                         g.DrawImage(GFX.mapblockset16Bitmap, new Rectangle((msx * 512) + xo, (msy * 512) + yo, 16, 16), new Rectangle(tox, toy, 16, 16), GraphicsUnit.Pixel);
 
                         // g.DrawImage(GFX.currentOWgfx16Bitmap, new Rectangle(0, 0, 64, 64), new Rectangle(0, 0, 64, 64), GraphicsUnit.Pixel);
-                        byte detect = this.compareTilePos(this.ow.AllOverlays[mid].TileDataList[i], this.ow.AllOverlays[mid].TileDataList.ToArray());
+                        byte detect = compareTilePos(ow.AllOverlays[mid].TileDataList[i], ow.AllOverlays[mid].TileDataList.ToArray());
 
                         if (detect == 0)
                         {
@@ -1118,24 +1118,24 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                g.DrawImage(this.tilesgfxBitmap, new Rectangle((this.mouseX_Real / 16) * 16, (this.mouseY_Real / 16) * 16, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16), 0, 0, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
-                g.DrawRectangle(Pens.LightGreen, new Rectangle((this.mouseX_Real / 16) * 16, (this.mouseY_Real / 16) * 16, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16));
+                g.DrawImage(tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+                g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16));
 
-                this.drawText(g, 4, 24, this.globalmouseTileDownX.ToString());
-                this.drawText(g, 4, 48, this.globalmouseTileDownY.ToString());
+                drawText(g, 4, 24, globalmouseTileDownX.ToString());
+                drawText(g, 4, 48, globalmouseTileDownY.ToString());
             }
-            else if (this.selectedMode == ObjectMode.OverlayAnimation)
+            else if (selectedMode == ObjectMode.OverlayAnimation)
             {
-                int mid = this.ow.AllMaps[this.selectedMap].ParentID;
-                int msy = (this.ow.AllMaps[this.selectedMap].ParentID - this.ow.WorldOffset) / 8;
-                int msx = (this.ow.AllMaps[this.selectedMap].ParentID - this.ow.WorldOffset) - (msy * 8);
+                int mid = ow.AllMaps[selectedMap].ParentID;
+                int msy = (ow.AllMaps[selectedMap].ParentID - ow.WorldOffset) / 8;
+                int msx = (ow.AllMaps[selectedMap].ParentID - ow.WorldOffset) - (msy * 8);
                 if (showOverlayText)
                 {
-                    this.drawText(g, (msx * 512) + 4, (msy * 512) + 96, "use mouse wheel to change frame");
-                    this.drawText(g, (msx * 512) + 4, (msy * 512) + 32, "use shift key to display the whole animation");
-                    this.drawText(g, (msx * 512) + 4, (msy * 512) + 64, "Selected Frame (dec) : " + this.overlayAnimationMode.selectedFrame);
-                    this.drawText(g, (msx * 512) + 4, (msy * 512) + 80, "Selected Map PARENT : " + this.ow.AllMaps[this.selectedMap].ParentID.ToString("X2"));
-                    this.drawText(g, (msx * 512) + 4, (msy * 512) + 4, "use ctrl key + click to delete overlay tiles");
+                    drawText(g, (msx * 512) + 4, (msy * 512) + 96, "use mouse wheel to change frame");
+                    drawText(g, (msx * 512) + 4, (msy * 512) + 32, "use shift key to display the whole animation");
+                    drawText(g, (msx * 512) + 4, (msy * 512) + 64, "Selected Frame (dec) : " + overlayAnimationMode.selectedFrame);
+                    drawText(g, (msx * 512) + 4, (msy * 512) + 80, "Selected Map PARENT : " + ow.AllMaps[selectedMap].ParentID.ToString("X2"));
+                    drawText(g, (msx * 512) + 4, (msy * 512) + 4, "use ctrl key + click to delete overlay tiles");
                 }
 
                 Pen p2 = new Pen(new SolidBrush(Color.FromArgb(255, 0, 0, 255)));
@@ -1143,13 +1143,13 @@ namespace ZeldaFullEditor
                 {
                     if (ModifierKeys == Keys.Shift)
                     {
-                        for (int j = 0; j < this.ow.AllAnimationOverlays[mid].FramesList.Length; j++)
+                        for (int j = 0; j < ow.AllAnimationOverlays[mid].FramesList.Length; j++)
                         {
-                            for (int i = 0; i < this.ow.AllAnimationOverlays[mid].FramesList[j].Count; i++)
+                            for (int i = 0; i < ow.AllAnimationOverlays[mid].FramesList[j].Count; i++)
                             {
-                                int xo = this.ow.AllAnimationOverlays[mid].FramesList[j][i].x * 16;
-                                int yo = this.ow.AllAnimationOverlays[mid].FramesList[j][i].y * 16;
-                                int to = this.ow.AllAnimationOverlays[mid].FramesList[j][i].tileId;
+                                int xo = ow.AllAnimationOverlays[mid].FramesList[j][i].x * 16;
+                                int yo = ow.AllAnimationOverlays[mid].FramesList[j][i].y * 16;
+                                int to = ow.AllAnimationOverlays[mid].FramesList[j][i].tileId;
                                 int toy = (to / 8) * 16;
                                 int tox = (to % 8) * 16;
                                 g.DrawImage(GFX.mapblockset16Bitmap, new Rectangle((msx * 512) + xo, (msy * 512) + yo, 16, 16), tox, toy, 16, 16, GraphicsUnit.Pixel, ia);
@@ -1159,17 +1159,17 @@ namespace ZeldaFullEditor
                     else
                     {
                         Pen p = new Pen(new SolidBrush(Color.FromArgb(64, 0, 0, 255)));
-                        for (int i = 0; i < this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame - 1].Count; i++)
+                        for (int i = 0; i < ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1].Count; i++)
                         {
-                            int xo = this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame - 1][i].x * 16;
-                            int yo = this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame - 1][i].y * 16;
-                            int to = this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame - 1][i].tileId;
+                            int xo = ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1][i].x * 16;
+                            int yo = ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1][i].y * 16;
+                            int to = ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1][i].tileId;
                             int toy = (to / 8) * 16;
                             int tox = (to % 8) * 16;
                             g.DrawImage(GFX.mapblockset16Bitmap, new Rectangle((msx * 512) + xo, (msy * 512) + yo, 16, 16), tox, toy, 16, 16, GraphicsUnit.Pixel, ia);
 
                             // g.DrawImage(GFX.currentOWgfx16Bitmap, new Rectangle(0, 0, 64, 64), new Rectangle(0, 0, 64, 64), GraphicsUnit.Pixel);
-                            byte detect = this.compareTilePos(this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame - 1][i], this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame - 1].ToArray());
+                            byte detect = compareTilePos(ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1][i], ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1].ToArray());
 
                             if (detect == 0)
                             {
@@ -1199,17 +1199,17 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                for (int i = 0; i < this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame].Count; i++)
+                for (int i = 0; i < ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame].Count; i++)
                 {
-                    int xo = this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame][i].x * 16;
-                    int yo = this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame][i].y * 16;
-                    int to = this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame][i].tileId;
+                    int xo = ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame][i].x * 16;
+                    int yo = ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame][i].y * 16;
+                    int to = ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame][i].tileId;
                     int toy = (to / 8) * 16;
                     int tox = (to % 8) * 16;
                     g.DrawImage(GFX.mapblockset16Bitmap, new Rectangle((msx * 512) + xo, (msy * 512) + yo, 16, 16), new Rectangle(tox, toy, 16, 16), GraphicsUnit.Pixel);
 
                     // g.DrawImage(GFX.currentOWgfx16Bitmap, new Rectangle(0, 0, 64, 64), new Rectangle(0, 0, 64, 64), GraphicsUnit.Pixel);
-                    byte detect = this.compareTilePos(this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame][i], this.ow.AllAnimationOverlays[mid].FramesList[this.overlayAnimationMode.selectedFrame].ToArray());
+                    byte detect = compareTilePos(ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame][i], ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame].ToArray());
 
                     if (detect == 0)
                     {
@@ -1237,11 +1237,11 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                g.DrawImage(this.tilesgfxBitmap, new Rectangle((this.mouseX_Real / 16) * 16, (this.mouseY_Real / 16) * 16, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16), 0, 0, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
-                g.DrawRectangle(Pens.LightGreen, new Rectangle((this.mouseX_Real / 16) * 16, (this.mouseY_Real / 16) * 16, this.selectedTileSizeX * 16, (this.selectedTile.Length / this.selectedTileSizeX) * 16));
+                g.DrawImage(tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+                g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16));
 
-                this.drawText(g, 4, 24, this.globalmouseTileDownX.ToString());
-                this.drawText(g, 4, 48, this.globalmouseTileDownY.ToString());
+                drawText(g, 4, 24, globalmouseTileDownX.ToString());
+                drawText(g, 4, 48, globalmouseTileDownY.ToString());
             }
 
             // This is the logic that determines how to highlight tiles when right clicking the tile16 box.
@@ -1260,12 +1260,12 @@ namespace ZeldaFullEditor
                 }
             }
 
-            if (this.owForm.gridDisplay != 0)
+            if (owForm.gridDisplay != 0)
             {
                 int gridSizeX = 512;
                 int gridSizeY = 512;
                 
-                switch (this.ow.AllMaps[this.ow.AllMaps[this.mapHover].ParentID].AreaSize)
+                switch (ow.AllMaps[ow.AllMaps[mapHover].ParentID].AreaSize)
                 {
                     case AreaSizeEnum.LargeArea:
                         gridSizeX = 1024;
@@ -1281,23 +1281,23 @@ namespace ZeldaFullEditor
                         break;
                 }
 
-                int relativeMap = this.mapHover % 0x40;
+                int relativeMap = mapHover % 0x40;
 
-                x = this.ow.AllMaps[relativeMap].ParentID % 8;
-                y = this.ow.AllMaps[relativeMap].ParentID / 8;
+                x = ow.AllMaps[relativeMap].ParentID % 8;
+                y = ow.AllMaps[relativeMap].ParentID / 8;
 
-                for (int gx = 0; gx < (gridSizeX / this.owForm.gridDisplay); gx++)
+                for (int gx = 0; gx < (gridSizeX / owForm.gridDisplay); gx++)
                 {
                     g.DrawLine(Constants.ThirdWhitePen1,
-                        new Point((x * 512) + (gx * this.owForm.gridDisplay), y * 512),
-                        new Point((x * 512) + (gx * this.owForm.gridDisplay), (y * 512) + gridSizeY));
+                        new Point((x * 512) + (gx * owForm.gridDisplay), y * 512),
+                        new Point((x * 512) + (gx * owForm.gridDisplay), (y * 512) + gridSizeY));
                 }
 
-                for (int gy = 0; gy < (gridSizeY / this.owForm.gridDisplay); gy++)
+                for (int gy = 0; gy < (gridSizeY / owForm.gridDisplay); gy++)
                 {
                     g.DrawLine(Constants.ThirdWhitePen1,
-                        new Point((x * 512), (y * 512) + (gy * this.owForm.gridDisplay)),
-                        new Point((x * 512) + gridSizeX, (y * 512) + (gy * this.owForm.gridDisplay)));
+                        new Point((x * 512), (y * 512) + (gy * owForm.gridDisplay)),
+                        new Point((x * 512) + gridSizeX, (y * 512) + (gy * owForm.gridDisplay)));
                 }
             }
 
@@ -1355,12 +1355,12 @@ namespace ZeldaFullEditor
 
         public void ReLoadPalettes()
         {
-            this.ow.AllMaps[this.selectedMap].LoadPalette();
+            ow.AllMaps[selectedMap].LoadPalette();
         }
 
         public override void deleteSelected()
         {
-            switch (this.selectedMode)
+            switch (selectedMode)
             {
                 case ObjectMode.Tile:
                 case ObjectMode.FillTile:
@@ -1372,7 +1372,7 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Exits:
-                    this.exitmode.Delete();
+                    exitmode.Delete();
                     break;
 
                 case ObjectMode.OWDoor:
@@ -1380,15 +1380,15 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Entrances:
-                    this.entranceMode.Delete();
+                    entranceMode.Delete();
                     break;
 
                 case ObjectMode.Itemmode:
-                    this.itemMode.Delete();
+                    itemMode.Delete();
                     break;
 
                 case ObjectMode.Spritemode:
-                    this.spriteMode.Delete();
+                    spriteMode.Delete();
                     break;
 
                 case ObjectMode.Flute:
@@ -1400,7 +1400,7 @@ namespace ZeldaFullEditor
                     break;
 
                 case ObjectMode.Notemode:
-                    this.noteMode.Delete();
+                    noteMode.Delete();
                     break;
             }
         }
@@ -1486,18 +1486,18 @@ namespace ZeldaFullEditor
 
         private void onMouseDoubleClick(object? sender, MouseEventArgs e)
         {
-            if (this.selectedMode == ObjectMode.Entrances)
+            if (selectedMode == ObjectMode.Entrances)
             {
-                this.entranceMode.onMouseDoubleClick(e);
+                entranceMode.onMouseDoubleClick(e);
             }
         }
 
         private void InitializeComponent()
         {
             ((ISupportInitialize)this).BeginInit();
-            this.SuspendLayout();
+            SuspendLayout();
             ((ISupportInitialize)this).EndInit();
-            this.ResumeLayout(false);
+            ResumeLayout(false);
         }
     }
 }

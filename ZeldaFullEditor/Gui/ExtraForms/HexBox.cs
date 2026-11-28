@@ -65,10 +65,10 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         [Description("MaxValue"), Category("Data")]
         public int MaxValue
         {
-            get => this.maxValue;
+            get => maxValue;
             set
             {
-                this.maxValue = value;
+                maxValue = value;
 
                 //this.EnforceRange();
                 //this.UpdateText();
@@ -78,10 +78,10 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         [Description("MinValue"), Category("Data")]
         public int MinValue
         {
-            get => this.minValue;
+            get => minValue;
             set
             {
-                this.minValue = value;
+                minValue = value;
 
                 //this.EnforceRange();
                 //this.UpdateText();
@@ -91,30 +91,30 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         [Description("Digits"), Category("Data")]
         public HexDigits Digits
         {
-            get => this.digits;
+            get => digits;
             set
             {
-                this.digits = value;
+                digits = value;
 
-                switch (this.Digits)
+                switch (Digits)
                 {
                     case HexDigits.One:
-                        this.MaxLength = 1;
+                        MaxLength = 1;
                         break;
                     case HexDigits.Two:
-                        this.MaxLength = 2;
+                        MaxLength = 2;
                         break;
                     case HexDigits.Three:
-                        this.MaxLength = 3;
+                        MaxLength = 3;
                         break;
                     case HexDigits.Four:
-                        this.MaxLength = 4;
+                        MaxLength = 4;
                         break;
                     case HexDigits.Five:
-                        this.MaxLength = 5;
+                        MaxLength = 5;
                         break;
                     case HexDigits.Six:
-                        this.MaxLength = 6;
+                        MaxLength = 6;
                         break;
                 }
 
@@ -136,13 +136,13 @@ namespace ZeldaFullEditor.Gui.ExtraForms
 
             // Removed as its not necessary, can be set in the properties tab under text align.
             //this.TextAlign = HorizontalAlignment.Right;
-            this.CharacterCasing = CharacterCasing.Upper;
+            CharacterCasing = CharacterCasing.Upper;
         }
 
         protected override void InitLayout()
         {
-            this.EnforceRange();
-            this.UpdateText();
+            EnforceRange();
+            UpdateText();
 
             base.InitLayout();
         }
@@ -151,61 +151,61 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         {
             if (!_decimal)
             {
-                bool pad = this.enforcepad | !this.Focused;
-                switch (this.Digits)
+                bool pad = enforcepad | !Focused;
+                switch (Digits)
                 {
                     case HexDigits.One:
-                        this.Text = this.hexValue.ToString(pad ? Format1 : Format0);
+                        Text = hexValue.ToString(pad ? Format1 : Format0);
                         break;
                     case HexDigits.Two:
-                        this.Text = this.hexValue.ToString(pad ? Format2 : Format0);
+                        Text = hexValue.ToString(pad ? Format2 : Format0);
                         break;
                     case HexDigits.Three:
-                        this.Text = this.hexValue.ToString(pad ? Format3 : Format0);
+                        Text = hexValue.ToString(pad ? Format3 : Format0);
                         break;
                     case HexDigits.Four:
-                        this.Text = this.hexValue.ToString(pad ? Format4 : Format0);
+                        Text = hexValue.ToString(pad ? Format4 : Format0);
                         break;
                     case HexDigits.Five:
-                        this.Text = this.hexValue.ToString(pad ? Format5 : Format0);
+                        Text = hexValue.ToString(pad ? Format5 : Format0);
                         break;
                     case HexDigits.Six:
-                        this.Text = this.hexValue.ToString(pad ? Format6 : Format0);
+                        Text = hexValue.ToString(pad ? Format6 : Format0);
                         break;
                 }
             }
             else
             {
-                this.Text = this.hexValue.ToString();
+                Text = hexValue.ToString();
             }
         }
 
         private void EnforceRange()
         {
-            if (this.minValue > (int)this.digits)
+            if (minValue > (int)digits)
             {
-                this.minValue = 0;
+                minValue = 0;
             }
 
-            if (this.maxValue > (int)this.digits)
+            if (maxValue > (int)digits)
             {
-                this.maxValue = (int)this.digits;
+                maxValue = (int)digits;
             }
 
-            if (this.minValue > this.maxValue)
+            if (minValue > maxValue)
             {
-                int t = this.minValue;
-                this.minValue = this.maxValue;
-                this.maxValue = t;
+                int t = minValue;
+                minValue = maxValue;
+                maxValue = t;
             }
 
-            if (this.hexValue < this.minValue)
+            if (hexValue < minValue)
             {
-                this.hexValue = this.minValue;
+                hexValue = minValue;
             }
-            else if (this.hexValue > this.MaxValue)
+            else if (hexValue > MaxValue)
             {
-                this.hexValue = this.maxValue;
+                hexValue = maxValue;
             }
         }
 
@@ -216,30 +216,30 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         {
             if (!Decimal)
             {
-                this.Text = ReplaceHex.Replace(this.Text, string.Empty);
+                Text = ReplaceHex.Replace(Text, string.Empty);
 
-                if (int.TryParse(this.Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
+                if (int.TryParse(Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
                 {
-                    this.hexValue = r;
+                    hexValue = r;
                 }
                 else
                 {
-                    this.hexValue = this.minValue;
+                    hexValue = minValue;
                 }
             }
             else
             {
-                this.Text = ReplaceDec.Replace(this.Text, string.Empty);
+                Text = ReplaceDec.Replace(Text, string.Empty);
 
-                    this.hexValue = int.Parse(this.Text);
+                    hexValue = int.Parse(Text);
             }
             //EnforceRange();
             //UpdateText();
 
-            if (!this.disableTextChanged)
+            if (!disableTextChanged)
             {
                 base.OnTextChanged(e);
-                this.disableTextChanged = false;
+                disableTextChanged = false;
             }
         }
 
@@ -247,17 +247,17 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         {
             if (e.Delta > 0)
             {
-                this.hexValue++;
+                hexValue++;
             }
             else
             {
                 hexValue--;
             }
 
-            this.EnforceRange();
-            this.enforcepad = true;
-            this.UpdateText();
-            this.enforcepad = false;
+            EnforceRange();
+            enforcepad = true;
+            UpdateText();
+            enforcepad = false;
             base.OnMouseWheel(e);
         }
 
@@ -265,30 +265,30 @@ namespace ZeldaFullEditor.Gui.ExtraForms
         {
             if (!Decimal)
             {
-                this.Text = ReplaceHex.Replace(this.Text, "0");
+                Text = ReplaceHex.Replace(Text, "0");
 
-                if (int.TryParse(this.Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
+                if (int.TryParse(Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
                 {
-                    this.hexValue = r;
+                    hexValue = r;
                 }
                 else
                 {
-                    this.hexValue = this.minValue;
+                    hexValue = minValue;
                 }
 
-                this.EnforceRange();
-                this.enforcepad = true;
-                this.UpdateText();
-                this.enforcepad = false;
+                EnforceRange();
+                enforcepad = true;
+                UpdateText();
+                enforcepad = false;
             }
             else
             {
-                this.Text = ReplaceDec.Replace(this.Text, "0");
-                this.hexValue = int.Parse(this.Text);
-                this.EnforceRange();
-                this.enforcepad = true;
-                this.UpdateText();
-                this.enforcepad = false;
+                Text = ReplaceDec.Replace(Text, "0");
+                hexValue = int.Parse(Text);
+                EnforceRange();
+                enforcepad = true;
+                UpdateText();
+                enforcepad = false;
             }
 
             base.OnLostFocus(e);
@@ -296,19 +296,19 @@ namespace ZeldaFullEditor.Gui.ExtraForms
 
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            SuspendLayout();
 
             // Hexbox
-            this.KeyPress += new KeyPressEventHandler(this.Hexbox_KeyPress);
-            this.KeyUp += new KeyEventHandler(this.Hexbox_KeyUp);
-            this.Leave += new EventHandler(this.Hexbox_Leave);
-            this.PreviewKeyDown += new PreviewKeyDownEventHandler(this.Hexbox_PreviewKeyDown);
-            this.ResumeLayout(false);
+            KeyPress += new KeyPressEventHandler(Hexbox_KeyPress);
+            KeyUp += new KeyEventHandler(Hexbox_KeyUp);
+            Leave += new EventHandler(Hexbox_Leave);
+            PreviewKeyDown += new PreviewKeyDownEventHandler(Hexbox_PreviewKeyDown);
+            ResumeLayout(false);
         }
 
         private void Hexbox_KeyUp(object? sender, KeyEventArgs e)
         {
-            this.OnKeyUp(e);
+            OnKeyUp(e);
         }
 
         private void Hexbox_Leave(object? sender, EventArgs e)
@@ -321,60 +321,60 @@ namespace ZeldaFullEditor.Gui.ExtraForms
             */
             if (!Decimal)
             {
-                this.Text = ReplaceHex.Replace(this.Text, "0");
+                Text = ReplaceHex.Replace(Text, "0");
 
-                if (int.TryParse(this.Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
+                if (int.TryParse(Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
                 {
-                    this.hexValue = r;
+                    hexValue = r;
                 }
                 else
                 {
-                    this.hexValue = this.minValue;
+                    hexValue = minValue;
                 }
 
-                this.EnforceRange();
-                this.enforcepad = true;
-                this.UpdateText();
-                this.enforcepad = false;
+                EnforceRange();
+                enforcepad = true;
+                UpdateText();
+                enforcepad = false;
             }
             else
             {
-                this.Text = ReplaceDec.Replace(this.Text, "0");
-                this.hexValue = int.Parse(this.Text);
-                this.EnforceRange();
-                this.enforcepad = true;
-                this.UpdateText();
-                this.enforcepad = false;
+                Text = ReplaceDec.Replace(Text, "0");
+                hexValue = int.Parse(Text);
+                EnforceRange();
+                enforcepad = true;
+                UpdateText();
+                enforcepad = false;
             }
-            this.OnLeave(e);
+            OnLeave(e);
         }
 
         private void Hexbox_KeyPress(object? sender, KeyPressEventArgs e)
         {
             if (!Decimal)
             {
-                this.Text = ReplaceHex.Replace(this.Text, "0");
+                Text = ReplaceHex.Replace(Text, "0");
 
-                if (int.TryParse(this.Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
+                if (int.TryParse(Text, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.CurrentCulture, out int r))
                 {
-                    this.hexValue = r;
+                    hexValue = r;
                 }
                 else
                 {
-                    this.hexValue = this.minValue;
+                    hexValue = minValue;
                 }
 
-                this.EnforceRange();
-                this.UpdateText();
+                EnforceRange();
+                UpdateText();
             }
             else
             {
-                this.Text = ReplaceDec.Replace(this.Text, "0");
-                this.hexValue = int.Parse(this.Text);
-                this.EnforceRange();
-                this.UpdateText();
+                Text = ReplaceDec.Replace(Text, "0");
+                hexValue = int.Parse(Text);
+                EnforceRange();
+                UpdateText();
             }
-            this.OnKeyPress(e);
+            OnKeyPress(e);
         }
 
         private void Hexbox_PreviewKeyDown(object? sender, PreviewKeyDownEventArgs e)

@@ -39,11 +39,11 @@
         /// <param name="gfx"> The GFX index. </param>
         public Gravestone(ushort x, ushort y, ushort tilemapPos, ushort gfx)
         {
-            this.XTilePos = x.Clamp(0, 4088);
-            this.YTilePos = y.Clamp(0, 4088);
-            this.TilemapPos = tilemapPos;
-            this.GFX = gfx;
-            this.UniqueID = ROM.uniqueGraveID++;
+            XTilePos = ushort.Clamp(x, 0, 4088);
+            YTilePos = ushort.Clamp(y, 0, 4088);
+            TilemapPos = tilemapPos;
+            GFX = gfx;
+            UniqueID = ROM.uniqueGraveID++;
         }
     }
 }

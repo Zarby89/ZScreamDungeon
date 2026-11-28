@@ -6,7 +6,7 @@
         {
             // Returning the current location prevents the panel from
             // Scrolling to the active control when the panel loses and regains focus
-            return this.DisplayRectangle.Location;
+            return DisplayRectangle.Location;
         }
     }
 }

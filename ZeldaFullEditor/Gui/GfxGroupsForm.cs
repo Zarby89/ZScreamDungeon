@@ -20,11 +20,11 @@ namespace ZeldaFullEditor.Gui
 
         public GfxGroupsForm(DungeonMain mainForm)
         {
-            this.InitializeComponent();
+            InitializeComponent();
             Utils.FixNumericUpDownMouseWheel(this);
 
             this.mainForm = mainForm;
-            this.BackColor = Color.FromKnownColor(KnownColor.Control);
+            BackColor = Color.FromKnownColor(KnownColor.Control);
         }
 
         private void cancelButton_Click(object? sender, EventArgs e)
@@ -32,12 +32,12 @@ namespace ZeldaFullEditor.Gui
             if (MessageBox.Show("This will restore groups to the previously applied changes\r\n" +
                 "Are you sure you want to restore Gfx Groups?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                this.LoadTempGfx();
-                this.okButton_Click(null, e);
-                this.reloadGfx();
-                this.mainForm.activeScene.room.reloadGfx();
-                this.mainForm.activeScene.DrawRoom();
-                this.mainForm.activeScene.Refresh();
+                LoadTempGfx();
+                okButton_Click(null, e);
+                reloadGfx();
+                mainForm.activeScene.room.reloadGfx();
+                mainForm.activeScene.DrawRoom();
+                mainForm.activeScene.Refresh();
             }
         }
 
@@ -87,60 +87,60 @@ namespace ZeldaFullEditor.Gui
 
         private void LoadTempGfx()
         {
-            this.editedFromForm = true;
-            this.main1Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][0].ToString("X2");
-            this.main2Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][1].ToString("X2");
-            this.main3Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][2].ToString("X2");
-            this.main4Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][3].ToString("X2");
-            this.main5Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][4].ToString("X2");
-            this.main6Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][5].ToString("X2");
-            this.main7Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][6].ToString("X2");
-            this.main8Box.Text = tempmainGfx[(int)this.mainBlocksetUpDown.Value][7].ToString("X2");
+            editedFromForm = true;
+            main1Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][0].ToString("X2");
+            main2Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][1].ToString("X2");
+            main3Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][2].ToString("X2");
+            main4Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][3].ToString("X2");
+            main5Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][4].ToString("X2");
+            main6Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][5].ToString("X2");
+            main7Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][6].ToString("X2");
+            main8Box.Text = tempmainGfx[(int)mainBlocksetUpDown.Value][7].ToString("X2");
 
-            this.room1Box.Text = temproomGfx[(int)this.roomUpDown.Value][0].ToString("X2");
-            this.room2Box.Text = temproomGfx[(int)this.roomUpDown.Value][1].ToString("X2");
-            this.room3Box.Text = temproomGfx[(int)this.roomUpDown.Value][2].ToString("X2");
-            this.room4Box.Text = temproomGfx[(int)this.roomUpDown.Value][3].ToString("X2");
+            room1Box.Text = temproomGfx[(int)roomUpDown.Value][0].ToString("X2");
+            room2Box.Text = temproomGfx[(int)roomUpDown.Value][1].ToString("X2");
+            room3Box.Text = temproomGfx[(int)roomUpDown.Value][2].ToString("X2");
+            room4Box.Text = temproomGfx[(int)roomUpDown.Value][3].ToString("X2");
 
-            this.sprite1Box.Text = tempspriteGfx[(int)this.spriteUpDown.Value][0].ToString("X2");
-            this.sprite2Box.Text = tempspriteGfx[(int)this.spriteUpDown.Value][1].ToString("X2");
-            this.sprite3Box.Text = tempspriteGfx[(int)this.spriteUpDown.Value][2].ToString("X2");
-            this.sprite4Box.Text = tempspriteGfx[(int)this.spriteUpDown.Value][3].ToString("X2");
+            sprite1Box.Text = tempspriteGfx[(int)spriteUpDown.Value][0].ToString("X2");
+            sprite2Box.Text = tempspriteGfx[(int)spriteUpDown.Value][1].ToString("X2");
+            sprite3Box.Text = tempspriteGfx[(int)spriteUpDown.Value][2].ToString("X2");
+            sprite4Box.Text = tempspriteGfx[(int)spriteUpDown.Value][3].ToString("X2");
 
-            this.palette1Box.Text = temppaletteGfx[(int)this.paletteUpDown.Value][0].ToString("X2");
-            this.palette2Box.Text = temppaletteGfx[(int)this.paletteUpDown.Value][1].ToString("X2");
-            this.palette3Box.Text = temppaletteGfx[(int)this.paletteUpDown.Value][2].ToString("X2");
-            this.palette4Box.Text = temppaletteGfx[(int)this.paletteUpDown.Value][3].ToString("X2");
-            this.editedFromForm = false;
+            palette1Box.Text = temppaletteGfx[(int)paletteUpDown.Value][0].ToString("X2");
+            palette2Box.Text = temppaletteGfx[(int)paletteUpDown.Value][1].ToString("X2");
+            palette3Box.Text = temppaletteGfx[(int)paletteUpDown.Value][2].ToString("X2");
+            palette4Box.Text = temppaletteGfx[(int)paletteUpDown.Value][3].ToString("X2");
+            editedFromForm = false;
         }
 
         private void LoadGfx()
         {
-            this.editedFromForm = true;
-            this.main1Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][0].ToString("X2");
-            this.main2Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][1].ToString("X2");
-            this.main3Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][2].ToString("X2");
-            this.main4Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][3].ToString("X2");
-            this.main5Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][4].ToString("X2");
-            this.main6Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][5].ToString("X2");
-            this.main7Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][6].ToString("X2");
-            this.main8Box.Text = GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][7].ToString("X2");
+            editedFromForm = true;
+            main1Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][0].ToString("X2");
+            main2Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][1].ToString("X2");
+            main3Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][2].ToString("X2");
+            main4Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][3].ToString("X2");
+            main5Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][4].ToString("X2");
+            main6Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][5].ToString("X2");
+            main7Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][6].ToString("X2");
+            main8Box.Text = GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][7].ToString("X2");
 
-            this.room1Box.Text = GfxGroups.roomGfx[(int)this.roomUpDown.Value][0].ToString("X2");
-            this.room2Box.Text = GfxGroups.roomGfx[(int)this.roomUpDown.Value][1].ToString("X2");
-            this.room3Box.Text = GfxGroups.roomGfx[(int)this.roomUpDown.Value][2].ToString("X2");
-            this.room4Box.Text = GfxGroups.roomGfx[(int)this.roomUpDown.Value][3].ToString("X2");
+            room1Box.Text = GfxGroups.roomGfx[(int)roomUpDown.Value][0].ToString("X2");
+            room2Box.Text = GfxGroups.roomGfx[(int)roomUpDown.Value][1].ToString("X2");
+            room3Box.Text = GfxGroups.roomGfx[(int)roomUpDown.Value][2].ToString("X2");
+            room4Box.Text = GfxGroups.roomGfx[(int)roomUpDown.Value][3].ToString("X2");
 
-            this.sprite1Box.Text = GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][0].ToString("X2");
-            this.sprite2Box.Text = GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][1].ToString("X2");
-            this.sprite3Box.Text = GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][2].ToString("X2");
-            this.sprite4Box.Text = GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][3].ToString("X2");
+            sprite1Box.Text = GfxGroups.spriteGfx[(int)spriteUpDown.Value][0].ToString("X2");
+            sprite2Box.Text = GfxGroups.spriteGfx[(int)spriteUpDown.Value][1].ToString("X2");
+            sprite3Box.Text = GfxGroups.spriteGfx[(int)spriteUpDown.Value][2].ToString("X2");
+            sprite4Box.Text = GfxGroups.spriteGfx[(int)spriteUpDown.Value][3].ToString("X2");
 
-            this.palette1Box.Text = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][0].ToString("X2");
-            this.palette2Box.Text = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1].ToString("X2");
-            this.palette3Box.Text = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2].ToString("X2");
-            this.palette4Box.Text = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][3].ToString("X2"); // here
-            this.editedFromForm = false;
+            palette1Box.Text = GfxGroups.paletteGfx[(int)paletteUpDown.Value][0].ToString("X2");
+            palette2Box.Text = GfxGroups.paletteGfx[(int)paletteUpDown.Value][1].ToString("X2");
+            palette3Box.Text = GfxGroups.paletteGfx[(int)paletteUpDown.Value][2].ToString("X2");
+            palette4Box.Text = GfxGroups.paletteGfx[(int)paletteUpDown.Value][3].ToString("X2"); // here
+            editedFromForm = false;
         }
 
         private byte getTextBoxValue(TextBox tb) // Changed to hex
@@ -152,66 +152,66 @@ namespace ZeldaFullEditor.Gui
 
         private void allBox_TextChanged(object? sender, EventArgs e)
         {
-            if (!this.editedFromForm)
+            if (!editedFromForm)
             {
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][0] = this.getTextBoxValue(this.main1Box);
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][1] = this.getTextBoxValue(this.main2Box);
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][2] = this.getTextBoxValue(this.main3Box);
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][3] = this.getTextBoxValue(this.main4Box);
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][4] = this.getTextBoxValue(this.main5Box);
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][5] = this.getTextBoxValue(this.main6Box);
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][6] = this.getTextBoxValue(this.main7Box);
-                GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][7] = this.getTextBoxValue(this.main8Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][0] = getTextBoxValue(main1Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][1] = getTextBoxValue(main2Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][2] = getTextBoxValue(main3Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][3] = getTextBoxValue(main4Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][4] = getTextBoxValue(main5Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][5] = getTextBoxValue(main6Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][6] = getTextBoxValue(main7Box);
+                GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][7] = getTextBoxValue(main8Box);
 
-                GfxGroups.roomGfx[(int)this.roomUpDown.Value][0] = this.getTextBoxValue(this.room1Box);
-                GfxGroups.roomGfx[(int)this.roomUpDown.Value][1] = this.getTextBoxValue(this.room2Box);
-                GfxGroups.roomGfx[(int)this.roomUpDown.Value][2] = this.getTextBoxValue(this.room3Box);
-                GfxGroups.roomGfx[(int)this.roomUpDown.Value][3] = this.getTextBoxValue(this.room4Box);
+                GfxGroups.roomGfx[(int)roomUpDown.Value][0] = getTextBoxValue(room1Box);
+                GfxGroups.roomGfx[(int)roomUpDown.Value][1] = getTextBoxValue(room2Box);
+                GfxGroups.roomGfx[(int)roomUpDown.Value][2] = getTextBoxValue(room3Box);
+                GfxGroups.roomGfx[(int)roomUpDown.Value][3] = getTextBoxValue(room4Box);
 
-                GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][0] = this.getTextBoxValue(this.sprite1Box);
-                GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][1] = this.getTextBoxValue(this.sprite2Box);
-                GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][2] = this.getTextBoxValue(this.sprite3Box);
-                GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][3] = this.getTextBoxValue(this.sprite4Box);
+                GfxGroups.spriteGfx[(int)spriteUpDown.Value][0] = getTextBoxValue(sprite1Box);
+                GfxGroups.spriteGfx[(int)spriteUpDown.Value][1] = getTextBoxValue(sprite2Box);
+                GfxGroups.spriteGfx[(int)spriteUpDown.Value][2] = getTextBoxValue(sprite3Box);
+                GfxGroups.spriteGfx[(int)spriteUpDown.Value][3] = getTextBoxValue(sprite4Box);
 
-                GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][0] = this.getTextBoxValue(this.palette1Box);
-                GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1] = this.getTextBoxValue(this.palette2Box);
-                GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2] = this.getTextBoxValue(this.palette3Box);
-                GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][3] = this.getTextBoxValue(this.palette4Box);
+                GfxGroups.paletteGfx[(int)paletteUpDown.Value][0] = getTextBoxValue(palette1Box);
+                GfxGroups.paletteGfx[(int)paletteUpDown.Value][1] = getTextBoxValue(palette2Box);
+                GfxGroups.paletteGfx[(int)paletteUpDown.Value][2] = getTextBoxValue(palette3Box);
+                GfxGroups.paletteGfx[(int)paletteUpDown.Value][3] = getTextBoxValue(palette4Box);
 
-                this.mainForm.activeScene.room.reloadGfx();
-                this.reloadGfx();
-                this.mainForm.activeScene.DrawRoom();
-                this.mainForm.activeScene.Refresh();
+                mainForm.activeScene.room.reloadGfx();
+                reloadGfx();
+                mainForm.activeScene.DrawRoom();
+                mainForm.activeScene.Refresh();
             }
         }
 
         private void okButton_Click(object? sender, EventArgs e)
         {
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][0] = this.getTextBoxValue(this.main1Box);
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][1] = this.getTextBoxValue(this.main2Box);
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][2] = this.getTextBoxValue(this.main3Box);
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][3] = this.getTextBoxValue(this.main4Box);
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][4] = this.getTextBoxValue(this.main5Box);
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][5] = this.getTextBoxValue(this.main6Box);
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][6] = this.getTextBoxValue(this.main7Box);
-            GfxGroups.mainGfx[(int)this.mainBlocksetUpDown.Value][7] = this.getTextBoxValue(this.main8Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][0] = getTextBoxValue(main1Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][1] = getTextBoxValue(main2Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][2] = getTextBoxValue(main3Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][3] = getTextBoxValue(main4Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][4] = getTextBoxValue(main5Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][5] = getTextBoxValue(main6Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][6] = getTextBoxValue(main7Box);
+            GfxGroups.mainGfx[(int)mainBlocksetUpDown.Value][7] = getTextBoxValue(main8Box);
 
-            GfxGroups.roomGfx[(int)this.roomUpDown.Value][0] = this.getTextBoxValue(this.room1Box);
-            GfxGroups.roomGfx[(int)this.roomUpDown.Value][1] = this.getTextBoxValue(this.room2Box);
-            GfxGroups.roomGfx[(int)this.roomUpDown.Value][2] = this.getTextBoxValue(this.room3Box);
-            GfxGroups.roomGfx[(int)this.roomUpDown.Value][3] = this.getTextBoxValue(this.room4Box);
+            GfxGroups.roomGfx[(int)roomUpDown.Value][0] = getTextBoxValue(room1Box);
+            GfxGroups.roomGfx[(int)roomUpDown.Value][1] = getTextBoxValue(room2Box);
+            GfxGroups.roomGfx[(int)roomUpDown.Value][2] = getTextBoxValue(room3Box);
+            GfxGroups.roomGfx[(int)roomUpDown.Value][3] = getTextBoxValue(room4Box);
 
-            GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][0] = this.getTextBoxValue(this.sprite1Box);
-            GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][1] = this.getTextBoxValue(this.sprite2Box);
-            GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][2] = this.getTextBoxValue(this.sprite3Box);
-            GfxGroups.spriteGfx[(int)this.spriteUpDown.Value][3] = this.getTextBoxValue(this.sprite4Box);
+            GfxGroups.spriteGfx[(int)spriteUpDown.Value][0] = getTextBoxValue(sprite1Box);
+            GfxGroups.spriteGfx[(int)spriteUpDown.Value][1] = getTextBoxValue(sprite2Box);
+            GfxGroups.spriteGfx[(int)spriteUpDown.Value][2] = getTextBoxValue(sprite3Box);
+            GfxGroups.spriteGfx[(int)spriteUpDown.Value][3] = getTextBoxValue(sprite4Box);
 
-            GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][0] = this.getTextBoxValue(this.palette1Box);
-            GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1] = this.getTextBoxValue(this.palette2Box);
-            GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2] = this.getTextBoxValue(this.palette3Box);
-            GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][3] = this.getTextBoxValue(this.palette4Box);
+            GfxGroups.paletteGfx[(int)paletteUpDown.Value][0] = getTextBoxValue(palette1Box);
+            GfxGroups.paletteGfx[(int)paletteUpDown.Value][1] = getTextBoxValue(palette2Box);
+            GfxGroups.paletteGfx[(int)paletteUpDown.Value][2] = getTextBoxValue(palette3Box);
+            GfxGroups.paletteGfx[(int)paletteUpDown.Value][3] = getTextBoxValue(palette4Box);
 
-            this.CreateTempGfx();
+            CreateTempGfx();
         }
 
         private void GfxGroupsForm_Shown(object? sender, EventArgs e)
@@ -221,8 +221,8 @@ namespace ZeldaFullEditor.Gui
 
         private void blocksetchanged(object? sender, EventArgs e)
         {
-            this.LoadGfx();
-            this.reloadGfx();
+            LoadGfx();
+            reloadGfx();
         }
 
         private void allbox_click(object? sender, EventArgs e)
@@ -241,10 +241,10 @@ namespace ZeldaFullEditor.Gui
                 blocks[i] = 0;
             }
 
-            if (this.tabControl1.SelectedIndex == 0) // Main 
+            if (tabControl1.SelectedIndex == 0) // Main 
             {
                 main = true;
-                byte blockset = (byte)this.mainBlocksetUpDown.Value;
+                byte blockset = (byte)mainBlocksetUpDown.Value;
 
                 for (int i = 0; i < 8; i++)
                 {
@@ -252,9 +252,9 @@ namespace ZeldaFullEditor.Gui
                 }
             }
 
-            if (this.tabControl1.SelectedIndex == 1) // Room ?
+            if (tabControl1.SelectedIndex == 1) // Room ?
             {
-                byte blockset = (byte)this.roomUpDown.Value;
+                byte blockset = (byte)roomUpDown.Value;
 
                 for (int i = 0; i < 4; i++)
                 {
@@ -262,9 +262,9 @@ namespace ZeldaFullEditor.Gui
                 } // 12-16 sprites
             }
 
-            if (this.tabControl1.SelectedIndex == 2) // Room ?
+            if (tabControl1.SelectedIndex == 2) // Room ?
             {
-                byte blockset = (byte)this.spriteUpDown.Value;
+                byte blockset = (byte)spriteUpDown.Value;
 
                 for (int i = 0; i < 4; i++)
                 {
@@ -301,15 +301,15 @@ namespace ZeldaFullEditor.Gui
                 }
             }
 
-            this.pictureBox1.Refresh();
-            this.pictureBox2.Refresh();
-            this.pictureBox3.Refresh();
-            this.pictureBox4.Refresh();
+            pictureBox1.Refresh();
+            pictureBox2.Refresh();
+            pictureBox3.Refresh();
+            pictureBox4.Refresh();
         }
 
         private void allpreviewPaint(object? sender, PaintEventArgs e)
         {
-            if (this.grayscaleRadioButton.Checked)
+            if (grayscaleRadioButton.Checked)
             {
                 ColorPalette colorPalette = GFX.currentEditingfx16Bitmap.Palette;
                 for (int i = 0; i < 16; i++)
@@ -319,14 +319,14 @@ namespace ZeldaFullEditor.Gui
 
                 GFX.currentEditingfx16Bitmap.Palette = colorPalette;
             }
-            else if (this.paletteRadioButton.Checked)
+            else if (paletteRadioButton.Checked)
             {
-                this.createPalette();
+                createPalette();
 
                 ColorPalette colorPalette = GFX.currentEditingfx16Bitmap.Palette;
                 for (int i = 0; i < 16; i++)
                 {
-                    colorPalette.Entries[i] = this.palettes[i + ((int)this.PaletteTabIndexUpDown.Value * 16)];
+                    colorPalette.Entries[i] = palettes[i + ((int)PaletteTabIndexUpDown.Value * 16)];
                 }
 
                 GFX.currentEditingfx16Bitmap.Palette = colorPalette;
@@ -338,7 +338,7 @@ namespace ZeldaFullEditor.Gui
 
         private void palettepreviewPaint(object? sender, PaintEventArgs e)
         {
-            this.createPalette();
+            createPalette();
 
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             for (int i = 0; i < 256; i++)
@@ -351,22 +351,22 @@ namespace ZeldaFullEditor.Gui
         {
             for (int i = 0; i < 256; i++)
             {
-                this.palettes[i] = Color.Black;
+                palettes[i] = Color.Black;
             }
 
             if (paletteUpDown.Value <= 42)
             {
-                this.label9.Text = "Dungeon Main";
-                this.label10.Text = "Dungeon Sprite Pal1";
-                this.label11.Text = "Dungeon Sprite Pal2";
-                this.label12.Text = "Dungeon Sprite Pal3";
+                label9.Text = "Dungeon Main";
+                label10.Text = "Dungeon Sprite Pal1";
+                label11.Text = "Dungeon Sprite Pal2";
+                label12.Text = "Dungeon Sprite Pal3";
 
                 byte dungeon_palette_ptr = GfxGroups.paletteGfx[(byte)paletteUpDown.Value][0];
                 short palette_pos = 0;
                 int pId = 0;
                 int pPos = 32;
 
-                if (GfxGroups.paletteGfx[(byte)this.paletteUpDown.Value][0] % 2 == 0)
+                if (GfxGroups.paletteGfx[(byte)paletteUpDown.Value][0] % 2 == 0)
                 {
                     palette_pos = (short)((ROM.DATA[0xDEC4B + dungeon_palette_ptr + 1] << 8) + ROM.DATA[0xDEC4B + dungeon_palette_ptr]);
                     pId = (palette_pos / 180);
@@ -380,7 +380,7 @@ namespace ZeldaFullEditor.Gui
 
                         if (pId < Palettes.DungeonsMainPalettes.Length)
                         {
-                            this.palettes[pPos] = Palettes.DungeonsMainPalettes[pId][i];
+                            palettes[pPos] = Palettes.DungeonsMainPalettes[pId][i];
                         }
 
                         pPos++;
@@ -388,7 +388,7 @@ namespace ZeldaFullEditor.Gui
                 }
 
                 pPos = 128;
-                if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1] != 255)
+                if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][1] != 255)
                 {
                     for (int i = 0; i < 7; i++)
                     {
@@ -397,15 +397,15 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1] < Palettes.SpritesAux1Palettes.Length)
+                        if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][1] < Palettes.SpritesAux1Palettes.Length)
                         {
-                            this.palettes[pPos++] = Palettes.SpritesAux1Palettes[GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1]][i];
+                            palettes[pPos++] = Palettes.SpritesAux1Palettes[GfxGroups.paletteGfx[(int)paletteUpDown.Value][1]][i];
                         }
                     }
                 }
 
                 pPos = 208;
-                if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2] != 255)
+                if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][2] != 255)
                 {
                     for (int i = 0; i < 7; i++)
                     {
@@ -414,15 +414,15 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2] < Palettes.SpritesAux3Palettes.Length)
+                        if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][2] < Palettes.SpritesAux3Palettes.Length)
                         {
-                            this.palettes[pPos++] = Palettes.SpritesAux3Palettes[GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2]][i];
+                            palettes[pPos++] = Palettes.SpritesAux3Palettes[GfxGroups.paletteGfx[(int)paletteUpDown.Value][2]][i];
                         }
                     }
                 }
 
                 pPos = 224;
-                if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][3] != 255)
+                if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][3] != 255)
                 {
                     for (int i = 0; i < 7; i++)
                     {
@@ -431,9 +431,9 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][3] < Palettes.SpritesAux3Palettes.Length)
+                        if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][3] < Palettes.SpritesAux3Palettes.Length)
                         {
-                            this.palettes[pPos] = Palettes.SpritesAux3Palettes[GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][3]][i];
+                            palettes[pPos] = Palettes.SpritesAux3Palettes[GfxGroups.paletteGfx[(int)paletteUpDown.Value][3]][i];
                         }
 
                         pPos++;
@@ -450,22 +450,22 @@ namespace ZeldaFullEditor.Gui
                     }
                     */
 
-                    this.palettes[pPos] = Palettes.GlobalSpritePalettes[0][i];
-                    this.palettes[pPos + 16] = Palettes.GlobalSpritePalettes[0][i + 15];
-                    this.palettes[pPos + 32] = Palettes.GlobalSpritePalettes[0][i + 30];
-                    this.palettes[pPos + 48] = Palettes.GlobalSpritePalettes[0][i + 45];
+                    palettes[pPos] = Palettes.GlobalSpritePalettes[0][i];
+                    palettes[pPos + 16] = Palettes.GlobalSpritePalettes[0][i + 15];
+                    palettes[pPos + 32] = Palettes.GlobalSpritePalettes[0][i + 30];
+                    palettes[pPos + 48] = Palettes.GlobalSpritePalettes[0][i + 45];
                     pPos++;
                 }
             }
             else
             {
-                this.label9.Text = "Auxiliary Pal1";
-                this.label10.Text = "Auxiliary Pal2";
-                this.label11.Text = "Animated Pal";
-                this.label12.Text = "???";
+                label9.Text = "Auxiliary Pal1";
+                label10.Text = "Auxiliary Pal2";
+                label11.Text = "Animated Pal";
+                label12.Text = "???";
                 int pPos = 40;
 
-                if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][0] != 255)
+                if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][0] != 255)
                 {
                     for (int i = 0; i < 7; i++)
                     {
@@ -474,10 +474,10 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        int value = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][0];
+                        int value = GfxGroups.paletteGfx[(int)paletteUpDown.Value][0];
                         value = value.Clamp(0, Palettes.OverworldAuxPalettes.Length - 1);
 
-                        this.palettes[pPos] = Palettes.OverworldAuxPalettes[value][i];
+                        palettes[pPos] = Palettes.OverworldAuxPalettes[value][i];
                         pPos++;
                     }
 
@@ -489,10 +489,10 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        int value = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][0];
+                        int value = GfxGroups.paletteGfx[(int)paletteUpDown.Value][0];
                         value = value.Clamp(0, Palettes.OverworldAuxPalettes.Length - 1);
 
-                        this.palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 7];
+                        palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 7];
                         pPos++;
                     }
 
@@ -504,10 +504,10 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        int value = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][0];
+                        int value = GfxGroups.paletteGfx[(int)paletteUpDown.Value][0];
                         value = value.Clamp(0, Palettes.OverworldAuxPalettes.Length - 1);
 
-                        this.palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 14];
+                        palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 14];
                         pPos++;
                     }
                 }
@@ -522,10 +522,10 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        int value = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1];
+                        int value = GfxGroups.paletteGfx[(int)paletteUpDown.Value][1];
                         value = value.Clamp(0, Palettes.OverworldAuxPalettes.Length - 1);
 
-                        this.palettes[pPos] = Palettes.OverworldAuxPalettes[value][i];
+                        palettes[pPos] = Palettes.OverworldAuxPalettes[value][i];
                         pPos++;
                     }
 
@@ -537,10 +537,10 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        int value = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1];
+                        int value = GfxGroups.paletteGfx[(int)paletteUpDown.Value][1];
                         value = value.Clamp(0, Palettes.OverworldAuxPalettes.Length - 1);
 
-                        this.palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 7];
+                        palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 7];
                         pPos++;
                     }
 
@@ -552,16 +552,16 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        int value = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][1];
+                        int value = GfxGroups.paletteGfx[(int)paletteUpDown.Value][1];
                         value = value.Clamp(0, Palettes.OverworldAuxPalettes.Length - 1);
 
-                        this.palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 14];
+                        palettes[pPos] = Palettes.OverworldAuxPalettes[value][i + 14];
                         pPos++;
                     }
                 }
 
                 pPos = 112;
-                if (GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2] != 255)
+                if (GfxGroups.paletteGfx[(int)paletteUpDown.Value][2] != 255)
                 {
                     for (int i = 0; i < 7; i++)
                     {
@@ -570,8 +570,8 @@ namespace ZeldaFullEditor.Gui
                             pPos++;
                         }
 
-                        int value = GfxGroups.paletteGfx[(int)this.paletteUpDown.Value][2];
-                        this.palettes[pPos] = Palettes.OverworldAnimatedPalettes[value][i];
+                        int value = GfxGroups.paletteGfx[(int)paletteUpDown.Value][2];
+                        palettes[pPos] = Palettes.OverworldAnimatedPalettes[value][i];
                         pPos++;
                     }
                 }
@@ -584,7 +584,7 @@ namespace ZeldaFullEditor.Gui
                         pPos++;
                     }
 
-                    this.palettes[pPos] = Palettes.OverworldMainPalettes[0][i];
+                    palettes[pPos] = Palettes.OverworldMainPalettes[0][i];
                     pPos++;
                 }
 
@@ -596,7 +596,7 @@ namespace ZeldaFullEditor.Gui
                         pPos++;
                     }
 
-                    this.palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 7];
+                    palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 7];
                     pPos++;
                 }
 
@@ -608,7 +608,7 @@ namespace ZeldaFullEditor.Gui
                         pPos++;
                     }
 
-                    this.palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 14];
+                    palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 14];
                     pPos++;
                 }
 
@@ -620,7 +620,7 @@ namespace ZeldaFullEditor.Gui
                         pPos++;
                     }
 
-                    this.palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 21];
+                    palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 21];
                     pPos++;
                 }
 
@@ -632,32 +632,32 @@ namespace ZeldaFullEditor.Gui
                         pPos++;
                     }
 
-                    this.palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 28];
+                    palettes[pPos] = Palettes.OverworldMainPalettes[0][i + 28];
                     pPos++;
                 }
             }
 
-            if (this.paletteUpDown.Value <= 40)
+            if (paletteUpDown.Value <= 40)
             {
-                if (GfxGroups.paletteGfx[(byte)this.paletteUpDown.Value][0] % 2 == 0)
+                if (GfxGroups.paletteGfx[(byte)paletteUpDown.Value][0] % 2 == 0)
                 {
-                    GFX.loadedPalettes = GFX.LoadDungeonPalette(this.mainForm.activeScene.room.palette);
-                    GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.mainForm.activeScene.room.palette);
+                    GFX.loadedPalettes = GFX.LoadDungeonPalette(mainForm.activeScene.room.palette);
+                    GFX.loadedSprPalettes = GFX.LoadSpritesPalette(mainForm.activeScene.room.palette);
                 }
             }
         }
 
         private void tabControl1_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            this.reloadGfx();
+            reloadGfx();
         }
 
         private void GfxGroupsForm_VisibleChanged(object? sender, EventArgs e)
         {
-            this.CreateTempGfx();
-            this.createPalette();
-            this.reloadGfx();
-            this.LoadGfx();
+            CreateTempGfx();
+            createPalette();
+            reloadGfx();
+            LoadGfx();
         }
     }
 }

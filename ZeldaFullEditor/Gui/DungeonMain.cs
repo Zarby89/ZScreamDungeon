@@ -149,17 +149,17 @@ namespace ZeldaFullEditor
         // TODO: Move some of the string lists into the constructor.
         public DungeonMain()
         {
-            this.InitializeComponent();
-			this.Text = $"{UIText.APPNAME} - {UIText.VERSION}";
+            InitializeComponent();
+			Text = $"{UIText.APPNAME} - {UIText.VERSION}";
 
-			this.tileTypeCombobox.Items.AddRange(Utils.CreateIndexedList(Constants.TileTypeNames));
-            this.EntranceProperties_FloorSel.Items.AddRange(Constants.floors);
+			tileTypeCombobox.Items.AddRange(Utils.CreateIndexedList(Constants.TileTypeNames));
+            EntranceProperties_FloorSel.Items.AddRange(Constants.floors);
         }
 
         private void Form1_Load(object? sender, EventArgs e)
         {
-            this.DoorIndex = DefaultEntities.Doors.Keys.ToArray();
-            this.comboBox2.Items.AddRange(
+            DoorIndex = DefaultEntities.Doors.Keys.ToArray();
+            comboBox2.Items.AddRange(
             DefaultEntities.Doors.Values.ToArray());
 
             GFX.fontgfx16Ptr = Marshal.AllocHGlobal(256 * 256);
@@ -182,51 +182,51 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.xTabButton = new Bitmap(Resources.xbutton);
-            this.layoutForm = new RoomLayout(this);
-            this.gfxGroupsForm = new GfxGroupsForm(this);
-            this.gfxEditor = new GfxImportExport(this);
-            this.Initialize_properties();
+            xTabButton = new Bitmap(Resources.xbutton);
+            layoutForm = new RoomLayout(this);
+            gfxGroupsForm = new GfxGroupsForm(this);
+            gfxEditor = new GfxImportExport(this);
+            Initialize_properties();
             GFX.initGfx();
             ROMStructure.loadDefaultProject();
-            this.mapPicturebox.Image = new Bitmap(256, 304);
-            this.thumbnailBox.Size = new Size(256, 256);
+            mapPicturebox.Image = new Bitmap(256, 304);
+            thumbnailBox.Size = new Size(256, 256);
 
-            this.RefreshRecentsFiles();
-            this.textEditor.Visible = false;
-            this.overworldEditor.Visible = false;
-            this.objDesigner.Visible = false;
-            this.gfxEditor.Visible = false;
-            this.dungeonViewer.Visible = false;
-            this.screenEditor.Visible = false;
-            this.musicEditor.Visible = false;
-            this.spriteEditor.Visible = false;
-            this.nameEditor.Visible = false;
+            RefreshRecentsFiles();
+            textEditor.Visible = false;
+            overworldEditor.Visible = false;
+            objDesigner.Visible = false;
+            gfxEditor.Visible = false;
+            dungeonViewer.Visible = false;
+            screenEditor.Visible = false;
+            musicEditor.Visible = false;
+            spriteEditor.Visible = false;
+            nameEditor.Visible = false;
 
-            this.objDesigner.Dock = DockStyle.Fill;
-            this.overworldEditor.Dock = DockStyle.Fill;
-            this.textEditor.Dock = DockStyle.Fill;
-            this.gfxEditor.Dock = DockStyle.Fill;
-            this.dungeonViewer.Dock = DockStyle.Fill;
-            this.screenEditor.Dock = DockStyle.Fill;
-            this.musicEditor.Dock = DockStyle.Fill;
-            this.spriteEditor.Dock = DockStyle.Fill;
-            this.nameEditor.Dock = DockStyle.Fill;
+            objDesigner.Dock = DockStyle.Fill;
+            overworldEditor.Dock = DockStyle.Fill;
+            textEditor.Dock = DockStyle.Fill;
+            gfxEditor.Dock = DockStyle.Fill;
+            dungeonViewer.Dock = DockStyle.Fill;
+            screenEditor.Dock = DockStyle.Fill;
+            musicEditor.Dock = DockStyle.Fill;
+            spriteEditor.Dock = DockStyle.Fill;
+            nameEditor.Dock = DockStyle.Fill;
 
-            this.Controls.Add(this.overworldEditor);
-            this.Controls.Add(this.textEditor);
-            this.Controls.Add(this.objDesigner);
-            this.Controls.Add(this.gfxEditor);
-            this.Controls.Add(this.dungeonViewer);
-            this.Controls.Add(this.screenEditor);
-            this.Controls.Add(this.musicEditor);
-            this.Controls.Add(this.spriteEditor);
-            this.Controls.Add(this.nameEditor);
+            Controls.Add(overworldEditor);
+            Controls.Add(textEditor);
+            Controls.Add(objDesigner);
+            Controls.Add(gfxEditor);
+            Controls.Add(dungeonViewer);
+            Controls.Add(screenEditor);
+            Controls.Add(musicEditor);
+            Controls.Add(spriteEditor);
+            Controls.Add(nameEditor);
 
             // If we are in the debug version, show the Experimental Features drop down menu.
             #if DEBUG
-            this.ExperimentalToolStripMenuItem1.Visible = true;
-            this.jPDebugToolStripMenuItem.Visible = true;
+            ExperimentalToolStripMenuItem1.Visible = true;
+            jPDebugToolStripMenuItem.Visible = true;
             #endif
         }
 
@@ -242,26 +242,26 @@ namespace ZeldaFullEditor
             Background2[] bg2values = (Background2[])Enum.GetValues(typeof(Background2));
             foreach (Background2 s in bg2values)
             {
-                _ = this.roomProperty_bg2.Items.Add(s.ToString());
+                _ = roomProperty_bg2.Items.Add(s.ToString());
             }
 
             CollisionKey[] collisionvalues = (CollisionKey[])Enum.GetValues(typeof(CollisionKey));
             foreach (CollisionKey s in collisionvalues)
             {
-                _ = this.roomProperty_collision.Items.Add(s.ToString());
+                _ = roomProperty_collision.Items.Add(s.ToString());
             }
 
             EffectKey[] effectvalues = (EffectKey[])Enum.GetValues(typeof(EffectKey));
             foreach (EffectKey s in effectvalues)
             {
-                _ = this.roomProperty_effect.Items.Add(s.ToString());
+                _ = roomProperty_effect.Items.Add(s.ToString());
             }
 
             TagKey[] tagvalues = (TagKey[])Enum.GetValues(typeof(TagKey));
             foreach (TagKey s in tagvalues)
             {
-                _ = this.roomProperty_tag1.Items.Add(s.ToString());
-                _ = this.roomProperty_tag2.Items.Add(s.ToString());
+                _ = roomProperty_tag1.Items.Add(s.ToString());
+                _ = roomProperty_tag2.Items.Add(s.ToString());
             }
         }
 
@@ -277,11 +277,11 @@ namespace ZeldaFullEditor
 
             //sw.Reset();
             //sw.Start();
-            if (!this.saveAs)
+            if (!saveAs)
             {
                 if (NetZS.connected)
                 {
-                    if (this.netZS.host == false)
+                    if (netZS.host == false)
                     {
                         // Request a save to the server!
                         NetZSBuffer buffer = new NetZSBuffer(4);
@@ -297,15 +297,15 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.saveAs = false;
+            saveAs = false;
 
             if (!NetZS.connected)
             {
-                foreach (Room room in this.opened_rooms)
+                foreach (Room room in opened_rooms)
                 {
                     if (room.has_changed)
                     {
-                        foreach (TabPage tabPage in this.DunRoomTabControl.TabPages)
+                        foreach (TabPage tabPage in DunRoomTabControl.TabPages)
                         {
                             tabPage.Text = tabPage.Text.Trim('*');
                         }
@@ -317,7 +317,7 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.anychange = false;
+            anychange = false;
             //DunRoomTabControl.Refresh();
             //sw.Stop();
             //Console.WriteLine("Saved all unsaved rooms - " + sw.ElapsedMilliseconds.ToString() + "ms");
@@ -351,9 +351,9 @@ namespace ZeldaFullEditor
             try
             {
                 // MUST BE CALLED BEFORE SAVEALLSPRITES.
-                if (this.saveSettingsArr[9])
+                if (saveSettingsArr[9])
                 {
-                    if (save.SaveOWSprites(this.overworldEditor.scene))
+                    if (save.SaveOWSprites(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("There are too many Overworld sprites");
@@ -361,7 +361,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[0] )
+                if (saveSettingsArr[0] )
                 {
                     if (save.SaveAllSprites())
                     {
@@ -371,7 +371,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[1])
+                if (saveSettingsArr[1])
                 {
                     if (save.SaveAllPots())
                     {
@@ -381,7 +381,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[2])
+                if (saveSettingsArr[2])
                 {
                     if (save.SaveAllChests())
                     {
@@ -391,7 +391,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[3])
+                if (saveSettingsArr[3])
                 {
                     if (save.SaveAllObjects())
                     {
@@ -401,7 +401,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[4])
+                if (saveSettingsArr[4])
                 {
                     if (save.SaveBlocks())
                     {
@@ -411,7 +411,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[5])
+                if (saveSettingsArr[5])
                 {
                     if (save.SaveTorches())
                     {
@@ -421,7 +421,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[6])
+                if (saveSettingsArr[6])
                 {
                     if (save.SaveAllPits())
                     {
@@ -431,7 +431,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[7])
+                if (saveSettingsArr[7])
                 {
                     if (save.SaveRoomsHeaders())
                     {
@@ -442,7 +442,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[8])
+                if (saveSettingsArr[8])
                 {
                     if (save.SaveEntrances(DungeonsData.Entrances, DungeonsData.StartingEntrances))
                     {
@@ -455,9 +455,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[10])
+                if (saveSettingsArr[10])
                 {
-                    if (save.SaveOWItems(this.overworldEditor.scene))
+                    if (save.SaveOWItems(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Overworld items out of range");
@@ -465,9 +465,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[11])
+                if (saveSettingsArr[11])
                 {
-                    if (save.SaveOWEntrances(this.overworldEditor.scene))
+                    if (save.SaveOWEntrances(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("??, no idea why LUL");
@@ -475,9 +475,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[12])
+                if (saveSettingsArr[12])
                 {
-                    if (save.SaveOWTransports(this.overworldEditor.scene))
+                    if (save.SaveOWTransports(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Overworld transports out of range");
@@ -485,9 +485,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[13])
+                if (saveSettingsArr[13])
                 {
-                    if (save.SaveOWExits(this.overworldEditor.scene))
+                    if (save.SaveOWExits(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Overworld Exits or something IDK");
@@ -495,9 +495,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[14])
+                if (saveSettingsArr[14])
                 {
-                    if (this.overworldEditor.scene.SaveTiles())
+                    if (overworldEditor.scene.SaveTiles())
                     {
                         // No need for a message box here because its handeled within the SaveTiles() function itself.
                         knownException = true;
@@ -507,9 +507,9 @@ namespace ZeldaFullEditor
 
                 // 15
 
-                if (this.saveSettingsArr[16])
+                if (saveSettingsArr[16])
                 {
-                    if (save.SaveMapProperties(this.overworldEditor.scene))
+                    if (save.SaveMapProperties(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Overworld map properties ???");
@@ -524,7 +524,7 @@ namespace ZeldaFullEditor
                 // 21
                 // 22
 
-                if (this.saveSettingsArr[23])
+                if (saveSettingsArr[23])
                 {
                     if (GfxGroups.SaveGroupsToROM())
                     {
@@ -534,7 +534,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[24])
+                if (saveSettingsArr[24])
                 {
                     if (Palettes.SavePalettesToROM(ROM.DATA))
                     {
@@ -544,9 +544,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[25])
+                if (saveSettingsArr[25])
                 {
-                    if (save.SaveAllText(this.textEditor))
+                    if (save.SaveAllText(textEditor))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Impossible to save text");
@@ -556,7 +556,7 @@ namespace ZeldaFullEditor
 
                 // 17
 
-                if (this.saveSettingsArr[28])
+                if (saveSettingsArr[28])
                 {
                     (bool collisionFailed, string error) = save.SaveCustomCollision();
                     if (collisionFailed)
@@ -567,9 +567,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[31])
+                if (saveSettingsArr[31])
                 {
-                    if (save.SaveMapOverlays(this.overworldEditor.scene))
+                    if (save.SaveMapOverlays(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Overworld map overlays ???");
@@ -577,9 +577,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[32])
+                if (saveSettingsArr[32])
                 {
-                    if (save.SaveOverworldMusic(this.overworldEditor.scene))
+                    if (save.SaveOverworldMusic(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Overworld map tile types ???");
@@ -587,7 +587,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[33])
+                if (saveSettingsArr[33])
                 {
                     if (save.SaveTitleScreen())
                     {
@@ -597,7 +597,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[34])
+                if (saveSettingsArr[34])
                 {
                     if (save.SaveOverworldMiniMap())
                     {
@@ -607,9 +607,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[35])
+                if (saveSettingsArr[35])
                 {
-                    if (save.SaveOverworldTilesType(this.overworldEditor.scene))
+                    if (save.SaveOverworldTilesType(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Problem saving overworld map tiles Types ???");
@@ -617,9 +617,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[36])
+                if (saveSettingsArr[36])
                 {
-                    if (save.SaveOverworldMaps(this.overworldEditor.scene))
+                    if (save.SaveOverworldMaps(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Problem saving overworld maps");
@@ -627,9 +627,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[37])
+                if (saveSettingsArr[37])
                 {
-                    if (save.SaveGravestones(this.overworldEditor.scene))
+                    if (save.SaveGravestones(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Problem saving gravestones");
@@ -637,7 +637,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[38])
+                if (saveSettingsArr[38])
                 {
                     if (save.SaveDungeonMaps())
                     {
@@ -647,7 +647,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[39])
+                if (saveSettingsArr[39])
                 {
                     if (save.SaveTriforce())
                     {
@@ -657,9 +657,9 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                if (this.saveSettingsArr[40])
+                if (saveSettingsArr[40])
                 {
-                    if (save.SaveOverworldMessagesIDs(this.overworldEditor.scene))
+                    if (save.SaveOverworldMessagesIDs(overworldEditor.scene))
                     {
                         knownException = true;
                         UIText.CryAboutSaving("Problem saving overworld map tiles Types ???");
@@ -668,7 +668,7 @@ namespace ZeldaFullEditor
                 }
 
                 //DO NOT MOVE, this needs to be before 45.
-                if (this.saveSettingsArr[46])
+                if (saveSettingsArr[46])
                 {
                     if (save.SaveSpritesProperties())
                     {
@@ -679,7 +679,7 @@ namespace ZeldaFullEditor
                 }
 
                 ROM.Write(Constants.DamageClass, DungeonsData.GlobalDamages);
-                if (this.saveSettingsArr[45])
+                if (saveSettingsArr[45])
                 {
                     if (save.SaveSpritesDamages())
                     {
@@ -690,7 +690,7 @@ namespace ZeldaFullEditor
                 }
 
                 // The mosaic byte is hardcoded to true on purpose for now.
-                if (save.SaveCustomOverworldASM(this.overworldEditor.scene, this.saveSettingsArr[41], this.saveSettingsArr[42], true, this.saveSettingsArr[43], this.saveSettingsArr[44], this.saveSettingsArr[47]))
+                if (save.SaveCustomOverworldASM(overworldEditor.scene, saveSettingsArr[41], saveSettingsArr[42], true, saveSettingsArr[43], saveSettingsArr[44], saveSettingsArr[47]))
                 {
                     knownException = true;
                     UIText.CryAboutSaving("Problem saving ZS Custom Overworld ASM");
@@ -725,13 +725,13 @@ namespace ZeldaFullEditor
             // TODO: Why is this part outside of the rest of the save checks?
             ROM.Write(0x5D4E, 0x00, true, "Fix sprite sheet 123 (should not be read compressed)"); // Fix for the sprite sheet 123.
 
-            if (this.gfxEditor.SaveAllGfx())
+            if (gfxEditor.SaveAllGfx())
             {
                 ROM.DATA = (byte[])romBackup.Clone(); // Restore previous ROM data to prevent corrupting anything.
                 return;
             }
 
-            save.SaveOWNotes(overworldEditor.scene, Path.GetDirectoryName(this.projectFilename));
+            save.SaveOWNotes(overworldEditor.scene, Path.GetDirectoryName(projectFilename));
 
             //sw.Stop();
             //Console.WriteLine("Saved Overworld- " + sw.ElapsedMilliseconds.ToString() + "ms");
@@ -740,15 +740,15 @@ namespace ZeldaFullEditor
             //AsarCLR.Asar.patch("titlescreen.asm", ref ROM.DATA);
             //overworldEditor.overworld.SaveMap16Tiles();
 
-            this.overworldEditor.saveScratchPad();
+            overworldEditor.saveScratchPad();
 
-            this.anychange = false;
-            this.saved_changed = false;
+            anychange = false;
+            saved_changed = false;
 
             //ROMStructure.saveProjectFile(version, projectFilename);
             ROM.SaveLogs();
 
-            FileStream fs = new FileStream(this.projectFilename, FileMode.OpenOrCreate, FileAccess.Write);
+            FileStream fs = new FileStream(projectFilename, FileMode.OpenOrCreate, FileAccess.Write);
             fs.Write(ROM.DATA, 0, ROM.DATA.Length);
             fs.Close();
         }
@@ -761,20 +761,20 @@ namespace ZeldaFullEditor
 
             if (projectFile.ShowDialog() == DialogResult.OK)
             {
-                this.LoadProject(projectFile.FileName);
-                this.openToolStripMenuItem.Enabled = false;
-                this.openfileButton.Enabled = false;
-                this.recentROMToolStripMenuItem.Enabled = false;
+                LoadProject(projectFile.FileName);
+                openToolStripMenuItem.Enabled = false;
+                openfileButton.Enabled = false;
+                recentROMToolStripMenuItem.Enabled = false;
             }
         }
 
         public void CheckAnyChanges()
         {
-            foreach (TabPage p in this.DunRoomTabControl.TabPages)
+            foreach (TabPage p in DunRoomTabControl.TabPages)
             {
                 if ((p.Tag as Room).has_changed)
                 {
-                    this.anychange = true;
+                    anychange = true;
                     if (!p.Text.Contains("*"))
                     {
                         p.Text += "*";
@@ -785,7 +785,7 @@ namespace ZeldaFullEditor
 
         public void LoadProject(string filename, bool fromdata = false)
         {
-            this.projectFilename = filename;
+            projectFilename = filename;
             ROMStructure.loadDefaultProject();
 
             // TODO : Add Headered ROM.
@@ -816,72 +816,72 @@ namespace ZeldaFullEditor
             else
             {
                 ROM.DATA = new byte[0x200000];
-                Array.Copy(this.netZS.romData, 0, ROM.DATA, 0, this.netZS.romData.Length);
+                Array.Copy(netZS.romData, 0, ROM.DATA, 0, netZS.romData.Length);
             }
 
             DungeonObjectData.Load();
 
-            this.LoadPalettes();
+            LoadPalettes();
             panel3.Enabled = true;
-            this.activeScene = new SceneUW(this);
-            this.activeScene.Location = Constants.Point_0_0;
-            this.activeScene.Size = new Size(512, 512);
-            this.activeScene.MouseWheel += this.SceneUW_MouseWheel;
+            activeScene = new SceneUW(this);
+            activeScene.Location = Constants.Point_0_0;
+            activeScene.Size = new Size(512, 512);
+            activeScene.MouseWheel += SceneUW_MouseWheel;
 
-            if (this.loadFromExported != string.Empty)
+            if (loadFromExported != string.Empty)
             {
-                this.loadFromExported = Path.GetDirectoryName(this.projectFilename);
-                Console.WriteLine(Path.GetDirectoryName(this.projectFilename));
+                loadFromExported = Path.GetDirectoryName(projectFilename);
+                Console.WriteLine(Path.GetDirectoryName(projectFilename));
             }
 
-            this.InitProject();
+            InitProject();
 
-            this.openToolStripMenuItem.Enabled = false;
-            this.openfileButton.Enabled = false;
-            this.recentROMToolStripMenuItem.Enabled = false;
+            openToolStripMenuItem.Enabled = false;
+            openfileButton.Enabled = false;
+            recentROMToolStripMenuItem.Enabled = false;
 			applyFastROMToolStripMenuItem.Enabled = true;
 
-			this.Text = string.Format("{0} - {1}", UIText.APPNAME, filename);
+			Text = string.Format("{0} - {1}", UIText.APPNAME, filename);
 
-            this.textSpriteToolStripMenuItem.Checked = Settings.Default.spriteText;
-            this.activeScene.showSpriteText = Settings.Default.spriteText;
+            textSpriteToolStripMenuItem.Checked = Settings.Default.spriteText;
+            activeScene.showSpriteText = Settings.Default.spriteText;
 
-            this.textChestItemToolStripMenuItem.Checked = Settings.Default.chestText;
-            this.showChestText = Settings.Default.chestText;
+            textChestItemToolStripMenuItem.Checked = Settings.Default.chestText;
+            showChestText = Settings.Default.chestText;
 
-            this.textPotItemToolStripMenuItem.Checked = Settings.Default.itemText;
-            this.showItemsText = Settings.Default.itemText;
+            textPotItemToolStripMenuItem.Checked = Settings.Default.itemText;
+            showItemsText = Settings.Default.itemText;
 
-            this.unselectedBGTransparentToolStripMenuItem.Checked = Settings.Default.transparentBG;
-            this.activeScene.canSelectUnselectedBG = Settings.Default.transparentBG;
+            unselectedBGTransparentToolStripMenuItem.Checked = Settings.Default.transparentBG;
+            activeScene.canSelectUnselectedBG = Settings.Default.transparentBG;
 
-            this.rightSideToolboxToolStripMenuItem.Checked = Settings.Default.rightToolbox;
+            rightSideToolboxToolStripMenuItem.Checked = Settings.Default.rightToolbox;
 
-            this.hideSpritesToolStripMenuItem.Checked = Settings.Default.spriteShow;
-            this.showSprite = Settings.Default.spriteShow ? 2 : 0;
+            hideSpritesToolStripMenuItem.Checked = Settings.Default.spriteShow;
+            showSprite = Settings.Default.spriteShow ? 2 : 0;
 
-            this.hideItemsToolStripMenuItem.Checked = Settings.Default.itemsShow;
-            this.showItems = Settings.Default.itemsShow;
+            hideItemsToolStripMenuItem.Checked = Settings.Default.itemsShow;
+            showItems = Settings.Default.itemsShow;
 
-            this.hideChestItemsToolStripMenuItem.Checked = Settings.Default.chestitemShow;
-            this.showChest = Settings.Default.chestitemShow;
+            hideChestItemsToolStripMenuItem.Checked = Settings.Default.chestitemShow;
+            showChest = Settings.Default.chestitemShow;
 
-            this.showDoorIDsToolStripMenuItem.Checked = Settings.Default.dooridShow;
-            this.showDoorsIDs = Settings.Default.dooridShow;
+            showDoorIDsToolStripMenuItem.Checked = Settings.Default.dooridShow;
+            showDoorsIDs = Settings.Default.dooridShow;
 
-            this.showChestsIDsToolStripMenuItem.Checked = Settings.Default.chestidShow;
-            this.showChestIDs = Settings.Default.chestidShow;
+            showChestsIDsToolStripMenuItem.Checked = Settings.Default.chestidShow;
+            showChestIDs = Settings.Default.chestidShow;
 
-            this.disableEntranceGFXToolStripMenuItem.Checked = Settings.Default.disableentranceGfx;
+            disableEntranceGFXToolStripMenuItem.Checked = Settings.Default.disableentranceGfx;
 
-            this.showBG2MaskOutlineToolStripMenuItem.Checked = Settings.Default.bg2maskShow;
-            this.activeScene.showBG2Outline = Settings.Default.bg2maskShow;
+            showBG2MaskOutlineToolStripMenuItem.Checked = Settings.Default.bg2maskShow;
+            activeScene.showBG2Outline = Settings.Default.bg2maskShow;
 
-            this.entranceCameraToolStripMenuItem.Checked = Settings.Default.entranceCamera;
+            entranceCameraToolStripMenuItem.Checked = Settings.Default.entranceCamera;
 
-            this.entrancePositionToolStripMenuItem.Checked = Settings.Default.entrancePos;
+            entrancePositionToolStripMenuItem.Checked = Settings.Default.entrancePos;
 
-            this.activeScene.Refresh();
+            activeScene.Refresh();
         }
 
         // TODO: Move that to a data class.
@@ -892,7 +892,7 @@ namespace ZeldaFullEditor
 
         public unsafe void InitProject()
         {
-            this.tabControl1.Enabled = true;
+            tabControl1.Enabled = true;
             GfxGroups.LoadGfxGroups();
             GFX.CreateAllGfxData(ROM.DATA);
 
@@ -902,31 +902,31 @@ namespace ZeldaFullEditor
                 defaultNames = Path.GetDirectoryName(projectFilename) + "\\DefaultNames.txt";
             }
 
-            this.nameEditor.defaultnamesTextbox.Text = File.ReadAllText(defaultNames);
+            nameEditor.defaultnamesTextbox.Text = File.ReadAllText(defaultNames);
             Room_Name.loadFromFile(defaultNames);
 
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
-                DungeonsData.AllRooms[i] = new Room(i, this.loadFromExported); // Create all rooms.
+                DungeonsData.AllRooms[i] = new Room(i, loadFromExported); // Create all rooms.
                 DungeonsData.UndoRoom[i] = new List<Room>();
                 DungeonsData.RedoRoom[i] = new List<Room>();
             }
 
-            this.editorsTabControl.Enabled = true;
+            editorsTabControl.Enabled = true;
 
-            this.InitEntrancesList();
-            this.customPanel3.Controls.Add(this.activeScene);
-            this.AddRoomTab(260);
+            InitEntrancesList();
+            customPanel3.Controls.Add(activeScene);
+            AddRoomTab(260);
             DungeonOverlays.LoadOverlays();
 
-            this.DunRoomTabControl_SelectedIndexChanged(this.DunRoomTabControl.TabPages[0], new EventArgs());
-            this.EnableProjectButtons();
-            foreach (ToolStripMenuItem menuItem in this.menuStrip1.Items)
+            DunRoomTabControl_SelectedIndexChanged(DunRoomTabControl.TabPages[0], new EventArgs());
+            EnableProjectButtons();
+            foreach (ToolStripMenuItem menuItem in menuStrip1.Items)
             {
                 menuItem.Enabled = true;
             }
 
-            this.roomHeaderPanel.Enabled = true;
+            roomHeaderPanel.Enabled = true;
 
             // Initialize the map draw.
             GFX.previewObjectsPtr = new IntPtr[600];
@@ -959,25 +959,25 @@ namespace ZeldaFullEditor
             ChestItems_Name.loadFromFile(defaultNames);
             ItemsNames.loadFromFile(defaultNames);
 
-            this.InitObjectsList();
-            this.spritesView1.items.Clear();
+            InitObjectsList();
+            spritesView1.items.Clear();
 
-            foreach (Sprite sprite in this.listofspritesobjects)
+            foreach (Sprite sprite in listofspritesobjects)
             {
-                this.spritesView1.items.Add((sprite));
+                spritesView1.items.Add((sprite));
             }
 
-            this.objectViewer1.items.Clear();
-            foreach (Room_Object roomObject in this.listoftilesobjects)
+            objectViewer1.items.Clear();
+            foreach (Room_Object roomObject in listoftilesobjects)
             {
-                this.objectViewer1.items.Add((roomObject));
+                objectViewer1.items.Add((roomObject));
             }
 
-            this.selecteditemobjectCombobox.Items.Clear();
+            selecteditemobjectCombobox.Items.Clear();
 
             for (int i = 0; i < ItemsNames.name.Length; i++)
             {
-                _ = this.selecteditemobjectCombobox.Items.Add(ItemsNames.name[i]);
+                _ = selecteditemobjectCombobox.Items.Add(ItemsNames.name[i]);
             }
 
             /*
@@ -1003,46 +1003,46 @@ namespace ZeldaFullEditor
             File.WriteAllText("Unused.txt", s);
             */
 
-            GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-            this.objectViewer1.updateSize();
-            this.spritesView1.updateSize();
+            GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+            objectViewer1.updateSize();
+            spritesView1.updateSize();
 
-            this.activeScene.DrawRoom();
-            this.activeScene.Refresh();
+            activeScene.DrawRoom();
+            activeScene.Refresh();
 
-            this.undoButton.Enabled = true;
-            this.redoButton.Enabled = true;
+            undoButton.Enabled = true;
+            redoButton.Enabled = true;
 
-            if (Settings.Default.recentFiles.Contains(this.projectFilename))
+            if (Settings.Default.recentFiles.Contains(projectFilename))
             {
-                Settings.Default.recentFiles.Remove(this.projectFilename);
+                Settings.Default.recentFiles.Remove(projectFilename);
             }
 
-            Settings.Default.recentFiles.Insert(0, this.projectFilename);
+            Settings.Default.recentFiles.Insert(0, projectFilename);
             while (Settings.Default.recentFiles.Count > 5)
             {
                 Settings.Default.recentFiles.RemoveAt(4);
             }
 
-            this.entrancetreeView_AfterSelect(null, null);
-            this.gfxEditor.GfxImportExport_Load();
-            this.gfxGroupsForm.CreateTempGfx();
-            this.gfxGroupsForm.Location = Constants.Point_0_0;
+            entrancetreeView_AfterSelect(null, null);
+            gfxEditor.GfxImportExport_Load();
+            gfxGroupsForm.CreateTempGfx();
+            gfxGroupsForm.Location = Constants.Point_0_0;
 
-            this.RefreshRecentsFiles();
-            this.overworldEditor.InitOpen(this);
-            this.screenEditor.oweditor = this.overworldEditor;
+            RefreshRecentsFiles();
+            overworldEditor.InitOpen(this);
+            screenEditor.oweditor = overworldEditor;
 
             new Thread(() =>
             {
-                this.textEditor.InitializeOnOpen();
+                textEditor.InitializeOnOpen();
             }).Start();
             
-            this.prizePackEditor.Initialize();
-            this.screenEditor.Init();
+            prizePackEditor.Initialize();
+            screenEditor.Init();
             // InitDungeonViewer();
-            this.mapPicturebox.Refresh();
+            mapPicturebox.Refresh();
 
             int compsize = 0;
             byte[] dcompData = ZCompressLibrary.Decompress.ALTTPDecompressOverworld(ROM.ReadBlock(Constants.Sprite_DamageTaken, 0x1000), 0, 0x1000, ref compsize);
@@ -1062,27 +1062,27 @@ namespace ZeldaFullEditor
             // TODO: We should probably move this to a better spot and include all the save settings but this will work for now.
             if (ROM.DATA[Constants.OverworldCustomAreaSpecificBGEnabled] != 0x00)
             {
-                this.saveSettingsArr[41] = true;
+                saveSettingsArr[41] = true;
             }
 
             if (ROM.DATA[Constants.OverworldCustomMainPaletteEnabled] != 0x00)
             {
-                this.saveSettingsArr[42] = true;
+                saveSettingsArr[42] = true;
             }
 
             if (ROM.DATA[Constants.OverworldCustomTileGFXGroupEnabled] != 0x00)
             {
-                this.saveSettingsArr[43] = true;
+                saveSettingsArr[43] = true;
             }
 
             if (ROM.DATA[Constants.OverworldCustomSubscreenOverlayEnabled] != 0x00)
             {
-                this.saveSettingsArr[44] = true;
+                saveSettingsArr[44] = true;
             }
 
-            if (File.Exists(Path.GetDirectoryName(this.projectFilename) + "\\OWNotes.txt"))
+            if (File.Exists(Path.GetDirectoryName(projectFilename) + "\\OWNotes.txt"))
             {
-                string tmpOWNotes = File.ReadAllText(Path.GetDirectoryName(this.projectFilename) + "\\OWNotes.txt");
+                string tmpOWNotes = File.ReadAllText(Path.GetDirectoryName(projectFilename) + "\\OWNotes.txt");
 
                 string[] notes = tmpOWNotes.Split('@');
 
@@ -1092,29 +1092,29 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.projectLoaded = true;
+            projectLoaded = true;
 
-            this.mapPicturebox.Refresh();
+            mapPicturebox.Refresh();
         }
 
         private void InitDungeonViewer()
         {
-            this.activeScene.forPreview = true;
+            activeScene.forPreview = true;
             Bitmap bitmap = new Bitmap(8192, 10752);
 
             using (Graphics graphics = Graphics.FromImage(bitmap))
             {
                 for (int i = 0; i < Constants.NumberOfRooms; i++)
                 {
-                    this.activeScene.room = DungeonsData.AllRooms[i];
-                    this.activeScene.room.reloadGfx();
-                    GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-                    GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-                    this.activeScene.DrawRoom();
+                    activeScene.room = DungeonsData.AllRooms[i];
+                    activeScene.room.reloadGfx();
+                    GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+                    GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+                    activeScene.DrawRoom();
 
-                    this.activeScene.Refresh();
+                    activeScene.Refresh();
 
-                    graphics.DrawImage(this.activeScene.tempBitmap, new Point((i % 16) * 512, (i / 16) * 512));
+                    graphics.DrawImage(activeScene.tempBitmap, new Point((i % 16) * 512, (i / 16) * 512));
 
                     /*
                     activeScene.DrawToBitmap(b, new Rectangle(cx * 512, cy * 512, 512, 512));
@@ -1122,14 +1122,14 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.dungeonViewer.pictureBox1.Image = bitmap;
-            this.activeScene.forPreview = false;
+            dungeonViewer.pictureBox1.Image = bitmap;
+            activeScene.forPreview = false;
         }
 
         private void OpenRecentProject(object? sender, EventArgs e)
         {
-            this.projectFilename = (sender as ToolStripMenuItem).Text;
-            this.LoadProject((sender as ToolStripMenuItem).Text);
+            projectFilename = (sender as ToolStripMenuItem).Text;
+            LoadProject((sender as ToolStripMenuItem).Text);
         }
 
         private void RefreshRecentsFiles()
@@ -1139,8 +1139,8 @@ namespace ZeldaFullEditor
                 foreach (string s in Settings.Default.recentFiles)
                 {
                     ToolStripMenuItem menuItem = new ToolStripMenuItem(s);
-                    menuItem.Click += this.OpenRecentProject;
-                    _ = this.recentROMToolStripMenuItem.DropDownItems.Add(menuItem);
+                    menuItem.Click += OpenRecentProject;
+                    _ = recentROMToolStripMenuItem.DropDownItems.Add(menuItem);
                 }
             }
         }
@@ -1177,7 +1177,7 @@ namespace ZeldaFullEditor
                     Tag = i,
                 };
 
-                _ = this.entrancetreeView.Nodes[1].Nodes.Add(treeNode);
+                _ = entrancetreeView.Nodes[1].Nodes.Add(treeNode);
             }
 
             for (int i = 0; i < 0xFF; i++)
@@ -1199,11 +1199,11 @@ namespace ZeldaFullEditor
                     Tag = i,
                 };
 
-                _ = this.entrancetreeView.Nodes[0].Nodes.Add(tn);
+                _ = entrancetreeView.Nodes[0].Nodes.Add(tn);
             }
 
-            this.entrancetreeView.SelectedNode = this.entrancetreeView.Nodes[0].Nodes[0];
-            this.selectedEntrance = DungeonsData.Entrances[0];
+            entrancetreeView.SelectedNode = entrancetreeView.Nodes[0].Nodes[0];
+            selectedEntrance = DungeonsData.Entrances[0];
         }
 
         public void RenameEntrancesList()
@@ -1228,7 +1228,7 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                this.entrancetreeView.Nodes[1].Nodes[i].Text = tname;
+                entrancetreeView.Nodes[1].Nodes[i].Text = tname;
             }
 
             for (int i = 0; i < 0xFF; i++)
@@ -1244,36 +1244,36 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                this.entrancetreeView.Nodes[0].Nodes[i].Text = tname;
+                entrancetreeView.Nodes[0].Nodes[i].Text = tname;
             }
         }
 
         public void EnableProjectButtons()
         {
-            this.allbgsButton.Enabled = true;
-            this.bg3modeButton.Enabled = true;
-            this.bg2modeButton.Enabled = true;
-            this.bg1modeButton.Enabled = true;
-            this.chestmodeButton.Enabled = true;
-            this.saveButton.Enabled = true;
-            this.doormodeButton.Enabled = true; // Door mode changed on bg.
-            this.blockmodeButton.Enabled = true;
-            this.torchmodeButton.Enabled = true;
-            this.spritemodeButton.Enabled = true;
-            this.debugtestButton.Enabled = true;
-            this.runtestButton.Enabled = true;
-            this.potmodeButton.Enabled = true; // Can't change to sprite since sprites are using 16x16.
-            this.saveToolStripMenuItem.Enabled = true;
-            this.saveToNewROMToolStripMenuItem.Enabled = true;
-            this.saveasToolStripMenuItem.Enabled = true;
-            this.warpmodeButton.Enabled = true;
-            this.saveLayoutButton.Enabled = true;
-            this.loadlayoutButton.Enabled = true;
-            this.toolStripButton1.Enabled = true;
-            this.searchButton.Enabled = true;
-            this.collisionModeButton.Enabled = true;
+            allbgsButton.Enabled = true;
+            bg3modeButton.Enabled = true;
+            bg2modeButton.Enabled = true;
+            bg1modeButton.Enabled = true;
+            chestmodeButton.Enabled = true;
+            saveButton.Enabled = true;
+            doormodeButton.Enabled = true; // Door mode changed on bg.
+            blockmodeButton.Enabled = true;
+            torchmodeButton.Enabled = true;
+            spritemodeButton.Enabled = true;
+            debugtestButton.Enabled = true;
+            runtestButton.Enabled = true;
+            potmodeButton.Enabled = true; // Can't change to sprite since sprites are using 16x16.
+            saveToolStripMenuItem.Enabled = true;
+            saveToNewROMToolStripMenuItem.Enabled = true;
+            saveasToolStripMenuItem.Enabled = true;
+            warpmodeButton.Enabled = true;
+            saveLayoutButton.Enabled = true;
+            loadlayoutButton.Enabled = true;
+            toolStripButton1.Enabled = true;
+            searchButton.Enabled = true;
+            collisionModeButton.Enabled = true;
 
-            foreach (object menuItem in this.editToolStripMenuItem.DropDownItems)
+            foreach (object menuItem in editToolStripMenuItem.DropDownItems)
             {
                 if (menuItem is ToolStripDropDownItem)
                 {
@@ -1307,105 +1307,105 @@ namespace ZeldaFullEditor
 
         public void SetmodeAllScene(ObjectMode mode)
         {
-            this.activeScene.selectedMode = mode;
+            activeScene.selectedMode = mode;
         }
 
         public void UpdateScenesMode()
         {
-            this.spritepropertyPanel.Visible = false;
-            this.potitemobjectPanel.Visible = false;
-            this.doorselectPanel.Visible = false;
-            this.litCheckbox.Visible = false;
-            this.collisionMapPanel.Visible = false;
-            this.overlayPanel.Visible = false;
-            foreach (Room room in this.opened_rooms)
+            spritepropertyPanel.Visible = false;
+            potitemobjectPanel.Visible = false;
+            doorselectPanel.Visible = false;
+            litCheckbox.Visible = false;
+            collisionMapPanel.Visible = false;
+            overlayPanel.Visible = false;
+            foreach (Room room in opened_rooms)
             {
                 room.selectedObject.Clear();
             }
 
             //objectsListbox.Enabled = false;
-            this.SetmodeAllScene(ObjectMode.Bgallmode);
+            SetmodeAllScene(ObjectMode.Bgallmode);
 
-            if (this.allbgsButton.Checked)
+            if (allbgsButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Bgallmode);
-                this.selectedLayer = 3;
+                SetmodeAllScene(ObjectMode.Bgallmode);
+                selectedLayer = 3;
             }
-            else if (this.bg1modeButton.Checked)
+            else if (bg1modeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Bg1mode);
-                this.selectedLayer = 0;
+                SetmodeAllScene(ObjectMode.Bg1mode);
+                selectedLayer = 0;
                 //objectsListbox.Enabled = true;
             }
-            else if (this.bg2modeButton.Checked)
+            else if (bg2modeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Bg2mode);
-                this.selectedLayer = 1;
+                SetmodeAllScene(ObjectMode.Bg2mode);
+                selectedLayer = 1;
                 //objectsListbox.Enabled = true;
             }
-            else if (this.bg3modeButton.Checked)
+            else if (bg3modeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Bg3mode);
-                this.selectedLayer = 2;
+                SetmodeAllScene(ObjectMode.Bg3mode);
+                selectedLayer = 2;
                 //objectsListbox.Enabled = true;
             }
-            else if (this.spritemodeButton.Checked)
+            else if (spritemodeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Spritemode);
+                SetmodeAllScene(ObjectMode.Spritemode);
             }
-            else if (this.potmodeButton.Checked)
+            else if (potmodeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Itemmode);
+                SetmodeAllScene(ObjectMode.Itemmode);
             }
-            else if (this.torchmodeButton.Checked)
+            else if (torchmodeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Torchmode);
+                SetmodeAllScene(ObjectMode.Torchmode);
             }
-            else if (this.blockmodeButton.Checked)
+            else if (blockmodeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Blockmode);
+                SetmodeAllScene(ObjectMode.Blockmode);
             }
-            else if (this.doormodeButton.Checked)
+            else if (doormodeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Doormode);
+                SetmodeAllScene(ObjectMode.Doormode);
             }
-            else if (this.warpmodeButton.Checked)
+            else if (warpmodeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.OverlayMode);
+                SetmodeAllScene(ObjectMode.OverlayMode);
                 overlayPanel.Visible = true;
                 overlayCombobox.SelectedIndex = 0;
             }
-            else if (this.chestmodeButton.Checked)
+            else if (chestmodeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.Chestmode);
+                SetmodeAllScene(ObjectMode.Chestmode);
             }
-            else if (this.collisionModeButton.Checked)
+            else if (collisionModeButton.Checked)
             {
-                this.SetmodeAllScene(ObjectMode.CollisionMap);
-                this.xScreenToolStripMenuItem.Checked = true;
-                this.HideSpritesToolStripMenuItem_CheckStateChanged(null, null);
-                this.tileTypeCombobox.SelectedIndex = 0;
-                this.collisionMapPanel.Visible = true;
+                SetmodeAllScene(ObjectMode.CollisionMap);
+                xScreenToolStripMenuItem.Checked = true;
+                HideSpritesToolStripMenuItem_CheckStateChanged(null, null);
+                tileTypeCombobox.SelectedIndex = 0;
+                collisionMapPanel.Visible = true;
             }
         }
 
         public void Update_modes_buttons(object? sender, EventArgs e)
         {
-            this.activeScene.selectedDragObject = null;
-            this.activeScene.selectedDragSprite = null;
+            activeScene.selectedDragObject = null;
+            activeScene.selectedDragSprite = null;
 
             for (int i = 8; i < 20; i++)
             {
-                (this.toolStrip1.Items[i] as ToolStripButton).Checked = false;
+                (toolStrip1.Items[i] as ToolStripButton).Checked = false;
             }
 
-            this.selectedLayer = -1;
+            selectedLayer = -1;
             (sender as ToolStripButton).Checked = true;
-            this.UpdateScenesMode();
+            UpdateScenesMode();
             sortObject(); // sort the object so we only see hole and floor on the overlay mode
 
-            this.activeScene.room.update();
-            this.activeScene.need_refresh = true;
+            activeScene.room.update();
+            activeScene.need_refresh = true;
         }
 
         private void HowToUseToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -1419,159 +1419,159 @@ namespace ZeldaFullEditor
 
         private void DeleteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
-                this.activeScene.mouse_down = false;
-                this.activeScene.deleteSelected();
+                activeScene.mouse_down = false;
+                activeScene.deleteSelected();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.mouse_down = false;
-                this.overworldEditor.scene.deleteSelected();
+                overworldEditor.scene.mouse_down = false;
+                overworldEditor.scene.deleteSelected();
             }
-            else if (this.editorsTabControl.SelectedIndex == 3) // Text editor
+            else if (editorsTabControl.SelectedIndex == 3) // Text editor
             {
-                this.textEditor.Delete();
+                textEditor.Delete();
             }
         }
 
         private void SelectAllToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
-                this.activeScene.mouse_down = false;
-                this.activeScene.selectAll();
+                activeScene.mouse_down = false;
+                activeScene.selectAll();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.mouse_down = false;
-                this.overworldEditor.scene.selectAll();
+                overworldEditor.scene.mouse_down = false;
+                overworldEditor.scene.selectAll();
             }
-            else if (this.editorsTabControl.SelectedIndex == 3) // Text editor
+            else if (editorsTabControl.SelectedIndex == 3) // Text editor
             {
-                this.textEditor.SelectAll();
+                textEditor.SelectAll();
             }
         }
 
         private void CutToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
-                this.activeScene.mouse_down = false;
-                this.activeScene.cut();
+                activeScene.mouse_down = false;
+                activeScene.cut();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.mouse_down = false;
-                this.overworldEditor.scene.cut();
+                overworldEditor.scene.mouse_down = false;
+                overworldEditor.scene.cut();
             }
-            else if (this.editorsTabControl.SelectedIndex == 3) // Text editor
+            else if (editorsTabControl.SelectedIndex == 3) // Text editor
             {
-                this.textEditor.Cut();
+                textEditor.Cut();
             }
         }
 
         private void PasteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
-                this.activeScene.paste();
+                activeScene.paste();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.paste();
+                overworldEditor.scene.paste();
             }
-            else if (this.editorsTabControl.SelectedIndex == 2) // gfx editor
+            else if (editorsTabControl.SelectedIndex == 2) // gfx editor
             {
-                this.gfxEditor.paste();
+                gfxEditor.paste();
             }
-            else if (this.editorsTabControl.SelectedIndex == 3) // Text editor
+            else if (editorsTabControl.SelectedIndex == 3) // Text editor
             {
-                this.textEditor.Paste();
+                textEditor.Paste();
             }
         }
 
         private void copyToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
-                this.activeScene.mouse_down = false;
-                this.activeScene.copy();
+                activeScene.mouse_down = false;
+                activeScene.copy();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.mouse_down = false;
-                this.overworldEditor.scene.copy();
+                overworldEditor.scene.mouse_down = false;
+                overworldEditor.scene.copy();
             }
-            else if (this.editorsTabControl.SelectedIndex == 2) // gfx editor
+            else if (editorsTabControl.SelectedIndex == 2) // gfx editor
             {
-                this.gfxEditor.copy();
+                gfxEditor.copy();
             }
-            else if (this.editorsTabControl.SelectedIndex == 3) // Text editor
+            else if (editorsTabControl.SelectedIndex == 3) // Text editor
             {
-                this.textEditor.Copy();
+                textEditor.Copy();
             }
         }
 
         public void undoButton_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
                 //activeScene.Undo();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.Undo();
+                overworldEditor.scene.Undo();
             }
         }
 
         public void redoButton_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
                 //activeScene.Redo();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.Redo();
+                overworldEditor.scene.Redo();
             }
         }
 
         private void undoToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
                 //activeScene.Undo();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) // Overworld editor
+            else if (editorsTabControl.SelectedIndex == 1) // Overworld editor
             {
-                this.overworldEditor.scene.Undo();
+                overworldEditor.scene.Undo();
             }
-            else if (this.editorsTabControl.SelectedIndex == 3) // Text editor
+            else if (editorsTabControl.SelectedIndex == 3) // Text editor
             {
-                this.textEditor.Undo();
+                textEditor.Undo();
             }
         }
 
         private void redoToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
                 //activeScene.Redo();
             }
-            else if (this.editorsTabControl.SelectedIndex == 1) //Ooverworld editor
+            else if (editorsTabControl.SelectedIndex == 1) //Ooverworld editor
             {
-                this.overworldEditor.scene.Redo();
+                overworldEditor.scene.Redo();
             }
         }
 
         private void showBG1ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedIndex == 0) // Dungeon editor
+            if (editorsTabControl.SelectedIndex == 0) // Dungeon editor
             {
-                this.activeScene.showLayer1 = this.showBG1ToolStripMenuItem.Checked;
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                activeScene.showLayer1 = showBG1ToolStripMenuItem.Checked;
+                activeScene.DrawRoom();
+                activeScene.Refresh();
             }
         }
 
@@ -1582,7 +1582,7 @@ namespace ZeldaFullEditor
                 _ = Directory.CreateDirectory(UIText.LayoutFolder);
             }
 
-            this.saveLayout();
+            saveLayout();
         }
 
         public void saveLayout(bool clipboard = true)
@@ -1594,17 +1594,17 @@ namespace ZeldaFullEditor
             }
             else
             {
-                foreach (var o in this.activeScene.room.selectedObject)
+                foreach (var o in activeScene.room.selectedObject)
                 {
-                    if (this.selectedLayer >= 0)
+                    if (selectedLayer >= 0)
                     {
                         data.Add(new SaveObject((Room_Object)o));
                     }
-                    else if (this.spritemodeButton.Checked)
+                    else if (spritemodeButton.Checked)
                     {
                         data.Add(new SaveObject((Sprite)o));
                     }
-                    else if (this.potmodeButton.Checked)
+                    else if (potmodeButton.Checked)
                     {
                         data.Add(new SaveObject((PotItem)o));
                     }
@@ -1648,23 +1648,23 @@ namespace ZeldaFullEditor
                 _ = Directory.CreateDirectory(UIText.LayoutFolder);
             }
 
-            if ((byte)this.activeScene.selectedMode > 3)
+            if ((byte)activeScene.selectedMode > 3)
             {
-                this.bg1modeButton.Checked = true;
-                this.Update_modes_buttons(this.bg1modeButton, new EventArgs());
+                bg1modeButton.Checked = true;
+                Update_modes_buttons(bg1modeButton, new EventArgs());
 
                 //scene.selectedMode = ObjectMode.Bg1mode;
             }
 
-            this.layoutForm.scene.room = (Room)this.activeScene.room.Clone();
-            this.activeScene.room.selectedObject.Clear();
-            if (this.layoutForm.ShowDialog() == DialogResult.OK)
+            layoutForm.scene.room = (Room)activeScene.room.Clone();
+            activeScene.room.selectedObject.Clear();
+            if (layoutForm.ShowDialog() == DialogResult.OK)
             {
                 int most_x = 512;
                 int most_y = 512;
-                foreach (Room_Object roomObject in this.layoutForm.scene.room.tilesObjects)
+                foreach (Room_Object roomObject in layoutForm.scene.room.tilesObjects)
                 {
-                    if (this.layoutForm.scene.room.tilesObjects.Count > 0)
+                    if (layoutForm.scene.room.tilesObjects.Count > 0)
                     {
                         if (roomObject.X < most_x)
                         {
@@ -1687,21 +1687,21 @@ namespace ZeldaFullEditor
                 {
                     roomObject.X = (byte)(roomObject.X - most_x);
                     roomObject.Y = (byte)(roomObject.Y - most_y);
-                    this.activeScene.room.tilesObjects.Add(roomObject);
-                    this.activeScene.room.selectedObject.Add(roomObject);
+                    activeScene.room.tilesObjects.Add(roomObject);
+                    activeScene.room.selectedObject.Add(roomObject);
                 }
 
-                this.activeScene.dragx = 0;
-                this.activeScene.dragy = 0;
-                this.activeScene.mouse_down = true;
-                this.activeScene.need_refresh = true;
-                if (!this.visibleEntranceGFX)
+                activeScene.dragx = 0;
+                activeScene.dragy = 0;
+                activeScene.mouse_down = true;
+                activeScene.need_refresh = true;
+                if (!visibleEntranceGFX)
                 {
-                    this.activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(this.entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
+                    activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
                 }
                 else
                 {
-                    this.activeScene.room.reloadGfx();
+                    activeScene.room.reloadGfx();
                 }
             }
         }
@@ -1711,34 +1711,34 @@ namespace ZeldaFullEditor
         /// </summary>
         private void SendSelectedToFront(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            if (this.activeScene.room.selectedObject.Count > 0)
+            activeScene.mouse_down = false;
+            if (activeScene.room.selectedObject.Count > 0)
             {
-                if (this.activeScene.room.selectedObject[0] is Room_Object)
+                if (activeScene.room.selectedObject[0] is Room_Object)
                 {
-                    foreach (Room_Object roomObject in this.activeScene.room.selectedObject)
+                    foreach (Room_Object roomObject in activeScene.room.selectedObject)
                     {
-                        for (int i = 0; i < this.activeScene.room.tilesObjects.Count; i++)
+                        for (int i = 0; i < activeScene.room.tilesObjects.Count; i++)
                         {
-                            if (roomObject == this.activeScene.room.tilesObjects[i])
+                            if (roomObject == activeScene.room.tilesObjects[i])
                             {
-                                this.activeScene.room.tilesObjects.RemoveAt(i);
-                                this.activeScene.room.tilesObjects.Add(roomObject);
+                                activeScene.room.tilesObjects.RemoveAt(i);
+                                activeScene.room.tilesObjects.Add(roomObject);
 
                                 break;
                             }
                         }
                     }
                 }
-                else if (this.activeScene.room.selectedObject[0] is Sprite)
+                else if (activeScene.room.selectedObject[0] is Sprite)
                 {
-                    foreach (Sprite sprite in this.activeScene.room.selectedObject)
+                    foreach (Sprite sprite in activeScene.room.selectedObject)
                     {
-                        for (int i = 0; i < this.activeScene.room.sprites.Count; i++)
+                        for (int i = 0; i < activeScene.room.sprites.Count; i++)
                         {
-                            if (sprite == this.activeScene.room.sprites[i])
+                            if (sprite == activeScene.room.sprites[i])
                             {
-                                this.activeScene.room.sprites.RemoveAt(i);
+                                activeScene.room.sprites.RemoveAt(i);
                                 activeScene.room.sprites.Add(sprite);
 
                                 break;
@@ -1747,10 +1747,10 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                this.activeScene.SendObjectsData();
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
-                this.activeScene.mouse_down = false;
+                activeScene.SendObjectsData();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
+                activeScene.mouse_down = false;
             }
         }
 
@@ -1759,35 +1759,35 @@ namespace ZeldaFullEditor
         /// </summary>
         public void SendSelectedToBack(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            if (this.activeScene.room.selectedObject.Count > 0)
+            activeScene.mouse_down = false;
+            if (activeScene.room.selectedObject.Count > 0)
             {
-                if (this.activeScene.room.selectedObject[0] is Room_Object)
+                if (activeScene.room.selectedObject[0] is Room_Object)
                 {
-                    foreach (Room_Object roomObject in this.activeScene.room.selectedObject)
+                    foreach (Room_Object roomObject in activeScene.room.selectedObject)
                     {
-                        for (int i = 0; i < this.activeScene.room.tilesObjects.Count; i++)
+                        for (int i = 0; i < activeScene.room.tilesObjects.Count; i++)
                         {
-                            if (roomObject == this.activeScene.room.tilesObjects[i])
+                            if (roomObject == activeScene.room.tilesObjects[i])
                             {
-                                this.activeScene.room.tilesObjects.RemoveAt(i);
-                                this.activeScene.room.tilesObjects.Insert(0, roomObject);
+                                activeScene.room.tilesObjects.RemoveAt(i);
+                                activeScene.room.tilesObjects.Insert(0, roomObject);
 
                                 break;
                             }
                         }
                     }
                 }
-                else if (this.activeScene.room.selectedObject[0] is Sprite)
+                else if (activeScene.room.selectedObject[0] is Sprite)
                 {
-                    foreach (Sprite sprite in this.activeScene.room.selectedObject)
+                    foreach (Sprite sprite in activeScene.room.selectedObject)
                     {
-                        for (int i = 0; i < this.activeScene.room.sprites.Count; i++)
+                        for (int i = 0; i < activeScene.room.sprites.Count; i++)
                         {
-                            if (sprite == this.activeScene.room.sprites[i])
+                            if (sprite == activeScene.room.sprites[i])
                             {
-                                this.activeScene.room.sprites.RemoveAt(i);
-                                this.activeScene.room.sprites.Insert(0, sprite);
+                                activeScene.room.sprites.RemoveAt(i);
+                                activeScene.room.sprites.Insert(0, sprite);
 
                                 break;
                             }
@@ -1795,178 +1795,178 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                this.activeScene.SendObjectsData();
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
-                this.activeScene.mouse_down = false;
+                activeScene.SendObjectsData();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
+                activeScene.mouse_down = false;
             }
         }
 
         private void toolStripMenuItem4_Click(object? sender, EventArgs e)
         {
-            this.saveLayout(false);
+            saveLayout(false);
         }
 
         private void textSpriteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.showSpriteText = this.textSpriteToolStripMenuItem.Checked;
-            this.activeScene.need_refresh = true;
+            activeScene.showSpriteText = textSpriteToolStripMenuItem.Checked;
+            activeScene.need_refresh = true;
         }
 
         private void insertToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            this.activeScene.insertNew();
+            activeScene.mouse_down = false;
+            activeScene.insertNew();
         }
 
         private void sendToBg1ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            if (this.activeScene.room.selectedObject.Count > 0)
+            activeScene.mouse_down = false;
+            if (activeScene.room.selectedObject.Count > 0)
             {
                 //debuglabel.Text = activeScene.room.selectedObject[0].GetType().ToString();
-                if (this.activeScene.room.selectedObject[0] is Room_Object)
+                if (activeScene.room.selectedObject[0] is Room_Object)
                 {
-                    this.activeScene.updating_info = true;
-                    foreach (Room_Object roomObject in this.activeScene.room.selectedObject)
+                    activeScene.updating_info = true;
+                    foreach (Room_Object roomObject in activeScene.room.selectedObject)
                     {
                         roomObject.Layer = (byte)LayerType.BG1;
                     }
 
-                    this.activeScene.updating_info = false;
+                    activeScene.updating_info = false;
                 }
-                else if (this.activeScene.room.selectedObject[0] is Sprite)
+                else if (activeScene.room.selectedObject[0] is Sprite)
                 {
-                    this.activeScene.updating_info = true;
-                    foreach (Sprite sprite in this.activeScene.room.selectedObject)
+                    activeScene.updating_info = true;
+                    foreach (Sprite sprite in activeScene.room.selectedObject)
                     {
                         sprite.layer = 0;
                     }
 
-                    this.activeScene.updating_info = false;
+                    activeScene.updating_info = false;
                 }
-                else if (this.activeScene.room.selectedObject[0] is PotItem)
+                else if (activeScene.room.selectedObject[0] is PotItem)
                 {
-                    this.activeScene.updating_info = true;
-                    foreach (PotItem potItem in this.activeScene.room.selectedObject)
+                    activeScene.updating_info = true;
+                    foreach (PotItem potItem in activeScene.room.selectedObject)
                     {
                         potItem.layer = 0;
                     }
 
-                    this.activeScene.updating_info = false;
+                    activeScene.updating_info = false;
                 }
 
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
             }
         }
 
         private void sendToBg1ToolStripMenuItem1_Click(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            if (this.activeScene.room.selectedObject.Count > 0)
+            activeScene.mouse_down = false;
+            if (activeScene.room.selectedObject.Count > 0)
             {
-                if (this.activeScene.room.selectedObject[0] is Room_Object)
+                if (activeScene.room.selectedObject[0] is Room_Object)
                 {
-                    this.activeScene.updating_info = true;
-                    foreach (Room_Object roomObject in this.activeScene.room.selectedObject)
+                    activeScene.updating_info = true;
+                    foreach (Room_Object roomObject in activeScene.room.selectedObject)
                     {
                         roomObject.Layer = LayerType.BG2;
                     }
 
-                    this.activeScene.updating_info = false;
+                    activeScene.updating_info = false;
                 }
-                else if (this.activeScene.room.selectedObject[0] is Sprite)
+                else if (activeScene.room.selectedObject[0] is Sprite)
                 {
-                    this.activeScene.updating_info = true;
-                    foreach (Sprite sprite in this.activeScene.room.selectedObject)
+                    activeScene.updating_info = true;
+                    foreach (Sprite sprite in activeScene.room.selectedObject)
                     {
                         sprite.layer = 1;
                     }
 
-                    this.activeScene.updating_info = false;
+                    activeScene.updating_info = false;
                 }
-                else if (this.activeScene.room.selectedObject[0] is PotItem)
+                else if (activeScene.room.selectedObject[0] is PotItem)
                 {
-                    this.activeScene.updating_info = true;
-                    foreach (PotItem potItem in this.activeScene.room.selectedObject)
+                    activeScene.updating_info = true;
+                    foreach (PotItem potItem in activeScene.room.selectedObject)
                     {
                         potItem.layer = 1;
                     }
 
-                    this.activeScene.updating_info = false;
+                    activeScene.updating_info = false;
                 }
 
-                this.activeScene.SendObjectsData();
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                activeScene.SendObjectsData();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
             }
         }
 
         private void sendToBg1ToolStripMenuItem2_Click(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            if (this.activeScene.room.selectedObject.Count > 0)
+            activeScene.mouse_down = false;
+            if (activeScene.room.selectedObject.Count > 0)
             {
-                if (this.activeScene.room.selectedObject[0] is Room_Object)
+                if (activeScene.room.selectedObject[0] is Room_Object)
                 {
-                    this.activeScene.updating_info = true;
-                    foreach (Room_Object roomObject in this.activeScene.room.selectedObject)
+                    activeScene.updating_info = true;
+                    foreach (Room_Object roomObject in activeScene.room.selectedObject)
                     {
                         roomObject.Layer = LayerType.BG3;
                     }
 
-                    this.activeScene.SendObjectsData();
-                    this.activeScene.updating_info = false;
+                    activeScene.SendObjectsData();
+                    activeScene.updating_info = false;
                 }
 
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
             }
         }
 
         private void zscreamForm_FormClosing_1(object? sender, FormClosingEventArgs e)
         {
-            if (this.projectLoaded)
+            if (projectLoaded)
             {
                 //Properties.Settings.Default.ViewParameters;
-                Settings.Default.spriteText = this.textSpriteToolStripMenuItem.Checked;
-                Settings.Default.chestText = this.textChestItemToolStripMenuItem.Checked;
-                Settings.Default.itemText = this.textPotItemToolStripMenuItem.Checked;
-                Settings.Default.transparentBG = this.unselectedBGTransparentToolStripMenuItem.Checked;
-                Settings.Default.rightToolbox = this.rightSideToolboxToolStripMenuItem.Checked;
-                Settings.Default.spriteShow = this.hideSpritesToolStripMenuItem.Checked;
-                Settings.Default.itemsShow = this.hideItemsToolStripMenuItem.Checked;
-                Settings.Default.chestitemShow = this.hideChestItemsToolStripMenuItem.Checked;
-                Settings.Default.dooridShow = this.showDoorIDsToolStripMenuItem.Checked;
-                Settings.Default.chestidShow = this.showChestsIDsToolStripMenuItem.Checked;
-                Settings.Default.disableentranceGfx = this.disableEntranceGFXToolStripMenuItem.Checked;
-                Settings.Default.bg2maskShow = this.showBG2MaskOutlineToolStripMenuItem.Checked;
-                Settings.Default.entranceCamera = this.entranceCameraToolStripMenuItem.Checked;
-                Settings.Default.entrancePos = this.entrancePositionToolStripMenuItem.Checked;
+                Settings.Default.spriteText = textSpriteToolStripMenuItem.Checked;
+                Settings.Default.chestText = textChestItemToolStripMenuItem.Checked;
+                Settings.Default.itemText = textPotItemToolStripMenuItem.Checked;
+                Settings.Default.transparentBG = unselectedBGTransparentToolStripMenuItem.Checked;
+                Settings.Default.rightToolbox = rightSideToolboxToolStripMenuItem.Checked;
+                Settings.Default.spriteShow = hideSpritesToolStripMenuItem.Checked;
+                Settings.Default.itemsShow = hideItemsToolStripMenuItem.Checked;
+                Settings.Default.chestitemShow = hideChestItemsToolStripMenuItem.Checked;
+                Settings.Default.dooridShow = showDoorIDsToolStripMenuItem.Checked;
+                Settings.Default.chestidShow = showChestsIDsToolStripMenuItem.Checked;
+                Settings.Default.disableentranceGfx = disableEntranceGFXToolStripMenuItem.Checked;
+                Settings.Default.bg2maskShow = showBG2MaskOutlineToolStripMenuItem.Checked;
+                Settings.Default.entranceCamera = entranceCameraToolStripMenuItem.Checked;
+                Settings.Default.entrancePos = entrancePositionToolStripMenuItem.Checked;
                 Settings.Default.Save();
             }
 
-            if (this.anychange)
+            if (anychange)
             {
-                DungeonsData.AllRooms[this.activeScene.room.index] = this.activeScene.room;
+                DungeonsData.AllRooms[activeScene.room.index] = activeScene.room;
 
-                this.saved_changed = true;
+                saved_changed = true;
             }
 
-            if (this.saved_changed)
+            if (saved_changed)
             {
-                this.anychange = false;
+                anychange = false;
 
                 switch (UIText.WarnAboutSaving())
                 {
                     case DialogResult.Yes:
-                        this.SaveToolStripMenuItem_Click(this, new EventArgs());
+                        SaveToolStripMenuItem_Click(this, new EventArgs());
                         break;
 
                     case DialogResult.Cancel:
                         e.Cancel = true;
-                        this.Activate();
+                        Activate();
                         break;
                 }
             }
@@ -1974,14 +1974,14 @@ namespace ZeldaFullEditor
 
         private void showBG2ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.showLayer2 = this.showBG2ToolStripMenuItem.Checked;
-            this.activeScene.DrawRoom();
-            this.activeScene.Refresh();
+            activeScene.showLayer2 = showBG2ToolStripMenuItem.Checked;
+            activeScene.DrawRoom();
+            activeScene.Refresh();
         }
 
         private void exportProjectAsROMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.SaveToolStripMenuItem_Click(sender, e);
+            SaveToolStripMenuItem_Click(sender, e);
             SaveFileDialog saveFile = new SaveFileDialog();
             saveFile.Filter = UIText.SNESROMType;
 
@@ -1995,7 +1995,7 @@ namespace ZeldaFullEditor
 
         public void entrancetreeView_AfterSelect(object? sender, TreeViewEventArgs e)
         {
-            if (!this.projectLoaded)
+            if (!projectLoaded)
             {
                 return;
             }
@@ -2005,8 +2005,8 @@ namespace ZeldaFullEditor
                 return;
             }
 
-            this.propertiesChangedFromForm = true;
-            Entrance entrance = this.selectedEntrance;
+            propertiesChangedFromForm = true;
+            Entrance entrance = selectedEntrance;
             if (e?.Node.Tag != null)
             {
                 
@@ -2020,7 +2020,7 @@ namespace ZeldaFullEditor
                 }
             }
 
-            this.setEntranceProperties(entrance, entrance.CameraTriggerX, entrance.CameraTriggerY);
+            setEntranceProperties(entrance, entrance.CameraTriggerX, entrance.CameraTriggerY);
         }
 
         /// <summary>
@@ -2030,13 +2030,13 @@ namespace ZeldaFullEditor
         /// <param name="mouseY"> The adjusted Y mouse position. </param>
         public void entrancetreeView_AfterSelect(int mouseX, int mouseY)
         {
-            if (!this.projectLoaded)
+            if (!projectLoaded)
             {
                 return;
             }
 
-            this.propertiesChangedFromForm = true;
-            Entrance entrance = this.selectedEntrance;
+            propertiesChangedFromForm = true;
+            Entrance entrance = selectedEntrance;
 
             // 128 - 383 is the valid X range where the camera can be placed and 112 - 392 is the valid Y range where the camera can be placed.
             // Any less or more than the valid would result in the camera showing outside of the room and the camera not clipping correctly to walls.
@@ -2054,30 +2054,30 @@ namespace ZeldaFullEditor
             cameraTriggerX -= 1;
             cameraTriggerY -= 1;
 
-            this.setEntranceProperties(entrance, cameraTriggerX, cameraTriggerY);
+            setEntranceProperties(entrance, cameraTriggerX, cameraTriggerY);
         }
 
         public void setEntranceProperties(Entrance entrance, int cameraTriggerX, int cameraTriggerY)
         {
             //propertyGrid2.SelectedObject = entrances[(int)e.Node.Tag];
-            this.entranceProperty_bg.Checked = false;
+            entranceProperty_bg.Checked = false;
 
-            this.EntranceProperties_RoomID.HexValue = entrance.Room;
-            this.EntranceProperties_DungeonID.HexValue = entrance.DungeonID;
-            this.EntranceProperties_Blockset.HexValue = entrance.Blockset;
-            this.EntranceProperties_Music.HexValue = entrance.Music;
+            EntranceProperties_RoomID.HexValue = entrance.Room;
+            EntranceProperties_DungeonID.HexValue = entrance.DungeonID;
+            EntranceProperties_Blockset.HexValue = entrance.Blockset;
+            EntranceProperties_Music.HexValue = entrance.Music;
 
-            this.EntranceProperties_PlayerX.HexValue = entrance.XPosition;
-            this.EntranceProperties_PlayerY.HexValue = entrance.YPosition;
-            this.EntranceProperties_CameraY.HexValue = entrance.CameraX;
-            this.EntranceProperties_CameraX.HexValue = entrance.CameraY;
+            EntranceProperties_PlayerX.HexValue = entrance.XPosition;
+            EntranceProperties_PlayerY.HexValue = entrance.YPosition;
+            EntranceProperties_CameraY.HexValue = entrance.CameraX;
+            EntranceProperties_CameraX.HexValue = entrance.CameraY;
 
-            this.EntranceProperties_CameraTriggerX.HexValue = cameraTriggerX;
-            this.EntranceProperties_CameraTriggerY.HexValue = cameraTriggerY;
+            EntranceProperties_CameraTriggerX.HexValue = cameraTriggerX;
+            EntranceProperties_CameraTriggerY.HexValue = cameraTriggerY;
 
-            this.EntranceProperties_FloorSel.SelectedIndex = Constants.FloorNumber.FindFloorIndex(entrance.Floor);
+            EntranceProperties_FloorSel.SelectedIndex = Constants.FloorNumber.FindFloorIndex(entrance.Floor);
 
-            this.facedownCheckbox.Checked = entrance.FaceDown;
+            facedownCheckbox.Checked = entrance.FaceDown;
 
             // Jared_Brian_: commented out because it is unused?
             /*
@@ -2105,211 +2105,211 @@ namespace ZeldaFullEditor
 
             if ((entrance.LadderBG & 0x10) == 0x10)
             {
-                this.entranceProperty_bg.Checked = true;
+                entranceProperty_bg.Checked = true;
             }
 
-            if (this.activeScene.room != null)
+            if (activeScene.room != null)
             {
-                this.selectedEntrance = entrance;
-                if (!this.visibleEntranceGFX)
+                selectedEntrance = entrance;
+                if (!visibleEntranceGFX)
                 {
-                    this.activeScene.room.reloadGfx(entrance.Blockset);
+                    activeScene.room.reloadGfx(entrance.Blockset);
                 }
                 else
                 {
-                    this.activeScene.room.reloadGfx();
+                    activeScene.room.reloadGfx();
                 }
 
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
             }
 
-            this.entranceProperty_vscroll.Checked = false;
-            this.entranceProperty_hscroll.Checked = false;
-            this.entranceProperty_quadbr.Checked = false;
-            this.entranceProperty_quadbl.Checked = false;
-            this.entranceProperty_quadtl.Checked = false;
-            this.entranceProperty_quadtr.Checked = false;
+            entranceProperty_vscroll.Checked = false;
+            entranceProperty_hscroll.Checked = false;
+            entranceProperty_quadbr.Checked = false;
+            entranceProperty_quadbl.Checked = false;
+            entranceProperty_quadtl.Checked = false;
+            entranceProperty_quadtr.Checked = false;
 
-            this.EntranceProperty_BoundaryQN.HexValue = entrance.CameraBoundaryQN;
-            this.EntranceProperty_BoundaryFN.HexValue = entrance.CameraBoundaryFN;
-            this.EntranceProperty_BoundaryQS.HexValue = entrance.CameraBoundaryQS;
-            this.EntranceProperty_BoundaryFS.HexValue = entrance.CameraBoundaryFS;
-            this.EntranceProperty_BoundaryQW.HexValue = entrance.CameraBoundaryQW;
-            this.EntranceProperty_BoundaryFW.HexValue = entrance.CameraBoundaryFW;
-            this.EntranceProperty_BoundaryQE.HexValue = entrance.CameraBoundaryQE;
-            this.EntranceProperty_BoundaryFE.HexValue = entrance.CameraBoundaryFE;
+            EntranceProperty_BoundaryQN.HexValue = entrance.CameraBoundaryQN;
+            EntranceProperty_BoundaryFN.HexValue = entrance.CameraBoundaryFN;
+            EntranceProperty_BoundaryQS.HexValue = entrance.CameraBoundaryQS;
+            EntranceProperty_BoundaryFS.HexValue = entrance.CameraBoundaryFS;
+            EntranceProperty_BoundaryQW.HexValue = entrance.CameraBoundaryQW;
+            EntranceProperty_BoundaryFW.HexValue = entrance.CameraBoundaryFW;
+            EntranceProperty_BoundaryQE.HexValue = entrance.CameraBoundaryQE;
+            EntranceProperty_BoundaryFE.HexValue = entrance.CameraBoundaryFE;
 
             int p = (entrance.Exit & 0x7FFF) >> 1;
 
             //this.doorxTextbox.Text = (p % 64).ToString("X2");
             //this.dooryTextbox.Text = (p >> 6).ToString("X2");
-            this.doorxHexbox.HexValue = p % 64;
-            this.dooryHexbox.HexValue = p >> 6;
+            doorxHexbox.HexValue = p % 64;
+            dooryHexbox.HexValue = p >> 6;
             if ((entrance.Scrolling & 0x20) == 0x20)
             {
-                this.entranceProperty_hscroll.Checked = true;
+                entranceProperty_hscroll.Checked = true;
             }
 
             if ((entrance.Scrolling & 0x02) == 0x02)
             {
-                this.entranceProperty_vscroll.Checked = true;
+                entranceProperty_vscroll.Checked = true;
             }
 
             if (entrance.ScrollQuadrant == 0x12) // Bottom right
             {
-                this.entranceProperty_quadbr.Checked = true;
+                entranceProperty_quadbr.Checked = true;
             }
             else if (entrance.ScrollQuadrant == 0x02) // Bottom left
             {
-                this.entranceProperty_quadbl.Checked = true;
+                entranceProperty_quadbl.Checked = true;
             }
             else if (entrance.ScrollQuadrant == 0x00) // Top left
             {
-                this.entranceProperty_quadtl.Checked = true;
+                entranceProperty_quadtl.Checked = true;
             }
             else if (entrance.ScrollQuadrant == 0x10) // Top right
             {
-                this.entranceProperty_quadtr.Checked = true;
+                entranceProperty_quadtr.Checked = true;
             }
 
-            this.propertiesChangedFromForm = false;
+            propertiesChangedFromForm = false;
 
-            this.UpdateEntranceInfos();
+            UpdateEntranceInfos();
         }
 
         public void sortObject()
         {
             //objectViewer1.BeginUpdate();
-            this.objectViewer1.items.Clear();
+            objectViewer1.items.Clear();
 
-            if (this.favoriteCheckbox.Checked)
+            if (favoriteCheckbox.Checked)
             {
                 // Sorting sort;
-                string searchText = this.searchTextbox.Text.ToLower();
+                string searchText = searchTextbox.Text.ToLower();
 
                 // ListView1
-                this.objectViewer1.items.AddRange(this.listoftilesobjects
+                objectViewer1.items.AddRange(listoftilesobjects
 					.Where(x => (x?.name ?? "").ToLower().Contains(searchText))
 					.Where(x => Settings.Default.favoriteObjects[x.id] == "true")
                     .OrderBy(x => x.id)
                     );
 
-                this.panel1.VerticalScroll.Value = 0;
-                this.objectViewer1.Refresh();
+                panel1.VerticalScroll.Value = 0;
+                objectViewer1.Refresh();
             }
             else
             {
                 if (activeScene.selectedMode == ObjectMode.OverlayMode)
                 {
                     // Sorting sort;
-                    string searchText = this.searchTextbox.Text.ToLower();
+                    string searchText = searchTextbox.Text.ToLower();
                     objectViewer1.items.Add(listoftilesobjects.Where(x => x.id == 0xA4).ToList()[0]);
                     objectViewer1.items.Add(listoftilesobjects.Where(x => x.id == 0xC7).ToList()[0]);
-                    this.objectViewer1.updateSize();
-                    this.panel1.VerticalScroll.Value = 0;
-                    this.objectViewer1.Refresh();
+                    objectViewer1.updateSize();
+                    panel1.VerticalScroll.Value = 0;
+                    objectViewer1.Refresh();
                 }
                 else
                 {
                     // Sorting sort;
-                    string searchText = this.searchTextbox.Text.ToLower();
+                    string searchText = searchTextbox.Text.ToLower();
 
                     // ListView1
-                    this.objectViewer1.items.AddRange(this.listoftilesobjects
+                    objectViewer1.items.AddRange(listoftilesobjects
 						.Where(x => (x?.name ?? "").ToLower().Contains(searchText))
 						.OrderBy(x => x.id)
                         );
-                    this.objectViewer1.updateSize();
-                    this.panel1.VerticalScroll.Value = 0;
-                    this.objectViewer1.Refresh();
+                    objectViewer1.updateSize();
+                    panel1.VerticalScroll.Value = 0;
+                    objectViewer1.Refresh();
                 }
             }
         }
 
         public void sortSprite()
         {
-            this.spritesView1.items.Clear();
-            string searchText = this.searchspriteTextbox.Text.ToLower();
+            spritesView1.items.Clear();
+            string searchText = searchspriteTextbox.Text.ToLower();
 
-            this.spritesView1.items.AddRange(this.listofspritesobjects
+            spritesView1.items.AddRange(listofspritesobjects
 			   .Where(x => (x?.name ?? "").ToLower().Contains(searchText))
 				.OrderBy(x => x.id)
                 );
 
-            this.customPanel1.VerticalScroll.Value = 0;
+            customPanel1.VerticalScroll.Value = 0;
 
             if (searchText == string.Empty)
             {
-                this.spritesView1.items.Clear();
-                foreach (Sprite sprite in this.listofspritesobjects)
+                spritesView1.items.Clear();
+                foreach (Sprite sprite in listofspritesobjects)
                 {
-                    this.spritesView1.items.Add(sprite);
+                    spritesView1.items.Add(sprite);
                 }
             }
 
-            this.spritesView1.updateSize(); // will call refresh
+            spritesView1.updateSize(); // will call refresh
         }
 
         private void searchTextbox_TextChanged(object? sender, EventArgs e)
         {
-            this.sortObject();
-            this.objectViewer1.updateSize();
+            sortObject();
+            objectViewer1.updateSize();
         }
 
         private void showGridToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.showGrid = this.showGridToolStripMenuItem.Checked;
+            activeScene.showGrid = showGridToolStripMenuItem.Checked;
 
             // Added refresh here so that the grid will appear when the checkbox is clicked.
-            this.activeScene.Refresh();
+            activeScene.Refresh();
         }
 
         private void comboBox1_SelectedIndexChanged_1(object? sender, EventArgs e)
         {
-            if (this.comboBox1.SelectedIndex != -1)
+            if (comboBox1.SelectedIndex != -1)
             {
-                if (this.comboBox1.SelectedIndex > 0)
+                if (comboBox1.SelectedIndex > 0)
                 {
-                    foreach (Sprite sprite in this.activeScene.room.sprites)
+                    foreach (Sprite sprite in activeScene.room.sprites)
                     {
                         sprite.keyDrop = 0;
                     }
                 }
 
-                (this.activeScene.room.selectedObject[0] as Sprite).keyDrop = (byte)this.comboBox1.SelectedIndex;
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                (activeScene.room.selectedObject[0] as Sprite).keyDrop = (byte)comboBox1.SelectedIndex;
+                activeScene.DrawRoom();
+                activeScene.Refresh();
             }
         }
 
         private void searchspriteTextbox_TextChanged(object? sender, EventArgs e)
         {
-            this.sortSprite();
+            sortSprite();
         }
 
         private void selecteditemobjectCombobox_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            if (this.selecteditemobjectCombobox.SelectedIndex != -1)
+            if (selecteditemobjectCombobox.SelectedIndex != -1)
             {
-                if (this.activeScene.room.selectedObject.Count > 0)
+                if (activeScene.room.selectedObject.Count > 0)
                 {
-                    if (this.activeScene.room.selectedObject[0] is PotItem potItem)
+                    if (activeScene.room.selectedObject[0] is PotItem potItem)
                     {
-                        if (this.selecteditemobjectCombobox.SelectedIndex > 0x16)
+                        if (selecteditemobjectCombobox.SelectedIndex > 0x16)
                         {
-                            potItem.id = (byte)(0x80 + ((this.selecteditemobjectCombobox.SelectedIndex - 0x17) * 2));
+                            potItem.id = (byte)(0x80 + ((selecteditemobjectCombobox.SelectedIndex - 0x17) * 2));
                         }
                         else
                         {
-                            potItem.id = (byte)this.selecteditemobjectCombobox.SelectedIndex;
+                            potItem.id = (byte)selecteditemobjectCombobox.SelectedIndex;
                         }
 
                         //scene.need_refresh = true;
                     }
 
-                    this.activeScene.DrawRoom();
-                    this.activeScene.Refresh();
+                    activeScene.DrawRoom();
+                    activeScene.Refresh();
                 }
             }
         }
@@ -2323,7 +2323,7 @@ namespace ZeldaFullEditor
             }
 
             bool alreadyFound = false;
-            foreach (Room room in this.opened_rooms)
+            foreach (Room room in opened_rooms)
             {
                 if (room.index == roomId)
                 {
@@ -2337,11 +2337,11 @@ namespace ZeldaFullEditor
             {
                 // Display message error room already opened
                 //MessageBox.Show("That room is already opened !");
-                foreach (TabPage tabPage in this.DunRoomTabControl.TabPages)
+                foreach (TabPage tabPage in DunRoomTabControl.TabPages)
                 {
                     if ((tabPage.Tag as Room).index == roomId)
                     {
-                        this.DunRoomTabControl.SelectTab(tabPage);
+                        DunRoomTabControl.SelectTab(tabPage);
 
                         break;
 
@@ -2363,8 +2363,8 @@ namespace ZeldaFullEditor
                     room = (Room)DungeonsData.AllRooms[roomId].Clone();
                 }
 
-                this.opened_rooms.Add(room); // Add the double clicked room into rooms list.
-                this.activeScene.room = room;
+                opened_rooms.Add(room); // Add the double clicked room into rooms list.
+                activeScene.room = room;
 
                 //string tn = r.index.ToString("D3");
                 //if (showRoomsInHexToolStripMenuItem.Checked)
@@ -2374,57 +2374,57 @@ namespace ZeldaFullEditor
 
                 TabPage tabPage = new TabPage(tn);
                 tabPage.Tag = room;
-                this.DunRoomTabControl.TabPages.Add(tabPage);
+                DunRoomTabControl.TabPages.Add(tabPage);
                 //objectsListbox.ClearSelected();
-                this.DunRoomTabControl.SelectedTab = tabPage;
+                DunRoomTabControl.SelectedTab = tabPage;
 
-                if (!this.visibleEntranceGFX)
+                if (!visibleEntranceGFX)
                 {
-                    this.activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(this.entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
+                    activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
                 }
                 else
                 {
-                    this.activeScene.room.reloadGfx();
+                    activeScene.room.reloadGfx();
                 }
 
-                GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-                this.activeScene.SetPalettesBlack();
+                GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+                activeScene.SetPalettesBlack();
                 //paletteViewer.update();
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
 
-                this.objectViewer1.updateSize();
-                this.spritesView1.updateSize();
+                objectViewer1.updateSize();
+                spritesView1.updateSize();
             }
 
-            if (this.DunRoomTabControl.TabPages.Count > 0)
+            if (DunRoomTabControl.TabPages.Count > 0)
             {
-                this.DunRoomTabControl.Visible = true;
+                DunRoomTabControl.Visible = true;
                 activeScene.Refresh();
             }
 
-            this.cgramViewer.Refresh();
+            cgramViewer.Refresh();
 
-            this.activeScene.updateRoomInfos(this);
+            activeScene.updateRoomInfos(this);
         }
 
         private void rightSideToolboxToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.splitContainer3.Panel1.Controls.Clear();
-            this.splitContainer3.Panel2.Controls.Clear();
+            splitContainer3.Panel1.Controls.Clear();
+            splitContainer3.Panel2.Controls.Clear();
 
-            if (this.rightSideToolboxToolStripMenuItem.Checked)
+            if (rightSideToolboxToolStripMenuItem.Checked)
             {
                 //toolboxPanel.Dock = DockStyle.Right;
                 //splitter1.Dock = DockStyle.Right;
-                this.splitContainer3.Panel2.Controls.Add(this.panel2);
-                this.splitContainer3.Panel1.Controls.Add(this.entrancetreeView);
+                splitContainer3.Panel2.Controls.Add(panel2);
+                splitContainer3.Panel1.Controls.Add(entrancetreeView);
             }
             else
             {
-                this.splitContainer3.Panel1.Controls.Add(this.panel2);
-                this.splitContainer3.Panel2.Controls.Add(this.entrancetreeView);
+                splitContainer3.Panel1.Controls.Add(panel2);
+                splitContainer3.Panel2.Controls.Add(entrancetreeView);
                 //toolboxPanel.Dock = DockStyle.Left;
                 //splitter1.Dock = DockStyle.Left;
             }
@@ -2434,13 +2434,13 @@ namespace ZeldaFullEditor
         {
             if (e.Node.Tag != null)
             {
-                if (e.Node.Parent == this.entrancetreeView.Nodes[0])
+                if (e.Node.Parent == entrancetreeView.Nodes[0])
                 {
-                    this.AddRoomTab(DungeonsData.Entrances[(int)e.Node.Tag].Room);
+                    AddRoomTab(DungeonsData.Entrances[(int)e.Node.Tag].Room);
                 }
                 else
                 {
-                    this.AddRoomTab(DungeonsData.StartingEntrances[(int)e.Node.Tag].Room);
+                    AddRoomTab(DungeonsData.StartingEntrances[(int)e.Node.Tag].Room);
                 }
             }
         }
@@ -2468,7 +2468,7 @@ namespace ZeldaFullEditor
 
         public void runtestButton_Click(object? sender, EventArgs e)
         {
-            this.SaveToolStripMenuItem_Click(this.saveToolStripMenuItem, new EventArgs());
+            SaveToolStripMenuItem_Click(saveToolStripMenuItem, new EventArgs());
             if (File.Exists(UIText.TestROM))
             {
                 File.Delete(UIText.TestROM);
@@ -2476,18 +2476,18 @@ namespace ZeldaFullEditor
 
             byte[] data = new byte[ROM.DATA.Length];
             ROM.DATA.CopyTo(data, 0);
-            this.SaveToolStripMenuItem_Click(sender, e);
+            SaveToolStripMenuItem_Click(sender, e);
             _ = AsarCLR.Asar.init();
 
             string ProjectPath = Path.GetDirectoryName(projectFilename);
             if (File.Exists(ProjectPath + "\\Patches\\main.asm"))
             {
-                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(this.projectFilename) + "\\Patches\\main.asm", ref data);
+                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(projectFilename) + "\\Patches\\main.asm", ref data);
             }
 
             if (File.Exists(ProjectPath + "\\Patches\\generated.asm"))
             {
-                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(this.projectFilename) + "\\Patches\\generated.asm", ref data);
+                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(projectFilename) + "\\Patches\\generated.asm", ref data);
                 Console.WriteLine("Patched Generated");
 
             }
@@ -2513,24 +2513,24 @@ namespace ZeldaFullEditor
 
         private void unselectedBGTransparentToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.canSelectUnselectedBG = this.unselectedBGTransparentToolStripMenuItem.Checked;
+            activeScene.canSelectUnselectedBG = unselectedBGTransparentToolStripMenuItem.Checked;
         }
 
         private void comboBox2_SelectedIndexChanged(object? sender, EventArgs e)
         {
             // Doors
-            if (this.comboBox2.SelectedIndex != -1)
+            if (comboBox2.SelectedIndex != -1)
             {
-                if (this.activeScene.room.selectedObject.Count == 1)
+                if (activeScene.room.selectedObject.Count == 1)
                 {
-                    if (this.activeScene.room.selectedObject[0] is Room_Object roomObject)
+                    if (activeScene.room.selectedObject[0] is Room_Object roomObject)
                     {
                         if (roomObject.options == ObjectOption.Door)
                         {
-                            (roomObject as object_door).door_type = this.DoorIndex[this.comboBox2.SelectedIndex];
-                            this.activeScene.room.has_changed = true;
-                            this.activeScene.DrawRoom();
-                            this.activeScene.Refresh();
+                            (roomObject as object_door).door_type = DoorIndex[comboBox2.SelectedIndex];
+                            activeScene.room.has_changed = true;
+                            activeScene.DrawRoom();
+                            activeScene.Refresh();
                         }
                     }
                 }
@@ -2543,7 +2543,7 @@ namespace ZeldaFullEditor
             //return;
             byte[] data = new byte[ROM.DATA.Length];
             ROM.DATA.CopyTo(data, 0);
-            this.SaveToolStripMenuItem_Click(sender, e);
+            SaveToolStripMenuItem_Click(sender, e);
 
             if (File.Exists(UIText.TestROM))
             {
@@ -2555,12 +2555,12 @@ namespace ZeldaFullEditor
             string ProjectPath = Path.GetDirectoryName(projectFilename);
             if (File.Exists(ProjectPath + "\\Patches\\main.asm"))
             {
-                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(this.projectFilename) + "\\Patches\\main.asm", ref data);
+                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(projectFilename) + "\\Patches\\main.asm", ref data);
             }
 
             if (File.Exists(ProjectPath + "\\Patches\\generated.asm"))
             {
-                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(this.projectFilename) + "\\Patches\\generated.asm", ref data);
+                _ = AsarCLR.Asar.patch(Path.GetDirectoryName(projectFilename) + "\\Patches\\generated.asm", ref data);
             }
 
             foreach (AsarCLR.Asarerror error in AsarCLR.Asar.geterrors())
@@ -2569,8 +2569,8 @@ namespace ZeldaFullEditor
             }
 
 			// TODO: KAN REFACTOR Remove these dumb &FFs.
-			data[Constants.startingentrance_room + 1] = (byte)((this.selectedEntrance.Room >> 8) & 0xFF);
-            data[Constants.startingentrance_room] = (byte)(this.selectedEntrance.Room & 0xFF);
+			data[Constants.startingentrance_room + 1] = (byte)((selectedEntrance.Room >> 8) & 0xFF);
+            data[Constants.startingentrance_room] = (byte)(selectedEntrance.Room & 0xFF);
 
 			data[Constants.startingentrance_yposition + 1] = (byte) (selectedEntrance.YPosition >> 8);
 			data[Constants.startingentrance_yposition] = (byte) selectedEntrance.YPosition;
@@ -2598,18 +2598,18 @@ namespace ZeldaFullEditor
 			data[Constants.startingentrance_dungeon] = (byte) selectedEntrance.DungeonID;
 
 			//data[Constants.startingentrance_door] = (byte)(selectedEntrance.Door );
-			data[Constants.startingentrance_floor] = (byte) (this.selectedEntrance.Floor);
-			data[Constants.startingentrance_ladderbg] = (byte) (this.selectedEntrance.LadderBG);
-			data[Constants.startingentrance_scrolling] = (byte) (this.selectedEntrance.Scrolling);
-			data[Constants.startingentrance_scrollquadrant] = (byte) (this.selectedEntrance.ScrollQuadrant);
-			data[Constants.startingentrance_scrolledge + 0] = this.selectedEntrance.CameraBoundaryQN; // 8 bytes per room, HU, FU, HD, FD, HL, FL, HR, FR
-            data[Constants.startingentrance_scrolledge + 1] = this.selectedEntrance.CameraBoundaryFN;
-            data[Constants.startingentrance_scrolledge + 2] = this.selectedEntrance.CameraBoundaryQS;
-            data[Constants.startingentrance_scrolledge + 3] = this.selectedEntrance.CameraBoundaryFS;
-            data[Constants.startingentrance_scrolledge + 4] = this.selectedEntrance.CameraBoundaryQW;
-            data[Constants.startingentrance_scrolledge + 5] = this.selectedEntrance.CameraBoundaryFW;
-            data[Constants.startingentrance_scrolledge + 6] = this.selectedEntrance.CameraBoundaryQE;
-            data[Constants.startingentrance_scrolledge + 7] = this.selectedEntrance.CameraBoundaryFE;
+			data[Constants.startingentrance_floor] = (byte) (selectedEntrance.Floor);
+			data[Constants.startingentrance_ladderbg] = (byte) (selectedEntrance.LadderBG);
+			data[Constants.startingentrance_scrolling] = (byte) (selectedEntrance.Scrolling);
+			data[Constants.startingentrance_scrollquadrant] = (byte) (selectedEntrance.ScrollQuadrant);
+			data[Constants.startingentrance_scrolledge + 0] = selectedEntrance.CameraBoundaryQN; // 8 bytes per room, HU, FU, HD, FD, HL, FL, HR, FR
+            data[Constants.startingentrance_scrolledge + 1] = selectedEntrance.CameraBoundaryFN;
+            data[Constants.startingentrance_scrolledge + 2] = selectedEntrance.CameraBoundaryQS;
+            data[Constants.startingentrance_scrolledge + 3] = selectedEntrance.CameraBoundaryFS;
+            data[Constants.startingentrance_scrolledge + 4] = selectedEntrance.CameraBoundaryQW;
+            data[Constants.startingentrance_scrolledge + 5] = selectedEntrance.CameraBoundaryFW;
+            data[Constants.startingentrance_scrolledge + 6] = selectedEntrance.CameraBoundaryQE;
+            data[Constants.startingentrance_scrolledge + 7] = selectedEntrance.CameraBoundaryFE;
 
             FileStream fileStream = new FileStream(UIText.TestROM, FileMode.CreateNew, FileAccess.Write);
             fileStream.Write(data, 0, data.Length);
@@ -2636,155 +2636,155 @@ namespace ZeldaFullEditor
 
             if (saveFile.ShowDialog() == DialogResult.OK)
             {
-                this.projectFilename = saveFile.FileName;
+                projectFilename = saveFile.FileName;
                 ROMStructure.ProjectName = saveFile.FileName;
-                this.SaveToolStripMenuItem_Click(sender, e);
-                this.saveAs = true;
+                SaveToolStripMenuItem_Click(sender, e);
+                saveAs = true;
 
-                this.Text = string.Format("{0} - {1}", UIText.APPNAME, saveFile.FileName);
+                Text = string.Format("{0} - {1}", UIText.APPNAME, saveFile.FileName);
             }
         }
 
         private void SpriteDisplayMenuItem_Click(object? sender, EventArgs e) {
-			this.boxesToolStripMenuItem.Checked = false;
-			this.graphicsToolStripMenuItem.Checked = false;
+			boxesToolStripMenuItem.Checked = false;
+			graphicsToolStripMenuItem.Checked = false;
 
 			(sender as ToolStripMenuItem).Checked = true;
 
-			if (this.boxesToolStripMenuItem.Checked) {
+			if (boxesToolStripMenuItem.Checked) {
 				showSpritePrev = showSprite = 1;
 			}
 
-			if (this.graphicsToolStripMenuItem.Checked) {
+			if (graphicsToolStripMenuItem.Checked) {
 				showSpritePrev = showSprite = 2;
 			}
 
 			hideSpritesToolStripMenuItem.Checked = true;
-			this.activeScene.Refresh();
+			activeScene.Refresh();
 		}
 
 
         private void X8ToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.x8ToolStripMenuItem.Checked = false;
-            this.x16ToolStripMenuItem.Checked = false;
-            this.x32ToolStripMenuItem.Checked = false;
-            this.x64ToolStripMenuItem.Checked = false;
-            this.x256ToolStripMenuItem.Checked = false;
+            x8ToolStripMenuItem.Checked = false;
+            x16ToolStripMenuItem.Checked = false;
+            x32ToolStripMenuItem.Checked = false;
+            x64ToolStripMenuItem.Checked = false;
+            x256ToolStripMenuItem.Checked = false;
             (sender as ToolStripMenuItem).Checked = true;
-            this.showGridToolStripMenuItem.Checked = true;
+            showGridToolStripMenuItem.Checked = true;
 
-            if (this.x8ToolStripMenuItem.Checked)
+            if (x8ToolStripMenuItem.Checked)
             {
-                this.gridSize = 8;
+                gridSize = 8;
             }
-            else if (this.x16ToolStripMenuItem.Checked)
+            else if (x16ToolStripMenuItem.Checked)
             {
-                this.gridSize = 16;
+                gridSize = 16;
             }
-            else if (this.x32ToolStripMenuItem.Checked)
+            else if (x32ToolStripMenuItem.Checked)
             {
-                this.gridSize = 32;
+                gridSize = 32;
             }
-            else if (this.x64ToolStripMenuItem.Checked)
+            else if (x64ToolStripMenuItem.Checked)
             {
-                this.gridSize = 64;
+                gridSize = 64;
             }
-            else if (this.x256ToolStripMenuItem.Checked)
+            else if (x256ToolStripMenuItem.Checked)
             {
-                this.gridSize = 256;
+                gridSize = 256;
             }
 
-            this.activeScene.showGrid = true;
-            this.activeScene.Refresh();
+            activeScene.showGrid = true;
+            activeScene.Refresh();
         }
 
         public void UpdateUIForRoom(Room room, bool prevent = true)
         {
-            this.propertiesChangedFromForm = prevent;
+            propertiesChangedFromForm = prevent;
 
-            this.headerGroupbox.Text = $"Room header - {room.index:X2} {Room_Name.room_name[room.index]}";
+            headerGroupbox.Text = $"Room header - {room.index:X2} {Room_Name.room_name[room.index]}";
 
-            this.roomProperty_bg2.SelectedIndex = (int)room.bg2;
-            this.roomProperty_tag1.SelectedIndex = (int)room.tag1;
-            this.roomProperty_tag2.SelectedIndex = (int)room.tag2;
-            this.roomProperty_effect.SelectedIndex = (int)room.effect;
-            this.roomProperty_collision.SelectedIndex = (int)room.collision;
+            roomProperty_bg2.SelectedIndex = (int)room.bg2;
+            roomProperty_tag1.SelectedIndex = (int)room.tag1;
+            roomProperty_tag2.SelectedIndex = (int)room.tag2;
+            roomProperty_effect.SelectedIndex = (int)room.effect;
+            roomProperty_collision.SelectedIndex = (int)room.collision;
 
-            this.roomProperty_pit.Checked = room.damagepit;
-            this.roomProperty_sortsprite.Checked = room.sortsprites;
+            roomProperty_pit.Checked = room.damagepit;
+            roomProperty_sortsprite.Checked = room.sortsprites;
 
-            this.RoomProperty_Blockset.HexValue = room.blockset;
-            this.RoomProperty_SpriteSet.HexValue = room.spriteset;
-            this.RoomProperty_Floor1.HexValue = room.floor1;
-            this.RoomProperty_Floor2.HexValue = room.floor2;
-            this.RoomProperty_MessageID.HexValue = room.messageid;
-            this.RoomProperty_Layout.HexValue = room.layout;
-            this.RoomProperty_Palette.HexValue = room.palette;
+            RoomProperty_Blockset.HexValue = room.blockset;
+            RoomProperty_SpriteSet.HexValue = room.spriteset;
+            RoomProperty_Floor1.HexValue = room.floor1;
+            RoomProperty_Floor2.HexValue = room.floor2;
+            RoomProperty_MessageID.HexValue = room.messageid;
+            RoomProperty_Layout.HexValue = room.layout;
+            RoomProperty_Palette.HexValue = room.palette;
 
-            this.RoomProperty_DestinationPit.HexValue = room.holewarp;
-            this.RoomProperty_DestinationStair1.HexValue = room.staircase1;
-            this.RoomProperty_DestinationStair2.HexValue = room.staircase2;
-            this.RoomProperty_DestinationStair3.HexValue = room.staircase3;
-            this.RoomProperty_DestinationStair4.HexValue = room.staircase4;
+            RoomProperty_DestinationPit.HexValue = room.holewarp;
+            RoomProperty_DestinationStair1.HexValue = room.staircase1;
+            RoomProperty_DestinationStair2.HexValue = room.staircase2;
+            RoomProperty_DestinationStair3.HexValue = room.staircase3;
+            RoomProperty_DestinationStair4.HexValue = room.staircase4;
 
-            this.bg2checkbox1.Checked = room.holewarp_plane == 2;
-            this.bg2checkbox2.Checked = room.staircase1Plane == 2;
-            this.bg2checkbox3.Checked = room.staircase2Plane == 2;
-            this.bg2checkbox4.Checked = room.staircase3Plane == 2;
-            this.bg2checkbox5.Checked = room.staircase4Plane == 2;
+            bg2checkbox1.Checked = room.holewarp_plane == 2;
+            bg2checkbox2.Checked = room.staircase1Plane == 2;
+            bg2checkbox3.Checked = room.staircase2Plane == 2;
+            bg2checkbox4.Checked = room.staircase3Plane == 2;
+            bg2checkbox5.Checked = room.staircase4Plane == 2;
 
             foreach (Room_Object o in DungeonOverlays.loadedOverlay)
             {
                 o.setRoom(room); // update the room for the gfx
             }
 
-            this.propertiesChangedFromForm = false;
+            propertiesChangedFromForm = false;
         }
 
 
 		public void UpdateRoomInfo()
         {
-            if (!this.propertiesChangedFromForm && this.activeScene.room != null)
+            if (!propertiesChangedFromForm && activeScene.room != null)
             {
-                this.activeScene.room.bg2 = (Background2)this.roomProperty_bg2.SelectedIndex;
-                this.activeScene.room.tag1 = (TagKey)this.roomProperty_tag1.SelectedIndex;
-                this.activeScene.room.tag2 = (TagKey)this.roomProperty_tag2.SelectedIndex;
-                this.activeScene.room.effect = (EffectKey)this.roomProperty_effect.SelectedIndex;
-                this.activeScene.room.collision = (CollisionKey)this.roomProperty_collision.SelectedIndex;
+                activeScene.room.bg2 = (Background2)roomProperty_bg2.SelectedIndex;
+                activeScene.room.tag1 = (TagKey)roomProperty_tag1.SelectedIndex;
+                activeScene.room.tag2 = (TagKey)roomProperty_tag2.SelectedIndex;
+                activeScene.room.effect = (EffectKey)roomProperty_effect.SelectedIndex;
+                activeScene.room.collision = (CollisionKey)roomProperty_collision.SelectedIndex;
 
-                this.activeScene.room.blockset = (byte)this.RoomProperty_Blockset.HexValue;
-                this.activeScene.room.floor1 = (byte)this.RoomProperty_Floor1.HexValue;
-                this.activeScene.room.floor2 = (byte)this.RoomProperty_Floor2.HexValue;
-                this.activeScene.room.layout = (byte)this.RoomProperty_Layout.HexValue;
+                activeScene.room.blockset = (byte)RoomProperty_Blockset.HexValue;
+                activeScene.room.floor1 = (byte)RoomProperty_Floor1.HexValue;
+                activeScene.room.floor2 = (byte)RoomProperty_Floor2.HexValue;
+                activeScene.room.layout = (byte)RoomProperty_Layout.HexValue;
 
-                this.activeScene.room.messageid = (short)this.RoomProperty_MessageID.HexValue;
-                this.activeScene.room.palette = (byte)this.RoomProperty_Palette.HexValue;
+                activeScene.room.messageid = (short)RoomProperty_MessageID.HexValue;
+                activeScene.room.palette = (byte)RoomProperty_Palette.HexValue;
 
-                this.activeScene.room.holewarp = (byte)this.RoomProperty_DestinationPit.HexValue;
-                this.activeScene.room.staircase1 = (byte)this.RoomProperty_DestinationStair1.HexValue;
-                this.activeScene.room.staircase2 = (byte)this.RoomProperty_DestinationStair2.HexValue;
-                this.activeScene.room.staircase3 = (byte)this.RoomProperty_DestinationStair3.HexValue;
-                this.activeScene.room.staircase4 = (byte)this.RoomProperty_DestinationStair4.HexValue;
+                activeScene.room.holewarp = (byte)RoomProperty_DestinationPit.HexValue;
+                activeScene.room.staircase1 = (byte)RoomProperty_DestinationStair1.HexValue;
+                activeScene.room.staircase2 = (byte)RoomProperty_DestinationStair2.HexValue;
+                activeScene.room.staircase3 = (byte)RoomProperty_DestinationStair3.HexValue;
+                activeScene.room.staircase4 = (byte)RoomProperty_DestinationStair4.HexValue;
 
-                this.activeScene.room.holewarp_plane = (byte)(this.bg2checkbox1.Checked ? 2 : 0);
-                this.activeScene.room.staircase1Plane = (byte)(this.bg2checkbox2.Checked ? 2 : 0);
-                this.activeScene.room.staircase2Plane = (byte)(this.bg2checkbox3.Checked ? 2 : 0);
-                this.activeScene.room.staircase3Plane = (byte)(this.bg2checkbox4.Checked ? 2 : 0);
-                this.activeScene.room.staircase4Plane = (byte)(this.bg2checkbox5.Checked ? 2 : 0);
+                activeScene.room.holewarp_plane = (byte)(bg2checkbox1.Checked ? 2 : 0);
+                activeScene.room.staircase1Plane = (byte)(bg2checkbox2.Checked ? 2 : 0);
+                activeScene.room.staircase2Plane = (byte)(bg2checkbox3.Checked ? 2 : 0);
+                activeScene.room.staircase3Plane = (byte)(bg2checkbox4.Checked ? 2 : 0);
+                activeScene.room.staircase4Plane = (byte)(bg2checkbox5.Checked ? 2 : 0);
 
-                this.activeScene.room.damagepit = this.roomProperty_pit.Checked;
-                this.activeScene.room.sortsprites = this.roomProperty_sortsprite.Checked;
+                activeScene.room.damagepit = roomProperty_pit.Checked;
+                activeScene.room.sortsprites = roomProperty_sortsprite.Checked;
 
-                this.activeScene.room.spriteset = (byte)this.RoomProperty_SpriteSet.HexValue;
+                activeScene.room.spriteset = (byte)RoomProperty_SpriteSet.HexValue;
 
-                if (!this.visibleEntranceGFX)
+                if (!visibleEntranceGFX)
                 {
-                    this.activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(this.entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
+                    activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
                 }
                 else
                 {
-                    this.activeScene.room.reloadGfx();
+                    activeScene.room.reloadGfx();
                 }
 
                 /*
@@ -2792,52 +2792,52 @@ namespace ZeldaFullEditor
                 redoRoom[activeScene.room.index].Clear();
                 */
 
-                GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-                this.activeScene.SetPalettesBlack();
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
-                this.activeScene.room.has_changed = true;
-                this.CheckAnyChanges();
+                GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+                activeScene.SetPalettesBlack();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
+                activeScene.room.has_changed = true;
+                CheckAnyChanges();
             }
         }
 
         public void UpdateEntranceInfos()
         {
-            if (!this.propertiesChangedFromForm)
+            if (!propertiesChangedFromForm)
             {
-                this.selectedEntrance.Blockset = (byte)this.EntranceProperties_Blockset.HexValue;
-                this.selectedEntrance.Room = (short)this.EntranceProperties_RoomID.HexValue;
+                selectedEntrance.Blockset = (byte)EntranceProperties_Blockset.HexValue;
+                selectedEntrance.Room = (short)EntranceProperties_RoomID.HexValue;
 
-                this.selectedEntrance.FaceDown = this.facedownCheckbox.Checked;
+                selectedEntrance.FaceDown = facedownCheckbox.Checked;
 
-                if (this.EntranceProperties_FloorSel.SelectedIndex >= 0)
+                if (EntranceProperties_FloorSel.SelectedIndex >= 0)
                 {
-                    this.selectedEntrance.Floor = (this.EntranceProperties_FloorSel.SelectedItem as Constants.FloorNumber).ByteValue;
+                    selectedEntrance.Floor = (EntranceProperties_FloorSel.SelectedItem as Constants.FloorNumber).ByteValue;
                 }
 
-                this.selectedEntrance.DungeonID = (byte)this.EntranceProperties_DungeonID.HexValue;
-                this.selectedEntrance.Music = (byte)this.EntranceProperties_Music.HexValue;
+                selectedEntrance.DungeonID = (byte)EntranceProperties_DungeonID.HexValue;
+                selectedEntrance.Music = (byte)EntranceProperties_Music.HexValue;
 
                 //this.selectedEntrance.Exit = (byte)this.EntranceProperties_Exit.HexValue;
 
-                this.selectedEntrance.LadderBG = (byte)(this.entranceProperty_bg.Checked ? 0x10 : 0x00);
+                selectedEntrance.LadderBG = (byte)(entranceProperty_bg.Checked ? 0x10 : 0x00);
 
-                this.selectedEntrance.CameraBoundaryQN = (byte)this.EntranceProperty_BoundaryQN.HexValue;
-                this.selectedEntrance.CameraBoundaryFN = (byte)this.EntranceProperty_BoundaryFN.HexValue;
-                this.selectedEntrance.CameraBoundaryQS = (byte)this.EntranceProperty_BoundaryQS.HexValue;
-                this.selectedEntrance.CameraBoundaryFS = (byte)this.EntranceProperty_BoundaryFS.HexValue;
-                this.selectedEntrance.CameraBoundaryQW = (byte)this.EntranceProperty_BoundaryQW.HexValue;
-                this.selectedEntrance.CameraBoundaryFW = (byte)this.EntranceProperty_BoundaryFW.HexValue;
-                this.selectedEntrance.CameraBoundaryQE = (byte)this.EntranceProperty_BoundaryQE.HexValue;
-                this.selectedEntrance.CameraBoundaryFE = (byte)this.EntranceProperty_BoundaryFE.HexValue;
+                selectedEntrance.CameraBoundaryQN = (byte)EntranceProperty_BoundaryQN.HexValue;
+                selectedEntrance.CameraBoundaryFN = (byte)EntranceProperty_BoundaryFN.HexValue;
+                selectedEntrance.CameraBoundaryQS = (byte)EntranceProperty_BoundaryQS.HexValue;
+                selectedEntrance.CameraBoundaryFS = (byte)EntranceProperty_BoundaryFS.HexValue;
+                selectedEntrance.CameraBoundaryQW = (byte)EntranceProperty_BoundaryQW.HexValue;
+                selectedEntrance.CameraBoundaryFW = (byte)EntranceProperty_BoundaryFW.HexValue;
+                selectedEntrance.CameraBoundaryQE = (byte)EntranceProperty_BoundaryQE.HexValue;
+                selectedEntrance.CameraBoundaryFE = (byte)EntranceProperty_BoundaryFE.HexValue;
 
-                this.selectedEntrance.XPosition = (ushort)this.EntranceProperties_PlayerX.HexValue;
-                this.selectedEntrance.YPosition = (ushort)this.EntranceProperties_PlayerY.HexValue;
-                this.selectedEntrance.CameraX = (ushort)this.EntranceProperties_CameraY.HexValue;
-                this.selectedEntrance.CameraY = (ushort)this.EntranceProperties_CameraX.HexValue;
-                this.selectedEntrance.CameraTriggerX = (ushort)this.EntranceProperties_CameraTriggerX.HexValue;
-                this.selectedEntrance.CameraTriggerY = (ushort)this.EntranceProperties_CameraTriggerY.HexValue;
+                selectedEntrance.XPosition = (ushort)EntranceProperties_PlayerX.HexValue;
+                selectedEntrance.YPosition = (ushort)EntranceProperties_PlayerY.HexValue;
+                selectedEntrance.CameraX = (ushort)EntranceProperties_CameraY.HexValue;
+                selectedEntrance.CameraY = (ushort)EntranceProperties_CameraX.HexValue;
+                selectedEntrance.CameraTriggerX = (ushort)EntranceProperties_CameraTriggerX.HexValue;
+                selectedEntrance.CameraTriggerY = (ushort)EntranceProperties_CameraTriggerY.HexValue;
 
                 //Console.WriteLine("Pos X: " + EntranceProperties_PlayerX.HexValue.ToString() + " Pos Y: " + EntranceProperties_PlayerY.HexValue.ToString());
                 //Console.WriteLine("Camera X: " + EntranceProperties_CameraX.HexValue.ToString() + " Camera Y: " + EntranceProperties_CameraY.HexValue.ToString());
@@ -2859,80 +2859,80 @@ namespace ZeldaFullEditor
                     this.selectedEntrance.Exit = 0;
                 }*/
 
-                this.selectedEntrance.Exit = (short)(((dooryHexbox.HexValue << 6) + (doorxHexbox.HexValue & 0x3F)) << 1);
+                selectedEntrance.Exit = (short)(((dooryHexbox.HexValue << 6) + (doorxHexbox.HexValue & 0x3F)) << 1);
                 if (facedownCheckbox.Checked )
                 {
                     selectedEntrance.Exit = (short)(selectedEntrance.Exit | 0xC001);
                 }
 
                 byte b = 0;
-                if (this.entranceProperty_hscroll.Checked)
+                if (entranceProperty_hscroll.Checked)
                 {
                     b |= 0x20;
                 }
 
-                if (this.entranceProperty_vscroll.Checked)
+                if (entranceProperty_vscroll.Checked)
                 {
                     b |= 0x02;
                 }
 
-                if (this.entranceProperty_quadbr.Checked) // Bottom right
+                if (entranceProperty_quadbr.Checked) // Bottom right
                 {
-                    this.selectedEntrance.ScrollQuadrant = 0x12;
+                    selectedEntrance.ScrollQuadrant = 0x12;
                 }
-                else if (this.entranceProperty_quadbl.Checked) // Bottom left
+                else if (entranceProperty_quadbl.Checked) // Bottom left
                 {
-                    this.selectedEntrance.ScrollQuadrant = 0x02;
+                    selectedEntrance.ScrollQuadrant = 0x02;
                 }
-                else if (this.entranceProperty_quadtl.Checked) // Top left
+                else if (entranceProperty_quadtl.Checked) // Top left
                 {
-                    this.selectedEntrance.ScrollQuadrant = 0x00;
+                    selectedEntrance.ScrollQuadrant = 0x00;
                 }
-                else if (this.entranceProperty_quadtr.Checked) // Top right
+                else if (entranceProperty_quadtr.Checked) // Top right
                 {
-                    this.selectedEntrance.ScrollQuadrant = 0x10;
+                    selectedEntrance.ScrollQuadrant = 0x10;
                 }
 
                 //if (entranceProperty_quadbl)
 
-                this.selectedEntrance.Scrolling = b;
+                selectedEntrance.Scrolling = b;
 
-                GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-                this.activeScene.SetPalettesBlack();
+                GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+                activeScene.SetPalettesBlack();
 
-                if (!this.visibleEntranceGFX)
+                if (!visibleEntranceGFX)
                 {
-                    this.activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(this.entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
+                    activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
                 }
                 else
                 {
-                    this.activeScene.room.reloadGfx();
+                    activeScene.room.reloadGfx();
                 }
 
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
-                this.activeScene.room.has_changed = true;
+                activeScene.DrawRoom();
+                activeScene.Refresh();
+                activeScene.room.has_changed = true;
 
-                this.anychange = true;
+                anychange = true;
             }
 
-            if (this.EntranceProperties_Music.HexValue <= 0x22)
+            if (EntranceProperties_Music.HexValue <= 0x22)
             {
-                toolTip1.SetToolTip(this.EntranceProperties_Music, Constants.musicNames[this.EntranceProperties_Music.HexValue]);
+                toolTip1.SetToolTip(EntranceProperties_Music, Constants.musicNames[EntranceProperties_Music.HexValue]);
             }
             else
             {
-                toolTip1.SetToolTip(this.EntranceProperties_Music, "Unknown");
+                toolTip1.SetToolTip(EntranceProperties_Music, "Unknown");
             }
         }
 
         public void closeRoom(int index)
         {
             int closedRoom = -1;
-            for (int j = 0; j < this.opened_rooms.Count; j++)
+            for (int j = 0; j < opened_rooms.Count; j++)
             {
-                if (this.opened_rooms[j].index == index)
+                if (opened_rooms[j].index == index)
                 {
                     closedRoom = j;
                     break;
@@ -2941,7 +2941,7 @@ namespace ZeldaFullEditor
 
             if (closedRoom != -1)
             {
-                this.opened_rooms.RemoveAt(closedRoom);
+                opened_rooms.RemoveAt(closedRoom);
             }
         }
 
@@ -2950,47 +2950,47 @@ namespace ZeldaFullEditor
         {
             if (NetZS.connected)
             {
-                this.closeRoom((this.DunRoomTabControl.TabPages[i].Tag as Room).index);
-                this.DunRoomTabControl.TabPages.RemoveAt(i);
-                if (this.DunRoomTabControl.TabPages.Count == 0)
+                closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                DunRoomTabControl.TabPages.RemoveAt(i);
+                if (DunRoomTabControl.TabPages.Count == 0)
                 {
-                    this.DunRoomTabControl.Visible = false;
-                    this.activeScene.Clear();
-                    this.activeScene.room = null;
-                    this.activeScene.Refresh();
+                    DunRoomTabControl.Visible = false;
+                    activeScene.Clear();
+                    activeScene.room = null;
+                    activeScene.Refresh();
                 }
 
                 return;
             }
 
-            if ((this.DunRoomTabControl.TabPages[i].Tag as Room).has_changed)
+            if ((DunRoomTabControl.TabPages[i].Tag as Room).has_changed)
             {
                 switch (UIText.WarnAboutSaving(UIText.RoomWarning))
                 {
                     case DialogResult.Yes:
-                        DungeonsData.AllRooms[(this.DunRoomTabControl.TabPages[i].Tag as Room).index] = (Room)(this.DunRoomTabControl.TabPages[i].Tag as Room).Clone();
-                        this.closeRoom((this.DunRoomTabControl.TabPages[i].Tag as Room).index);
-                        this.DunRoomTabControl.TabPages.RemoveAt(i);
+                        DungeonsData.AllRooms[(DunRoomTabControl.TabPages[i].Tag as Room).index] = (Room)(DunRoomTabControl.TabPages[i].Tag as Room).Clone();
+                        closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                        DunRoomTabControl.TabPages.RemoveAt(i);
 
                         // TODO: This needs to be made a function.
-                        if (this.DunRoomTabControl.TabPages.Count == 0)
+                        if (DunRoomTabControl.TabPages.Count == 0)
                         {
-                            this.activeScene.Clear();
-                            this.DunRoomTabControl.Visible = false;
-                            this.activeScene.Refresh();
+                            activeScene.Clear();
+                            DunRoomTabControl.Visible = false;
+                            activeScene.Refresh();
                         }
 
                         break;
 
                     case DialogResult.No:
-                        this.closeRoom((this.DunRoomTabControl.TabPages[i].Tag as Room).index);
-                        this.DunRoomTabControl.TabPages.RemoveAt(i);
+                        closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                        DunRoomTabControl.TabPages.RemoveAt(i);
 
-                        if (this.DunRoomTabControl.TabPages.Count == 0)
+                        if (DunRoomTabControl.TabPages.Count == 0)
                         {
-                            this.activeScene.Clear();
-                            this.DunRoomTabControl.Visible = false;
-                            this.activeScene.Refresh();
+                            activeScene.Clear();
+                            DunRoomTabControl.Visible = false;
+                            activeScene.Refresh();
                         }
 
                         break;
@@ -2998,18 +2998,18 @@ namespace ZeldaFullEditor
             }
             else
             {
-                this.closeRoom((this.DunRoomTabControl.TabPages[i].Tag as Room).index);
-                this.DunRoomTabControl.TabPages.RemoveAt(i);
-                if (this.DunRoomTabControl.TabPages.Count == 0)
+                closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                DunRoomTabControl.TabPages.RemoveAt(i);
+                if (DunRoomTabControl.TabPages.Count == 0)
                 {
-                    this.DunRoomTabControl.Visible = false;
-                    this.activeScene.Clear();
-                    this.activeScene.room = null;
-                    this.activeScene.Refresh();
+                    DunRoomTabControl.Visible = false;
+                    activeScene.Clear();
+                    activeScene.room = null;
+                    activeScene.Refresh();
                 }
             }
 
-            this.DunRoomTabControl.Refresh();
+            DunRoomTabControl.Refresh();
         }
 
         private void DunRoomTabControl_MouseClick(object? sender, MouseEventArgs e)
@@ -3019,60 +3019,60 @@ namespace ZeldaFullEditor
 
         private void DunRoomTabControl_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            if (this.DunRoomTabControl.TabPages.Count > 0)
+            if (DunRoomTabControl.TabPages.Count > 0)
             {
-                this.activeScene.room = this.DunRoomTabControl.TabPages[this.DunRoomTabControl.SelectedIndex].Tag as Room;
-                this.activeScene.updateRoomInfos(this);
+                activeScene.room = DunRoomTabControl.TabPages[DunRoomTabControl.SelectedIndex].Tag as Room;
+                activeScene.updateRoomInfos(this);
 
-                if (DungeonsData.UndoRoom[this.activeScene.room.index].Count > 0)
+                if (DungeonsData.UndoRoom[activeScene.room.index].Count > 0)
                 {
-                    this.undoButton.Enabled = true;
-                    this.undoToolStripMenuItem.Enabled = true;
+                    undoButton.Enabled = true;
+                    undoToolStripMenuItem.Enabled = true;
                 }
                 else
                 {
                     // TODO: Is this wrong?
-                    this.redoButton.Enabled = false;
-                    this.redoToolStripMenuItem.Enabled = false;
+                    redoButton.Enabled = false;
+                    redoToolStripMenuItem.Enabled = false;
                 }
 
-                if (DungeonsData.RedoRoom[this.activeScene.room.index].Count > 0)
+                if (DungeonsData.RedoRoom[activeScene.room.index].Count > 0)
                 {
-                    this.redoButton.Enabled = true;
-                    this.redoToolStripMenuItem.Enabled = true;
+                    redoButton.Enabled = true;
+                    redoToolStripMenuItem.Enabled = true;
                 }
                 else
                 {
-                    this.redoButton.Enabled = false;
-                    this.redoToolStripMenuItem.Enabled = false;
+                    redoButton.Enabled = false;
+                    redoToolStripMenuItem.Enabled = false;
                 }
 
-                if (!this.visibleEntranceGFX)
+                if (!visibleEntranceGFX)
                 {
-                    this.activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(this.entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
+                    activeScene.room.reloadGfx(DungeonsData.Entrances[int.Parse(entrancetreeView.SelectedNode.Tag.ToString())].Blockset);
                 }
                 else
                 {
-                    this.activeScene.room.reloadGfx();
+                    activeScene.room.reloadGfx();
                 }
 
-                GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-                this.activeScene.SetPalettesBlack();
+                GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+                GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+                activeScene.SetPalettesBlack();
 
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
-                this.spritesView1.updateSize();
-                this.spritesView1.Refresh();
-                this.objectViewer1.updateSize();
-                this.objectViewer1.Refresh();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
+                spritesView1.updateSize();
+                spritesView1.Refresh();
+                objectViewer1.updateSize();
+                objectViewer1.Refresh();
             }
             else
             {
-                this.activeScene.Clear();
+                activeScene.Clear();
             }
 
-            this.mapPicturebox.Refresh();
+            mapPicturebox.Refresh();
         }
 
         public void InitObjectsList()
@@ -3147,37 +3147,37 @@ namespace ZeldaFullEditor
 
         private void tabControl1_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            this.objectViewer1.updateSize();
-            this.spritesView1.updateSize();
+            objectViewer1.updateSize();
+            spritesView1.updateSize();
         }
 
         private void checkBox1_CheckedChanged(object? sender, EventArgs e)
         {
-            this.objectViewer1.showName = this.showNameObjectCheckbox.Checked;
-            this.objectViewer1.updateSize();
-            this.objectViewer1.Refresh();
+            objectViewer1.showName = showNameObjectCheckbox.Checked;
+            objectViewer1.updateSize();
+            objectViewer1.Refresh();
         }
 
         // TODO: Merge identical events.
         private void entranceProperty_room_TextChanged(object? sender, EventArgs e)
         {
-            this.UpdateEntranceInfos();
+            UpdateEntranceInfos();
         }
 
         private void entranceProperty_vscroll_CheckedChanged(object? sender, EventArgs e)
         {
-            this.UpdateEntranceInfos();
+            UpdateEntranceInfos();
         }
 
         private void entranceProperty_quadtl_CheckedChanged(object? sender, EventArgs e)
         {
-            this.UpdateEntranceInfos();
+            UpdateEntranceInfos();
         }
 
         private void spritesView1_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            this.activeScene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
-            this.overworldEditor.scene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
+            activeScene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
+            overworldEditor.scene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
         }
 
         private void ExportDungeonPNGToolStripClick(object? sender, EventArgs e)
@@ -3190,18 +3190,18 @@ namespace ZeldaFullEditor
             int lowerY = 16; // What we need to remove from the image to the right.
             int higherX = 0; // What we need to remove from the image to the left.
             int higherY = 0; // What we need to remove from the image to the right.
-            Room savedRoom = this.activeScene.room;
-            this.activeScene.forPreview = true;
+            Room savedRoom = activeScene.room;
+            activeScene.forPreview = true;
 
             Directory.CreateDirectory(Constants.PNGFolderName);
 
-            if (this.selectedMapPng.Count > 0)
+            if (selectedMapPng.Count > 0)
             {
                 Bitmap bitmap = new Bitmap(8192, 10752);
 
                 using (Graphics graphics = Graphics.FromImage(bitmap))
                 {
-                    foreach (short s in this.selectedMapPng)
+                    foreach (short s in selectedMapPng)
                     {
                         if (s < DungeonsData.AllRooms.Length && DungeonsData.AllRooms[s] != null)
                         {
@@ -3227,15 +3227,15 @@ namespace ZeldaFullEditor
                                 higherY = cy;
                             }
 
-                            this.activeScene.room = DungeonsData.AllRooms[s];
-                            this.activeScene.room.reloadGfx();
-                            GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-                            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-                            this.activeScene.DrawRoom();
+                            activeScene.room = DungeonsData.AllRooms[s];
+                            activeScene.room.reloadGfx();
+                            GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+                            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+                            activeScene.DrawRoom();
 
-                            this.activeScene.Refresh();
+                            activeScene.Refresh();
 
-                            graphics.DrawImage(this.activeScene.tempBitmap, new Point(cx * 512, cy * 512));
+                            graphics.DrawImage(activeScene.tempBitmap, new Point(cx * 512, cy * 512));
                             //activeScene.DrawToBitmap(b, new Rectangle(cx * 512, cy * 512, 512, 512));
                         }
                     }
@@ -3264,29 +3264,29 @@ namespace ZeldaFullEditor
                 Bitmap bitmap = new Bitmap(512, 512);
                 using (Graphics graphics = Graphics.FromImage(bitmap))
                 {
-                    this.activeScene.DrawRoom();
-                    this.activeScene.Refresh();
+                    activeScene.DrawRoom();
+                    activeScene.Refresh();
 
-                    graphics.DrawImage(this.activeScene.tempBitmap, new Point(0, 0));
+                    graphics.DrawImage(activeScene.tempBitmap, new Point(0, 0));
                 }
                 bitmap.Save(Constants.PNGFolderName + Constants.DungeonSingleMapPNGName);
             }
 
-            this.activeScene.forPreview = false;
-            this.activeScene.room = savedRoom;
-            this.activeScene.room.reloadGfx();
-            GFX.loadedPalettes = GFX.LoadDungeonPalette(this.activeScene.room.palette);
-            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(this.activeScene.room.palette);
-            this.activeScene.DrawRoom();
-            this.activeScene.Refresh();
+            activeScene.forPreview = false;
+            activeScene.room = savedRoom;
+            activeScene.room.reloadGfx();
+            GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+            GFX.loadedSprPalettes = GFX.LoadSpritesPalette(activeScene.room.palette);
+            activeScene.DrawRoom();
+            activeScene.Refresh();
         }
 
         private void litCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
             //if (activeScene.updating_info && activeScene.room.selectedObject[0] is Room_Object robj)
             //{
-            Room_Object roomObject = (Room_Object)this.activeScene.room.selectedObject[0];
-            roomObject.lit = this.litCheckbox.Checked;
+            Room_Object roomObject = (Room_Object)activeScene.room.selectedObject[0];
+            roomObject.lit = litCheckbox.Checked;
             //}
         }
 
@@ -3298,11 +3298,11 @@ namespace ZeldaFullEditor
 
         private void SpritesubtypeUpDown_ValueChanged(object? sender, EventArgs e)
         {
-            if (!this.activeScene.updating_info)
+            if (!activeScene.updating_info)
             {
-                if (this.activeScene.room.selectedObject.Count != 0 && this.activeScene.room.selectedObject[0] is Sprite sprite)
+                if (activeScene.room.selectedObject.Count != 0 && activeScene.room.selectedObject[0] is Sprite sprite)
                 {
-                    sprite.subtype = (byte)this.spritesubtypeUpDown.Value;
+                    sprite.subtype = (byte)spritesubtypeUpDown.Value;
                 }
 
                 Console.WriteLine("WTF?!?!?");
@@ -3314,7 +3314,7 @@ namespace ZeldaFullEditor
             GotoRoom gotoRoom = new GotoRoom();
             if (gotoRoom.ShowDialog() == DialogResult.OK)
             {
-                this.AddRoomTab((short)gotoRoom.SelectedRoom);
+                AddRoomTab((short)gotoRoom.SelectedRoom);
             }
         }
 
@@ -3339,7 +3339,7 @@ namespace ZeldaFullEditor
 		// TODO: KAN REFACTOR - alpha on unloaded rooms.
 		private void MapPicturebox_Paint(object? sender, PaintEventArgs e)
         {
-            if (!this.projectLoaded)
+            if (!projectLoaded)
             {
                 return;
             }
@@ -3398,31 +3398,31 @@ namespace ZeldaFullEditor
 
         private void HideSpritesToolStripMenuItem_CheckStateChanged(object? sender, EventArgs e)
         {
-            this.showSprite = this.hideSpritesToolStripMenuItem.Checked ? showSpritePrev : 0;
-            this.showChest = this.hideChestItemsToolStripMenuItem.Checked;
-            this.showItems = this.hideItemsToolStripMenuItem.Checked;
-            this.showDoorsIDs = this.showDoorIDsToolStripMenuItem.Checked;
-            this.showChestIDs = this.showChestsIDsToolStripMenuItem.Checked;
-            this.showStairIDs = this.showStairIndexToolStripMenuItem.Checked;
-            this.showSpriteText = this.textSpriteToolStripMenuItem.Checked;
-            this.showChestText = this.textChestItemToolStripMenuItem.Checked;
-            this.showItemsText = this.textPotItemToolStripMenuItem.Checked;
-            this.visibleEntranceGFX = this.disableEntranceGFXToolStripMenuItem.Checked;
-            this.showSpriteIndexUW = this.showSpriteIndexToolStripMenuItem.Checked;
-            this.x2zoom = this.xScreenToolStripMenuItem.Checked;
+            showSprite = hideSpritesToolStripMenuItem.Checked ? showSpritePrev : 0;
+            showChest = hideChestItemsToolStripMenuItem.Checked;
+            showItems = hideItemsToolStripMenuItem.Checked;
+            showDoorsIDs = showDoorIDsToolStripMenuItem.Checked;
+            showChestIDs = showChestsIDsToolStripMenuItem.Checked;
+            showStairIDs = showStairIndexToolStripMenuItem.Checked;
+            showSpriteText = textSpriteToolStripMenuItem.Checked;
+            showChestText = textChestItemToolStripMenuItem.Checked;
+            showItemsText = textPotItemToolStripMenuItem.Checked;
+            visibleEntranceGFX = disableEntranceGFXToolStripMenuItem.Checked;
+            showSpriteIndexUW = showSpriteIndexToolStripMenuItem.Checked;
+            x2zoom = xScreenToolStripMenuItem.Checked;
 
-            if (this.x2zoom)
+            if (x2zoom)
             {
-                this.activeScene.Size = Constants.Size1024x1024;
-                this.panel3.Location = new Point(1032, -1);
+                activeScene.Size = Constants.Size1024x1024;
+                panel3.Location = new Point(1032, -1);
             }
             else
             {
-                this.activeScene.Size = Constants.Size512x512;
-                this.panel3.Location = new Point(520, -1);
+                activeScene.Size = Constants.Size512x512;
+                panel3.Location = new Point(520, -1);
             }
 
-            this.activeScene.Refresh();
+            activeScene.Refresh();
         }
 
         private void DungeonsPropertiesToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -3433,9 +3433,9 @@ namespace ZeldaFullEditor
 
         private void Button1_Click(object? sender, EventArgs e)
         {
-            if (this.DunRoomTabControl.SelectedIndex != -1)
+            if (DunRoomTabControl.SelectedIndex != -1)
             {
-                this.DunRoomTabControl.TabPages.RemoveAt(this.DunRoomTabControl.SelectedIndex);
+                DunRoomTabControl.TabPages.RemoveAt(DunRoomTabControl.SelectedIndex);
             }
         }
 
@@ -3452,7 +3452,7 @@ namespace ZeldaFullEditor
 
         private void PrintRoomObjectsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            foreach (Room_Object roomObject in this.activeScene.room.tilesObjects)
+            foreach (Room_Object roomObject in activeScene.room.tilesObjects)
             {
                 if (roomObject.options == ObjectOption.Door)
                 {
@@ -3472,7 +3472,7 @@ namespace ZeldaFullEditor
         private void RemoveMasksObjectsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             List<Room_Object> toRemove = new List<Room_Object>();
-            foreach (Room_Object roomObject in this.activeScene.room.tilesObjects)
+            foreach (Room_Object roomObject in activeScene.room.tilesObjects)
             {
                 if (roomObject.name.ToLower().Contains("bg2"))
                 {
@@ -3491,7 +3491,7 @@ namespace ZeldaFullEditor
 
             foreach (Room_Object roomObject in toRemove)
             {
-                _ = this.activeScene.room.tilesObjects.Remove(roomObject);
+                _ = activeScene.room.tilesObjects.Remove(roomObject);
             }
         }
 
@@ -3500,18 +3500,18 @@ namespace ZeldaFullEditor
             GotoRoom gotoRoom = new GotoRoom();
             if (gotoRoom.ShowDialog() == DialogResult.OK)
             {
-                this.AddRoomTab((short)gotoRoom.SelectedRoom);
+                AddRoomTab((short)gotoRoom.SelectedRoom);
             }
         }
 
         private void ClearSelectedRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.room.tilesObjects.Clear();
-            this.activeScene.room.pot_items.Clear();
-            this.activeScene.room.sprites.Clear();
-            this.activeScene.room.chest_list.Clear();
-            this.activeScene.DrawRoom();
-            this.activeScene.Refresh();
+            activeScene.room.tilesObjects.Clear();
+            activeScene.room.pot_items.Clear();
+            activeScene.room.sprites.Clear();
+            activeScene.room.chest_list.Clear();
+            activeScene.DrawRoom();
+            activeScene.Refresh();
         }
 
         private void ClearAllRoomsToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -3526,19 +3526,19 @@ namespace ZeldaFullEditor
                     room.chest_list.Clear();
                 }
 
-                this.activeScene.DrawRoom();
-                this.activeScene.Refresh();
+                activeScene.DrawRoom();
+                activeScene.Refresh();
             }
         }
 
         private void MouseEntranceButton_Click(object? sender, EventArgs e)
         {
-            this.settingEntrance = true;
-            this.activeScene.mouse_down = false;
-            this.activeScene.selectedDragObject = null;
-            this.activeScene.selectedDragSprite = null;
-            this.activeScene.room.selectedObject.Clear();
-            this.activeScene.selectedMode = ObjectMode.EntrancePlacing;
+            settingEntrance = true;
+            activeScene.mouse_down = false;
+            activeScene.selectedDragObject = null;
+            activeScene.selectedDragSprite = null;
+            activeScene.room.selectedObject.Clear();
+            activeScene.selectedMode = ObjectMode.EntrancePlacing;
         }
 
         private void ExportAsASMToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -3549,7 +3549,7 @@ namespace ZeldaFullEditor
                 if (saveFile.ShowDialog() == DialogResult.OK)
                 {
                     FileStream fileStream = new FileStream(saveFile.FileName, FileMode.OpenOrCreate, FileAccess.Write);
-                    byte[] roomdata = this.activeScene.room.getTilesBytes();
+                    byte[] roomdata = activeScene.room.getTilesBytes();
                     fileStream.Write(roomdata, 0, roomdata.Length);
                     fileStream.Close();
                 }
@@ -3558,30 +3558,30 @@ namespace ZeldaFullEditor
 
         private void VRAMViewerToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.vramViewer = new VramViewer();
+            vramViewer = new VramViewer();
             WindowPanel windowPanel = new WindowPanel();
             windowPanel.Location = Constants.Point_512_0;
-            windowPanel.containerPanel.Controls.Add(this.vramViewer);
+            windowPanel.containerPanel.Controls.Add(vramViewer);
             windowPanel.Tag = "VRAM Viewer";
-            windowPanel.Size = new Size(this.vramViewer.Size.Width + 2, this.vramViewer.Size.Height + 26);
-            this.customPanel3.Controls.Add(windowPanel);
+            windowPanel.Size = new Size(vramViewer.Size.Width + 2, vramViewer.Size.Height + 26);
+            customPanel3.Controls.Add(windowPanel);
             windowPanel.BringToFront();
         }
 
         private void ShowBG2MaskOutlineToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.showBG2Outline = this.showBG2MaskOutlineToolStripMenuItem.Checked;
-            this.activeScene.Refresh();
+            activeScene.showBG2Outline = showBG2MaskOutlineToolStripMenuItem.Checked;
+            activeScene.Refresh();
         }
 
         private void EntranceCameraToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.Refresh();
+            activeScene.Refresh();
         }
 
         private void EntrancePositionToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.Refresh();
+            activeScene.Refresh();
         }
 
         // TODO: Delete when projects.
@@ -3603,83 +3603,83 @@ namespace ZeldaFullEditor
             Room_Name.loadFromFile(file);
             ChestItems_Name.loadFromFile(file);
             ItemsNames.loadFromFile(file);
-            this.selecteditemobjectCombobox.Items.Clear();
+            selecteditemobjectCombobox.Items.Clear();
 
             RenameEntrancesList();
 
             for (int i = 0; i < ItemsNames.name.Length; i++)
             {
-                _ = this.selecteditemobjectCombobox.Items.Add(ItemsNames.name[i]);
+                _ = selecteditemobjectCombobox.Items.Add(ItemsNames.name[i]);
             }
         }
 
         // TODO: Simplify and stuff, etc.
         private void CGRAMViewerToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.cgramViewer = new CGRamViewer();
+            cgramViewer = new CGRamViewer();
             WindowPanel windowPanel = new WindowPanel();
             windowPanel.Tag = "CGRAM Viewer - Right click to export palettes";
             windowPanel.Location = Constants.Point_512_0;
-            windowPanel.containerPanel.Controls.Add(this.cgramViewer);
-            windowPanel.Size = new Size(this.cgramViewer.Size.Width + 2, this.cgramViewer.Size.Height + 26);
-            this.customPanel3.Controls.Add(windowPanel);
+            windowPanel.containerPanel.Controls.Add(cgramViewer);
+            windowPanel.Size = new Size(cgramViewer.Size.Width + 2, cgramViewer.Size.Height + 26);
+            customPanel3.Controls.Add(windowPanel);
             windowPanel.BringToFront();
         }
 
         private void GFXGroupsetsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedTab.Name == "dungeonPage")
+            if (editorsTabControl.SelectedTab.Name == "dungeonPage")
             {
                 WindowPanel windowPanel = new WindowPanel();
                 windowPanel.Tag = "Gfx Groupset Editor";
                 windowPanel.Location = Constants.Point_512_0;
-                windowPanel.containerPanel.Controls.Add(this.gfxGroupsForm);
-                windowPanel.Size = new Size(this.gfxGroupsForm.Size.Width + 2, this.gfxGroupsForm.Size.Height + 26);
-                this.customPanel3.Controls.Add(windowPanel);
+                windowPanel.containerPanel.Controls.Add(gfxGroupsForm);
+                windowPanel.Size = new Size(gfxGroupsForm.Size.Width + 2, gfxGroupsForm.Size.Height + 26);
+                customPanel3.Controls.Add(windowPanel);
                 windowPanel.BringToFront();
             }
-            else if (this.editorsTabControl.SelectedTab.Name == "overworldPage")
+            else if (editorsTabControl.SelectedTab.Name == "overworldPage")
             {
                 WindowPanel windowPanel = new WindowPanel();
                 windowPanel.Tag = "GFX Groups Editor";
                 windowPanel.Location = Constants.Point_512_0;
                 windowPanel.containerPanel.Controls.Add(new GfxGroupsForm(this));
-                windowPanel.Size = new Size(this.gfxGroupsForm.Size.Width + 2, this.gfxGroupsForm.Size.Height + 26);
-                this.overworldEditor.splitContainer1.Panel2.Controls.Add(windowPanel);
+                windowPanel.Size = new Size(gfxGroupsForm.Size.Width + 2, gfxGroupsForm.Size.Height + 26);
+                overworldEditor.splitContainer1.Panel2.Controls.Add(windowPanel);
                 windowPanel.BringToFront();
             }
         }
 
         private void InsertToolStripMenuItem_Click_1(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            this.activeScene.insertNew();
+            activeScene.mouse_down = false;
+            activeScene.insertNew();
         }
 
         private void InsertToolStripMenuItem1_Click(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            this.activeScene.insertNew();
+            activeScene.mouse_down = false;
+            activeScene.insertNew();
         }
 
         private void InsertToolStripMenuItem2_Click(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
-            this.activeScene.insertNew();
+            activeScene.mouse_down = false;
+            activeScene.insertNew();
         }
 
         // This is called when the delete option in the chest item editor option is selected.
         private void DeleteToolStripMenuItem2_Click(object? sender, EventArgs e)
         {
-            this.activeScene.mouse_down = false;
+            activeScene.mouse_down = false;
 
-            if (this.activeScene.selectedMode == ObjectMode.Chestmode)
+            if (activeScene.selectedMode == ObjectMode.Chestmode)
             {
-                this.activeScene.deleteChestItem();
+                activeScene.deleteChestItem();
             }
-            else if (this.activeScene.selectedMode == ObjectMode.CollisionMap)
+            else if (activeScene.selectedMode == ObjectMode.CollisionMap)
             {
-                this.activeScene.deleteCollisionMapTile();
+                activeScene.deleteCollisionMapTile();
             }
         }
 
@@ -3688,55 +3688,55 @@ namespace ZeldaFullEditor
 
         private void PalettesEditorToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.editorsTabControl.SelectedTab.Name != "dungeonPage" && this.editorsTabControl.SelectedTab.Name != "overworldPage")
+            if (editorsTabControl.SelectedTab.Name != "dungeonPage" && editorsTabControl.SelectedTab.Name != "overworldPage")
             {
                 return;
             }
 
-            this.paletteFormActive = !this.paletteFormActive;
+            paletteFormActive = !paletteFormActive;
 
-            this.SetupPaletteForm();
+            SetupPaletteForm();
         }
 
         public void SetupPaletteForm()
         {
-            if (this.editorsTabControl.SelectedTab.Name != "dungeonPage" && this.editorsTabControl.SelectedTab.Name != "overworldPage")
+            if (editorsTabControl.SelectedTab.Name != "dungeonPage" && editorsTabControl.SelectedTab.Name != "overworldPage")
             {
                 return;
             }
 
-            if (this.paletteFormWindowPanel is null)
+            if (paletteFormWindowPanel is null)
             {
-                this.paletteFormWindowPanel = new WindowPanel();
-                this.paletteFormWindowPanel.ForeColor = Color.Black;
-                this.paletteFormWindowPanel.Tag = "Palettes Editor";
-                this.paletteFormWindowPanel.Location = Constants.Point_512_0;
-                this.paletteFormWindowPanel.Size = new Size(this.gfxEditor.paletteForm.Size.Width + 2, this.gfxEditor.paletteForm.Size.Height + 26);
+                paletteFormWindowPanel = new WindowPanel();
+                paletteFormWindowPanel.ForeColor = Color.Black;
+                paletteFormWindowPanel.Tag = "Palettes Editor";
+                paletteFormWindowPanel.Location = Constants.Point_512_0;
+                paletteFormWindowPanel.Size = new Size(gfxEditor.paletteForm.Size.Width + 2, gfxEditor.paletteForm.Size.Height + 26);
             }
 
-            if (!this.paletteFormActive)
+            if (!paletteFormActive)
             {
-                this.paletteFormWindowPanel.Visible = false;
+                paletteFormWindowPanel.Visible = false;
             }
             else
             {
-                this.paletteFormWindowPanel.Visible = true;
+                paletteFormWindowPanel.Visible = true;
             }
 
-            this.gfxEditor.paletteForm.Location = Constants.Point_0_0;
-            this.paletteFormWindowPanel.containerPanel.Controls.Add(this.gfxEditor.paletteForm);
+            gfxEditor.paletteForm.Location = Constants.Point_0_0;
+            paletteFormWindowPanel.containerPanel.Controls.Add(gfxEditor.paletteForm);
 
-            if (this.editorsTabControl.SelectedTab.Name == "dungeonPage")
+            if (editorsTabControl.SelectedTab.Name == "dungeonPage")
             {
-                this.customPanel3.Controls.Add(this.paletteFormWindowPanel);
+                customPanel3.Controls.Add(paletteFormWindowPanel);
             }
             else
             {
-                this.overworldEditor.splitContainer1.Panel2.Controls.Add(this.paletteFormWindowPanel);
+                overworldEditor.splitContainer1.Panel2.Controls.Add(paletteFormWindowPanel);
             }
 
-            this.gfxEditor.paletteForm.BringToFront();
-            this.paletteFormWindowPanel.BringToFront();
+            gfxEditor.paletteForm.BringToFront();
+            paletteFormWindowPanel.BringToFront();
         }
 
         // Export Palette to YY-CHR Palette Format
@@ -3748,18 +3748,18 @@ namespace ZeldaFullEditor
             SolidBrush brush = new SolidBrush(Color.FromKnownColor(KnownColor.Control));
             SolidBrush solidBrush = new SolidBrush(Color.FromKnownColor(KnownColor.ControlLight));
 
-            if (this.tpHotTracked == e.Index || e.State == DrawItemState.Selected)
+            if (tpHotTracked == e.Index || e.State == DrawItemState.Selected)
             {
                 graphics.FillRectangle(solidBrush, e.Bounds);
-                graphics.DrawString(this.DunRoomTabControl.TabPages[e.Index].Text, font, Brushes.Blue, new Rectangle(e.Bounds.X, e.Bounds.Y + 2, 64, 24));
+                graphics.DrawString(DunRoomTabControl.TabPages[e.Index].Text, font, Brushes.Blue, new Rectangle(e.Bounds.X, e.Bounds.Y + 2, 64, 24));
 
-                if (this.tpHotTrackedToClose == e.Index)
+                if (tpHotTrackedToClose == e.Index)
                 {
-                    graphics.DrawImage(this.xTabButton, new Rectangle(e.Bounds.X + 30, e.Bounds.Y, 16, 16), 16, 0, 16, 16, GraphicsUnit.Pixel);
+                    graphics.DrawImage(xTabButton, new Rectangle(e.Bounds.X + 30, e.Bounds.Y, 16, 16), 16, 0, 16, 16, GraphicsUnit.Pixel);
                 }
                 else
                 {
-                    graphics.DrawImage(this.xTabButton, new Rectangle(e.Bounds.X + 30, e.Bounds.Y, 16, 16), 0, 0, 16, 16, GraphicsUnit.Pixel);
+                    graphics.DrawImage(xTabButton, new Rectangle(e.Bounds.X + 30, e.Bounds.Y, 16, 16), 0, 0, 16, 16, GraphicsUnit.Pixel);
                 }
 
                 //g.DrawString("000", font, Brushes.Blue, new Rectangle(e.Bounds.X, e.Bounds.Y + 4, 64, 24));
@@ -3767,7 +3767,7 @@ namespace ZeldaFullEditor
             else
             {
                 graphics.FillRectangle(brush, e.Bounds);
-                graphics.DrawString(this.DunRoomTabControl.TabPages[e.Index].Text, font, Brushes.Black, new Rectangle(e.Bounds.X, e.Bounds.Y + 2, 64, 24));
+                graphics.DrawString(DunRoomTabControl.TabPages[e.Index].Text, font, Brushes.Black, new Rectangle(e.Bounds.X, e.Bounds.Y + 2, 64, 24));
             }
 
             brush.Dispose();
@@ -3776,86 +3776,86 @@ namespace ZeldaFullEditor
 
         private void DunRoomTabControl_MouseMove(object? sender, MouseEventArgs e)
         {
-            this.tpHotTrackedToClose = -1;
-            for (int i = 0; i < this.DunRoomTabControl.TabPages.Count; i++)
+            tpHotTrackedToClose = -1;
+            for (int i = 0; i < DunRoomTabControl.TabPages.Count; i++)
             {
-                Rectangle itemRect = this.DunRoomTabControl.GetTabRect(i);
+                Rectangle itemRect = DunRoomTabControl.GetTabRect(i);
 
                 if (itemRect.Contains(e.Location))
                 {
-                    Rectangle xRect = this.DunRoomTabControl.GetTabRect(i);
+                    Rectangle xRect = DunRoomTabControl.GetTabRect(i);
                     xRect.X += 30;
                     xRect.Width = 16;
 
-                    this.tpHotTracked = i;
+                    tpHotTracked = i;
                     if (xRect.Contains(e.Location))
                     {
-                        this.tpHotTrackedToClose = i;
+                        tpHotTrackedToClose = i;
                     }
 
                     //DunRoomTabControl.TabPages[i].Refresh();
                 }
             }
 
-            if (this.lasttpHotTracked != this.tpHotTracked || this.tpHotTrackedToCloseLast != this.tpHotTrackedToClose)
+            if (lasttpHotTracked != tpHotTracked || tpHotTrackedToCloseLast != tpHotTrackedToClose)
             {
-                this.DunRoomTabControl.Refresh();
+                DunRoomTabControl.Refresh();
             }
 
-            this.tpHotTrackedToCloseLast = this.tpHotTrackedToClose;
-            this.lasttpHotTracked = this.tpHotTracked;
+            tpHotTrackedToCloseLast = tpHotTrackedToClose;
+            lasttpHotTracked = tpHotTracked;
         }
 
         private void DunRoomTabControl_MouseLeave(object? sender, EventArgs e)
         {
-            this.tpHotTracked = -1;
-            this.lasttpHotTracked = -2;
-            this.tpHotTrackedToClose = -1;
-            this.tpHotTrackedToCloseLast = -2;
-            this.DunRoomTabControl.Refresh();
+            tpHotTracked = -1;
+            lasttpHotTracked = -2;
+            tpHotTrackedToClose = -1;
+            tpHotTrackedToCloseLast = -2;
+            DunRoomTabControl.Refresh();
         }
 
         private void DunRoomTabControl_MouseEnter(object? sender, EventArgs e)
         {
-            this.tpHotTracked = -1;
-            this.lasttpHotTracked = -2;
-            this.tpHotTrackedToClose = -1;
-            this.tpHotTrackedToCloseLast = -2;
-            this.DunRoomTabControl.Refresh();
+            tpHotTracked = -1;
+            lasttpHotTracked = -2;
+            tpHotTrackedToClose = -1;
+            tpHotTrackedToCloseLast = -2;
+            DunRoomTabControl.Refresh();
         }
 
         private void DunRoomTabControl_MouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Middle)
             {
-                for (int i = 0; i < this.DunRoomTabControl.TabCount; i++)
+                for (int i = 0; i < DunRoomTabControl.TabCount; i++)
                 {
-                    Rectangle r = this.DunRoomTabControl.GetTabRect(i);
+                    Rectangle r = DunRoomTabControl.GetTabRect(i);
                     if (r.Contains(e.Location))
                     {
-                        this.CloseTab(i);
+                        CloseTab(i);
                     }
                 }
             }
             else if (e.Button == MouseButtons.Left)
             {
-                if (this.tpHotTrackedToClose != -1)
+                if (tpHotTrackedToClose != -1)
                 {
-                    int ctab = this.tpHotTrackedToClose;
-                    if (this.tpHotTrackedToClose == this.DunRoomTabControl.SelectedIndex)
+                    int ctab = tpHotTrackedToClose;
+                    if (tpHotTrackedToClose == DunRoomTabControl.SelectedIndex)
                     {
-                        this.tpHotTrackedToClose = -1;
-                        this.DunRoomTabControl.SelectedIndex = 0;
+                        tpHotTrackedToClose = -1;
+                        DunRoomTabControl.SelectedIndex = 0;
                     }
 
-                    this.CloseTab(ctab);
+                    CloseTab(ctab);
                 }
             }
         }
 
         private void DunRoomTabControl_Deselecting(object? sender, TabControlCancelEventArgs e)
         {
-            if (this.tpHotTrackedToClose != -1)
+            if (tpHotTrackedToClose != -1)
             {
                 e.Cancel = true;
             }
@@ -3891,35 +3891,35 @@ namespace ZeldaFullEditor
 
         public unsafe void DrawRoom()
         {
-            if (this.previewRoom == null)
+            if (previewRoom == null)
             {
                 return;
             }
 
             //Tile t = new Tile(0, false, false, 0, 0);
             //t.Draw(0, 0);
-            this.ClearBgGfx(); // Technically not required.
+            ClearBgGfx(); // Technically not required.
 
-            this.previewRoom.DrawFloor1();
+            previewRoom.DrawFloor1();
 
-            if (this.previewRoom.bg2 != Background2.Off)
+            if (previewRoom.bg2 != Background2.Off)
             {
-                this.SetPalettesTransparent();
-                this.previewRoom.DrawFloor2();
+                SetPalettesTransparent();
+                previewRoom.DrawFloor2();
             }
             else
             {
-                this.SetPalettesBlack();
+                SetPalettesBlack();
             }
 
-            this.previewRoom.reloadLayout();
-            foreach (Room_Object roomObject in this.previewRoom.tilesLayoutObjects)
+            previewRoom.reloadLayout();
+            foreach (Room_Object roomObject in previewRoom.tilesLayoutObjects)
             {
                 roomObject.Draw();
             }
 
             // Draw object on bitmap.
-            foreach (Room_Object roomObject in this.previewRoom.tilesObjects)
+            foreach (Room_Object roomObject in previewRoom.tilesObjects)
             {
                 // TODO: Can these ifs be merged?
                 if (roomObject.Layer != LayerType.BG3)
@@ -3932,7 +3932,7 @@ namespace ZeldaFullEditor
                 }
             }
 
-            foreach (Room_Object roomObject in this.previewRoom.tilesObjects)
+            foreach (Room_Object roomObject in previewRoom.tilesObjects)
             {
                 // Draw doors here since they'll all be put on bg3 anyways.
                 if (roomObject.Layer == LayerType.BG3)
@@ -4006,8 +4006,8 @@ namespace ZeldaFullEditor
         {
             e.Graphics.InterpolationMode = InterpolationMode.Bilinear;
             e.Graphics.Clear(Color.Black);
-            if (this.previewRoom.bg2 != Background2.Translucent || this.previewRoom.bg2 != Background2.Transparent ||
-                this.previewRoom.bg2 != Background2.OnTop || this.previewRoom.bg2 != Background2.Off)
+            if (previewRoom.bg2 != Background2.Translucent || previewRoom.bg2 != Background2.Transparent ||
+                previewRoom.bg2 != Background2.OnTop || previewRoom.bg2 != Background2.Off)
             {
                 e.Graphics.DrawImage(GFX.roomBg2Bitmap, Constants.Rect_0_0_256_256, 0, 0, 512, 512, GraphicsUnit.Pixel);
             }
@@ -4015,7 +4015,7 @@ namespace ZeldaFullEditor
             //e.Graphics.DrawImage(GFX.roomBgLayoutBitmap,0,0);
             e.Graphics.DrawImage(GFX.roomBg1Bitmap, Constants.Rect_0_0_256_256, 0, 0, 512, 512, GraphicsUnit.Pixel);
 
-            if (this.previewRoom.bg2 == Background2.Translucent || this.previewRoom.bg2 == Background2.Transparent)
+            if (previewRoom.bg2 == Background2.Translucent || previewRoom.bg2 == Background2.Transparent)
             {
                 float[][] matrixItems =
                 {
@@ -4039,12 +4039,12 @@ namespace ZeldaFullEditor
                 //GFX.roomBg2Bitmap.MakeTransparent(Color.Black);
                 e.Graphics.DrawImage(GFX.roomBg2Bitmap, Constants.Rect_0_0_256_256, 0, 0, 512, 512, GraphicsUnit.Pixel, imageAtt);
             }
-            else if (this.previewRoom.bg2 == Background2.OnTop)
+            else if (previewRoom.bg2 == Background2.OnTop)
             {
                 e.Graphics.DrawImage(GFX.roomBg2Bitmap, Constants.Rect_0_0_256_256, 0, 0, 512, 512, GraphicsUnit.Pixel);
             }
 
-            this.activeScene.drawText(e.Graphics, 0, 0, $"ROOM: {previewRoom.index:X2}");
+            activeScene.drawText(e.Graphics, 0, 0, $"ROOM: {previewRoom.index:X2}");
         }
 
         private void MapPicturebox_MouseUp(object? sender, MouseEventArgs e)
@@ -4139,38 +4139,38 @@ namespace ZeldaFullEditor
 
         private void OpenLeftRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.activeScene.room != null)
+            if (activeScene.room != null)
             {
-                int id = this.activeScene.room.index - 1;
+                int id = activeScene.room.index - 1;
                 if (id >= 0)
                 {
-                    this.AddRoomTab((short)id);
+                    AddRoomTab((short)id);
                 }
                 else
                 {
-                    this.AddRoomTab(295);
+                    AddRoomTab(295);
                 }
             }
         }
 
         private void OpenUpRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.activeScene.room != null)
+            if (activeScene.room != null)
             {
-                int id = this.activeScene.room.index - 16;
+                int id = activeScene.room.index - 16;
                 if (id >= 0)
                 {
-                    this.AddRoomTab((short)id);
+                    AddRoomTab((short)id);
                 }
                 else
                 {
                     if (304 + id > 295)
                     {
-                        this.AddRoomTab(295);
+                        AddRoomTab(295);
                     }
                     else
                     {
-                        this.AddRoomTab((short)(304 + id));
+                        AddRoomTab((short)(304 + id));
                     }
                 }
             }
@@ -4178,22 +4178,22 @@ namespace ZeldaFullEditor
 
         private void OpenDownRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.activeScene.room != null)
+            if (activeScene.room != null)
             {
-                int id = this.activeScene.room.index + 16;
+                int id = activeScene.room.index + 16;
                 if (id < Constants.NumberOfRooms)
                 {
-                    this.AddRoomTab((short)id);
+                    AddRoomTab((short)id);
                 }
                 else
                 {
                     if (id > 304)
                     {
-                        this.AddRoomTab((short)(id - 304));
+                        AddRoomTab((short)(id - 304));
                     }
                     else
                     {
-                        this.AddRoomTab((short)(id - 288));
+                        AddRoomTab((short)(id - 288));
                     }
                 }
             }
@@ -4201,7 +4201,7 @@ namespace ZeldaFullEditor
 
         private void DungeonMain_LocationChanged(object? sender, EventArgs e)
         {
-            this.Refresh();
+            Refresh();
         }
 
         // TODO: :cry:
@@ -4209,205 +4209,205 @@ namespace ZeldaFullEditor
         private void EditorsTabControl_SelectedIndexChanged(object? sender, EventArgs e)
         {
             // copyToolStripMenuItem
-            if (this.editorsTabControl.SelectedTab.Name == "textPage")
+            if (editorsTabControl.SelectedTab.Name == "textPage")
             {
-                this.deleteToolStripMenuItem.Enabled = false;
-                this.textEditor.BringToFront();
-                this.textEditor.Visible = true;
+                deleteToolStripMenuItem.Enabled = false;
+                textEditor.BringToFront();
+                textEditor.Visible = true;
             }
             else
             {
-                this.deleteToolStripMenuItem.Enabled = true;
-                this.textEditor.Visible = false;
+                deleteToolStripMenuItem.Enabled = true;
+                textEditor.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "dungeonPage")
+            if (editorsTabControl.SelectedTab.Name == "dungeonPage")
             {
-                this.SetupPaletteForm();
+                SetupPaletteForm();
 
-                this.customPanel1.Parent = tabPage4;
+                customPanel1.Parent = tabPage4;
 
-                this.toolStrip1.Visible = true;
-                this.panel1.Visible = true;
-                this.toolboxPanel.Visible = true;
-                this.customPanel3.Visible = true;
-                this.headerGroupbox.Visible = true;
-                this.DunRoomTabControl.Visible = true;
+                toolStrip1.Visible = true;
+                panel1.Visible = true;
+                toolboxPanel.Visible = true;
+                customPanel3.Visible = true;
+                headerGroupbox.Visible = true;
+                DunRoomTabControl.Visible = true;
 
-                this.roomToolStripMenuItem.Visible = true;
-                this.dungeonViewToolStripMenuItem.Visible = true;
-                this.naviguateToolStripMenuItem.Visible = true;
+                roomToolStripMenuItem.Visible = true;
+                dungeonViewToolStripMenuItem.Visible = true;
+                naviguateToolStripMenuItem.Visible = true;
 
-                this.toolStripSeparator6.Visible = true;
-                this.moveFrontToolStripMenuItem.Visible = true;
-                this.bringToBackToolStripMenuItem.Visible = true;
+                toolStripSeparator6.Visible = true;
+                moveFrontToolStripMenuItem.Visible = true;
+                bringToBackToolStripMenuItem.Visible = true;
 
-                this.toolStripSeparator9.Visible = true;
-                this.selectAllRoomsForExportToolStripMenuItem.Visible = true;
-                this.deselectedAllRoomsForExportToolStripMenuItem.Visible = true;
+                toolStripSeparator9.Visible = true;
+                selectAllRoomsForExportToolStripMenuItem.Visible = true;
+                deselectedAllRoomsForExportToolStripMenuItem.Visible = true;
 
-                this.toolStripSeparator7.Visible = true;
-                this.increaseObjectSizeToolStripMenuItem.Visible = true;
-                this.decreaseObjectSizeToolStripMenuItem.Visible = true;
+                toolStripSeparator7.Visible = true;
+                increaseObjectSizeToolStripMenuItem.Visible = true;
+                decreaseObjectSizeToolStripMenuItem.Visible = true;
                 GFX.useOverworldGFX = false;
                 spritesView1.Refresh();
             }
             else
             {
-                this.toolStrip1.Visible = false;
-                this.panel1.Visible = false;
-                this.toolboxPanel.Visible = false;
-                this.customPanel3.Visible = false;
-                this.headerGroupbox.Visible = false;
-                this.DunRoomTabControl.Visible = false;
+                toolStrip1.Visible = false;
+                panel1.Visible = false;
+                toolboxPanel.Visible = false;
+                customPanel3.Visible = false;
+                headerGroupbox.Visible = false;
+                DunRoomTabControl.Visible = false;
 
-                this.roomToolStripMenuItem.Visible = false;
-                this.dungeonViewToolStripMenuItem.Visible = false;
-                this.naviguateToolStripMenuItem.Visible = false;
+                roomToolStripMenuItem.Visible = false;
+                dungeonViewToolStripMenuItem.Visible = false;
+                naviguateToolStripMenuItem.Visible = false;
 
-                this.toolStripSeparator6.Visible = false;
-                this.moveFrontToolStripMenuItem.Visible = false;
-                this.bringToBackToolStripMenuItem.Visible = false;
+                toolStripSeparator6.Visible = false;
+                moveFrontToolStripMenuItem.Visible = false;
+                bringToBackToolStripMenuItem.Visible = false;
 
-                this.toolStripSeparator9.Visible = false;
-                this.selectAllRoomsForExportToolStripMenuItem.Visible = false;
-                this.deselectedAllRoomsForExportToolStripMenuItem.Visible = false;
+                toolStripSeparator9.Visible = false;
+                selectAllRoomsForExportToolStripMenuItem.Visible = false;
+                deselectedAllRoomsForExportToolStripMenuItem.Visible = false;
 
-                this.toolStripSeparator7.Visible = false;
-                this.increaseObjectSizeToolStripMenuItem.Visible = false;
-                this.decreaseObjectSizeToolStripMenuItem.Visible = false;
+                toolStripSeparator7.Visible = false;
+                increaseObjectSizeToolStripMenuItem.Visible = false;
+                decreaseObjectSizeToolStripMenuItem.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "objDesignerPage")
+            if (editorsTabControl.SelectedTab.Name == "objDesignerPage")
             {
                 //objDesigner.BringToFront();
                 //objDesigner.Visible = true;
             }
             else
             {
-                this.objDesigner.Visible = false;
+                objDesigner.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "overworldPage")
+            if (editorsTabControl.SelectedTab.Name == "overworldPage")
             {
-                if (this.oweditor2 != null)
+                if (oweditor2 != null)
                 {
-                    if (this.oweditor2.overworld.IsLoaded)
+                    if (oweditor2.overworld.IsLoaded)
                     {
-                        this.oweditor2.BringToFront();
-                        this.oweditor2.Visible = true;
+                        oweditor2.BringToFront();
+                        oweditor2.Visible = true;
 
-                        this.overworldViewToolStripMenuItem.Visible = true;
-                        this.overworldToolStripMenuItem.Visible = true;
-                        this.areaToolStripMenuItem.Visible = true;
+                        overworldViewToolStripMenuItem.Visible = true;
+                        overworldToolStripMenuItem.Visible = true;
+                        areaToolStripMenuItem.Visible = true;
 
-                        this.toolStripSeparator10.Visible = true;
-                        this.lockoverworldToolStripItem.Visible = true;
+                        toolStripSeparator10.Visible = true;
+                        lockoverworldToolStripItem.Visible = true;
                     }
                     else
                     {
-                        this.editorsTabControl.SelectedIndex = 0;
+                        editorsTabControl.SelectedIndex = 0;
                     }
                 }
                 else
                 {
-                    if (this.overworldEditor.overworld.IsLoaded)
+                    if (overworldEditor.overworld.IsLoaded)
                     {
-                        this.overworldEditor.BringToFront();
-                        this.overworldEditor.Visible = true;
+                        overworldEditor.BringToFront();
+                        overworldEditor.Visible = true;
 
-                        this.overworldViewToolStripMenuItem.Visible = true;
-                        this.overworldToolStripMenuItem.Visible = true;
-                        this.areaToolStripMenuItem.Visible = true;
+                        overworldViewToolStripMenuItem.Visible = true;
+                        overworldToolStripMenuItem.Visible = true;
+                        areaToolStripMenuItem.Visible = true;
 
-                        this.toolStripSeparator10.Visible = true;
-                        this.lockoverworldToolStripItem.Visible = true;
+                        toolStripSeparator10.Visible = true;
+                        lockoverworldToolStripItem.Visible = true;
                     }
                     else
                     {
-                        this.editorsTabControl.SelectedIndex = 0;
+                        editorsTabControl.SelectedIndex = 0;
                     }
 
-                    if (this.overworldEditor.tabControl1.TabPages.Contains(overworldEditor.Tiles8))
+                    if (overworldEditor.tabControl1.TabPages.Contains(overworldEditor.Tiles8))
                     {
-                        this.overworldEditor.tabControl1.TabPages.Remove(overworldEditor.Tiles8);
+                        overworldEditor.tabControl1.TabPages.Remove(overworldEditor.Tiles8);
                     }
                 }
 
-                this.SetupPaletteForm();
+                SetupPaletteForm();
                 GFX.useOverworldGFX = true;
                 spritesView1.Refresh();
-                this.customPanel1.Parent = overworldEditor.owspritePanel;
+                customPanel1.Parent = overworldEditor.owspritePanel;
             }
             else
             {
-                this.overworldEditor.Visible = false;
+                overworldEditor.Visible = false;
 
-                this.overworldViewToolStripMenuItem.Visible = false;
-                this.overworldToolStripMenuItem.Visible = false;
-                this.areaToolStripMenuItem.Visible = false;
+                overworldViewToolStripMenuItem.Visible = false;
+                overworldToolStripMenuItem.Visible = false;
+                areaToolStripMenuItem.Visible = false;
 
-                this.toolStripSeparator10.Visible = false;
-                this.lockoverworldToolStripItem.Visible = false;
+                toolStripSeparator10.Visible = false;
+                lockoverworldToolStripItem.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "GfxEditorPage")
+            if (editorsTabControl.SelectedTab.Name == "GfxEditorPage")
             {
-                this.gfxEditor.GfxImportExport_Load();
-                this.gfxEditor.BringToFront();
-                this.gfxEditor.Visible = true;
+                gfxEditor.GfxImportExport_Load();
+                gfxEditor.BringToFront();
+                gfxEditor.Visible = true;
             }
             else
             {
-                this.gfxEditor.Visible = false;
+                gfxEditor.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "DungeonViewerPage")
+            if (editorsTabControl.SelectedTab.Name == "DungeonViewerPage")
             {
-                this.dungeonViewer.BringToFront();
-                this.dungeonViewer.Visible = true;
+                dungeonViewer.BringToFront();
+                dungeonViewer.Visible = true;
             }
             else
             {
-                this.dungeonViewer.Visible = false;
+                dungeonViewer.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "ScreenEditor")
+            if (editorsTabControl.SelectedTab.Name == "ScreenEditor")
             {
-                this.screenEditor.ReLoadPalettes();
-                GFX.UpdatePalette(this.screenEditor.darkWorld);
-                this.screenEditor.BringToFront();
-                this.screenEditor.Buildtileset();
-                this.screenEditor.updateGFXGroup();
-                this.screenEditor.CreateTempOWBitmap();
-                this.screenEditor.Visible = true;
+                screenEditor.ReLoadPalettes();
+                GFX.UpdatePalette(screenEditor.darkWorld);
+                screenEditor.BringToFront();
+                screenEditor.Buildtileset();
+                screenEditor.updateGFXGroup();
+                screenEditor.CreateTempOWBitmap();
+                screenEditor.Visible = true;
             }
             else
             {
-                this.screenEditor.Visible = false;
+                screenEditor.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "MusicEditor")
+            if (editorsTabControl.SelectedTab.Name == "MusicEditor")
             {
-                this.musicEditor.BringToFront();
-                this.musicEditor.Visible = true;
+                musicEditor.BringToFront();
+                musicEditor.Visible = true;
             }
             else
             {
-                this.musicEditor.Visible = false;
+                musicEditor.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "SpriteEditor")
+            if (editorsTabControl.SelectedTab.Name == "SpriteEditor")
             {
-                this.spriteEditor.BringToFront();
-                this.spriteEditor.Visible = true;
+                spriteEditor.BringToFront();
+                spriteEditor.Visible = true;
             }
             else
             {
-                this.spriteEditor.Visible = false;
+                spriteEditor.Visible = false;
             }
 
-            if (this.editorsTabControl.SelectedTab.Name == "NamingEditor")
+            if (editorsTabControl.SelectedTab.Name == "NamingEditor")
             {
                 string defaultNames = "DefaultNames.txt";
                 if (File.Exists(Path.GetDirectoryName(projectFilename) + "\\DefaultNames.txt"))
@@ -4415,9 +4415,9 @@ namespace ZeldaFullEditor
                     defaultNames = Path.GetDirectoryName(projectFilename) + "\\DefaultNames.txt";
                 }
 
-                this.nameEditor.defaultnamesTextbox.Text = File.ReadAllText(defaultNames);
-                this.nameEditor.BringToFront();
-                this.nameEditor.Visible = true;
+                nameEditor.defaultnamesTextbox.Text = File.ReadAllText(defaultNames);
+                nameEditor.BringToFront();
+                nameEditor.Visible = true;
                 lastTabWasNaming = true;
             }
             else
@@ -4425,11 +4425,11 @@ namespace ZeldaFullEditor
                 if (lastTabWasNaming)
                 {
                     string defaultNames = Path.GetDirectoryName(projectFilename) + "\\DefaultNames.txt";
-                    File.WriteAllText(defaultNames, this.nameEditor.defaultnamesTextbox.Text);
+                    File.WriteAllText(defaultNames, nameEditor.defaultnamesTextbox.Text);
                     UpdateNamesFromFile(defaultNames);
                 }
 
-                this.nameEditor.Visible = false;
+                nameEditor.Visible = false;
             }
         }
 
@@ -4455,17 +4455,17 @@ namespace ZeldaFullEditor
 
         private void OpenDungeonTabToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.editorsTabControl.SelectTab(0);
+            editorsTabControl.SelectTab(0);
         }
 
         private void OpenOverwolrdTabToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.editorsTabControl.SelectTab(1);
+            editorsTabControl.SelectTab(1);
         }
 
         private void OpenGfxTabToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.editorsTabControl.SelectTab(2);
+            editorsTabControl.SelectTab(2);
         }
 
         private void ExportAllRoomsToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -4552,12 +4552,12 @@ namespace ZeldaFullEditor
 
         private void FavoriteCheckbox_CheckedChanged(object? sender, EventArgs e)
         {
-            this.sortObject();
+            sortObject();
         }
 
         private void RunToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.runtestButton_Click(sender, e);
+            runtestButton_Click(sender, e);
         }
 
         private void mapDataFromJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -4576,15 +4576,15 @@ namespace ZeldaFullEditor
                 ROM.DATA = new byte[ROM.DATA.Length];
                 _ = fileStream.Read(data, 0, (int)fileStream.Length);
                 data.CopyTo(ROM.DATA, 0x00);
-                this.oweditor2 = new OverworldEditor();
-                this.oweditor2.InitOpen(this);
-                this.overworldEditor.Visible = false;
-                this.oweditor2.Dock = DockStyle.Fill;
-                this.Controls.Remove(this.overworldEditor);
-                this.Controls.Add(this.oweditor2);
-                this.oweditor2.BringToFront();
-                this.oweditor2.Visible = true;
-                this.overworldEditor.splitContainer1.Panel2.AutoScroll = true;
+                oweditor2 = new OverworldEditor();
+                oweditor2.InitOpen(this);
+                overworldEditor.Visible = false;
+                oweditor2.Dock = DockStyle.Fill;
+                Controls.Remove(overworldEditor);
+                Controls.Add(oweditor2);
+                oweditor2.BringToFront();
+                oweditor2.Visible = true;
+                overworldEditor.splitContainer1.Panel2.AutoScroll = true;
                 //ROM.TEMPDATA.CopyTo(ROM.DATA, 0x00);
 
                 fileStream.Close();
@@ -4593,7 +4593,7 @@ namespace ZeldaFullEditor
 
 		private void ExportMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            int selectedMap = this.oweditor2.scene.selectedMap;
+            int selectedMap = oweditor2.scene.selectedMap;
             if (selectedMap >= 64)
             {
                 selectedMap -= 64;
@@ -4607,81 +4607,53 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < (length * length); i++)
             {
-                if (this.oweditor2.scene.selectedMap >= 64)
+                if (oweditor2.scene.selectedMap >= 64)
                 {
                     int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2);
-                    if (this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                        this.dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                    if (oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                        dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
                     {
-                        s += "LDA #$" + this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
+                        s += "LDA #$" + oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
                         s += "STA $" + addr.ToString("X4") + "\r\n";
                     }
                 }
                 else
                 {
                     int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2);
-                    if (this.oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                        this.lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                    if (oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                        lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
                     {
-                        s += "LDA #$" + this.oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
+                        s += "LDA #$" + oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
                         s += "STA $" + addr.ToString("X4") + "\r\n";
                     }
                 }
             }
 
             // TODO: This may need to be updated to reflect the new area sizes, but I'm unsure how to do that, ask Zarby.
-            if (this.oweditor2.scene.ow.AllMaps[this.oweditor2.scene.selectedMap].AreaSize != AreaSizeEnum.SmallArea)
+            if (oweditor2.scene.ow.AllMaps[oweditor2.scene.selectedMap].AreaSize != AreaSizeEnum.SmallArea)
             {
                 Console.Write("Is large map");
-                selectedMap = this.oweditor2.scene.selectedMap + 1;
+                selectedMap = oweditor2.scene.selectedMap + 1;
                 sx = selectedMap % 8;
                 sy = selectedMap / 8;
 
                 for (int i = 0; i < (length * length); i++)
                 {
-                    if (this.oweditor2.scene.selectedMap >= 64)
+                    if (oweditor2.scene.selectedMap >= 64)
                     {
                         int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2) + 0x40;
-                        if (this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                            this.dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                        if (oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                            dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
                         {
-                            s += "LDA #$" + this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
+                            s += "LDA #$" + oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
                             s += "STA $" + addr.ToString("X4") + "\r\n";
                         }
                     }
                     else
                     {
                         int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2);
-                        if (this.oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                            this.lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
-                        {
-                            s += "LDA #$" + this.oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
-                            s += "STA $" + addr.ToString("X4") + "\r\n";
-                        }
-                    }
-                }
-
-                selectedMap = this.oweditor2.scene.selectedMap + 16;
-                sx = selectedMap % 8;
-                sy = selectedMap / 8;
-
-                for (int i = 0; i < (length * length); i++)
-                {
-                    if (this.oweditor2.scene.selectedMap >= 64)
-                    {
-                        int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2) + 0x1000;
-                        if (this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                            this.dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
-                        {
-                            s += "LDA #$" + this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
-                            s += "STA $" + addr.ToString("X4") + "\r\n";
-                        }
-                    }
-                    else
-                    {
-                        int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2);
-                        if (this.oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                            this.lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                        if (oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                            lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
                         {
                             s += "LDA #$" + oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
                             s += "STA $" + addr.ToString("X4") + "\r\n";
@@ -4689,29 +4661,57 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                selectedMap = this.oweditor2.scene.selectedMap + 17;
+                selectedMap = oweditor2.scene.selectedMap + 16;
                 sx = selectedMap % 8;
                 sy = selectedMap / 8;
 
                 for (int i = 0; i < (length * length); i++)
                 {
-                    if (this.oweditor2.scene.selectedMap >= 64)
+                    if (oweditor2.scene.selectedMap >= 64)
                     {
-                        int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2) + 0x1040;
-                        if (this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                            this.dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                        int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2) + 0x1000;
+                        if (oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                            dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
                         {
-                            s += "LDA #$" + this.oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
+                            s += "LDA #$" + oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
                             s += "STA $" + addr.ToString("X4") + "\r\n";
                         }
                     }
                     else
                     {
                         int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2);
-                        if (this.oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
-                            this.lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                        if (oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                            lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
                         {
-                            s += "LDA #$" + this.oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
+                            s += "LDA #$" + oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
+                            s += "STA $" + addr.ToString("X4") + "\r\n";
+                        }
+                    }
+                }
+
+                selectedMap = oweditor2.scene.selectedMap + 17;
+                sx = selectedMap % 8;
+                sy = selectedMap / 8;
+
+                for (int i = 0; i < (length * length); i++)
+                {
+                    if (oweditor2.scene.selectedMap >= 64)
+                    {
+                        int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2) + 0x1040;
+                        if (oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                            dwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                        {
+                            s += "LDA #$" + oweditor2.scene.ow.AllMapTile32DW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
+                            s += "STA $" + addr.ToString("X4") + "\r\n";
+                        }
+                    }
+                    else
+                    {
+                        int addr = 0x2000 + ((i / length) * 0x80) + ((i % length) * 2);
+                        if (oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)] !=
+                            lwmdata[(i % length) + (sx * length), (i / length) + (sy * length)])
+                        {
+                            s += "LDA #$" + oweditor2.scene.ow.AllMapTile32LW[(i % length) + (sx * length), (i / length) + (sy * length)].ToString("X4") + " : ";
                             s += "STA $" + addr.ToString("X4") + "\r\n";
                         }
                     }
@@ -4732,14 +4732,14 @@ namespace ZeldaFullEditor
 
 		private void CaptureMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.lwmdata = new ushort[512, 512];
-            this.dwmdata = new ushort[512, 512];
+            lwmdata = new ushort[512, 512];
+            dwmdata = new ushort[512, 512];
             for (int x = 0; x < 512; x++)
             {
                 for (int y = 0; y < 512; y++)
                 {
-                    this.lwmdata[x, y] = this.oweditor2.scene.ow.AllMapTile32LW[x, y];
-                    this.dwmdata[x, y] = this.oweditor2.scene.ow.AllMapTile32DW[x, y];
+                    lwmdata[x, y] = oweditor2.scene.ow.AllMapTile32LW[x, y];
+                    dwmdata[x, y] = oweditor2.scene.ow.AllMapTile32DW[x, y];
                 }
             }
         }
@@ -4750,7 +4750,7 @@ namespace ZeldaFullEditor
             int pos = 1;
             sprites_buffer[0] = 0x00;
 
-            foreach (Sprite spr in DungeonsData.AllRooms[this.activeScene.room.index].sprites) // 3bytes
+            foreach (Sprite spr in DungeonsData.AllRooms[activeScene.room.index].sprites) // 3bytes
             {
                 sprites_buffer[pos++] = (byte)((spr.layer << 7) + ((spr.subtype & 0x18) << 2) + spr.y);
                 sprites_buffer[pos++] = (byte)(((spr.subtype & 0x07) << 5) + spr.x);
@@ -4796,8 +4796,8 @@ namespace ZeldaFullEditor
 
 								if (i < 32)
                                 {
-                                    mapArrayData[p++] = (byte)(this.overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] & 0xFF);
-                                    mapArrayData[p++] = (byte)((this.overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] >> 8) & 0xFF);
+                                    mapArrayData[p++] = (byte)(overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] & 0xFF);
+                                    mapArrayData[p++] = (byte)((overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] >> 8) & 0xFF);
                                 }
                             }
                         }
@@ -4838,14 +4838,14 @@ namespace ZeldaFullEditor
                         {
                             for (int x = 0; x < 32; x++)
                             {
-                                this.overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)] = (ushort)((mapArrayData1[p + 1] << 8) + mapArrayData1[p]);
+                                overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)] = (ushort)((mapArrayData1[p + 1] << 8) + mapArrayData1[p]);
                                 p += 2;
-                                this.overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] = (ushort)((mapArrayData1[p + 1] << 8) + mapArrayData1[p]);
+                                overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] = (ushort)((mapArrayData1[p + 1] << 8) + mapArrayData1[p]);
                                 p += 2;
 
                                 if (i < 32)
                                 {
-                                    this.overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] = (ushort)((mapArrayData1[p + 1] << 8) + mapArrayData1[p]);
+                                    overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] = (ushort)((mapArrayData1[p + 1] << 8) + mapArrayData1[p]);
                                     p += 2;
                                 }
                             }
@@ -4877,7 +4877,7 @@ namespace ZeldaFullEditor
 
                     for (int i = 0; i < 3752; i++) // 3600
                     {
-                        ulong v = this.overworldEditor.overworld.Tile16List[i].GetLongData();
+                        ulong v = overworldEditor.overworld.Tile16List[i].GetLongData();
 
                         for (int j = 0; j < 8; j++)
                         {
@@ -4904,7 +4904,7 @@ namespace ZeldaFullEditor
                     FileStream fileStreamMap = new FileStream(openFile.FileName, FileMode.Open, FileAccess.Read);
                     _ = fileStreamMap.Read(mapArrayData, 0, mapArrayData.Length);
 
-                    this.overworldEditor.overworld.Tile16List.Clear();
+                    overworldEditor.overworld.Tile16List.Clear();
                     for (int i = 0; i < Constants.NumberOfMap16; i++)
                     {
                         // Tile 0
@@ -4926,7 +4926,7 @@ namespace ZeldaFullEditor
                         ulong v1 = t3 << 16 | t2;
                         ulong v2 = t1 << 16 | t0;
                         ulong v = v1 << 32 | v2;
-                        this.overworldEditor.overworld.Tile16List.Add(new Tile16(v));
+                        overworldEditor.overworld.Tile16List.Add(new Tile16(v));
 
                         p += 8;
                     }
@@ -4946,35 +4946,35 @@ namespace ZeldaFullEditor
             {
                 for (int y = 0; y < 32; y++)
                 {
-                    if (!tile8ids.Contains(this.overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)]))
+                    if (!tile8ids.Contains(overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)]))
                     {
-                        tile8ids.Add(this.overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)]);
+                        tile8ids.Add(overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)]);
                     }
 
-                    map16[x, y] = this.overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)];
+                    map16[x, y] = overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)];
                 }
             }
 
             for (int i = 0; i < tile8ids.Count; i++)
             {
-                this.overworldEditor.overworld.Tile16List[tile8ids[i]].Tile0.HS ^= 1;
-                this.overworldEditor.overworld.Tile16List[tile8ids[i]].Tile1.HS ^= 1;
-                this.overworldEditor.overworld.Tile16List[tile8ids[i]].Tile2.HS ^= 1;
-                this.overworldEditor.overworld.Tile16List[tile8ids[i]].Tile3.HS ^= 1;
+                overworldEditor.overworld.Tile16List[tile8ids[i]].Tile0.HS ^= 1;
+                overworldEditor.overworld.Tile16List[tile8ids[i]].Tile1.HS ^= 1;
+                overworldEditor.overworld.Tile16List[tile8ids[i]].Tile2.HS ^= 1;
+                overworldEditor.overworld.Tile16List[tile8ids[i]].Tile3.HS ^= 1;
 
-                ushort t0 = this.overworldEditor.overworld.Tile16List[i].Tile0.id;
-                ushort t2 = this.overworldEditor.overworld.Tile16List[i].Tile2.id;
+                ushort t0 = overworldEditor.overworld.Tile16List[i].Tile0.id;
+                ushort t2 = overworldEditor.overworld.Tile16List[i].Tile2.id;
 
-                this.overworldEditor.overworld.Tile16List[i].Tile0.id = this.overworldEditor.overworld.Tile16List[i].Tile1.id;
-                this.overworldEditor.overworld.Tile16List[i].Tile1.id = t0;
-                this.overworldEditor.overworld.Tile16List[i].Tile2.id = this.overworldEditor.overworld.Tile16List[i].Tile3.id;
-                this.overworldEditor.overworld.Tile16List[i].Tile3.id = t2;
+                overworldEditor.overworld.Tile16List[i].Tile0.id = overworldEditor.overworld.Tile16List[i].Tile1.id;
+                overworldEditor.overworld.Tile16List[i].Tile1.id = t0;
+                overworldEditor.overworld.Tile16List[i].Tile2.id = overworldEditor.overworld.Tile16List[i].Tile3.id;
+                overworldEditor.overworld.Tile16List[i].Tile3.id = t2;
 
                 for (int x = 0, mx = 31; x < 32; x++, mx--)
                 {
                     for (int y = 0; y < 32; y++)
                     {
-                        this.overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)] = map16[mx, y];
+                        overworldEditor.overworld.AllMaps[44].TilesUsed[x + (4 * 32), y + (5 * 32)] = map16[mx, y];
                     }
                 }
             }
@@ -4991,18 +4991,18 @@ namespace ZeldaFullEditor
         private void SaveMapsOnlyToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             Save save = new Save(DungeonsData.AllRooms, this);
-            if (this.overworldEditor.scene.SaveTiles())
+            if (overworldEditor.scene.SaveTiles())
             {
                 Console.WriteLine("Tile save failed.");
             }
             else
             {
-                if (save.SaveOverworldMaps(this.overworldEditor.scene))
+                if (save.SaveOverworldMaps(overworldEditor.scene))
                 {
                     Console.WriteLine("Too many maps out of bound error");
                 }
 
-                FileStream fileStream = new FileStream(this.projectFilename, FileMode.OpenOrCreate, FileAccess.Write);
+                FileStream fileStream = new FileStream(projectFilename, FileMode.OpenOrCreate, FileAccess.Write);
                 fileStream.Write(ROM.DATA, 0, ROM.DATA.Length);
                 fileStream.Close();
             }
@@ -5020,16 +5020,16 @@ namespace ZeldaFullEditor
                 _ = fileStream.Read(data, 0, data.Length);
                 fileStream.Close();
 
-                this.activeScene.room.loadTilesObjectsFromArray(data);
-                this.activeScene.Refresh();
+                activeScene.room.loadTilesObjectsFromArray(data);
+                activeScene.Refresh();
             }
         }
 
         private void ShowRoomsInHexToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            foreach (TabPage tabPage in this.DunRoomTabControl.TabPages)
+            foreach (TabPage tabPage in DunRoomTabControl.TabPages)
             {
-                if (this.showRoomsInHexToolStripMenuItem.Checked)
+                if (showRoomsInHexToolStripMenuItem.Checked)
                 {
                     tabPage.Text = (tabPage.Tag as Room).index.ToString("X3");
                 }
@@ -5042,13 +5042,13 @@ namespace ZeldaFullEditor
 
         private void ShowMapIndexInHexToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.showMapIndexInHexToolStripMenuItem.Checked)
+            if (showMapIndexInHexToolStripMenuItem.Checked)
             {
-                this.overworldEditor.mapGroupbox.Text = "Selected Map - " + overworldEditor.scene.selectedMapParent.ToString("X2") + " Properties : ";
+                overworldEditor.mapGroupbox.Text = "Selected Map - " + overworldEditor.scene.selectedMapParent.ToString("X2") + " Properties : ";
             }
             else
             {
-                this.overworldEditor.mapGroupbox.Text = "Selected Map - " + overworldEditor.scene.selectedMapParent.ToString() + " Properties : ";
+                overworldEditor.mapGroupbox.Text = "Selected Map - " + overworldEditor.scene.selectedMapParent.ToString() + " Properties : ";
             }
         }
 
@@ -5203,21 +5203,21 @@ namespace ZeldaFullEditor
 
         private void ShowSpritesToolStripMenuItem_CheckedChanged(object? sender, EventArgs e)
         {
-            this.overworldEditor.scene.showSprites = this.showSpritesToolStripMenuItem.Checked;
-            this.overworldEditor.scene.showEntrances = this.showEntrancesToolStripMenuItem.Checked;
-            this.overworldEditor.scene.showExits = this.showExitsToolStripMenuItem.Checked;
-            this.overworldEditor.scene.showFlute = this.showTransportsToolStripMenuItem.Checked;
-            this.overworldEditor.scene.showItems = this.showItemsToolStripMenuItem.Checked;
-            this.overworldEditor.scene.showOverlayText = this.showOverlayTextsToolStripMenuItem.Checked;
-            this.overworldEditor.scene.showGraves = this.showGravesToolStripMenuItem.Checked;
-            this.overworldEditor.Refresh();
+            overworldEditor.scene.showSprites = showSpritesToolStripMenuItem.Checked;
+            overworldEditor.scene.showEntrances = showEntrancesToolStripMenuItem.Checked;
+            overworldEditor.scene.showExits = showExitsToolStripMenuItem.Checked;
+            overworldEditor.scene.showFlute = showTransportsToolStripMenuItem.Checked;
+            overworldEditor.scene.showItems = showItemsToolStripMenuItem.Checked;
+            overworldEditor.scene.showOverlayText = showOverlayTextsToolStripMenuItem.Checked;
+            overworldEditor.scene.showGraves = showGravesToolStripMenuItem.Checked;
+            overworldEditor.Refresh();
         }
 
         private void IncreaseObjectSizeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.activeScene.room.selectedObject.Count > 0)
+            if (activeScene.room.selectedObject.Count > 0)
             {
-                if (this.activeScene.room.selectedObject[0] is Room_Object roomObject)
+                if (activeScene.room.selectedObject[0] is Room_Object roomObject)
                 {
                     Console.WriteLine(roomObject.Size);
                     roomObject.UpdateSize();
@@ -5231,36 +5231,36 @@ namespace ZeldaFullEditor
                         roomObject.Size = 1;
                     }
 
-                    this.activeScene.updateSelectionObject(roomObject);
+                    activeScene.updateSelectionObject(roomObject);
                 }
             }
 
-            this.activeScene.DrawRoom();
-            this.activeScene.Refresh();
+            activeScene.DrawRoom();
+            activeScene.Refresh();
         }
 
         private void DecreaseObjectSizeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.activeScene.room.selectedObject.Count > 0)
+            if (activeScene.room.selectedObject.Count > 0)
             {
-                if (this.activeScene.room.selectedObject[0] is Room_Object obj)
+                if (activeScene.room.selectedObject[0] is Room_Object obj)
                 {
                     if (obj.Size > 0)
                     {
                         obj.UpdateSize();
                         obj.Size--;
-                        this.activeScene.updateSelectionObject(obj);
+                        activeScene.updateSelectionObject(obj);
                     }
                 }
             }
 
-            this.activeScene.DrawRoom();
-            this.activeScene.Refresh();
+            activeScene.DrawRoom();
+            activeScene.Refresh();
         }
 
         private void DarkThemeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.ChangeTheme(this.Controls);
+            ChangeTheme(Controls);
         }
 
         // TODO: Magic colors.
@@ -5271,7 +5271,7 @@ namespace ZeldaFullEditor
             {
                 if (component.Controls.Count != 0)
                 {
-                    this.ChangeTheme(component.Controls);
+                    ChangeTheme(component.Controls);
                     component.BackColor = Color.FromArgb(37, 37, 38);
                     component.ForeColor = Color.FromArgb(220, 220, 220);
                 }
@@ -5295,45 +5295,45 @@ namespace ZeldaFullEditor
 
         private void GridSizeToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.x8ToolStripMenuItemOW.Checked = false;
-            this.x16ToolStripMenuItemOW.Checked = false;
-            this.x32ToolStripMenuItemOW.Checked = false;
-            this.x256ToolStripMenuItemOW.Checked = false;
-            this.x512ToolStripMenuItemOW.Checked = false;
-            this.noneToolStripMenuItemOW.Checked = false;
+            x8ToolStripMenuItemOW.Checked = false;
+            x16ToolStripMenuItemOW.Checked = false;
+            x32ToolStripMenuItemOW.Checked = false;
+            x256ToolStripMenuItemOW.Checked = false;
+            x512ToolStripMenuItemOW.Checked = false;
+            noneToolStripMenuItemOW.Checked = false;
 
-            if (sender == this.x8ToolStripMenuItemOW)
+            if (sender == x8ToolStripMenuItemOW)
             {
-                this.x8ToolStripMenuItemOW.Checked = true;
-                this.overworldEditor.gridDisplay = 8;
+                x8ToolStripMenuItemOW.Checked = true;
+                overworldEditor.gridDisplay = 8;
             }
-            else if (sender == this.x16ToolStripMenuItemOW)
+            else if (sender == x16ToolStripMenuItemOW)
             {
-                this.x16ToolStripMenuItemOW.Checked = true;
-                this.overworldEditor.gridDisplay = 16;
+                x16ToolStripMenuItemOW.Checked = true;
+                overworldEditor.gridDisplay = 16;
             }
-            else if (sender == this.x32ToolStripMenuItemOW)
+            else if (sender == x32ToolStripMenuItemOW)
             {
-                this.x32ToolStripMenuItemOW.Checked = true;
-                this.overworldEditor.gridDisplay = 32;
+                x32ToolStripMenuItemOW.Checked = true;
+                overworldEditor.gridDisplay = 32;
             }
-            else if (sender == this.x256ToolStripMenuItemOW)
+            else if (sender == x256ToolStripMenuItemOW)
             {
-                this.x256ToolStripMenuItemOW.Checked = true;
-                this.overworldEditor.gridDisplay = 256;
+                x256ToolStripMenuItemOW.Checked = true;
+                overworldEditor.gridDisplay = 256;
             }
-            else if (sender == this.x512ToolStripMenuItemOW)
+            else if (sender == x512ToolStripMenuItemOW)
             {
-                this.x512ToolStripMenuItemOW.Checked = true;
-                this.overworldEditor.gridDisplay = 512;
+                x512ToolStripMenuItemOW.Checked = true;
+                overworldEditor.gridDisplay = 512;
             }
             else
             {
-                this.noneToolStripMenuItemOW.Checked = true;
-                this.overworldEditor.gridDisplay = 0;
+                noneToolStripMenuItemOW.Checked = true;
+                overworldEditor.gridDisplay = 0;
             }
 
-            this.overworldEditor.scene.Refresh();
+            overworldEditor.scene.Refresh();
         }
 
         private void AutoDoorButton_Click_1(object? sender, EventArgs e)
@@ -5346,18 +5346,18 @@ namespace ZeldaFullEditor
             shutterdoors.Clear();
             normaldoors.Clear();
 
-            foreach (Room_Object roomObject in this.activeScene.room.tilesObjects)
+            foreach (Room_Object roomObject in activeScene.room.tilesObjects)
             {
                 if (roomObject.options == ObjectOption.Door)
                 {
-                    if (this.keysDoors.Contains((byte)(roomObject.id >> 8)))
+                    if (keysDoors.Contains((byte)(roomObject.id >> 8)))
                     {
                         if (!keydoors.Contains(roomObject))
                         {
                             keydoors.Add(roomObject);
                         }
                     }
-                    else if (this.shutterDoors.Contains((byte)(roomObject.id >> 8)))
+                    else if (shutterDoors.Contains((byte)(roomObject.id >> 8)))
                     {
                         if (!shutterdoors.Contains(roomObject))
                         {
@@ -5376,48 +5376,48 @@ namespace ZeldaFullEditor
 
             foreach (Room_Object roomObject in keydoors)
             {
-                _ = this.activeScene.room.tilesObjects.Remove(roomObject);
-                this.activeScene.room.tilesObjects.Add(roomObject);
+                _ = activeScene.room.tilesObjects.Remove(roomObject);
+                activeScene.room.tilesObjects.Add(roomObject);
             }
 
             foreach (Room_Object roomObject in shutterdoors)
             {
-                _ = this.activeScene.room.tilesObjects.Remove(roomObject);
-                this.activeScene.room.tilesObjects.Add(roomObject);
+                _ = activeScene.room.tilesObjects.Remove(roomObject);
+                activeScene.room.tilesObjects.Add(roomObject);
             }
 
             foreach (Room_Object roomObject in normaldoors)
             {
-                _ = this.activeScene.room.tilesObjects.Remove(roomObject);
-                this.activeScene.room.tilesObjects.Add(roomObject);
+                _ = activeScene.room.tilesObjects.Remove(roomObject);
+                activeScene.room.tilesObjects.Add(roomObject);
             }
 
-            this.activeScene.DrawRoom();
-            this.activeScene.Refresh();
+            activeScene.DrawRoom();
+            activeScene.Refresh();
         }
 
         // TODO: Magic points and merge identical functions.
         private void DungeonMain_SizeChanged(object? sender, EventArgs e)
         {
-            if (this.x2zoom)
+            if (x2zoom)
             {
-                this.panel3.Location = new Point(1032, -1);
+                panel3.Location = new Point(1032, -1);
             }
             else
             {
-                this.panel3.Location = new Point(520, -1);
+                panel3.Location = new Point(520, -1);
             }
         }
 
         private void XScreenToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.x2zoom)
+            if (x2zoom)
             {
-                this.panel3.Location = new Point(1032, -1);
+                panel3.Location = new Point(1032, -1);
             }
             else
             {
-                this.panel3.Location = new Point(520, -1);
+                panel3.Location = new Point(520, -1);
             }
         }
 
@@ -5440,7 +5440,7 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void ClearAllToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.clearCustomCollisionMap();
+            activeScene.clearCustomCollisionMap();
         }
 
         /// <summary>
@@ -5450,9 +5450,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void ClearPhase1OWSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("overworld sprites for phase 1 (Rescue Zelda)"))
+            if (ConfirmDeletion("overworld sprites for phase 1 (Rescue Zelda)"))
             {
-                this.overworldEditor.clearOverworldSprites(0);
+                overworldEditor.clearOverworldSprites(0);
             }
         }
 
@@ -5463,9 +5463,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void ClearPhase2OWSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("overworld sprites for phase 2 (Zelda rescued)"))
+            if (ConfirmDeletion("overworld sprites for phase 2 (Zelda rescued)"))
             {
-                this.overworldEditor.clearOverworldSprites(1);
+                overworldEditor.clearOverworldSprites(1);
             }
         }
 
@@ -5476,9 +5476,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void ClearPhase3OWSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("overworld sprites for phase 3 (Agahnim defeated)"))
+            if (ConfirmDeletion("overworld sprites for phase 3 (Agahnim defeated)"))
             {
-                this.overworldEditor.clearOverworldSprites(2);
+                overworldEditor.clearOverworldSprites(2);
             }
         }
 
@@ -5489,9 +5489,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllOWItemsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("overworld items"))
+            if (ConfirmDeletion("overworld items"))
             {
-                this.overworldEditor.clearOverworldItems();
+                overworldEditor.clearOverworldItems();
             }
         }
 
@@ -5502,9 +5502,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllOWEntrancesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("overworld entrances"))
+            if (ConfirmDeletion("overworld entrances"))
             {
-                this.overworldEditor.clearOverworldEntrances();
+                overworldEditor.clearOverworldEntrances();
             }
         }
 
@@ -5515,9 +5515,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllOWHolesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("hole entrances"))
+            if (ConfirmDeletion("hole entrances"))
             {
-                this.overworldEditor.clearOverworldHoles();
+                overworldEditor.clearOverworldHoles();
             }
         }
 
@@ -5528,9 +5528,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllOWExitsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("overworld exits"))
+            if (ConfirmDeletion("overworld exits"))
             {
-                this.overworldEditor.clearOverworldExits();
+                overworldEditor.clearOverworldExits();
             }
         }
 
@@ -5541,9 +5541,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllOverworldOverlaysToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletion("overworld overlays"))
+            if (ConfirmDeletion("overworld overlays"))
             {
-                this.overworldEditor.clearOverworldOverlays();
+                overworldEditor.clearOverworldOverlays();
             }
         }
 
@@ -5551,7 +5551,7 @@ namespace ZeldaFullEditor
         {
             for (int i = 0; i < Constants.NumberOfRooms; i++)
             {
-                this.selectedMapPng.Add((short)i);
+                selectedMapPng.Add((short)i);
             }
 
             //loadRoomList(Constants.NumberOfRooms);
@@ -5559,7 +5559,7 @@ namespace ZeldaFullEditor
 
         private void DeselectedAllRoomsForExportToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.selectedMapPng.Clear();
+            selectedMapPng.Clear();
 
             //loadRoomList(Constants.NumberOfRooms);
         }
@@ -5571,9 +5571,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void ClearPhase1AreaSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("sprites for phase 1 (Rescue Zelda)"))
+            if (ConfirmDeletionOWArea("sprites for phase 1 (Rescue Zelda)"))
             {
-                this.overworldEditor.clearAreaSprites(0);
+                overworldEditor.clearAreaSprites(0);
             }
         }
 
@@ -5584,9 +5584,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void ClearPhase2AreaSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("sprites for phase 2 (Zelda rescued)"))
+            if (ConfirmDeletionOWArea("sprites for phase 2 (Zelda rescued)"))
             {
-                this.overworldEditor.clearAreaSprites(1);
+                overworldEditor.clearAreaSprites(1);
             }
         }
 
@@ -5597,9 +5597,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void ClearPhase3AreaSpritesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("sprites for phase 3 (Agahnim defeated)"))
+            if (ConfirmDeletionOWArea("sprites for phase 3 (Agahnim defeated)"))
             {
-                this.overworldEditor.clearAreaSprites(2);
+                overworldEditor.clearAreaSprites(2);
             }
         }
 
@@ -5610,9 +5610,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllAreaItemsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("secret items"))
+            if (ConfirmDeletionOWArea("secret items"))
             {
-                this.overworldEditor.clearAreaItems();
+                overworldEditor.clearAreaItems();
             }
         }
 
@@ -5623,9 +5623,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllAreaEntrancesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("entrances"))
+            if (ConfirmDeletionOWArea("entrances"))
             {
-                this.overworldEditor.clearAreaEntrances();
+                overworldEditor.clearAreaEntrances();
             }
         }
 
@@ -5636,9 +5636,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllAreaHolesToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("hole entrances"))
+            if (ConfirmDeletionOWArea("hole entrances"))
             {
-                this.overworldEditor.clearAreaHoles();
+                overworldEditor.clearAreaHoles();
             }
         }
 
@@ -5649,9 +5649,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllAreaExitsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("exits"))
+            if (ConfirmDeletionOWArea("exits"))
             {
-                this.overworldEditor.clearAreaExits();
+                overworldEditor.clearAreaExits();
             }
         }
 
@@ -5662,9 +5662,9 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         public void ClearAllAreaOverlaysToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            if (this.ConfirmDeletionOWArea("overlay tiles"))
+            if (ConfirmDeletionOWArea("overlay tiles"))
             {
-                this.overworldEditor.clearAreaOverlays();
+                overworldEditor.clearAreaOverlays();
             }
         }
 
@@ -5697,12 +5697,12 @@ namespace ZeldaFullEditor
 
         private void RoomPropertyChanged(object? sender, EventArgs e)
         {
-            this.UpdateRoomInfo();
+            UpdateRoomInfo();
         }
 
         public void GetXYMouseBasedOnZoom(MouseEventArgs e, out int x, out int y)
         {
-            if (this.x2zoom)
+            if (x2zoom)
             {
                 x = e.X / 2;
                 y = e.Y / 2;
@@ -5727,7 +5727,7 @@ namespace ZeldaFullEditor
                     {
                         for (int x = 0; x < 32; x += 1)
                         {
-                            this.overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] = 0x34;
+                            overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] = 0x34;
                         }
                     }
 
@@ -5754,7 +5754,7 @@ namespace ZeldaFullEditor
                     {
                         for (int x = 0; x < 32; x += 1)
                         {
-                            this.overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] = this.overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)];
+                            overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] = overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)];
                         }
                     }
 
@@ -5770,26 +5770,26 @@ namespace ZeldaFullEditor
 
         private void ShowTiles32CountToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            _ = this.overworldEditor.overworld.CreateTile32Tilemap(true);
+            _ = overworldEditor.overworld.CreateTile32Tilemap(true);
         }
 
         private void UseAreaSpecificBGColorToolStripMenuItem_CheckedChanged(object? sender, EventArgs e)
         {
-            this.overworldEditor.UpdateBGColorVisibility(this.useAreaSpecificBGColorToolStripMenuItem.Checked);
+            overworldEditor.UpdateBGColorVisibility(useAreaSpecificBGColorToolStripMenuItem.Checked);
 
-            OverworldEditor.UseAreaSpecificBgColor = this.useAreaSpecificBGColorToolStripMenuItem.Checked;
-            this.overworldEditor.Refresh();
+            OverworldEditor.UseAreaSpecificBgColor = useAreaSpecificBGColorToolStripMenuItem.Checked;
+            overworldEditor.Refresh();
         }
 
         private void ShowScratchPadGridToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            OverworldEditor.scratchPadGrid = this.showScratchPadGridToolStripMenuItem.Checked;
-            this.overworldEditor.Refresh();
+            OverworldEditor.scratchPadGrid = showScratchPadGridToolStripMenuItem.Checked;
+            overworldEditor.Refresh();
         }
 
         private void ShowStairIndexToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.activeScene.Refresh();
+            activeScene.Refresh();
         }
 
         private void HostToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -5809,12 +5809,12 @@ namespace ZeldaFullEditor
                 config.EnableMessageType(NetIncomingMessageType.DebugMessage);
                 config.EnableMessageType(NetIncomingMessageType.ConnectionApproval);
 
-                this.netZS = new NetZS(this, true);
-                this.netZS.server = new NetServer(config);
-                this.netZS.server.Start();
+                netZS = new NetZS(this, true);
+                netZS.server = new NetServer(config);
+                netZS.server.Start();
                 NetZS.connected = true;
 
-                if (this.netZS.server.Status == NetPeerStatus.Running)
+                if (netZS.server.Status == NetPeerStatus.Running)
                 {
                     Console.WriteLine("Server is running on port " + config.Port);
                 }
@@ -5823,24 +5823,24 @@ namespace ZeldaFullEditor
                     Console.WriteLine("Server not started...");
                 }
 
-                this.networkBgWorker.RunWorkerAsync();
-                this.AddNetworkPanel();
+                networkBgWorker.RunWorkerAsync();
+                AddNetworkPanel();
 
-                this.networkstatusLabel.Text = $"Network Status : {netZS.server.Status}";
+                networkstatusLabel.Text = $"Network Status : {netZS.server.Status}";
             }
         }
 
         private void AddNetworkPanel()
         {
-            this.networkstatusLabel.Dock = DockStyle.Fill;
+            networkstatusLabel.Dock = DockStyle.Fill;
 
-            this.networkPanel = new Panel();
-            this.networkPanel.Height = 24;
+            networkPanel = new Panel();
+            networkPanel.Height = 24;
 
-            this.networkPanel.Dock = DockStyle.Top;
-            this.networkPanel.Controls.Add(this.networkstatusLabel);
-            this.Controls.Add(this.networkPanel);
-            this.menuStrip1.SendToBack();
+            networkPanel.Dock = DockStyle.Top;
+            networkPanel.Controls.Add(networkstatusLabel);
+            Controls.Add(networkPanel);
+            menuStrip1.SendToBack();
         }
 
         private void JoinToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -5860,15 +5860,15 @@ namespace ZeldaFullEditor
 
             if (nf.ShowDialog() == DialogResult.OK)
             {
-                this.netZS = new NetZS(this, false);
+                netZS = new NetZS(this, false);
                 NetZS.client = new NetClient(config);
                 NetZS.client.Start();
 
                 _ = NetZS.client.Connect(new IPEndPoint(NetUtility.Resolve(nf.ip), Convert.ToInt32(nf.port)));
-                this.networkBgWorker.RunWorkerAsync();
+                networkBgWorker.RunWorkerAsync();
                 NetZS.connected = true;
-                this.networkstatusLabel.Text = $"Network Status : {NetZS.client.ConnectionStatus}";
-                this.AddNetworkPanel();
+                networkstatusLabel.Text = $"Network Status : {NetZS.client.ConnectionStatus}";
+                AddNetworkPanel();
             }
         }
 
@@ -5876,7 +5876,7 @@ namespace ZeldaFullEditor
         {
             if (NetZS.connected)
             {
-                this.netZS.ReadIncomingMessages();
+                netZS.ReadIncomingMessages();
             }
         }
 
@@ -5893,14 +5893,14 @@ namespace ZeldaFullEditor
             }
 
             Console.WriteLine("Attempt at loading project!");
-            this.LoadProject(string.Empty, true);
+            LoadProject(string.Empty, true);
             Console.WriteLine("AFTER project!");
             //this.Enabled = true;
 
-            this.crc32timer.Enabled = true;
-            this.crc32timer.Start();
+            crc32timer.Enabled = true;
+            crc32timer.Start();
 
-            this.networkstatusLabel.Text = "Network Status : Connected";
+            networkstatusLabel.Text = "Network Status : Connected";
 
             byte[] data = new byte[02] { 0x80, 0x01 }; // Send signal we are no longer waiting!
             NetOutgoingMessage netOutgoingMessage = NetZS.client.CreateMessage();
@@ -5909,8 +5909,8 @@ namespace ZeldaFullEditor
             NetZS.client.FlushSendQueue();
             Console.WriteLine("Sent No waiting signal anymore");
 
-            this.loadTimer.Stop();
-            this.loadTimer.Enabled = false;
+            loadTimer.Stop();
+            loadTimer.Enabled = false;
         }
 
         private void CRC32timer_Tick(object? sender, EventArgs e)
@@ -5936,13 +5936,13 @@ namespace ZeldaFullEditor
                 return;
             }
 
-            if (this.netZS.host)
+            if (netZS.host)
             {
-                this.networkstatusLabel.Text = $"Network Status : {netZS.server.Status}";
+                networkstatusLabel.Text = $"Network Status : {netZS.server.Status}";
             }
             else
             {
-                this.networkstatusLabel.Text = $"Network Status : {NetZS.client.ConnectionStatus}";
+                networkstatusLabel.Text = $"Network Status : {NetZS.client.ConnectionStatus}";
             }
         }
 
@@ -6059,7 +6059,7 @@ namespace ZeldaFullEditor
 
                     fileStream.Close();
 
-                    this.Text = $"{UIText.APPNAME} - {openFileDialog.FileName}";
+                    Text = $"{UIText.APPNAME} - {openFileDialog.FileName}";
                 }
             }
         }
@@ -6073,7 +6073,7 @@ namespace ZeldaFullEditor
 
         private void buildROMwithASMToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            this.SaveToolStripMenuItem_Click(this.saveToolStripMenuItem, new EventArgs());
+            SaveToolStripMenuItem_Click(saveToolStripMenuItem, new EventArgs());
 
             SaveFileDialog saveFile = new SaveFileDialog();
             saveFile.DefaultExt = ".sfc";
@@ -6083,18 +6083,18 @@ namespace ZeldaFullEditor
             {
                 byte[] data = new byte[ROM.DATA.Length];
                 ROM.DATA.CopyTo(data, 0);
-                this.SaveToolStripMenuItem_Click(sender, e);
+                SaveToolStripMenuItem_Click(sender, e);
                 _ = AsarCLR.Asar.init();
 
                 string ProjectPath = Path.GetDirectoryName(projectFilename);
                 if (File.Exists(ProjectPath + "\\Patches\\main.asm"))
                 {
-                    _ = AsarCLR.Asar.patch(Path.GetDirectoryName(this.projectFilename) + "\\Patches\\main.asm", ref data);
+                    _ = AsarCLR.Asar.patch(Path.GetDirectoryName(projectFilename) + "\\Patches\\main.asm", ref data);
                 }
 
                 if (File.Exists(ProjectPath + "\\Patches\\generated.asm"))
                 {
-                    _ = AsarCLR.Asar.patch(Path.GetDirectoryName(this.projectFilename) + "\\Patches\\generated.asm", ref data);
+                    _ = AsarCLR.Asar.patch(Path.GetDirectoryName(projectFilename) + "\\Patches\\generated.asm", ref data);
                 }
 
                 foreach (AsarCLR.Asarerror error in AsarCLR.Asar.geterrors())
@@ -6711,7 +6711,7 @@ namespace ZeldaFullEditor
         {
             Palettes.ReloadOWPalettesFromExpanded(ROM.DATA);
 
-            this.gfxEditor.paletteForm.ResetTreeNodes();
+            gfxEditor.paletteForm.ResetTreeNodes();
         }
 
         private void overlayCombobox_SelectedIndexChanged(object? sender, EventArgs e)

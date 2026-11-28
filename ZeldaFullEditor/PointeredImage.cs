@@ -78,8 +78,8 @@ public unsafe class PointeredImage
         {
             this.width = width;
             this.height = height;
-            this.bufferLength = ((width * height));
-            this.indexedSize = bufferLength;
+            bufferLength = ((width * height));
+            indexedSize = bufferLength;
             indexedptr = Marshal.AllocHGlobal(width * height);
             bitmap = new Bitmap(width, height, width, PixelFormat.Format8bppIndexed, indexedptr);
 

@@ -26,7 +26,6 @@ namespace ZeldaFullEditor
         private static string[] requiredFiles = new string[] {
             "asar.dll",
             "DefaultNames.txt",
-            "Lidgren.Network.dll",
             "ScratchPad.dat",
             "ZSCustomOverworld.asm",
             "HardwareRegisters.asm",

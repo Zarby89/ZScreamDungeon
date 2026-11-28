@@ -27,7 +27,7 @@ namespace ZeldaFullEditor.Properties
         internal NetZS(DungeonMain form, bool server = false)
         {
             this.form = form;
-            this.host = server;
+            host = server;
         }
 
         internal void ReadIncomingMessages()

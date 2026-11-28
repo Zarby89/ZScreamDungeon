@@ -609,7 +609,7 @@ namespace ZeldaFullEditor
             int pos = Constants.tile_address + (short)((ROM.DATA[Constants.subtype3_tiles + (((id & 0xFF) - 0x80) * 2) + 1] << 8) + ROM.DATA[Constants.subtype3_tiles + (((id & 0xFF) - 0x80) * 2)]);
             sort = Sorting.NonScalable;
             addTiles(4, pos); // ??
-            this.options |= ObjectOption.Chest;
+            options |= ObjectOption.Chest;
 			LimitClass = DungeonLimits.Chest;
 		}
 
@@ -1158,7 +1158,7 @@ namespace ZeldaFullEditor
             addTiles(84, pos); // ??
 
             // Manually changing the incorrect corners
-            tiles[0].id = tiles[13].id;
+            tiles[0].Name = tiles[13].Name;
             tiles[0].VFlip = true;
 
             tiles[14].VFlip = true;
@@ -2403,7 +2403,7 @@ namespace ZeldaFullEditor
                 for (int yy = 0; yy < 3; yy++)
                 {
                     draw_tile(tiles[2 + yy], (xx * 2) * 8, (yy + 3) * 8);
-                    Tile t = new Tile(tiles[2 + yy].id, tiles[2 + yy].palette, tiles[2 + yy].Priority, tiles[2 + yy].HFlip, tiles[2 + yy].VFlip);
+                    Tile t = new Tile(tiles[2 + yy].Name, tiles[2 + yy].Palette, tiles[2 + yy].Priority, tiles[2 + yy].HFlip, tiles[2 + yy].VFlip);
                     t.HFlip = true;
                     draw_tile(t, ((1 + (xx * 2)) * 8), (yy + 3) * 8);
                 }

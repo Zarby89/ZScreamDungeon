@@ -702,7 +702,7 @@ namespace ZeldaFullEditor.Gui
                 }
             }
 
-            this.MadeChange = true;
+            MadeChange = true;
 
             pictureboxTile16.Refresh();
         }
@@ -836,7 +836,7 @@ namespace ZeldaFullEditor.Gui
 
         private void OkButtonClick(object? sender, EventArgs e)
         {
-            this.SaveChanges();
+            SaveChanges();
         }
 
         private void SaveChanges()
@@ -895,12 +895,12 @@ namespace ZeldaFullEditor.Gui
             scene.owForm.tilePictureBox.Refresh();
             scene.owForm.splitContainer1.Panel2.Refresh();
 
-            this.MadeChange = false;
+            MadeChange = false;
         }
 
         private void button2_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void tileTypeBox_SelectedIndexChanged(object? sender, EventArgs e)
@@ -927,21 +927,21 @@ namespace ZeldaFullEditor.Gui
         {
             if (e.Button == MouseButtons.Left)
             {
-                this.Close();
+                Close();
 
-                if (this.cancelClosing)
+                if (cancelClosing)
                 {
-                    this.cancelClosing = false;
+                    cancelClosing = false;
 
                     return;
                 }
 
-                this.scene.mainForm.editorsTabControl.SelectedIndex = 2;
-                this.scene.mainForm.gfxEditor.selectedSheet = this.scene.ow.AllMaps[this.scene.selectedMap].StaticGFX[(e.Y / 64)];
-                this.scene.mainForm.gfxEditor.allgfxPicturebox.Refresh();
+                scene.mainForm.editorsTabControl.SelectedIndex = 2;
+                scene.mainForm.gfxEditor.selectedSheet = scene.ow.AllMaps[scene.selectedMap].StaticGFX[(e.Y / 64)];
+                scene.mainForm.gfxEditor.allgfxPicturebox.Refresh();
 
-                this.scene.mainForm.gfxEditor.panel1.AutoScrollPosition = new Point(0, this.scene.mainForm.gfxEditor.selectedSheet * 64);
-                this.scene.mainForm.gfxEditor.panel1.Refresh();
+                scene.mainForm.gfxEditor.panel1.AutoScrollPosition = new Point(0, scene.mainForm.gfxEditor.selectedSheet * 64);
+                scene.mainForm.gfxEditor.panel1.Refresh();
             }
         }
 
@@ -1035,7 +1035,7 @@ namespace ZeldaFullEditor.Gui
 
         private void Tile16Editor_FormClosing(object? sender, FormClosingEventArgs e)
         {
-            if (!this.MadeChange)
+            if (!MadeChange)
             {
                 return;
             }
@@ -1043,7 +1043,7 @@ namespace ZeldaFullEditor.Gui
             switch (UIText.WarnTile16EditorToGFXEditorSwitch())
             {
                 case DialogResult.Yes:
-                    this.SaveChanges();
+                    SaveChanges();
                     break;
 
                 case DialogResult.No:
@@ -1052,7 +1052,7 @@ namespace ZeldaFullEditor.Gui
                 case DialogResult.Cancel:
                 default:
                     e.Cancel = true;
-                    this.cancelClosing = true;
+                    cancelClosing = true;
                     break;
             }
         }

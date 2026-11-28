@@ -143,7 +143,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
 
         private void button2_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void button1_Click(object? sender, EventArgs e)
@@ -163,7 +163,7 @@ namespace ZeldaFullEditor.Gui.ExtraForms
                 }
             }
 
-            this.Close();
+            Close();
         }
 
     }

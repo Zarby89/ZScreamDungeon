@@ -82,11 +82,11 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
                 for (int i = 0; i < nbrLine; i++)
                 {
-                    e.Graphics.DrawString((pos + (i * 0x10)).ToString("X4"), this.Font, Brushes.DarkGray, 0, 24 + (i * 18));
+                    e.Graphics.DrawString((pos + (i * 0x10)).ToString("X4"), Font, Brushes.DarkGray, 0, 24 + (i * 18));
                 }
                 for (int i = 0; i < 16; i++)
                 {
-                    e.Graphics.DrawString((i).ToString("X2"), this.Font, Brushes.DarkGray, 40 + (i * 18), 0);
+                    e.Graphics.DrawString((i).ToString("X2"), Font, Brushes.DarkGray, 40 + (i * 18), 0);
                 }
 
                 for (int l = 0; l < nbrLine; l++)
@@ -96,7 +96,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                         if ((i + (l * 16)) < ARAM.Length)
                         {
                             e.Graphics.FillRectangle(new SolidBrush(ARAMInfos[i + (l * 16)]), new Rectangle(40 + (i * 18), 24 + (l * 18), 20, 16));
-                            e.Graphics.DrawString(ARAM[i + (l * 16)].ToString("X2"), this.Font, Brushes.Black, 40 + (i * 18), 24 + (l * 18));
+                            e.Graphics.DrawString(ARAM[i + (l * 16)].ToString("X2"), Font, Brushes.Black, 40 + (i * 18), 24 + (l * 18));
                         }
                     }
                 }

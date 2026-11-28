@@ -265,9 +265,9 @@ namespace ZeldaFullEditor
         private void InitializeComponent()
         {
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
-            this.SuspendLayout();
+            SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
-            this.ResumeLayout(false);
+            ResumeLayout(false);
         }
 
         // END OF DRAW CODE

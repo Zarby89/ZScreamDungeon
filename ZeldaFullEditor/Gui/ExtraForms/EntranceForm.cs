@@ -61,12 +61,12 @@ namespace ZeldaFullEditor.Gui
 
             y = (short)v;
 
-            this.Close();
+            Close();
         }
 
         private void button2_Click(object? sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
     }
 }

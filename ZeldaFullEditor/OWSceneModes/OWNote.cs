@@ -24,10 +24,10 @@ namespace ZeldaFullEditor.OWSceneModes
             this.text = text;
             this.font = font;
             this.color = color;
-            this.size = g.MeasureString(text, font);
+            size = g.MeasureString(text, font);
             g.Dispose();
             b.Dispose();
-            this.ID = CurrentID++;
+            ID = CurrentID++;
 
             Console.WriteLine(ToString());
         }
@@ -84,7 +84,7 @@ namespace ZeldaFullEditor.OWSceneModes
 
             font = new Font(valuesString[4], float.Parse(valuesString[6]), fs);
 
-            this.size = g.MeasureString(text, font);
+            size = g.MeasureString(text, font);
             g.Dispose();
             b.Dispose();
             Console.WriteLine(ToString());

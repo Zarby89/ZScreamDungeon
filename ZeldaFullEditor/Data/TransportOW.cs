@@ -28,7 +28,7 @@ namespace ZeldaFullEditor
 
         public TransportOW(byte mapID, ushort vramLocation, ushort yScroll, ushort xScroll, ushort playerY, ushort playerX, ushort cameraY, ushort cameraX, byte unk1, byte unk2, ushort whirlpoolPos)
         {
-            this.MapID = mapID;
+            MapID = mapID;
             this.vramLocation = vramLocation;
             this.xScroll = xScroll;
             this.yScroll = yScroll;
@@ -43,10 +43,10 @@ namespace ZeldaFullEditor
             int mapX = mapID - ((mapID / 8) * 8);
             int mapY = mapID / 8;
 
-            this.AreaX = (byte)(Math.Abs(playerX - (mapX * 512)) / 16);
-            this.AreaY = (byte)(Math.Abs(playerY - (mapY * 512)) / 16);
+            AreaX = (byte)(Math.Abs(playerX - (mapX * 512)) / 16);
+            AreaY = (byte)(Math.Abs(playerY - (mapY * 512)) / 16);
 
-            this.ID = ROM.uniqueTransportID++;
+            ID = ROM.uniqueTransportID++;
         }
 
         public void updateMapStuff(byte mapID, Overworld ow)
@@ -58,59 +58,59 @@ namespace ZeldaFullEditor
             areaSizeX = areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.WideArea ? 768 : 256;
             areaSizeY = areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.TallArea ? 768 : 256;
 
-            this.MapID = mapID;
+            MapID = mapID;
             var mapx = (mapID & 7) << 9;
             var mapy = (mapID & 0x38) << 6;
-            this.xScroll = (ushort)(this.playerX - 134);
-            this.yScroll = (ushort)(this.playerY - 78);
+            xScroll = (ushort)(playerX - 134);
+            yScroll = (ushort)(playerY - 78);
 
-            if (this.xScroll < mapx)
+            if (xScroll < mapx)
             {
-                this.xScroll = (ushort)mapx;
+                xScroll = (ushort)mapx;
             }
 
-            if (this.yScroll < mapy)
+            if (yScroll < mapy)
             {
-                this.yScroll = (ushort)mapy;
+                yScroll = (ushort)mapy;
             }
 
-            if (this.xScroll > mapx + areaSizeX)
+            if (xScroll > mapx + areaSizeX)
             {
-                this.xScroll = (ushort)(mapx + areaSizeX);
+                xScroll = (ushort)(mapx + areaSizeX);
             }
 
-            if (this.yScroll > mapy + areaSizeY + 30)
+            if (yScroll > mapy + areaSizeY + 30)
             {
-                this.yScroll = (ushort)(mapy + areaSizeY + 30);
+                yScroll = (ushort)(mapy + areaSizeY + 30);
             }
 
-            this.cameraX = this.playerX;
-            this.cameraY = (ushort)(this.playerY + 19);
+            cameraX = playerX;
+            cameraY = (ushort)(playerY + 19);
 
-            if (this.cameraX < mapx + 127)
+            if (cameraX < mapx + 127)
             {
-                this.cameraX = (ushort)(mapx + 127);
+                cameraX = (ushort)(mapx + 127);
             }
-            else if (this.cameraX > mapx + 127 + areaSizeX)
+            else if (cameraX > mapx + 127 + areaSizeX)
             {
-                this.cameraX = (ushort)(mapx + 127 + areaSizeX);
-            }
-
-            if (this.cameraY < mapy + 111)
-            {
-                this.cameraY = (ushort)(mapy + 111);
-            }
-            else if (this.cameraY > mapy + 143 + areaSizeY)
-            {
-                this.cameraY = (ushort)(mapy + 143 + areaSizeY);
+                cameraX = (ushort)(mapx + 127 + areaSizeX);
             }
 
-            var vramXScroll = (ushort)(this.xScroll - mapx);
-            var vramYScroll = (ushort)(this.yScroll - mapy);
+            if (cameraY < mapy + 111)
+            {
+                cameraY = (ushort)(mapy + 111);
+            }
+            else if (cameraY > mapy + 143 + areaSizeY)
+            {
+                cameraY = (ushort)(mapy + 143 + areaSizeY);
+            }
 
-            this.vramLocation = (ushort)((vramYScroll & 0xFFF0) << 3 | (vramXScroll & 0xFFF0) >> 3);
+            var vramXScroll = (ushort)(xScroll - mapx);
+            var vramYScroll = (ushort)(yScroll - mapy);
 
-            Console.WriteLine("Transport: " + this.ID.ToString("X2") + " MapID: " + mapID.ToString("X2") + " X: " + this.playerX + " Y: " + this.playerY);
+            vramLocation = (ushort)((vramYScroll & 0xFFF0) << 3 | (vramXScroll & 0xFFF0) >> 3);
+
+            Console.WriteLine("Transport: " + ID.ToString("X2") + " MapID: " + mapID.ToString("X2") + " X: " + playerX + " Y: " + playerY);
         }
     }
 }

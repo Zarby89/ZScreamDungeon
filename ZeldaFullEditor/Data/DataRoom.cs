@@ -29,9 +29,9 @@
         /// <param name="name"> The Name. </param>
         public DataRoom(short id, byte dungeonId, string name)
         {
-            this.ID = id;
-            this.DungeonID = dungeonId;
-            this.Name = name;
+            ID = id;
+            DungeonID = dungeonId;
+            Name = name;
         }
     }
 }
