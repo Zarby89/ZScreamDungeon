@@ -61,6 +61,12 @@ namespace ZeldaFullEditor
             _disposed = true;
         }
 
+
+        public IndexedTileViewport GetTileId(int id)
+        {
+            return TiledViewport[id & 0xF, id >> 4];
+        }
+
         public void Dispose()
         {
             Dispose(true);

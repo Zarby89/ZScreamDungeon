@@ -77,7 +77,6 @@ namespace ZeldaFullEditor.OWSceneModes
             Clipboard.Clear();
             int sd = lastselectedSprite.id;
             Clipboard.SetData("owsprite", sd);
-            SendSpriteData(lastselectedSprite);
             //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
         }
 
@@ -100,7 +99,6 @@ namespace ZeldaFullEditor.OWSceneModes
                 scene.selectedFormSprite = null;
                 scene.mouse_down = true;
                 isLeftPress = true;
-                SendSpriteData(selectedSprite);
                 //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
             }
         }
@@ -133,7 +131,6 @@ namespace ZeldaFullEditor.OWSceneModes
                 {
                     selectedSprite.updateMapStuff(mapID, areaSize);
                     lastselectedSprite = selectedSprite;
-                    SendSpriteData(selectedSprite);
                     selectedSprite = null;
 
                     //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
@@ -243,7 +240,6 @@ namespace ZeldaFullEditor.OWSceneModes
             {
                 int gs = scene.ow.GameState;
                 lastselectedSprite.deleted = true;
-                SendSpriteData(lastselectedSprite);
                 scene.ow.AllSprites[gs].Remove(lastselectedSprite);
 
                 lastselectedSprite = null;
@@ -304,22 +300,6 @@ namespace ZeldaFullEditor.OWSceneModes
 
                     if (spr.MapID < 0x40 + scene.ow.WorldOffset && spr.MapID >= scene.ow.WorldOffset)
                     {
-                        /*
-                        if (selectedEntrance != null)
-                        {
-                            if (e == selectedEntrance)
-                            {
-                                bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 0, 55, 240));
-                                scene.drawText(g, e.x - 1, e.y + 16, "map : " + e.mapId.ToString());
-                                scene.drawText(g, e.x - 1, e.y + 26, "entrance : " + e.entranceId.ToString());
-                                scene.drawText(g, e.x - 1, e.y + 36, "mpos : " + e.mapPos.ToString());
-                            }
-                            else
-                            {
-                                bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 255, 200, 16));
-                            }
-                        }
-                        */
 
                         g.FillRectangle(bgrBrush, new Rectangle(spr.map_x, spr.map_y, 16, 16));
                         g.DrawRectangle(Constants.Black200, new Rectangle(spr.map_x, spr.map_y, 16, 16));
@@ -340,22 +320,6 @@ namespace ZeldaFullEditor.OWSceneModes
 
                     if (spr.MapID < 0x40 + scene.ow.WorldOffset && spr.MapID >= scene.ow.WorldOffset)
                     {
-                        /*
-                        if (selectedEntrance != null)
-                        {
-                            if (e == selectedEntrance)
-                            {
-                                bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 0, 55, 240));
-                                scene.drawText(g, e.x - 1, e.y + 16, "map : " + e.mapId.ToString());
-                                scene.drawText(g, e.x - 1, e.y + 26, "entrance : " + e.entranceId.ToString());
-                                scene.drawText(g, e.x - 1, e.y + 36, "mpos : " + e.mapPos.ToString());
-                            }
-                            else
-                            {
-                                bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 255, 200, 16));
-                            }
-                        }
-                        */
 
                         g.FillRectangle(bgrBrush, new Rectangle(spr.map_x, spr.map_y, 16, 16));
                         g.DrawRectangle(Constants.Black200, new Rectangle(spr.map_x, spr.map_y, 16, 16));
@@ -365,89 +329,6 @@ namespace ZeldaFullEditor.OWSceneModes
 
                 g.CompositingMode = CompositingMode.SourceCopy;
             }
-        }
-
-        /*
-        public void Draw(Graphics g)
-        {
-            int transparency = 200;
-            Brush bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 255, 0, 255));
-            Pen contourPen = new Pen(Color.FromArgb((int)transparency, 0, 0, 0));
-            g.CompositingMode = CompositingMode.SourceOver;
-
-            for (int i = scene.ow.worldOffset; i < 0x40 + scene.ow.worldOffset; i++)
-            {
-                int gs = scene.ow.gameState;
-                if (i >= 0x40 && i <= 0x80)
-                {
-                    gs = 0;
-                }
-
-                if (i <= 159)
-                {
-                    foreach (Sprite spr in scene.ow.allsprites[gs])
-                    {
-                        if (spr.mapid == 0)
-                        {
-                            if (selectedSprite == spr)
-                            {
-                                bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 00, 255, 0));
-                                contourPen = new Pen(Color.FromArgb((int)transparency, 0, 0, 0));
-                            }
-                            else if (lastselectedSprite == spr)
-                            {
-                                bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 0, 180, 0));
-                                contourPen = new Pen(Color.FromArgb((int)transparency, 0, 0, 0));
-                            }
-                            else
-                            {
-                                bgrBrush = new SolidBrush(Color.FromArgb((int)transparency, 255, 0, 255));
-                                contourPen = new Pen(Color.FromArgb((int)transparency, 0, 0, 0));
-                            }
-
-                            g.FillRectangle(bgrBrush, new Rectangle((spr.map_x), spr.map_y, 16, 16));
-                            g.DrawRectangle(contourPen, new Rectangle(spr.map_x, spr.map_y, 16, 16));
-                            scene.drawText(g, spr.map_x + 4, spr.map_y + 4, spr.name);
-                        }
-                    }
-                }
-
-                if (scene.selectedFormSprite != null)
-                {
-                    g.FillRectangle(bgrBrush, new Rectangle((scene.selectedFormSprite.map_x), (scene.selectedFormSprite.map_y), 16, 16));
-                    g.DrawRectangle(contourPen, new Rectangle((scene.selectedFormSprite.map_x), (scene.selectedFormSprite.map_y), 16, 16));
-                    scene.drawText(g, (scene.selectedFormSprite.map_x) + 4, (scene.selectedFormSprite.map_y) + 4, scene.selectedFormSprite.name);
-                }
-                
-            }
-
-            g.CompositingMode = CompositingMode.SourceCopy;
-        }
-        */
-
-        private void SendSpriteData(Sprite spr)
-        {
-            if (!NetZS.connected)
-            {
-                return;
-            }
-
-            NetZSBuffer buffer = new NetZSBuffer(24);
-            buffer.Write((byte)07); // sprite data
-            buffer.Write((byte)NetZS.userID); //user ID
-            buffer.Write((int)spr.uniqueID);
-            buffer.Write((byte)scene.ow.GameState);
-            buffer.Write((byte)spr.id);
-            buffer.Write((byte)spr.MapID);
-            buffer.Write((int)spr.map_x);
-            buffer.Write((int)spr.map_y);
-            buffer.Write((byte)spr.x);
-            buffer.Write((byte)spr.y);
-            buffer.Write((byte)(spr.deleted ? 1 : 0));
-            NetOutgoingMessage msg = NetZS.client.CreateMessage();
-            msg.Write(buffer.buffer);
-            NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-            NetZS.client.FlushSendQueue();
         }
     }
 }

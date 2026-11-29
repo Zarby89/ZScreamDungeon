@@ -96,7 +96,6 @@ namespace ZeldaFullEditor.OWSceneModes
                     selectedGrave.TilemapPos = (ushort)(((yy << 6) | (xx & 0x3F)) << 1);
 
                     lastselectedGrave = selectedGrave;
-                    SendGraveData(lastselectedGrave);
                     // this.selectedGrave = null;
                     scene.mouse_down = false;
                 }
@@ -144,28 +143,6 @@ namespace ZeldaFullEditor.OWSceneModes
                     scene.drawText(g, grave.XTilePos + 8, grave.YTilePos + 16, "SPECIAL HOLE");
                 }
             }
-        }
-
-        private void SendGraveData(Gravestone gravestone)
-        {
-            if (!NetZS.connected)
-            {
-                return;
-            }
-
-            NetZSBuffer buffer = new NetZSBuffer(24);
-            buffer.Write((byte)11); // grave data
-            buffer.Write((byte)NetZS.userID); //user ID
-            buffer.Write((int)gravestone.UniqueID);
-            buffer.Write((ushort)gravestone.YTilePos);
-            buffer.Write((ushort)gravestone.XTilePos);
-            buffer.Write((ushort)gravestone.TilemapPos);
-            buffer.Write((ushort)gravestone.GFX);
-
-            NetOutgoingMessage msg = NetZS.client.CreateMessage();
-            msg.Write(buffer.buffer);
-            NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-            NetZS.client.FlushSendQueue();
         }
     }
 }

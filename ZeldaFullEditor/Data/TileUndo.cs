@@ -38,7 +38,12 @@ namespace ZeldaFullEditor
                     int mapId = (superY * 8) + superX + scene.ow.WorldOffset;
                     usedTiles[x + mouseXDown, y + mouseYDown] = savedTiles[i];
                     //scene.ow.AllMaps[mapId].BuildMap();
-                    scene.ow.AllMaps[mapId].CopyTile8bpp16(((mouseXDown + x) * 16) - (superX * 512), ((mouseYDown + y) * 16) - (superY * 512), savedTiles[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
+                    var map = scene.ow.AllMaps[mapId];
+
+
+
+
+                    map.CopyTile8bpp16(((mouseXDown + x) * 16) - (superX * 512), ((mouseYDown + y) * 16) - (superY * 512), savedTiles[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
                     i++;
                 }
             }

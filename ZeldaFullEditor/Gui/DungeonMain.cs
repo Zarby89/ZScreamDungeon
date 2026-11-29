@@ -120,11 +120,6 @@ namespace ZeldaFullEditor
 
         public int gridSize = 8;
 
-        NetZS netZS;
-
-        internal Label networkstatusLabel = new Label();
-        internal Panel networkPanel;
-
         int romID = 00;
 
         // TODO: Save this in a config file and load the values into this array on startup.
@@ -265,45 +260,22 @@ namespace ZeldaFullEditor
 
             //sw.Reset();
             //sw.Start();
-            if (!saveAs)
+            
+            foreach (Room room in opened_rooms)
             {
-                if (NetZS.connected)
+                if (room.has_changed)
                 {
-                    if (netZS.host == false)
+                    foreach (TabPage tabPage in DunRoomTabControl.TabPages)
                     {
-                        // Request a save to the server!
-                        NetZSBuffer buffer = new NetZSBuffer(4);
-                        buffer.Write((byte)64); // Save request
-                        buffer.Write((byte)NetZS.userID); // User ID
-
-                        NetOutgoingMessage message = NetZS.client.CreateMessage();
-                        message.Write(buffer.buffer);
-                        _ = NetZS.client.SendMessage(message, NetDeliveryMethod.ReliableOrdered);
-                        NetZS.client.FlushSendQueue();
-                        return;
+                        tabPage.Text = tabPage.Text.Trim('*');
                     }
+
+                    DungeonsData.AllRooms[room.index] = (Room)room.Clone();
+                    room.has_changed = false;
+                    DungeonsData.AllRooms[room.index].has_changed = false;
                 }
             }
-
-            saveAs = false;
-
-            if (!NetZS.connected)
-            {
-                foreach (Room room in opened_rooms)
-                {
-                    if (room.has_changed)
-                    {
-                        foreach (TabPage tabPage in DunRoomTabControl.TabPages)
-                        {
-                            tabPage.Text = tabPage.Text.Trim('*');
-                        }
-
-                        DungeonsData.AllRooms[room.index] = (Room)room.Clone();
-                        room.has_changed = false;
-                        DungeonsData.AllRooms[room.index].has_changed = false;
-                    }
-                }
-            }
+            
 
             anychange = false;
             //DunRoomTabControl.Refresh();
@@ -771,41 +743,35 @@ namespace ZeldaFullEditor
             }
         }
 
-        public void LoadProject(string filename, bool fromdata = false)
+        public void LoadProject(string filename)
         {
             projectFilename = filename;
             ROMStructure.loadDefaultProject();
 
             // TODO : Add Headered ROM.
-            if (!fromdata)
+
+            var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read);
+            int size = (int)fileStream.Length;
+            if (fileStream.Length < 0x200000)
             {
-                var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read);
-                int size = (int)fileStream.Length;
-                if (fileStream.Length < 0x200000)
-                {
-                    size = 0x200000;
-                }
+                size = 0x200000;
+            }
 
-                ROM.DATA = new byte[size];
-                if ((fileStream.Length & 0x200) == 0x200)
-                {
-                    size = (int)(fileStream.Length - 0x200);
-                    byte[] tempRomData = new byte[fileStream.Length];
-                    _ = fileStream.Read(tempRomData, 0, (int)fileStream.Length);
-                    Array.Copy(tempRomData, 0x200, ROM.DATA, 0, size);
-                }
-                else
-                {
-                    _ = fileStream.Read(ROM.DATA, 0, (int)fileStream.Length);
-                }
-
-                fileStream.Close();
+            ROM.DATA = new byte[size];
+            if ((fileStream.Length & 0x200) == 0x200)
+            {
+                size = (int) (fileStream.Length - 0x200);
+                byte[] tempRomData = new byte[fileStream.Length];
+                _ = fileStream.Read(tempRomData, 0, (int) fileStream.Length);
+                Array.Copy(tempRomData, 0x200, ROM.DATA, 0, size);
             }
             else
             {
-                ROM.DATA = new byte[0x200000];
-                Array.Copy(netZS.romData, 0, ROM.DATA, 0, netZS.romData.Length);
+                _ = fileStream.Read(ROM.DATA, 0, (int) fileStream.Length);
             }
+
+            fileStream.Close();
+
 
             DungeonObjectData.Load();
 
@@ -829,7 +795,7 @@ namespace ZeldaFullEditor
             recentROMToolStripMenuItem.Enabled = false;
 			applyFastROMToolStripMenuItem.Enabled = true;
 
-			Text = string.Format("{0} - {1}", UIText.APPNAME, filename);
+			Text = $"{UIText.APPNAME} - {filename}";
 
             textSpriteToolStripMenuItem.Checked = Settings.Default.spriteText;
             activeScene.showSpriteText = Settings.Default.spriteText;
@@ -1717,7 +1683,6 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                activeScene.SendObjectsData();
                 activeScene.DrawRoom();
                 activeScene.Refresh();
                 activeScene.mouse_down = false;
@@ -1765,7 +1730,6 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                activeScene.SendObjectsData();
                 activeScene.DrawRoom();
                 activeScene.Refresh();
                 activeScene.mouse_down = false;
@@ -1867,7 +1831,6 @@ namespace ZeldaFullEditor
                     activeScene.updating_info = false;
                 }
 
-                activeScene.SendObjectsData();
                 activeScene.DrawRoom();
                 activeScene.Refresh();
             }
@@ -1886,7 +1849,6 @@ namespace ZeldaFullEditor
                         roomObject.Layer = LayerType.BG3;
                     }
 
-                    activeScene.SendObjectsData();
                     activeScene.updating_info = false;
                 }
 
@@ -2323,15 +2285,7 @@ namespace ZeldaFullEditor
             }
             else
             {
-                Room room;
-                if (NetZS.connected)
-                {
-                    room = DungeonsData.AllRooms[roomId];
-                }
-                else
-                {
-                    room = (Room)DungeonsData.AllRooms[roomId].Clone();
-                }
+                Room room = (Room)DungeonsData.AllRooms[roomId].Clone();
 
                 opened_rooms.Add(room); // Add the double clicked room into rooms list.
                 activeScene.room = room;
@@ -2918,21 +2872,6 @@ namespace ZeldaFullEditor
         // TODO: Copy.
         private void CloseTab(int i)
         {
-            if (NetZS.connected)
-            {
-                closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
-                DunRoomTabControl.TabPages.RemoveAt(i);
-                if (DunRoomTabControl.TabPages.Count == 0)
-                {
-                    DunRoomTabControl.Visible = false;
-                    activeScene.Clear();
-                    activeScene.room = null;
-                    activeScene.Refresh();
-                }
-
-                return;
-            }
-
             if ((DunRoomTabControl.TabPages[i].Tag as Room).has_changed)
             {
                 switch (UIText.WarnAboutSaving(UIText.RoomWarning))
@@ -5755,160 +5694,6 @@ namespace ZeldaFullEditor
         private void ShowStairIndexToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             activeScene.Refresh();
-        }
-
-        private void HostToolStripMenuItem_Click(object? sender, EventArgs e)
-        {
-            NetHost netHost = new NetHost();
-
-            if (netHost.ShowDialog() == DialogResult.OK)
-            {
-                NetPeerConfiguration config = new NetPeerConfiguration("ZSCOOP");
-                config.Port = Convert.ToInt32(netHost.port);
-                config.MaximumConnections = 10;
-                config.EnableMessageType(NetIncomingMessageType.Data);
-                config.EnableMessageType(NetIncomingMessageType.WarningMessage);
-                config.EnableMessageType(NetIncomingMessageType.VerboseDebugMessage);
-                config.EnableMessageType(NetIncomingMessageType.ErrorMessage);
-                config.EnableMessageType(NetIncomingMessageType.Error);
-                config.EnableMessageType(NetIncomingMessageType.DebugMessage);
-                config.EnableMessageType(NetIncomingMessageType.ConnectionApproval);
-
-                netZS = new NetZS(this, true);
-                netZS.server = new NetServer(config);
-                netZS.server.Start();
-                NetZS.connected = true;
-
-                if (netZS.server.Status == NetPeerStatus.Running)
-                {
-                    Console.WriteLine("Server is running on port " + config.Port);
-                }
-                else
-                {
-                    Console.WriteLine("Server not started...");
-                }
-
-                networkBgWorker.RunWorkerAsync();
-                AddNetworkPanel();
-
-                networkstatusLabel.Text = $"Network Status : {netZS.server.Status}";
-            }
-        }
-
-        private void AddNetworkPanel()
-        {
-            networkstatusLabel.Dock = DockStyle.Fill;
-
-            networkPanel = new Panel();
-            networkPanel.Height = 24;
-
-            networkPanel.Dock = DockStyle.Top;
-            networkPanel.Controls.Add(networkstatusLabel);
-            Controls.Add(networkPanel);
-            menuStrip1.SendToBack();
-        }
-
-        private void JoinToolStripMenuItem_Click(object? sender, EventArgs e)
-        {
-            var config = new NetPeerConfiguration("ZSCOOP");
-
-            config.AutoFlushSendQueue = false;
-            config.EnableMessageType(NetIncomingMessageType.Data);
-            config.EnableMessageType(NetIncomingMessageType.WarningMessage);
-            config.EnableMessageType(NetIncomingMessageType.VerboseDebugMessage);
-            config.EnableMessageType(NetIncomingMessageType.ErrorMessage);
-            config.EnableMessageType(NetIncomingMessageType.Error);
-            config.EnableMessageType(NetIncomingMessageType.DebugMessage);
-            config.EnableMessageType(NetIncomingMessageType.ConnectionApproval);
-
-            NetworkForm nf = new NetworkForm();
-
-            if (nf.ShowDialog() == DialogResult.OK)
-            {
-                netZS = new NetZS(this, false);
-                NetZS.client = new NetClient(config);
-                NetZS.client.Start();
-
-                _ = NetZS.client.Connect(new IPEndPoint(NetUtility.Resolve(nf.ip), Convert.ToInt32(nf.port)));
-                networkBgWorker.RunWorkerAsync();
-                NetZS.connected = true;
-                networkstatusLabel.Text = $"Network Status : {NetZS.client.ConnectionStatus}";
-                AddNetworkPanel();
-            }
-        }
-
-        private void NetworkBgWorker_DoWork(object? sender, DoWorkEventArgs e)
-        {
-            if (NetZS.connected)
-            {
-                netZS.ReadIncomingMessages();
-            }
-        }
-
-        private void NetworkBgWorker2_DoWork(object? sender, DoWorkEventArgs e)
-        {
-            // TODO: Add something here or remove.
-        }
-
-        private void LoadTimer_Tick(object? sender, EventArgs e)
-        {
-            if (!NetZS.connected)
-            {
-                return;
-            }
-
-            Console.WriteLine("Attempt at loading project!");
-            LoadProject(string.Empty, true);
-            Console.WriteLine("AFTER project!");
-            //this.Enabled = true;
-
-            crc32timer.Enabled = true;
-            crc32timer.Start();
-
-            networkstatusLabel.Text = "Network Status : Connected";
-
-            byte[] data = new byte[02] { 0x80, 0x01 }; // Send signal we are no longer waiting!
-            NetOutgoingMessage netOutgoingMessage = NetZS.client.CreateMessage();
-            netOutgoingMessage.Write(data);
-            _ = NetZS.client.SendMessage(netOutgoingMessage, NetDeliveryMethod.ReliableOrdered);
-            NetZS.client.FlushSendQueue();
-            Console.WriteLine("Sent No waiting signal anymore");
-
-            loadTimer.Stop();
-            loadTimer.Enabled = false;
-        }
-
-        private void CRC32timer_Tick(object? sender, EventArgs e)
-        {
-            /*int checksum = 0;
-			for(int x = 0; x < 256; x++ )
-			{
-				for (int y = 0; y < 256; y++)
-				{
-					checksum += overworldEditor.scene.ow.allmapsTilesLW[x, y];
-				}
-			}
-			byte[] data = new byte[6] { 3, NetZS.userID, (byte) checksum, (byte) (checksum >> 8), (byte) (checksum >> 16), (byte) (checksum >> 24) };
-
-			// write CRC
-			NetOutgoingMessage msg = NetZS.client.CreateMessage();
-			msg.Write(data);
-			NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-			NetZS.client.FlushSendQueue();*/
-
-            if (!NetZS.connected)
-            {
-                return;
-            }
-
-            if (netZS.host)
-            {
-                networkstatusLabel.Text = $"Network Status : {netZS.server.Status}";
-            }
-            else
-            {
-                networkstatusLabel.Text = $"Network Status : {NetZS.client.ConnectionStatus}";
-            }
         }
 
         private void ExportImageMapMultipleROMsToolStripMenuItem_Click(object? sender, EventArgs e)

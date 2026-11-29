@@ -1,6 +1,6 @@
-﻿using System;
-using System.Drawing;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Imaging;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using ZeldaFullEditor.Gui;
 
@@ -16,25 +16,25 @@ namespace ZeldaFullEditor
         ///     Gets the index of the map.
         ///     00 is the lost woods
         /// </summary>
-        public byte Index { get; internal set; } = 0;
+        public byte Index { get; set; } = 0;
 
         /// <summary>
         ///     Gets the area'a parent ID. The parent ID of small areas will be set to their Index.
         ///     The parent ID of large areas will be equal to the top left most area of the 4.
         /// </summary>
-        public byte ParentID { get; internal set; } = 0;
+        public byte ParentID { get; set; } = 0;
 
         /// <summary>
         ///     Gets a value indicating whether the map is part of a large area.
         /// </summary>
-        public AreaSizeEnum AreaSize { get; internal set; } = AreaSizeEnum.SmallArea;
+        public AreaSizeEnum AreaSize { get; set; } = AreaSizeEnum.SmallArea;
 
         /// <summary>
         ///     Gets a value indicating what corner of a large area this map is.
         ///     0 1
         ///     2 3
         /// </summary>
-        public byte AreaSizeQuadrant { get; internal set; } = 0;
+        public byte AreaSizeQuadrant { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the GFX index of the map.
@@ -44,7 +44,9 @@ namespace ZeldaFullEditor
         /// <summary>
         ///     Gets or sets the sprite GFX index of the map.
         /// </summary>
-        public byte[] SpriteGFX { get; set; } = new byte[3];
+        public Span<byte> SpriteGFX => _spriteGfx;
+
+        private InlineArray3<byte> _spriteGfx;
 
         /// <summary>
         ///     Gets or sets the Aux palette of the map.
@@ -60,7 +62,10 @@ namespace ZeldaFullEditor
         ///     Gets or sets the sprite palette of the map.
         ///     There is one palette for each game phase (rain, pre Agah, post Agah).
         /// </summary>
-        public byte[] SpritePalette { get; set; } = new byte[3];
+        public Span<byte> SpritePalette => _spritePalette;
+
+        private InlineArray3<byte> _spritePalette;
+
 
         /// <summary>
         ///     Gets or sets the subscreen overlay of the map.
@@ -72,11 +77,6 @@ namespace ZeldaFullEditor
         ///     Gets or sets the map music.
         /// </summary>
         public byte[] Music { get; set; } = new byte[4];
-
-        /// <summary>
-        ///     Gets a value indicating whether this is the first time the map has been loaded.
-        /// </summary>
-        public bool FirstLoad { get; internal set; } = false;
 
         /// <summary>
         ///     Gets or sets the message ID for the map.
@@ -101,58 +101,35 @@ namespace ZeldaFullEditor
         ///     TODO: Verify what this actually does.
         ///     Needs to be removed.
         /// </summary>
-        public Bitmap GFXBitmap { get; internal set; }
+        public ZSBitmap GFXBitmap { get; internal set; }
 
         /// <summary>
         ///     Gets the static GFX index.
         ///     Essentially the GFX groups loaded from different tables and used to load all the gfx for each area.
         /// </summary>
-        public byte[] StaticGFX { get; internal set; } = new byte[17];
+        public Span<byte> StaticGFX => _staticGfx;
+        private StaticGfxHolder _staticGfx;
+
+
+        public Span<byte> TileGfx => _staticGfx.TileGfx;
+
+        [InlineArray(17)]
+        private struct StaticGfxHolder
+        {
+            byte _item;
+
+            [UnscopedRef]
+            public Span<byte> TileGfx => this[0..7];
+
+        }
+
+
+
 
         /// <summary>
         ///     Gets or sets the Animated GFX used to replace StaticGFX[7] with custom area specific animated GFX.
         /// </summary>
         public byte AnimatedGFX { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 0 used to replace StaticGFX[0] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX0 { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 1 used to replace StaticGFX[1] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX1 { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 2 used to replace StaticGFX[2] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX2 { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 3 used to replace StaticGFX[3] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX3 { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 4 used to replace StaticGFX[4] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX4 { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 5 used to replace StaticGFX[5] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX5 { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 6 used to replace StaticGFX[6] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX6 { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the Tile GFX 7 used to replace StaticGFX[7] with custom area specific GFX.
-        /// </summary>
-        public byte TileGFX7 { get; set; }
 
         /// <summary>
         ///     Gets the used tiles.
@@ -178,7 +155,7 @@ namespace ZeldaFullEditor
             this.overworld = overworld;
             ParentID = index;
             AreaSizeQuadrant = 0;
-            GFXBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, GFXPointer);
+            GFXBitmap = new ZSBitmap(512, 512);
             byte asmVersion = ROM.DATA[Constants.OverworldCustomASMHasBeenApplied];
 
             if (asmVersion < 3 || asmVersion == 0xFF)
@@ -217,7 +194,7 @@ namespace ZeldaFullEditor
             }
             else
             {
-                MessageID = (short)ROM.Read16(Constants.overworldMessagesExpanded + (ParentID * 2));
+                MessageID = ROM.ReadInt16(Constants.overworldMessagesExpanded + (ParentID * 2));
                 AreaSize = (AreaSizeEnum)ROM.DATA[Constants.overworldScreenSize + index];
             }
 
@@ -351,6 +328,8 @@ namespace ZeldaFullEditor
                 }
             }
 
+            // TODO why the fuck are we duplicating so much code here?
+
             // If the custom overworld ASM has NOT already been applied, manually set the vanilla values.
             if (asmVersion == 0x00)
             {
@@ -427,58 +406,51 @@ namespace ZeldaFullEditor
                 }
 
                 // Main Blocksets
-                TileGFX0 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 0];
-                TileGFX1 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 1];
-                TileGFX2 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 2];
-                TileGFX3 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 3];
-                TileGFX4 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 4];
-                TileGFX5 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 5];
-                TileGFX6 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 6];
-                TileGFX7 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 7];
+                ROM.GetSpan(Constants.overworldgfxGroups2 + (indexWorld * 8), 8).CopyTo(TileGfx);
 
                 // Replace the variable tiles with the variable ones.
                 byte temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 0];
                 if (temp != 0)
                 {
-                    TileGFX3 = temp;
+                    TileGfx[3] = temp;
                 }
                 else
                 {
-                    TileGFX3 = 0xFF;
+                    TileGfx[3] = 0xFF;
                 }
 
                 temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 1];
                 if (temp != 0)
                 {
-                    TileGFX4 = temp;
+                    TileGfx[4] = temp;
                 }
                 else
                 {
-                    TileGFX4 = 0xFF;
+                    TileGfx[4] = 0xFF;
                 }
 
                 temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 2];
                 if (temp != 0)
                 {
-                    TileGFX5 = temp;
+                    TileGfx[5] = temp;
                 }
                 else
                 {
-                    TileGFX5 = 0xFF;
+                    TileGfx[5] = 0xFF;
                 }
 
                 temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 3];
                 if (temp != 0)
                 {
-                    TileGFX6 = temp;
+                    TileGfx[6] = temp;
                 }
                 else
                 {
-                    TileGFX6 = 0xFF;
+                    TileGfx[6] = 0xFF;
                 }
 
                 // Set the animated GFX values.
-                if (index == 0x03 || index == 0x05 || index == 0x07 || index == 0x43 || index == 0x45 || index == 0x47 || index == 0x95)
+                if (index is 0x03 or 0x05 or 0x07 or 0x43 or 0x45 or 0x47 or 0x95)
                 {
                     AnimatedGFX = 0x59;
                 }
@@ -490,27 +462,27 @@ namespace ZeldaFullEditor
                 // Set the subscreen overlay values.
                 SubscreenOverlay = 0x00FF;
 
-                if (index == 0x00 || index == 0x01 || index == 0x08 || index == 0x09 || index == 0x40 || index == 0x41 || index == 0x48 || index == 0x49) // Add fog 2 to the lost woods and skull woods.
+                if (index is 0x00 or 0x01 or 0x08 or 0x09 or 0x40 or 0x41 or 0x48 or 0x49) // Add fog 2 to the lost woods and skull woods.
                 {
                     SubscreenOverlay = 0x009D;
                 }
-                else if (index == 0x03 || index == 0x04 || index == 0x0B || index == 0x0C || index == 0x05 || index == 0x06 || index == 0x0D || index == 0x0E || index == 0x07) // Add the sky BG to LW death mountain.
+                else if (index is 0x03 or 0x04 or 0x0B or 0x0C or 0x05 or 0x06 or 0x0D or 0x0E or 0x07) // Add the sky BG to LW death mountain.
                 {
                     SubscreenOverlay = 0x0095;
                 }
-                else if (index == 0x43 || index == 0x44 || index == 0x4B || index == 0x4C || index == 0x45 || index == 0x46 || index == 0x4D || index == 0x4E || index == 0x47) // Add the lava to DW death mountain.
+                else if (index is 0x43 or 0x44 or 0x4B or 0x4C or 0x45 or 0x46 or 0x4D or 0x4E or 0x47) // Add the lava to DW death mountain.
                 {
                     SubscreenOverlay = 0x009C;
                 }
-                else if (index == 0x5B || index == 0x5C || index == 0x63 || index == 0x64) // TODO: Might need this one too "index == 0x1B" but for now I don't think so.
+                else if (index is 0x5B or 0x5C or 0x63 or 0x64) // TODO: Might need this one too "index == 0x1B" but for now I don't think so.
                 {
                     SubscreenOverlay = 0x0096;
                 }
-                else if (index == 0x80) // Add fog 1 to the master sword area.
+                else if (index is 0x80) // Add fog 1 to the master sword area.
                 {
                     SubscreenOverlay = 0x0097;
                 }
-                else if (index == 0x88) // Add the triforce room curtains to the triforce room.
+                else if (index is 0x88) // Add the triforce room curtains to the triforce room.
                 {
                     SubscreenOverlay = 0x0093;
                 }
@@ -537,55 +509,48 @@ namespace ZeldaFullEditor
                 }
 
                 // Main Blocksets
-                TileGFX0 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 0];
-                TileGFX1 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 1];
-                TileGFX2 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 2];
-                TileGFX3 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 3];
-                TileGFX4 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 4];
-                TileGFX5 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 5];
-                TileGFX6 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 6];
-                TileGFX7 = (byte)ROM.DATA[Constants.overworldgfxGroups2 + (indexWorld * 8) + 7];
+                ROM.GetSpan(Constants.overworldgfxGroups2 + (indexWorld * 8), 8).CopyTo(TileGfx);
 
                 // Replace the variable tiles with the variable ones.
                 // If the variable is 00 set it to 0xFF which is the new "don't load anything" value.
                 byte temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4)];
                 if (temp != 0x00)
                 {
-                    TileGFX3 = temp;
+                    TileGfx[3] = temp;
                 }
                 else
                 {
-                    TileGFX3 = 0xFF;
+                    TileGfx[3] = 0xFF;
                 }
 
                 temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 1];
                 if (temp != 0x00)
                 {
-                    TileGFX4 = temp;
+                    TileGfx[4] = temp;
                 }
                 else
                 {
-                    TileGFX4 = 0xFF;
+                    TileGfx[4] = 0xFF;
                 }
 
                 temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 2];
                 if (temp != 0x00)
                 {
-                    TileGFX5 = temp;
+                    TileGfx[5] = temp;
                 }
                 else
                 {
-                    TileGFX5 = 0xFF;
+                    TileGfx[5] = 0xFF;
                 }
 
                 temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 3];
                 if (temp != 0x00)
                 {
-                    TileGFX6 = temp;
+                    TileGfx[6] = temp;
                 }
                 else
                 {
-                    TileGFX6 = 0xFF;
+                    TileGfx[6] = 0xFF;
                 }
 
                 // Set the animated GFX values.
@@ -608,20 +573,32 @@ namespace ZeldaFullEditor
                 // .... udlr
                 Mosaic = ((mosaicByte & 0x08) != 0x00, (mosaicByte & 0x04) != 0x00, (mosaicByte & 0x02) != 0x00, (mosaicByte & 0x01) != 0x00);
 
-                TileGFX0 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 0];
-                TileGFX1 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 1];
-                TileGFX2 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 2];
-                TileGFX3 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 3];
-                TileGFX4 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 4];
-                TileGFX5 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 5];
-                TileGFX6 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 6];
-                TileGFX7 = ROM.DATA[Constants.OverworldCustomTileGFXGroupArray + (index * 8) + 7];
+
+                ROM.GetSpan(Constants.OverworldCustomTileGFXGroupArray + (index * 8), 8).CopyTo(TileGfx);
 
                 AnimatedGFX = ROM.DATA[Constants.OverworldCustomAnimatedGFXArray + index];
 
                 SubscreenOverlay = ROM.DATA[Constants.OverworldCustomSubscreenOverlayArray + (index * 2)];
             }
         }
+
+
+
+        public void TransferProperties(OverworldMap child)
+        {
+            child.GFX = GFX;
+            child.AnimatedGFX = AnimatedGFX;
+            child.SubscreenOverlay = SubscreenOverlay;
+
+            TileGfx.CopyTo(TileGfx);
+            SpriteGFX.CopyTo(SpriteGFX);
+            SpritePalette.CopyTo(SpritePalette);
+
+            child.AuxPalette = AuxPalette;
+
+            child.BuildMap();
+        }
+
 
         /// <summary>
         ///     Builds the area tile map from the GFX and puts them into the overworld bitmap.
@@ -652,6 +629,9 @@ namespace ZeldaFullEditor
                 world = 2;
             }
 
+
+
+
             int superY = (Index - (world * 0x40)) / 8;
             int superX = (Index - (world * 0x40)) - (superY * 8);
 
@@ -659,20 +639,11 @@ namespace ZeldaFullEditor
             {
                 for (int x = 0; x < 32; x++)
                 {
-                    CopyTile8bpp16(x * 16, y * 16, TilesUsed[x + (superX * 32), y + (superY * 32)], GFXPointer, ZeldaFullEditor.GFX.mapblockset16Bitmap.Pointer);
+                    int tileId = TilesUsed[x + (superX * 32), y + (superY * 32)];
+                    ZeldaFullEditor.GFX.mapblockset16Bitmap.GetTileId(tileId).CopyTo(GFXBitmap.TiledViewport[x, y]);
                 }
             }
 
-            // 8x8 CODE NEW
-            /*
-            for (int y = 0; y < 32; y++)
-            {
-                for (int x = 0; x < 32; x++)
-                {
-                    CopyTile8bpp16From8((x*16), (y*16), tilesUsed[x + (superX * 32), y + (superY * 32)], gfxPtr, GFX.currentOWgfx16Ptr);
-                }
-            }
-            */
             NeedRefresh = false;
         }
 
@@ -881,14 +852,7 @@ namespace ZeldaFullEditor
         public void Buildtileset()
         {
             // Replace the animated tiles with the custom set ones.
-            StaticGFX[0] = overworld.AllMaps[ParentID].TileGFX0;
-            StaticGFX[1] = overworld.AllMaps[ParentID].TileGFX1;
-            StaticGFX[2] = overworld.AllMaps[ParentID].TileGFX2;
-            StaticGFX[3] = overworld.AllMaps[ParentID].TileGFX3;
-            StaticGFX[4] = overworld.AllMaps[ParentID].TileGFX4;
-            StaticGFX[5] = overworld.AllMaps[ParentID].TileGFX5;
-            StaticGFX[6] = overworld.AllMaps[ParentID].TileGFX6;
-            StaticGFX[7] = overworld.AllMaps[ParentID].TileGFX7;
+            overworld.AllMaps[ParentID].TileGfx.CopyTo(_staticGfx.TileGfx);
 
             StaticGFX[16] = overworld.AllMaps[ParentID].AnimatedGFX;
 

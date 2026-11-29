@@ -202,14 +202,14 @@ namespace ZeldaFullEditor.Gui
             OWProperty_AuxPalette.HexValue = map.AuxPalette;
             OWProperty_SPRGFX.HexValue = map.SpriteGFX[gamestate];
             OWProperty_SPRPalette.HexValue = map.SpritePalette[gamestate];
-            OWProperty_TileGFX0.HexValue = map.TileGFX0;
-            OWProperty_TileGFX1.HexValue = map.TileGFX1;
-            OWProperty_TileGFX2.HexValue = map.TileGFX2;
-            OWProperty_TileGFX3.HexValue = map.TileGFX3;
-            OWProperty_TileGFX4.HexValue = map.TileGFX4;
-            OWProperty_TileGFX5.HexValue = map.TileGFX5;
-            OWProperty_TileGFX6.HexValue = map.TileGFX6;
-            OWProperty_TileGFX7.HexValue = map.TileGFX7;
+            OWProperty_TileGFX0.HexValue = map.TileGfx[0];
+            OWProperty_TileGFX1.HexValue = map.TileGfx[1];
+            OWProperty_TileGFX2.HexValue = map.TileGfx[2];
+            OWProperty_TileGFX3.HexValue = map.TileGfx[3];
+            OWProperty_TileGFX4.HexValue = map.TileGfx[4];
+            OWProperty_TileGFX5.HexValue = map.TileGfx[5];
+            OWProperty_TileGFX6.HexValue = map.TileGfx[6];
+            OWProperty_TileGFX7.HexValue = map.TileGfx[7];
             OWProperty_AniGFX.HexValue = map.AnimatedGFX;
             OWProperty_MainPalette.HexValue = map.MainPalette;
             OWProperty_SubscreenOverlay.HexValue = map.SubscreenOverlay;
@@ -283,7 +283,7 @@ namespace ZeldaFullEditor.Gui
             {
                 OverworldMap mapParent = scene.ow.AllMaps[scene.ow.AllMaps[scene.selectedMap].ParentID];
                 UpdateMapProperties(mapParent);
-                SendMapProperties(mapParent);
+
                 if (ispalPreview)
                 {
                     OWProperty_MainPalette_MouseEnter(sender, null);
@@ -330,83 +330,36 @@ namespace ZeldaFullEditor.Gui
 
             mapParent.MainPalette = (byte)OWProperty_MainPalette.HexValue;
 
-            mapParent.TileGFX0 = (byte)OWProperty_TileGFX0.HexValue;
-            mapParent.TileGFX1 = (byte)OWProperty_TileGFX1.HexValue;
-            mapParent.TileGFX2 = (byte)OWProperty_TileGFX2.HexValue;
-            mapParent.TileGFX3 = (byte)OWProperty_TileGFX3.HexValue;
-            mapParent.TileGFX4 = (byte)OWProperty_TileGFX4.HexValue;
-            mapParent.TileGFX5 = (byte)OWProperty_TileGFX5.HexValue;
-            mapParent.TileGFX6 = (byte)OWProperty_TileGFX6.HexValue;
-            mapParent.TileGFX7 = (byte)OWProperty_TileGFX7.HexValue;
+            mapParent.TileGfx[0] = (byte)OWProperty_TileGFX0.HexValue;
+            mapParent.TileGfx[1] = (byte)OWProperty_TileGFX1.HexValue;
+            mapParent.TileGfx[2] = (byte)OWProperty_TileGFX2.HexValue;
+            mapParent.TileGfx[3] = (byte)OWProperty_TileGFX3.HexValue;
+            mapParent.TileGfx[4] = (byte)OWProperty_TileGFX4.HexValue;
+            mapParent.TileGfx[5] = (byte)OWProperty_TileGFX5.HexValue;
+            mapParent.TileGfx[6] = (byte)OWProperty_TileGFX6.HexValue;
+            mapParent.TileGfx[7] = (byte)OWProperty_TileGFX7.HexValue;
             mapParent.AnimatedGFX = (byte)OWProperty_AniGFX.HexValue;
 
             mapParent.SubscreenOverlay = (ushort)OWProperty_SubscreenOverlay.HexValue;
 
             mapParent.BuildMap();
 
-            if (mapParent.AreaSize == AreaSizeEnum.WideArea || mapParent.AreaSize == AreaSizeEnum.LargeArea)
+            if (mapParent.AreaSize == AreaSizeEnum.WideArea)
             {
-                scene.ow.AllMaps[mapParent.Index + 1].GFX = mapParent.GFX;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX0 = mapParent.TileGFX0;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX1 = mapParent.TileGFX1;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX2 = mapParent.TileGFX2;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX3 = mapParent.TileGFX3;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX4 = mapParent.TileGFX4;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX5 = mapParent.TileGFX5;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX6 = mapParent.TileGFX6;
-                scene.ow.AllMaps[mapParent.Index + 1].TileGFX7 = mapParent.TileGFX7;
-                scene.ow.AllMaps[mapParent.Index + 1].AnimatedGFX = mapParent.AnimatedGFX;
-                scene.ow.AllMaps[mapParent.Index + 1].SubscreenOverlay = mapParent.SubscreenOverlay;
-                scene.ow.AllMaps[mapParent.Index + 1].SpriteGFX = mapParent.SpriteGFX;
-                scene.ow.AllMaps[mapParent.Index + 1].AuxPalette = mapParent.AuxPalette;
-                scene.ow.AllMaps[mapParent.Index + 1].SpritePalette = mapParent.SpritePalette;
-
-                scene.ow.AllMaps[mapParent.Index + 1].BuildMap();
+                mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 1]);
+            }
+            else if (mapParent.AreaSize == AreaSizeEnum.TallArea)
+            {
+                mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 8]);
+            }
+            else if (mapParent.AreaSize == AreaSizeEnum.LargeArea)
+            {
+                mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 1]);
+                mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 8]);
+                mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 9]);
             }
 
-            if (mapParent.AreaSize == AreaSizeEnum.TallArea || mapParent.AreaSize == AreaSizeEnum.LargeArea)
-            {
-                scene.ow.AllMaps[mapParent.Index + 8].GFX = mapParent.GFX;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX0 = mapParent.TileGFX0;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX1 = mapParent.TileGFX1;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX2 = mapParent.TileGFX2;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX3 = mapParent.TileGFX3;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX4 = mapParent.TileGFX4;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX5 = mapParent.TileGFX5;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX6 = mapParent.TileGFX6;
-                scene.ow.AllMaps[mapParent.Index + 8].TileGFX7 = mapParent.TileGFX7;
-                scene.ow.AllMaps[mapParent.Index + 8].AnimatedGFX = mapParent.AnimatedGFX;
-                scene.ow.AllMaps[mapParent.Index + 8].SubscreenOverlay = mapParent.SubscreenOverlay;
-                scene.ow.AllMaps[mapParent.Index + 8].SpriteGFX = mapParent.SpriteGFX;
-                scene.ow.AllMaps[mapParent.Index + 8].AuxPalette = mapParent.AuxPalette;
-                scene.ow.AllMaps[mapParent.Index + 8].SpritePalette = mapParent.SpritePalette;
-
-                scene.ow.AllMaps[mapParent.Index + 8].BuildMap();
-            }
-
-            if (mapParent.AreaSize == AreaSizeEnum.LargeArea)
-            {
-                scene.ow.AllMaps[mapParent.Index + 9].GFX = mapParent.GFX;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX0 = mapParent.TileGFX0;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX1 = mapParent.TileGFX1;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX2 = mapParent.TileGFX2;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX3 = mapParent.TileGFX3;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX4 = mapParent.TileGFX4;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX5 = mapParent.TileGFX5;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX6 = mapParent.TileGFX6;
-                scene.ow.AllMaps[mapParent.Index + 9].TileGFX7 = mapParent.TileGFX7;
-                scene.ow.AllMaps[mapParent.Index + 9].AnimatedGFX = mapParent.AnimatedGFX;
-                scene.ow.AllMaps[mapParent.Index + 9].SubscreenOverlay = mapParent.SubscreenOverlay;
-                scene.ow.AllMaps[mapParent.Index + 9].SpriteGFX = mapParent.SpriteGFX;
-                scene.ow.AllMaps[mapParent.Index + 9].AuxPalette = mapParent.AuxPalette;
-                scene.ow.AllMaps[mapParent.Index + 9].SpritePalette = mapParent.SpritePalette;
-
-                scene.ow.AllMaps[mapParent.Index + 9].BuildMap();
-            }
-
-            // scene.updateMapGfx();
             scene.Invalidate();
-            // scene.Refresh();
         }
 
         private void tilePictureBox_Paint(object? sender, PaintEventArgs e)
@@ -418,7 +371,7 @@ namespace ZeldaFullEditor.Gui
 
             e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
             e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
-            e.Graphics.CompositingMode = CompositingMode.SourceCopy; // why was it over that's much slower than copy
+            e.Graphics.CompositingMode = CompositingMode.SourceCopy;
             e.Graphics.DrawImage(
                 GFX.mapblockset16Bitmap,
                 new Rectangle(0, 0, 256, 16384),
@@ -431,12 +384,11 @@ namespace ZeldaFullEditor.Gui
                 int y = (scene.selectedTile[0] / 8) * 32;
 
                 e.Graphics.DrawRectangle(selectionPen, new Rectangle(x, y, 32, 32));
-                //selectedTileLabel.Text = $"Selected tile: {scene.selectedTile[0]:X4}"; // do not put set label in paint wtf
             }
 
             if (showUnusedTile16)
             {
-                e.Graphics.CompositingMode = CompositingMode.SourceOver; // why was it over that's much slower than copy
+                e.Graphics.CompositingMode = CompositingMode.SourceOver;
                 for (int i = 0; i < 4096; i++)
                 {
                     if (!overworld.usedTiles16[i])
@@ -451,8 +403,6 @@ namespace ZeldaFullEditor.Gui
                 e.Graphics.CompositingMode = CompositingMode.SourceOver;
                 e.Graphics.FillRectangle(highlightedTile, new Rectangle((scene.selectedTile[0] % 8) * 32, (scene.selectedTile[0] / 8) * 32, 32, 32));
             }
-
-            //e.Graphics.FillRectangle(Brushes.Black, new RectangleF(128, 3408, 128, 688));
         }
 
         public void AdjustTile16BoxScrollBar()
@@ -479,11 +429,13 @@ namespace ZeldaFullEditor.Gui
         private void tilePictureBox_MouseDown(object? sender, MouseEventArgs e)
         {
             scene.selectedTileSizeX = 1;
-            scene.selectedTile = new ushort[1] { (ushort)((e.X / 32) + ((e.Y / 32) * 8)) };
+
+            scene.selectedTile = [(ushort)((e.X / 32) + ((e.Y / 32) * 8))];
+
             if (scene.selectedMode == ObjectMode.Tile || scene.selectedMode == ObjectMode.FillTile)
             {
-                objectGroupbox.Text = "Selected Tile: " + scene.selectedTile[0].ToString("X4") + "   Selected Map " + scene.ow.AllMaps[scene.selectedMap].ParentID.ToString("X2");
-                SelectedObjectID.Text = scene.selectedTile[0].ToString("X4");
+                objectGroupbox.Text = $"Selected Tile: {scene.selectedTile[0]:X4}   Selected Map {scene.ow.AllMaps[scene.selectedMap]:X2}";
+                SelectedObjectID.Text = $"{scene.selectedTile[0]:X4}";
             }
 
             if (e.Button == MouseButtons.Right)
@@ -1309,11 +1261,7 @@ namespace ZeldaFullEditor.Gui
             }
 
             int parentID = scene.ow.AllMaps[scene.selectedMap].ParentID;
-            bool success = UpdateAreaSize(parentID, (AreaSizeEnum)AreaSizeComboBox.SelectedIndex, scene.ow.AllMaps[parentID].AreaSize);
-            if (success)
-            {
-                SendLargeMapChanged(parentID, (AreaSizeEnum)AreaSizeComboBox.SelectedIndex);
-            }
+            UpdateAreaSize(parentID, (AreaSizeEnum)AreaSizeComboBox.SelectedIndex, scene.ow.AllMaps[parentID].AreaSize);
         }
 
         public bool UpdateAreaSize(int mapID, AreaSizeEnum newAreaSize, AreaSizeEnum oldAreaSize)
@@ -2046,58 +1994,6 @@ namespace ZeldaFullEditor.Gui
             (bool Up, bool Down, bool Left, bool Right) tempMosaic = scene.ow.AllMaps[parentID].Mosaic;
             tempMosaic.Down = bottommosaicCheckbox.Checked;
             scene.ow.AllMaps[parentID].Mosaic = tempMosaic;
-        }
-
-        public void SendLargeMapChanged(int m, AreaSizeEnum areaSize)
-        {
-            if (!NetZS.connected)
-            {
-                return;
-            }
-
-            NetZSBuffer buffer = new NetZSBuffer(8);
-            buffer.Write((byte)12); // sprite data
-            buffer.Write((byte)NetZS.userID); // user ID
-            buffer.Write((int)m);
-            buffer.Write((byte)areaSize); // is checked
-            NetOutgoingMessage msg = NetZS.client.CreateMessage();
-            msg.Write(buffer.buffer);
-            NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-            NetZS.client.FlushSendQueue();
-        }
-
-        public void SendMapProperties(OverworldMap map)
-        {
-            if (!NetZS.connected)
-            {
-                return;
-            }
-
-            NetZSBuffer buffer = new NetZSBuffer(16);
-            buffer.Write((byte)13); // map properties
-            buffer.Write((byte)NetZS.userID); // user ID
-            buffer.Write((byte)map.Index);
-            buffer.Write((byte)map.AuxPalette);
-            buffer.Write((byte)map.GFX);
-            buffer.Write((short)map.MessageID);
-
-            if (map.Index >= 0x40)
-            {
-                buffer.Write((byte)0);
-                buffer.Write((byte)map.SpriteGFX[0]);
-                buffer.Write((byte)map.SpritePalette[0]);
-            }
-            else
-            {
-                buffer.Write((byte)scene.ow.GameState);
-                buffer.Write((byte)map.SpriteGFX[scene.ow.GameState]);
-                buffer.Write((byte)map.SpritePalette[scene.ow.GameState]);
-            }
-
-            NetOutgoingMessage msg = NetZS.client.CreateMessage();
-            msg.Write(buffer.buffer);
-            NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-            NetZS.client.FlushSendQueue();
         }
 
         private void music1Box_SelectedIndexChanged(object? sender, EventArgs e)

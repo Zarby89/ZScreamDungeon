@@ -606,20 +606,14 @@ namespace ZeldaFullEditor
 
         public void Undo()
         {
-            if (!NetZS.connected)
-            {
-                tilemode.Undo();
-                InvalidateHighEnd();
-            }
+            tilemode.Undo();
+            InvalidateHighEnd();
         }
 
         public void Redo()
         {
-            if (!NetZS.connected)
-            {
-                tilemode.Redo();
-                InvalidateHighEnd();
-            }
+            tilemode.Redo();
+            InvalidateHighEnd();
         }
 
         public override void paste()

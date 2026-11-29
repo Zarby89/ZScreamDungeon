@@ -1,8 +1,7 @@
-﻿using System.Drawing.Imaging;
+﻿using System.ComponentModel;
+using System.Drawing.Imaging;
 using Sheeter;
 using Sheeter.Snes;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace ZeldaFullEditor.Gui
 {
@@ -90,6 +89,7 @@ namespace ZeldaFullEditor.Gui
 
         private void button1_Click(object? sender, EventArgs e)
         {
+#warning memory leak
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.Filter = "all *.bin |*.bin";
 

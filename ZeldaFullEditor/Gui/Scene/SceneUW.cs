@@ -73,23 +73,6 @@ namespace ZeldaFullEditor
                             updateSelectionObject(objs);
                         }
                     }
-
-                    if (NetZS.connected)
-                    {
-                        NetZSBuffer buffer = new NetZSBuffer(12);
-                        buffer.Write((byte)20); // tile data cmd
-                        buffer.Write(NetZS.userID); // user id
-                        buffer.Write(room.index); //room index 4
-                        buffer.Write((room.selectedObject[0] as Room_Object).uniqueID); // 4
-                        buffer.Write((room.selectedObject[0] as Room_Object).Size); //byte
-
-                        NetOutgoingMessage msg = NetZS.client.CreateMessage();
-                        msg.Write(buffer.buffer);
-                        NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-                        NetZS.client.FlushSendQueue();
-                    }
-
-
                 }
             }
 
@@ -105,11 +88,6 @@ namespace ZeldaFullEditor
         private void ResizeObject(Room_Object lastElement, int x, int y)
         {
             lastElement.UpdateSize();
-
-            if (NetZS.connected)
-            {
-                return; // prevent updating with mouse
-            }
             //if (8 != 0)
             //{
 
@@ -1935,7 +1913,7 @@ namespace ZeldaFullEditor
             Refresh();
         }
 
-        // TODO switch statements
+# warning use a motherfucking interface
         public void setObjectsPosition()
         {
             if (room.selectedObject.Count > 0)
@@ -1968,12 +1946,6 @@ namespace ZeldaFullEditor
                         (o as Room_Object).ox = (o as Room_Object).X;
                         (o as Room_Object).oy = (o as Room_Object).Y;
                     }
-
-                    if (NetZS.connected)
-                    {
-                        SendObjectsData();
-                    }
-
 
 
                 }
@@ -2513,7 +2485,7 @@ namespace ZeldaFullEditor
                 }
 
             }
-            SendObjectsData();
+
             room.selectedObject.Clear();
             DrawRoom();
             Refresh();
@@ -2758,7 +2730,7 @@ namespace ZeldaFullEditor
                     objR.deleted = true;
                 }
             }
-            SendObjectsData();
+
             Clipboard.SetData("ObjectZ", odata);
 
             foreach (var o in room.selectedObject)
@@ -2953,54 +2925,6 @@ namespace ZeldaFullEditor
         public void updateRoomInfos(DungeonMain mainForm)
         {
             mainForm.UpdateUIForRoom(room, true);
-        }
-
-        public void SendObjectsData()
-        {
-            if (!NetZS.connected)
-            {
-                return;
-            }
-            NetZSBuffer buffer = new NetZSBuffer((short)((room.selectedObject.Count * 15) + 12));
-            buffer.Write((byte)19); // tile data cmd
-            buffer.Write(NetZS.userID); // user id
-            buffer.Write(room.index); //room index 4
-            buffer.Write(room.selectedObject.Count); //4
-                                                     //DungeonsData.all_rooms[0].tilesObjects = DungeonsData.all_rooms[0].tilesObjects.OrderBy(x => x.posinarray);
-
-            foreach (object o in room.selectedObject)
-            {
-                Room_Object roomObject = o as Room_Object;
-
-                buffer.Write(roomObject.uniqueID); // 4bytes
-
-                buffer.Write(roomObject.id);
-                buffer.Write(roomObject.X);
-                buffer.Write(roomObject.Y);
-                buffer.Write(roomObject.ox);
-                buffer.Write(roomObject.oy);
-                buffer.Write((byte)roomObject.Layer);
-                buffer.Write(roomObject.Size);
-                buffer.Write((byte)(roomObject.deleted ? 1 : 0));
-                short zIndex = 0;
-
-                foreach (object ro in room.tilesObjects)
-                {
-                    if (ro == o)
-                    {
-                        break;
-                    }
-
-                    zIndex++;
-                }
-
-                buffer.Write(zIndex);
-            }
-
-            NetOutgoingMessage msg = NetZS.client.CreateMessage();
-            msg.Write(buffer.buffer);
-            NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-            NetZS.client.FlushSendQueue();
         }
     }
 }

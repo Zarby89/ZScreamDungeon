@@ -572,10 +572,13 @@ namespace ZeldaFullEditor
             OWActualMapBitmap.Palette = cp;
         }
 
-        public static void drawText(Graphics g, int x, int y, string text, ImageAttributes ai = null, bool x2 = false)
+        public static void drawText(Graphics g, int x, int y, string text, ImageAttributes? attr = null, bool x2 = false)
         {
             text = text.ToUpper();
             int cpos = 0;
+
+            int scale = x2 ? 2 : 1;
+
             for (int i = 0; i < text.Length; i++)
             {
                 byte arrayPos = (byte)(text[i] - 32);
@@ -586,7 +589,7 @@ namespace ZeldaFullEditor
                     continue;
                 }
 
-                if (ai == null)
+                if (attr == null)
                 {
                     if (x2)
                     {
@@ -599,7 +602,7 @@ namespace ZeldaFullEditor
                 }
                 else
                 {
-                    g.DrawImage(spriteFont, new Rectangle(x + cpos, y, 8, 8), arrayPos * 8, 0, 8, 8, GraphicsUnit.Pixel, ai);
+                    g.DrawImage(spriteFont, new Rectangle(x + cpos, y, 8, 8), arrayPos * 8, 0, 8, 8, GraphicsUnit.Pixel, attr);
                 }
 
                 if (arrayPos > spriteFontSpacing.Length - 1)
@@ -608,14 +611,7 @@ namespace ZeldaFullEditor
                     continue;
                 }
 
-                if (x2)
-                {
-                    cpos += (spriteFontSpacing[arrayPos] * 2);
-                }
-                else
-                {
-                    cpos += spriteFontSpacing[arrayPos];
-                }
+                cpos += spriteFontSpacing[arrayPos] * scale;
             }
         }
     }

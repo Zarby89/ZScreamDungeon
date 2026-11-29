@@ -353,14 +353,7 @@ namespace ZeldaFullEditor
             // Write the main and animated gfx tiles table.
             for (int i = 0; i < scene.ow.AllMaps.Length; i++)
             {
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 0, scene.ow.AllMaps[i].TileGFX0);
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 1, scene.ow.AllMaps[i].TileGFX1);
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 2, scene.ow.AllMaps[i].TileGFX2);
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 3, scene.ow.AllMaps[i].TileGFX3);
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 4, scene.ow.AllMaps[i].TileGFX4);
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 5, scene.ow.AllMaps[i].TileGFX5);
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 6, scene.ow.AllMaps[i].TileGFX6);
-                ROM.Write((Constants.OverworldCustomTileGFXGroupArray + (i * 8)) + 7, scene.ow.AllMaps[i].TileGFX7);
+                scene.ow.AllMaps[i].TileGfx.CopyTo(ROM.GetSpan(Constants.OverworldCustomTileGFXGroupArray + (i * 8)));
 
                 ROM.Write((Constants.OverworldCustomAnimatedGFXArray + i), scene.ow.AllMaps[i].AnimatedGFX);
             }

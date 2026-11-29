@@ -418,9 +418,6 @@
 			this.cGramViewerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.gfxGroupsetsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.palettesEditorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-			this.multiplayerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-			this.hostToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-			this.joinToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.jPDebugToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.mapDataFromJPdoNotUseToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
 			this.captureMapJPdoNotUseToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -451,11 +448,6 @@
 			this.DunRoomTabControl = new System.Windows.Forms.TabControl();
 			this.splitContainer1 = new System.Windows.Forms.SplitContainer();
 			this.customPanel3 = new ZeldaFullEditor.CustomPanel();
-			this.networkBgWorker = new System.ComponentModel.BackgroundWorker();
-			this.networkBgWorker2 = new System.ComponentModel.BackgroundWorker();
-			this.loadTimer = new System.Windows.Forms.Timer(this.components);
-			this.crc32timer = new System.Windows.Forms.Timer(this.components);
-			this.exportPNGTimer = new System.Windows.Forms.Timer(this.components);
 			this.toolStrip1.SuspendLayout();
 			this.nothingselectedcontextMenu.SuspendLayout();
 			this.singleselectedcontextMenu.SuspendLayout();
@@ -3222,7 +3214,6 @@
             this.areaToolStripMenuItem,
             this.overworldViewToolStripMenuItem,
             this.windowToolStripMenuItem,
-            this.multiplayerToolStripMenuItem,
             this.jPDebugToolStripMenuItem,
             this.ExperimentalToolStripMenuItem1,
             this.helpToolStripMenuItem,
@@ -4596,29 +4587,6 @@
 			this.palettesEditorToolStripMenuItem.Text = "Palettes Editor";
 			this.palettesEditorToolStripMenuItem.Click += new System.EventHandler(this.PalettesEditorToolStripMenuItem_Click);
 			// 
-			// multiplayerToolStripMenuItem
-			// 
-			this.multiplayerToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.hostToolStripMenuItem,
-            this.joinToolStripMenuItem});
-			this.multiplayerToolStripMenuItem.Name = "multiplayerToolStripMenuItem";
-			this.multiplayerToolStripMenuItem.Size = new System.Drawing.Size(79, 20);
-			this.multiplayerToolStripMenuItem.Text = "Multiplayer";
-			// 
-			// hostToolStripMenuItem
-			// 
-			this.hostToolStripMenuItem.Name = "hostToolStripMenuItem";
-			this.hostToolStripMenuItem.Size = new System.Drawing.Size(99, 22);
-			this.hostToolStripMenuItem.Text = "Host";
-			this.hostToolStripMenuItem.Click += new System.EventHandler(this.HostToolStripMenuItem_Click);
-			// 
-			// joinToolStripMenuItem
-			// 
-			this.joinToolStripMenuItem.Name = "joinToolStripMenuItem";
-			this.joinToolStripMenuItem.Size = new System.Drawing.Size(99, 22);
-			this.joinToolStripMenuItem.Text = "Join";
-			this.joinToolStripMenuItem.Click += new System.EventHandler(this.JoinToolStripMenuItem_Click);
-			// 
 			// jPDebugToolStripMenuItem
 			// 
 			this.jPDebugToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -4927,31 +4895,6 @@
 			this.customPanel3.Name = "customPanel3";
 			this.customPanel3.Size = new System.Drawing.Size(602, 529);
 			this.customPanel3.TabIndex = 19;
-			// 
-			// networkBgWorker
-			// 
-			this.networkBgWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.NetworkBgWorker_DoWork);
-			// 
-			// networkBgWorker2
-			// 
-			this.networkBgWorker2.WorkerSupportsCancellation = true;
-			this.networkBgWorker2.DoWork += new System.ComponentModel.DoWorkEventHandler(this.NetworkBgWorker2_DoWork);
-			// 
-			// loadTimer
-			// 
-			this.loadTimer.Interval = 1000;
-			this.loadTimer.Tick += new System.EventHandler(this.LoadTimer_Tick);
-			// 
-			// crc32timer
-			// 
-			this.crc32timer.Enabled = true;
-			this.crc32timer.Interval = 10000;
-			this.crc32timer.Tick += new System.EventHandler(this.CRC32timer_Tick);
-			// 
-			// exportPNGTimer
-			// 
-			this.exportPNGTimer.Interval = 2000;
-			this.exportPNGTimer.Tick += new System.EventHandler(this.ExportPNGTimer_Tick);
 			// 
 			// DungeonMain
 			// 
@@ -5418,15 +5361,7 @@
         private System.Windows.Forms.ToolStripMenuItem showScratchPadGridToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem showStairIndexToolStripMenuItem;
         private System.Windows.Forms.TabPage MusicEditor;
-        private System.Windows.Forms.ToolStripMenuItem multiplayerToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem hostToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem joinToolStripMenuItem;
-        private System.ComponentModel.BackgroundWorker networkBgWorker;
-        private System.ComponentModel.BackgroundWorker networkBgWorker2;
-        private System.Windows.Forms.Timer crc32timer;
         private System.Windows.Forms.ToolStripMenuItem exportImageMapMultipleROMsToolStripMenuItem;
-        private System.Windows.Forms.Timer exportPNGTimer;
-        public System.Windows.Forms.Timer loadTimer;
         private System.Windows.Forms.ToolStripMenuItem saveToNewROMToolStripMenuItem;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.ToolStripMenuItem pluginsToolStripMenuItem;
