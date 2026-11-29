@@ -3652,7 +3652,7 @@ namespace ZeldaFullEditor
 
         public bool SaveTorches2()
         {
-            int bytes_count = ROM.ReadShort(Constants.torches_length_pointer);
+            int bytes_count = ROM.Read16(Constants.torches_length_pointer);
 
             int pos = Constants.torch_data;
             ROM.StartBlockLogWriting("Torches Data", pos);

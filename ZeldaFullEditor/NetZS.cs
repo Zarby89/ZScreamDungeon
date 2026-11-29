@@ -819,7 +819,7 @@ namespace ZeldaFullEditor.Properties
                 if (tileX + x < 256 && tileY + y < 256)
                 {
                     form.overworldEditor.scene.ow.AllMaps[mapId].TilesUsed[tileX + x, tileY + y] = selectedTiles[i];
-                    form.overworldEditor.scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), selectedTiles[i], form.overworldEditor.scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                    form.overworldEditor.scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), selectedTiles[i], form.overworldEditor.scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
                 }
 
                 x++;
@@ -861,7 +861,7 @@ namespace ZeldaFullEditor.Properties
                 int superY = (tileY + y) / 32;
                 int mapId = (superY * 8) + superX + worldoffset;
                 form.overworldEditor.scene.ow.AllMaps[mapId].TilesUsed[tileX + x, tileY + y] = selectedTiles[i];
-                form.overworldEditor.scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), selectedTiles[i], form.overworldEditor.scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                form.overworldEditor.scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), selectedTiles[i], form.overworldEditor.scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
                 x++;
                 if (x >= tilesizex)
                 {

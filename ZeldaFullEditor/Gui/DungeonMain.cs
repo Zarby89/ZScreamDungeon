@@ -162,18 +162,6 @@ namespace ZeldaFullEditor
             comboBox2.Items.AddRange(
             DefaultEntities.Doors.Values.ToArray());
 
-            GFX.fontgfx16Ptr = Marshal.AllocHGlobal(256 * 256);
-
-            GFX.currentfontgfx16Ptr = Marshal.AllocHGlobal(172 * 20000);
-
-            GFX.mapblockset16 = Marshal.AllocHGlobal(1048576);
-
-            GFX.scratchblockset16 = Marshal.AllocHGlobal(1048576);
-
-            GFX.OverworldMapPointer = Marshal.AllocHGlobal(0x40000);
-
-            GFX.OWActualMapPointer = Marshal.AllocHGlobal(0x40000);
-
             if (Settings.Default.favoriteObjects.Count < 0xFFF)
             {
                 while (Settings.Default.favoriteObjects.Count < 0xFFF)
@@ -187,7 +175,7 @@ namespace ZeldaFullEditor
             gfxGroupsForm = new GfxGroupsForm(this);
             gfxEditor = new GfxImportExport(this);
             Initialize_properties();
-            GFX.initGfx();
+
             ROMStructure.loadDefaultProject();
             mapPicturebox.Image = new Bitmap(256, 304);
             thumbnailBox.Size = new Size(256, 256);
@@ -928,32 +916,6 @@ namespace ZeldaFullEditor
 
             roomHeaderPanel.Enabled = true;
 
-            // Initialize the map draw.
-            GFX.previewObjectsPtr = new IntPtr[600];
-            GFX.previewObjectsBitmap = new Bitmap[600];
-            GFX.previewSpritesPtr = new IntPtr[266];
-            GFX.previewSpritesBitmap = new Bitmap[266];
-            GFX.previewChestsPtr = new IntPtr[76];
-            GFX.previewChestsBitmap = new Bitmap[76];
-
-            for (int i = 0; i < 600; i++)
-            {
-                GFX.previewObjectsPtr[i] = Marshal.AllocHGlobal(64 * 64);
-                GFX.previewObjectsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewObjectsPtr[i]);
-            }
-
-            for (int i = 0; i < 266; i++)
-            {
-                GFX.previewSpritesPtr[i] = Marshal.AllocHGlobal(64 * 64);
-                GFX.previewSpritesBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewSpritesPtr[i]);
-            }
-
-            for (int i = 0; i < 76; i++)
-            {
-                GFX.previewChestsPtr[i] = Marshal.AllocHGlobal(64 * 64);
-                GFX.previewChestsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewChestsPtr[i]);
-            }
-
             Sprites_Names.loadFromFile(defaultNames);
            
             ChestItems_Name.loadFromFile(defaultNames);
@@ -1045,7 +1007,14 @@ namespace ZeldaFullEditor
             mapPicturebox.Refresh();
 
             int compsize = 0;
-            byte[] dcompData = ZCompressLibrary.Decompress.ALTTPDecompressOverworld(ROM.ReadBlock(Constants.Sprite_DamageTaken, 0x1000), 0, 0x1000, ref compsize);
+            byte[] dcompData = new byte[0x1000];
+
+            if (!Compression.TryDecompress(ROM.GetSpan(Constants.Sprite_DamageTaken), dcompData, 0x1000))
+            {
+#warning improve this
+                throw new Exception("BAD SPRITE DAMAGEEEEEE");
+            }
+
             for(int i = 0; i < dcompData.Length; i++)
             {
                 DungeonsData.SpriteDamageTaken[i] = dcompData[i];
@@ -1056,9 +1025,9 @@ namespace ZeldaFullEditor
                 DungeonsData.SpriteProperties.Add(new SpriteProperty((byte)i));
             }
 
-            DungeonsData.GlobalDamages = ROM.ReadBlock(Constants.DamageClass, 0x80);
+            DungeonsData.GlobalDamages = [.. ROM.GetSpan(Constants.DamageClass, 0x80)];
+            DungeonsData.BumpDamagesGroup = [.. ROM.GetSpan(Constants.BumpDamageGroups, 30)];
 
-            DungeonsData.BumpDamagesGroup = ROM.ReadBlock(Constants.BumpDamageGroups, 30);
             // TODO: We should probably move this to a better spot and include all the save settings but this will work for now.
             if (ROM.DATA[Constants.OverworldCustomAreaSpecificBGEnabled] != 0x00)
             {
@@ -1080,6 +1049,7 @@ namespace ZeldaFullEditor
                 saveSettingsArr[44] = true;
             }
 
+#warning Path.Join
             if (File.Exists(Path.GetDirectoryName(projectFilename) + "\\OWNotes.txt"))
             {
                 string tmpOWNotes = File.ReadAllText(Path.GetDirectoryName(projectFilename) + "\\OWNotes.txt");
@@ -3329,8 +3299,10 @@ namespace ZeldaFullEditor
 		private static Pen ExportedRoomOutline = new Pen(Settings.Default.ExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
 		private static Pen OpenedExportedRoomOutline = new Pen(Settings.Default.OpenedExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
 
-		private static void updatePensColors() {
-			SelectedRoomOutline = new Pen(Settings.Default.SelectedRoomOutline, Settings.Default.SelectedRoomOutlineSize);
+		private static void updatePensColors()
+        {
+#warning MEMORY LEAK
+            SelectedRoomOutline = new Pen(Settings.Default.SelectedRoomOutline, Settings.Default.SelectedRoomOutlineSize);
 			OpenedRoomOutline = new Pen(Settings.Default.OpenedRoomOutline, Settings.Default.OpenedRoomOutlineSize);
 			ExportedRoomOutline = new Pen(Settings.Default.ExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
 			OpenedExportedRoomOutline = new Pen(Settings.Default.OpenedExportedRoomOutline, Settings.Default.OpenedExportedRoomOutlineSize);
@@ -3359,7 +3331,7 @@ namespace ZeldaFullEditor
 
 				int alpha = roomOpened ? 255 : (HoveredRoom == i) ? 210 : 140;
 
-				var boxColor = new SolidBrush(Color.FromArgb(alpha, room.IsEmpty ? Color.Black : room.RoomColor));
+				using var boxColor = new SolidBrush(Color.FromArgb(alpha, room.IsEmpty ? Color.Black : room.RoomColor));
 
 				e.Graphics.FillRectangle(boxColor, new Rectangle(xd, yd + yoff, 16, 16));
 				e.Graphics.DrawRectangle(Pens.LightSlateGray, new Rectangle(xd, yd + yoff, 16, 16));
@@ -3741,16 +3713,17 @@ namespace ZeldaFullEditor
 
         // Export Palette to YY-CHR Palette Format
 
+
+        private static readonly SolidBrush ControlBrush =  new SolidBrush(Color.FromKnownColor(KnownColor.Control));
+        private static readonly SolidBrush ControlLightBrush =  new SolidBrush(Color.FromKnownColor(KnownColor.Control));
         private void DrawOnTab(object? sender, DrawItemEventArgs e)
         {
             Graphics graphics = e.Graphics;
             Font font = (sender as TabControl).Font;
-            SolidBrush brush = new SolidBrush(Color.FromKnownColor(KnownColor.Control));
-            SolidBrush solidBrush = new SolidBrush(Color.FromKnownColor(KnownColor.ControlLight));
 
             if (tpHotTracked == e.Index || e.State == DrawItemState.Selected)
             {
-                graphics.FillRectangle(solidBrush, e.Bounds);
+                graphics.FillRectangle(ControlLightBrush, e.Bounds);
                 graphics.DrawString(DunRoomTabControl.TabPages[e.Index].Text, font, Brushes.Blue, new Rectangle(e.Bounds.X, e.Bounds.Y + 2, 64, 24));
 
                 if (tpHotTrackedToClose == e.Index)
@@ -3766,12 +3739,9 @@ namespace ZeldaFullEditor
             }
             else
             {
-                graphics.FillRectangle(brush, e.Bounds);
+                graphics.FillRectangle(ControlBrush, e.Bounds);
                 graphics.DrawString(DunRoomTabControl.TabPages[e.Index].Text, font, Brushes.Black, new Rectangle(e.Bounds.X, e.Bounds.Y + 2, 64, 24));
             }
-
-            brush.Dispose();
-            solidBrush.Dispose();
         }
 
         private void DunRoomTabControl_MouseMove(object? sender, MouseEventArgs e)
@@ -3879,14 +3849,8 @@ namespace ZeldaFullEditor
 
 		public unsafe void ClearBgGfx()
         {
-            byte* bg1data = (byte*)GFX.roomBg1Ptr.ToPointer();
-            byte* bg2data = (byte*)GFX.roomBg2Ptr.ToPointer();
-
-            for (int i = 0; i < 512 * 512; i++)
-            {
-                bg1data[i] = 0;
-                bg2data[i] = 0;
-            }
+            GFX.roomBg1Bitmap.Image.Clear();
+            GFX.roomBg2Bitmap.Image.Clear();
         }
 
         public unsafe void DrawRoom()
@@ -5064,6 +5028,7 @@ namespace ZeldaFullEditor
             ColorPalette colorPalette = GFX.roomBg1Bitmap.Palette;
             for (int i = 0; i < 128; i++)
             {
+#warning MEMORY LEAK
                 e.Graphics.FillRectangle(new SolidBrush(colorPalette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
             }
         }
@@ -6666,6 +6631,7 @@ namespace ZeldaFullEditor
 
         private void generatePaletteToolStripMenuItem_Click(object? sender, EventArgs e)
         {
+            // TODO make a helper function instead
             Color baseColor = Color.FromArgb(32 + GFX.random.Next(224), 32 + GFX.random.Next(224), 32 + GFX.random.Next(224));
 
             // example if you need 4 different shade of the same color

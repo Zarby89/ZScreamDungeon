@@ -793,6 +793,7 @@ namespace ZeldaFullEditor.Gui
             {
                 for (int i = 0; i < selectedPalette.Length; i++)
                 {
+#warning MEMORY LEAK
                     e.Graphics.FillRectangle(new SolidBrush(selectedPalette[i]), new Rectangle(((i % selectedX) * 16), (i / selectedX) * 16, 16, 16));
                 }
             }

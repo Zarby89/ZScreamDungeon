@@ -49,9 +49,9 @@ namespace ZeldaFullEditor.Gui
 
         bool fromForm = false;
 
-        Pen selectionPen = new Pen(Color.LimeGreen, 2);
-        Brush unusedTile = new SolidBrush(Color.FromArgb(80, 255, 0, 0));
-        Brush highlightedTile = new SolidBrush(Color.FromArgb(80, 150, 0, 210));
+        static readonly Pen selectionPen = new Pen(Color.LimeGreen, 2);
+        static readonly Brush unusedTile = new SolidBrush(Color.FromArgb(80, 255, 0, 0));
+        static readonly Brush highlightedTile = new SolidBrush(Color.FromArgb(80, 150, 0, 210));
 
         public OverworldEditor()
         {
@@ -851,8 +851,8 @@ namespace ZeldaFullEditor.Gui
                 return;
             }
 
-            // USE mapblockset16 to draw tiles on this !! :GRIMACING:
-            //public static IntPtr mapblockset16 = Marshal.AllocHGlobal(1048576);
+            // USE mapblockset16Bitmap.Pointer to draw tiles on this !! :GRIMACING:
+            //public static IntPtr mapblockset16Bitmap.Pointer = Marshal.AllocHGlobal(1048576);
             //public static Bitmap mapblockset16Bitmap;
             //base.OnPaint(e);
             Graphics g = e.Graphics;
@@ -912,8 +912,8 @@ namespace ZeldaFullEditor.Gui
         public unsafe void BuildScratchTilesGfx()
         {
             GFX.scratchblockset16Bitmap.Palette = GFX.mapblockset16Bitmap.Palette;
-            var gfx16Data = (byte*)GFX.mapblockset16.ToPointer(); // (byte*)allgfx8Ptr.ToPointer();
-            var gfx16DataScratch = (byte*)GFX.scratchblockset16.ToPointer(); // (byte*)allgfx16Ptr.ToPointer();
+            var gfx16Data = (byte*)GFX.mapblockset16Bitmap.Pointer;
+            var gfx16DataScratch = (byte*)GFX.scratchblockset16Bitmap.Pointer;
             int ytile = 0;
             int xtile = 0;
 
@@ -1035,8 +1035,8 @@ namespace ZeldaFullEditor.Gui
         {
             byte p = palSelected;
             tile8selected = 0;
-            byte* destPtr = (byte*)GFX.editingtile16.ToPointer();
-            byte* srcPtr = (byte*)GFX.currentOWgfx16Ptr.ToPointer();
+            byte* destPtr = (byte*)GFX.editingtile16Bitmap.Pointer;
+            byte* srcPtr = (byte*)GFX.currentOWgfx16Bitmap.Pointer;
             Tile16 t = overworld.Tile16List[scene.selectedTile[0]];
 
             for (var y = 0; y < 8; y++)
@@ -1080,8 +1080,8 @@ namespace ZeldaFullEditor.Gui
             byte p = palSelected;
 
             tile8selected = 0;
-            byte* destPtr = (byte*)GFX.editort16Ptr.ToPointer();
-            byte* srcPtr = (byte*)GFX.currentOWgfx16Ptr.ToPointer();
+            byte* destPtr = (byte*)GFX.editort16Bitmap.Pointer;
+            byte* srcPtr = (byte*)GFX.currentOWgfx16Bitmap.Pointer;
             int xx = 0;
             int yy = 0;
             for (int i = 0; i < 1024; i++)
@@ -1168,6 +1168,7 @@ namespace ZeldaFullEditor.Gui
             for (int i = 0; i < 128; i++)
             {
                 Color c = scene.ow.AllMaps[scene.selectedMap].GFXBitmap.Palette.Entries[i];
+#warning MEMORY LEAK
                 e.Graphics.FillRectangle(new SolidBrush(c), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
             }
 
@@ -1859,11 +1860,12 @@ namespace ZeldaFullEditor.Gui
 
             if (selectedParent < Palettes.OverworldBackgroundPalette.Length)
             {
+#warning MEMORY LEAK
                 e.Graphics.FillRectangle(new SolidBrush(Palettes.OverworldBackgroundPalette[selectedParent]), Constants.Rect_0_0_24_24);
             }
             else
             {
-                e.Graphics.FillRectangle(new SolidBrush(Color.Black), Constants.Rect_0_0_24_24);
+                e.Graphics.FillRectangle(Brushes.Black, Constants.Rect_0_0_24_24);
             }
         }
 
@@ -1885,8 +1887,10 @@ namespace ZeldaFullEditor.Gui
         {
             Directory.CreateDirectory(Constants.PNGFolderName);
 
-            Bitmap temp = new Bitmap(4096, 4096);
-            Graphics g = Graphics.FromImage(temp);
+            using Bitmap temp = new Bitmap(4096, 4096);
+            using Graphics g = Graphics.FromImage(temp);
+
+            // TODO turn this into a subroutine that draws each overworld set
 
             if (UseAreaSpecificBgColor)
             {
@@ -1896,11 +1900,13 @@ namespace ZeldaFullEditor.Gui
                     int y = (i / 8) * 512;
 
                     int k = overworld.AllMaps[i].ParentID;
+#warning MEMORY LEAK
                     g.FillRectangle(new SolidBrush(Palettes.OverworldBackgroundPalette[k]), new Rectangle(x, y, 512, 512));
                 }
             }
             else
             {
+#warning MEMORY LEAK
                 g.FillRectangle(new SolidBrush(Palettes.OverworldGrassPalettes[0]), new Rectangle(0, 0, 4096, 4096));
             }
 
@@ -1941,8 +1947,8 @@ namespace ZeldaFullEditor.Gui
 
             temp.Save(Constants.PNGFolderName + Constants.OWLWPNGName);
 
-            temp = new Bitmap(4096, 4096);
-            g = Graphics.FromImage(temp);
+            using var temp2 = new Bitmap(4096, 4096);
+            using Graphics g2 = Graphics.FromImage(temp2);
 
             if (UseAreaSpecificBgColor)
             {
@@ -1952,12 +1958,14 @@ namespace ZeldaFullEditor.Gui
                     int y = (i / 8) * 512;
 
                     int k = overworld.AllMaps[i + 0x40].ParentID;
-                    g.FillRectangle(new SolidBrush(Palettes.OverworldBackgroundPalette[k]), new Rectangle(x, y, 512, 512));
+#warning MEMORY LEAK
+                    g2.FillRectangle(new SolidBrush(Palettes.OverworldBackgroundPalette[k]), new Rectangle(x, y, 512, 512));
                 }
             }
             else
             {
-                g.FillRectangle(new SolidBrush(Palettes.OverworldGrassPalettes[1]), new Rectangle(0, 0, 4096, 4096));
+#warning MEMORY LEAK
+                g2.FillRectangle(new SolidBrush(Palettes.OverworldGrassPalettes[1]), new Rectangle(0, 0, 4096, 4096));
             }
 
             for (int i = 0; i < 0x40; i++)
@@ -1965,13 +1973,13 @@ namespace ZeldaFullEditor.Gui
                 int x = (i % 8) * 512;
                 int y = (i / 8) * 512;
 
-                g.DrawImage(overworld.AllMaps[i + 0x40].GFXBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
+                g2.DrawImage(overworld.AllMaps[i + 0x40].GFXBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
             }
 
-            temp.Save(Constants.PNGFolderName + Constants.OWDWPNGName);
+            temp2.Save(Constants.PNGFolderName + Constants.OWDWPNGName);
 
-            temp = new Bitmap(4096, 4096);
-            g = Graphics.FromImage(temp);
+            using var temp3 = new Bitmap(4096, 4096);
+            using var g3 = Graphics.FromImage(temp3);
 
             if (UseAreaSpecificBgColor)
             {
@@ -1981,13 +1989,14 @@ namespace ZeldaFullEditor.Gui
                     int y = (i / 8) * 512;
 
                     int k = overworld.AllMaps[i + 0x80].ParentID;
-                    SolidBrush tempBrush = new SolidBrush(Palettes.OverworldBackgroundPalette[k]);
-                    g.FillRectangle(tempBrush, new Rectangle(x, y, 512, 512));
+                    using SolidBrush tempBrush = new SolidBrush(Palettes.OverworldBackgroundPalette[k]);
+                    g3.FillRectangle(tempBrush, new Rectangle(x, y, 512, 512));
                 }
             }
             else
             {
-                g.FillRectangle(new SolidBrush(Palettes.OverworldGrassPalettes[1]), new Rectangle(0, 0, 4096, 4096));
+#warning MEMORY LEAK
+                g3.FillRectangle(new SolidBrush(Palettes.OverworldGrassPalettes[1]), new Rectangle(0, 0, 4096, 4096));
             }
 
             for (int i = 0; i < 0x20; i++)
@@ -1995,10 +2004,10 @@ namespace ZeldaFullEditor.Gui
                 int x = (i % 8) * 512;
                 int y = (i / 8) * 512;
 
-                g.DrawImage(overworld.AllMaps[i + 0x80].GFXBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
+                g3.DrawImage(overworld.AllMaps[i + 0x80].GFXBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
             }
 
-            temp.Save(Constants.PNGFolderName + Constants.OWSWPNGName);
+            temp3.Save(Constants.PNGFolderName + Constants.OWSWPNGName);
         }
 
         public void UpdateBGColorVisibility(bool x)
@@ -2133,6 +2142,7 @@ namespace ZeldaFullEditor.Gui
             {
                 for (int i = 0; i < 256; i++)
                 {
+#warning MEMORY LEAK
                     e.Graphics.FillRectangle(new SolidBrush(scene.ow.AllMaps[scene.selectedMapParent].GFXBitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
                 }
             }

@@ -33,7 +33,7 @@ namespace ZeldaFullEditor
             {
                 unsafe
                 {
-                    byte* ptr = (byte*)GFX.previewSpritesPtr[o.id].ToPointer();
+                    byte* ptr = (byte*)GFX.previewSpritesBitmap[o.id].Pointer;
                     for (int i = 0; i < (64 * 64); i++)
                     {
                         ptr[i] = 0;

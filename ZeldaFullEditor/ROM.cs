@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
+﻿using System.Buffers.Binary;
 using System.Text;
 
 namespace ZeldaFullEditor
 {
 	// have a "set up consecutive writes" thing, where ROM class will handle all address increments
+    // TODO turn this into a singleton
 	public static class ROM
 	{
 		public static volatile byte[] DATA;
@@ -15,7 +13,6 @@ namespace ZeldaFullEditor
 		public static StringBuilder romLog = new StringBuilder();
 		public static bool logBlock = false;
 		private static int biggerAddress = 0;
-		private static string blockName = "";
 		public static bool AdvancedLogs = true;
 		public static List<LogInfos> advancedLogData = new List<LogInfos>();
 		public static int uniqueSpriteID = 0;
@@ -33,11 +30,34 @@ namespace ZeldaFullEditor
 			//romLog.Append(s);
 			advancedLogData.Add(new LogInfos(addr, s));
 			biggerAddress = addr;
-			blockName = name;
 			logBlock = false;
 		}
 
-		public static void EndBlockLogWriting()
+        public static Span<byte> GetSpanAtSnesAddress(int address)
+        {
+            return DATA.AsSpan(address.SnesToPc());
+        }
+
+        public static Span<byte> GetSpan(int offset)
+        {
+            return DATA.AsSpan(offset);
+        }
+
+        public static Span<byte> GetSpan(int offset, int length)
+        {
+            return DATA.AsSpan(offset, length);
+        }
+
+        public static int GetGfxSheetPointer(int id)
+        {
+            int ptr1 = Read16(Constants.gfx_1_pointer);
+            int ptr2 = Read16(Constants.gfx_2_pointer);
+            int ptr3 = Read16(Constants.gfx_3_pointer);
+
+            return Utils.SnesToPc(Utils.AddressFromBytes(DATA[ptr1], DATA[ptr2], DATA[ptr3]));
+        }
+
+        public static void EndBlockLogWriting()
 		{
 			//romLog.Append($"{biggerAddress:X6}/{biggerAddress.PcToSnes():X6} [END Block of Data({blockName})\r\n");
 			logBlock = false;
@@ -131,19 +151,19 @@ namespace ZeldaFullEditor
 			return new Tile16((ulong) ((t1 << 48) | (t2 << 32) | (t3 << 16) | t4));
 		}
 
-		public static ushort ReadShort(int addr)
+		public static ushort Read16(int offset)
 		{
-			return (ushort) ((DATA[addr + 1] << 8) | DATA[addr]);
-		}
+            return BinaryPrimitives.ReadUInt16LittleEndian(DATA.AsSpan(offset));
+        }
 
-		public static short ReadRealShort(int addr)
+		public static short ReadInt16(int offset)
 		{
-			return (short) ((DATA[addr + 1] << 8) | DATA[addr]);
-		}
+			return BinaryPrimitives.ReadInt16LittleEndian(DATA.AsSpan(offset));
+        }
 
-		public static byte ReadByte(int addr)
+		public static byte ReadByte(int offset)
 		{
-			return DATA[addr];
+			return DATA[offset];
 		}
 
 		public static byte[] ReadBlock(int addr, int length)

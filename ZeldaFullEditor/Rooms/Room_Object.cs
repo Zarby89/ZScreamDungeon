@@ -204,8 +204,8 @@ namespace ZeldaFullEditor
             {
                 if (xx < 57 && yy < 57 && xx >= 0 && yy >= 0)
                 {
-                    var alltilesData = (byte*)GFX.currentgfx16Ptr.ToPointer();
-                    byte* ptr = (byte*)GFX.previewObjectsPtr[previewId].ToPointer();
+                    var alltilesData = (byte*)GFX.currentfontgfx16Bitmap.Pointer;
+                    byte* ptr = (byte*)GFX.previewObjectsBitmap[previewId].Pointer;
                     TileInfo ti = t.GetTileInfo();
                     for (var yl = 0; yl < 8; yl++)
                     {

@@ -274,8 +274,8 @@ namespace ZeldaFullEditor.Gui
 
             unsafe
             {
-                byte* newPdata = (byte*)GFX.allgfx16Ptr.ToPointer(); // Turn gfx16 (all 222 of them)
-                byte* sheetsData = (byte*)GFX.currentEditinggfx16Ptr.ToPointer(); // Into "room gfx16" 16 of them
+                byte* newPdata = (byte*)GFX.allgfxBitmap.Pointer; // Turn gfx16 (all 222 of them)
+                byte* sheetsData = (byte*)GFX.currentEditingfx16Bitmap.Pointer; // Into "room gfx16" 16 of them
                 int sheetPos = 0;
 
                 for (int i = 0; i < 8; i++)
@@ -343,6 +343,7 @@ namespace ZeldaFullEditor.Gui
             e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
             for (int i = 0; i < 256; i++)
             {
+#warning MEMORY LEAK
                 e.Graphics.FillRectangle(new SolidBrush(palettes[i]), new Rectangle(((i % 16) * 8), (i / 16) * 8, 8, 8));
             }
         }

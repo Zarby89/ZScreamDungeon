@@ -1201,20 +1201,20 @@ namespace ZeldaFullEditor
 
         public unsafe void drawSpriteTile(int x, int y, int srcx, int srcy, int pal, bool mirror_x = false, bool mirror_y = false, int sizex = 2, int sizey = 2, bool iskey = false)
         {
-            var alltilesData = (byte*)GFX.currentgfx16Ptr.ToPointer();
+            var alltilesData = (byte*)GFX.currentgfx16Bitmap.Pointer;
             if (onOverworld)
             {
-                alltilesData = (byte*)GFX.currentOWgfx16Ptr.ToPointer();
+                alltilesData = (byte*)GFX.currentOWgfx16Bitmap.Pointer;
             }
 
             if (preview)
             {
                 if (GFX.useOverworldGFX)
                 {
-                    alltilesData = (byte*)GFX.currentOWgfx16Ptr.ToPointer();
+                    alltilesData = (byte*)GFX.currentOWgfx16Bitmap.Pointer;
                 }
 
-                byte* ptr = (byte*)GFX.previewSpritesPtr[id].ToPointer();
+                byte* ptr = (byte*)GFX.previewSpritesBitmap[id].Pointer;
                 x += 16;
                 y += 16;
                 int drawid = (srcx + (srcy * 16)) + 512;
@@ -1261,7 +1261,7 @@ namespace ZeldaFullEditor
             {
                 int subx = 0;
                 int suby = 0;
-                byte* ptr = (byte*)GFX.roomBg1Ptr.ToPointer();
+                byte* ptr = (byte*)GFX.roomBg1Bitmap.Pointer;
 
                 if (!iskey)
                 {
@@ -1331,8 +1331,8 @@ namespace ZeldaFullEditor
 
         public unsafe void draw_item_tile(int x, int y, int srcx, int srcy, int pal, bool mirror_x = false, bool mirror_y = false, int sizex = 2, int sizey = 2)
         {
-            var alltilesData = (byte*)GFX.allgfx16Ptr.ToPointer();
-            byte* ptr = (byte*)GFX.roomBg1Ptr.ToPointer();
+            var alltilesData = (byte*)GFX.allgfxBitmap.Pointer;
+            byte* ptr = (byte*)GFX.roomBg1Bitmap.Pointer;
 
             int drawid = (srcx + (srcy * 16));
             for (var yl = 0; yl < sizey * 8; yl++)

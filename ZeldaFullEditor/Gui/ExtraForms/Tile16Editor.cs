@@ -305,8 +305,8 @@ namespace ZeldaFullEditor.Gui
             tile8selected = tempTile;
 
             byte p = (byte)paletteUpDown.Value;
-            byte* destPtr = (byte*)GFX.editort16Ptr.ToPointer();
-            byte* srcPtr = (byte*)GFX.currentOWgfx16Ptr.ToPointer();
+            byte* destPtr = (byte*)GFX.editort16Bitmap.Pointer;
+            byte* srcPtr = (byte*)GFX.currentOWgfx16Bitmap.Pointer;
             int xx = 0;
             int yy = 0;
 
@@ -481,21 +481,25 @@ namespace ZeldaFullEditor.Gui
                     int tileY = i / 8;
                     if (selectedTile == allTiles[i].Tile0.id)
                     {
+#warning MEMORY LEAK
                         e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(80, 150, 0, 210)), new Rectangle((tileX * 2) * 16, (tileY * 2) * 16, 16, 16));
                     }
 
                     if (selectedTile == allTiles[i].Tile1.id)
                     {
+#warning MEMORY LEAK
                         e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(80, 150, 0, 210)), new Rectangle(((tileX * 2) * 16) + 16, (tileY * 2) * 16, 16, 16));
                     }
 
                     if (selectedTile == allTiles[i].Tile2.id)
                     {
+#warning MEMORY LEAK
                         e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(80, 150, 0, 210)), new Rectangle((tileX * 2) * 16, ((tileY * 2) * 16) + 16, 16, 16));
                     }
 
                     if (selectedTile == allTiles[i].Tile3.id)
                     {
+#warning MEMORY LEAK
                         e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(80, 150, 0, 210)), new Rectangle(((tileX * 2) * 16) + 16, ((tileY * 2) * 16) + 16, 16, 16));
                     }
                 }
@@ -724,8 +728,8 @@ namespace ZeldaFullEditor.Gui
 
         private unsafe void BuildTiles16Gfx()
         {
-            var gfx16Data = (byte*)GFX.mapblockset16.ToPointer(); //(byte*)allgfx8Ptr.ToPointer();
-            var gfx8Data = (byte*)GFX.currentOWgfx16Ptr.ToPointer(); //(byte*)allgfx16Ptr.ToPointer();
+            var gfx16Data = (byte*)GFX.mapblockset16Bitmap.Pointer; //(byte*)allgfx8Ptr.ToPointer();
+            var gfx8Data = (byte*)GFX.currentOWgfx16Bitmap.Pointer; //(byte*)allgfxBitmap.Pointer;
             int[] offsets = { 0, 8, 1024, 1032 };
             var yy = 0;
             var xx = 0;
@@ -802,8 +806,8 @@ namespace ZeldaFullEditor.Gui
             unsafe
             {
                 // Update gfx to be on selected map
-                byte* currentmapgfx8Data = (byte*)GFX.currentOWgfx16Ptr.ToPointer(); // Loaded gfx for the current map (empty at this point)
-                byte* allgfxData = (byte*)GFX.allgfx16Ptr.ToPointer(); // All gfx of the game pack of 2048 bytes (4bpp)
+                byte* currentmapgfx8Data = (byte*)GFX.currentOWgfx16Bitmap.Pointer; // Loaded gfx for the current map (empty at this point)
+                byte* allgfxData = (byte*)GFX.allgfxBitmap.Pointer; // All gfx of the game pack of 2048 bytes (4bpp)
                 for (int i = 0; i < 16; i++)
                 {
                     for (int j = 0; j < 2048; j++)

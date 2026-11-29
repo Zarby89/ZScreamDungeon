@@ -671,9 +671,6 @@ namespace ZeldaFullEditor
                 widthArray[i] = ROM.DATA[Constants.characters_width + i];
             }
 
-            GFX.fontgfxBitmap = new Bitmap(128, 128, 64, PixelFormat.Format4bppIndexed, GFX.fontgfx16Ptr);
-            GFX.currentfontgfx16Bitmap = new Bitmap(172, 4096, 172, PixelFormat.Format8bppIndexed, GFX.currentfontgfx16Ptr);
-
             var previewColors = new Color[]
             {
                 Color.DimGray,
@@ -724,16 +721,18 @@ namespace ZeldaFullEditor
             return Regex.Replace(str, @"\[[123V]\]", "\r\n$0");
         }
 
-        SolidBrush bg1 = new SolidBrush(Color.FromArgb(255, 240, 240, 255));
-        SolidBrush bg2 = new SolidBrush(Color.FromArgb(255, 212, 212, 255));
+        static readonly SolidBrush bg1 = new SolidBrush(Color.FromArgb(255, 240, 240, 255));
+        static readonly SolidBrush bg2 = new SolidBrush(Color.FromArgb(255, 212, 212, 255));
+        static readonly Font boldFont = new Font("Microsoft Sans Serif", 8, FontStyle.Bold);
 
-        Font boldFont = new Font("Microsoft Sans Serif", 8, FontStyle.Bold);
         private void TextListbox_DrawItem(object? sender, DrawItemEventArgs e)
         {
             // TODO POST MIGRATION - span
             string? s = textListbox.Items[e.Index].ToString();
             string? id = s?.Substring(0, 3);
             string? msg = s?.Substring(6);
+
+#warning precompile regex
             s = Regex.Replace(msg, @"\[[123V]\]", "\r\n");
             if (textListbox.SelectedIndex != e.Index)
             {
@@ -753,10 +752,11 @@ namespace ZeldaFullEditor
             {
                 e.DrawBackground();
             }
-            e.Graphics.DrawString(id, boldFont, new SolidBrush(e.ForeColor), new RectangleF(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
-            e.Graphics.DrawString(s, e.Font, new SolidBrush(e.ForeColor), new RectangleF(e.Bounds.X + 32, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+            using var brush = new SolidBrush(e.ForeColor);
+            e.Graphics.DrawString(id, boldFont, brush, new RectangleF(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+            e.Graphics.DrawString(s, e.Font, brush, new RectangleF(e.Bounds.X + 32, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
 
-            e.Graphics.DrawString(Constants.textsLocations[e.Index], boldFont, new SolidBrush(Color.DarkRed), new RectangleF(e.Bounds.X + 240, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
+            e.Graphics.DrawString(Constants.textsLocations[e.Index], boldFont, Brushes.DarkRed, new RectangleF(e.Bounds.X + 240, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
 
         }
 
@@ -886,7 +886,7 @@ namespace ZeldaFullEditor
         {
             textLine = 0;
             // TODO try Span<byte> ?
-            byte* ptr = (byte*) GFX.currentfontgfx16Ptr.ToPointer();
+            byte* ptr = (byte*) GFX.currentfontgfx16Bitmap.Pointer;
 
             for (int i = 0; i < (172 * 4096); i++)
             {
@@ -901,9 +901,9 @@ namespace ZeldaFullEditor
 
         public unsafe void DrawTileToPreview(int x, int y, int srcx, int srcy, int pal, int sizex = 1, int sizey = 1)
         {
-            var allTileData = (byte*) GFX.fontgfx16Ptr.ToPointer();
+            var allTileData = (byte*) GFX.fontgfxBitmap.Pointer;
 
-            byte* pointer = (byte*) GFX.currentfontgfx16Ptr.ToPointer();
+            byte* pointer = (byte*) GFX.currentfontgfx16Bitmap.Pointer;
 
             int drawid = srcx + (srcy * 32);
             for (int yl = 0; yl < sizey * 8; yl++)

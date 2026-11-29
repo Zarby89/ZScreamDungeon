@@ -95,6 +95,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                     {
                         if ((i + (l * 16)) < ARAM.Length)
                         {
+#warning MEMORY LEAK
                             e.Graphics.FillRectangle(new SolidBrush(ARAMInfos[i + (l * 16)]), new Rectangle(40 + (i * 18), 24 + (l * 18), 20, 16));
                             e.Graphics.DrawString(ARAM[i + (l * 16)].ToString("X2"), Font, Brushes.Black, 40 + (i * 18), 24 + (l * 18));
                         }

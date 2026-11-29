@@ -400,9 +400,9 @@ namespace ZeldaFullEditor
             {
                 Console.WriteLine("valid Custom collision data pointer found for room " + index + " " + data_pointer.ToString("X"));
 
-                while (ROM.ReadShort(Utils.SnesToPc(data_pointer)) != 0x00FFFF)
+                while (ROM.Read16(Utils.SnesToPc(data_pointer)) != 0x00FFFF)
                 {
-                    int offset = ROM.ReadShort(Utils.SnesToPc(data_pointer));
+                    int offset = ROM.Read16(Utils.SnesToPc(data_pointer));
                     data_pointer += 2;
 
                     int width = ROM.ReadByte(Utils.SnesToPc(data_pointer));
@@ -432,8 +432,8 @@ namespace ZeldaFullEditor
         {
             int gfxanimatedPointer = (ROM.DATA[Constants.gfx_animated_pointer + 2] << 16) + (ROM.DATA[Constants.gfx_animated_pointer + 1] << 8) + (ROM.DATA[Constants.gfx_animated_pointer]);
             gfxanimatedPointer = Utils.SnesToPc(gfxanimatedPointer);
-            byte* newPdata = (byte*)GFX.allgfx16Ptr.ToPointer(); // Turn gfx16 (all 222 of them)
-            byte* sheetsData = (byte*)GFX.currentgfx16Ptr.ToPointer(); // Into "room gfx16" 16 of them
+            byte* newPdata = (byte*)GFX.allgfxBitmap.Pointer; // Turn gfx16 (all 222 of them)
+            byte* sheetsData = (byte*)GFX.currentgfx16Bitmap.Pointer; // Into "room gfx16" 16 of them
 
             int data = 0;
             while (data < 512)
@@ -474,8 +474,8 @@ namespace ZeldaFullEditor
 
             unsafe
             {
-                byte* newPdata = (byte*)GFX.allgfx16Ptr.ToPointer(); // Turn gfx16 (all 222 of them)
-                byte* sheetsData = (byte*)GFX.currentgfx16Ptr.ToPointer(); // Into "room gfx16" 16 of them
+                byte* newPdata = (byte*)GFX.allgfxBitmap.Pointer; // Turn gfx16 (all 222 of them)
+                byte* sheetsData = (byte*)GFX.currentgfx16Bitmap.Pointer; // Into "room gfx16" 16 of them
                 int sheetPos = 0;
                 for (int i = 0; i < 16; i++)
                 {

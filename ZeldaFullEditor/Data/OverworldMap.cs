@@ -183,7 +183,7 @@ namespace ZeldaFullEditor
 
             if (asmVersion < 3 || asmVersion == 0xFF)
             {
-                MessageID = (short)ROM.ReadShort(Constants.overworldMessages + (ParentID * 2));
+                MessageID = (short)ROM.Read16(Constants.overworldMessages + (ParentID * 2));
 
                 if (index < 0x80)
                 {
@@ -217,7 +217,7 @@ namespace ZeldaFullEditor
             }
             else
             {
-                MessageID = (short)ROM.ReadShort(Constants.overworldMessagesExpanded + (ParentID * 2));
+                MessageID = (short)ROM.Read16(Constants.overworldMessagesExpanded + (ParentID * 2));
                 AreaSize = (AreaSizeEnum)ROM.DATA[Constants.overworldScreenSize + index];
             }
 
@@ -659,7 +659,7 @@ namespace ZeldaFullEditor
             {
                 for (int x = 0; x < 32; x++)
                 {
-                    CopyTile8bpp16(x * 16, y * 16, TilesUsed[x + (superX * 32), y + (superY * 32)], GFXPointer, ZeldaFullEditor.GFX.mapblockset16);
+                    CopyTile8bpp16(x * 16, y * 16, TilesUsed[x + (superX * 32), y + (superY * 32)], GFXPointer, ZeldaFullEditor.GFX.mapblockset16Bitmap.Pointer);
                 }
             }
 
@@ -933,8 +933,8 @@ namespace ZeldaFullEditor
             unsafe
             {
                 // NEEDS TO BE EXECUTED AFTER THE TILESET ARE LOADED NOT BEFORE -_-
-                byte* currentmapgfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Ptr.ToPointer(); // Loaded gfx for the current map (empty at this point).
-                byte* allgfxData = (byte*)ZeldaFullEditor.GFX.allgfx16Ptr.ToPointer(); // All gfx of the game pack of 2048 bytes (4bpp).
+                byte* currentmapgfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Bitmap.Pointer; // Loaded gfx for the current map (empty at this point).
+                byte* allgfxData = (byte*)ZeldaFullEditor.GFX.allgfxBitmap.Pointer; // All gfx of the game pack of 2048 bytes (4bpp).
                 for (int i = 0; i < 16; i++)
                 {
                     for (int j = 0; j < 2048; j++)
@@ -988,8 +988,8 @@ namespace ZeldaFullEditor
 
         private unsafe void BuildTiles16Gfx()
         {
-            var gfx16Data = (byte*)ZeldaFullEditor.GFX.mapblockset16.ToPointer(); // (byte*)allgfx8Ptr.ToPointer();
-            var gfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Ptr.ToPointer(); // (byte*)allgfx16Ptr.ToPointer();
+            var gfx16Data = (byte*)ZeldaFullEditor.GFX.mapblockset16Bitmap.Pointer; // (byte*)allgfx8Ptr.ToPointer();
+            var gfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Bitmap.Pointer; // (byte*)allgfxBitmap.Pointer;
             int[] offsets = { 0, 8, 1024, 1032 };
             var yy = 0;
             var xx = 0;
@@ -1246,7 +1246,7 @@ namespace ZeldaFullEditor
         public unsafe void CopyTile8bpp16From8(int xP, int yP, int tileID, IntPtr destbmpPtr, IntPtr sourcebmpPtr)
         {
             var gfx16Data = (byte*)destbmpPtr.ToPointer(); // (byte*)allgfx8Ptr.ToPointer();
-            var gfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Ptr.ToPointer(); // (byte*)allgfx16Ptr.ToPointer();
+            var gfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Bitmap.Pointer; // (byte*)allgfxBitmap.Pointer;
             int[] offsets = { 0, 8, 4096, 4104 };
 
             var tiles = overworld.Tile16List[tileID];

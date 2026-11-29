@@ -102,6 +102,7 @@ namespace ZeldaFullEditor.OWSceneModes
         {
             foreach (OWNote note in scene.owNotesList)
             {
+#warning MEMORY LEAK
                 g.DrawString(note.text, note.font, new SolidBrush(note.color), note.x, note.y);
                 if (note == selectedNote)
                 {

@@ -123,13 +123,14 @@ namespace ZeldaFullEditor.Gui.MainTabs
         public void CreateTempOWBitmap()
         {
             tempOW = new Bitmap(4096, 4096);
-            Graphics g = Graphics.FromImage(tempOW);
+            using Graphics g = Graphics.FromImage(tempOW);
             for (int i = 0; i < 64; i++)
             {
                 int x = (i % 8) * 512;
                 int y = (i / 8) * 512;
 
                 int k = oweditor.scene.ow.AllMaps[i].ParentID;
+#warning MEMORY LEAK
                 g.FillRectangle(new SolidBrush(Palettes.OverworldBackgroundPalette[k]), new Rectangle(x, y, 512, 512));
             }
 
@@ -151,11 +152,11 @@ namespace ZeldaFullEditor.Gui.MainTabs
             triforceface3Ds = new Face3D[ROM.DATA[Constants.triforceFaceCount]];
             crystalface3Ds = new Face3D[ROM.DATA[Constants.crystalFaceCount]];
 
-            int triforceVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceVerticesPointer) + 0x090000);
-            int crystalVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalVerticesPointer) + 0x090000);
+            int triforceVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.triforceVerticesPointer) + 0x090000);
+            int crystalVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.crystalVerticesPointer) + 0x090000);
 
-            int triforceFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceFacesPointer) + 0x090000);
-            int crystalFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalFacesPointer) + 0x090000);
+            int triforceFacePos = Utils.SnesToPc(ROM.Read16(Constants.triforceFacesPointer) + 0x090000);
+            int crystalFacePos = Utils.SnesToPc(ROM.Read16(Constants.crystalFacesPointer) + 0x090000);
 
             // Triforce
             for (int i = 0; i < ROM.DATA[Constants.triforceVerticesCount]; i++)
@@ -439,7 +440,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 int posB = pos;
                 while (j < (length / 2) + 1)
                 {
-                    ushort tiledata = ROM.ReadShort(pos);
+                    ushort tiledata = ROM.Read16(pos);
                     if (destAddr >= 0x1000)
                     {
                         // destAddr -= 0x1000;
@@ -520,8 +521,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
             unsafe
             {
                 // NEED TO BE EXECUTED AFTER THE TILESET ARE LOADED NOT BEFORE -_-
-                byte* currentmapgfx8Data = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer(); // Loaded gfx for the current map (empty at this point)
-                byte* allgfxData = (byte*)GFX.allgfx16Ptr.ToPointer(); // All gfx of the game pack of 2048 bytes (4bpp)
+                byte* currentmapgfx8Data = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer; // Loaded gfx for the current map (empty at this point)
+                byte* allgfxData = (byte*)GFX.allgfxBitmap.Pointer; // All gfx of the game pack of 2048 bytes (4bpp)
                 for (int i = 0; i < 16; i++)
                 {
                     for (int j = 0; j < 2048; j++)
@@ -591,8 +592,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
             unsafe
             {
                 // NEED TO BE EXECUTED AFTER THE TILESET ARE LOADED NOT BEFORE -_-
-                byte* currentmapgfx8Data = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer(); // Loaded gfx for the current map (empty at this point)
-                byte* allgfxData = (byte*)GFX.allgfx16Ptr.ToPointer(); // All gfx of the game pack of 2048 bytes (4bpp)
+                byte* currentmapgfx8Data = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer; // Loaded gfx for the current map (empty at this point)
+                byte* allgfxData = (byte*)GFX.allgfxBitmap.Pointer; // All gfx of the game pack of 2048 bytes (4bpp)
                 for (int i = 0; i < 16; i++)
                 {
                     for (int j = 0; j < 2048; j++)
@@ -621,7 +622,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             for (int i = 0; i < 80; i++)
             {
-                cp.Entries[i + 32] = GFX.getColor(ROM.ReadRealShort(0xDE544 + (i * 2)));
+                cp.Entries[i + 32] = GFX.getColor(ROM.ReadInt16(0xDE544 + (i * 2)));
                 if ((i % 16) == 0)
                 {
                     cp.Entries[i + 32] = Color.Transparent;
@@ -635,7 +636,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             // ushort tempTile = selectedTile;
             byte* destPtr = (byte*)tiles8Ptr.ToPointer();
-            byte* srcPtr = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer();
+            byte* srcPtr = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer;
             int xx = 0;
             int yy = 0;
 
@@ -760,7 +761,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         public unsafe void DrawBGs(IntPtr destPtr, ushort[] tilesBgBuffer, bool onlyPrior = false)
         {
-            var alltilesData = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer();
+            var alltilesData = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer;
             byte* ptr = (byte*)destPtr.ToPointer();
 
             for (int yy = 0; yy < 32; yy++) // for each tile on the tile buffer
@@ -798,7 +799,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         public unsafe void DrawSpr(IntPtr destPtr)
         {
-            var alltilesData = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer();
+            var alltilesData = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer;
             byte* ptr = (byte*)destPtr.ToPointer();
 
             foreach (OAMTile t in oamData) // Prevent draw if tile == 0xFFFF since it 0 indexed
@@ -1285,6 +1286,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             {
                 int x = i % 16;
                 int y = i / 16;
+#warning MEMORY LEAK
                 e.Graphics.FillRectangle(new SolidBrush(currentPalette[i]), new Rectangle(x * 16, y * 16, 16, 16));
             }
 
@@ -1310,7 +1312,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         private void owMapTilesBox_Paint(object? sender, PaintEventArgs e)
         {
-            e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+            e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
 
             e.Graphics.DrawImage(GFX.OverworldMapBitmap, Constants.Rect_0_0_256_256);
             e.Graphics.DrawRectangle(Pens.LimeGreen, new Rectangle((selectedMapTile % 16) * 16, (selectedMapTile / 16) * 16, 16, 16));
@@ -1318,7 +1320,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         public unsafe void DrawMapBG(IntPtr destPtr)
         {
-            var alltilesData = (byte*)GFX.OverworldMapPointer.ToPointer();
+            var alltilesData = (byte*)GFX.OverworldMapBitmap.Pointer;
             byte* ptr = (byte*)destPtr.ToPointer();
 
             for (int yy = 0; yy < 64; yy++) // for each tile on the tile buffer
@@ -1371,7 +1373,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                             break;
                         }
 
-                        short xData = ROM.ReadRealShort(addresses[i] + e * 2);
+                        short xData = ROM.ReadInt16(addresses[i] + e * 2);
 
                         if (xData < 0)
                         {
@@ -1379,7 +1381,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                         }
 
                         xPos = (short)(xData >> 4);
-                        short yData = ROM.ReadRealShort((addresses[i] + 18) + e * 2);
+                        short yData = ROM.ReadInt16((addresses[i] + 18) + e * 2);
                         yPos = (short)(yData >> 4);
                         // rc->top = ((short*)(rom + wmmark_ofs[i] + 18))[b] >> 4
                     }
@@ -1387,7 +1389,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                     short gfx = 0;
                     if (e != 9)
                     {
-                        gfx = ROM.ReadRealShort(addressesgfx[i] + (e * 2));
+                        gfx = ROM.ReadInt16(addressesgfx[i] + (e * 2));
                     }
 
                     allMapIcons[e].Add(new MapIcon(xPos, yPos, (ushort)gfx));
@@ -1401,7 +1403,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
             e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
 
-            DrawMapBG(GFX.OWActualMapPointer);
+            DrawMapBG(GFX.OWActualMapBitmap.Pointer);
             /*
             DrawMapBGDW(GFX.owactualMapPointer);
             byte yData1 = (byte)((ROM.DATA[0x053DF6+ (comboBox1.SelectedIndex*2)]&0xF0) >> 4);
@@ -1443,6 +1445,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         {
             for (int i = 0; i < 256; i++)
             {
+#warning MEMORY LEAK
                 e.Graphics.FillRectangle(new SolidBrush(GFX.OverworldMapBitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
             }
         }
@@ -1761,12 +1764,14 @@ namespace ZeldaFullEditor.Gui.MainTabs
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
             e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
 
-            Color r1 = GFX.getColor(ROM.ReadRealShort(0xDE56E));
-            Color r2 = GFX.getColor(ROM.ReadRealShort(0xDE570));
-            Color gridcolor = GFX.getColor(ROM.ReadRealShort(0xDE572));
-            Pen ppp = new Pen(gridcolor, 2);
+            Color r1 = GFX.getColor(ROM.ReadInt16(0xDE56E));
+            Color r2 = GFX.getColor(ROM.ReadInt16(0xDE570));
+            Color gridcolor = GFX.getColor(ROM.ReadInt16(0xDE572));
+            using Pen ppp = new Pen(gridcolor, 2);
 
+#warning MEMORY LEAK
             e.Graphics.DrawRectangle(new Pen(r2, 2), Constants.Rect_1_1_182_182);
+#warning MEMORY LEAK
             e.Graphics.DrawRectangle(new Pen(r1, 2), Constants.Rect_3_3_178_178);
 
             for (int i = 0; i < 6; i++)
@@ -1813,16 +1818,16 @@ namespace ZeldaFullEditor.Gui.MainTabs
             {
                 currentFloorRoomsD.Clear();
                 currentFloorGfxD.Clear();
-                int ptr = ROM.ReadShort(Constants.dungeonMap_rooms_ptr + (d * 2));
-                int ptrGFX = ROM.ReadShort(Constants.dungeonMap_gfx_ptr + (d * 2));
+                int ptr = ROM.Read16(Constants.dungeonMap_rooms_ptr + (d * 2));
+                int ptrGFX = ROM.Read16(Constants.dungeonMap_gfx_ptr + (d * 2));
                 ptr |= 0x0A0000; // Add bank to the short ptr
                 ptrGFX |= 0x0A0000; // Add bank to the short ptr
                 int pcPtr = Utils.SnesToPc(ptr); // Contains data for the next 25 rooms
                 int pcPtrGFX = Utils.SnesToPc(ptrGFX); // Contains data for the next 25 rooms
 
-                ushort bossRoomD = ROM.ReadShort(Constants.dungeonMap_bossrooms + (d * 2));
-                nbrBasementD = (byte)(ROM.ReadShort(Constants.dungeonMap_floors + (d * 2)) & 0xF);
-                nbrFloorD = (byte)((ROM.ReadShort(Constants.dungeonMap_floors + (d * 2)) & 0xF0) >> 4);
+                ushort bossRoomD = ROM.Read16(Constants.dungeonMap_bossrooms + (d * 2));
+                nbrBasementD = (byte)(ROM.Read16(Constants.dungeonMap_floors + (d * 2)) & 0xF);
+                nbrFloorD = (byte)((ROM.Read16(Constants.dungeonMap_floors + (d * 2)) & 0xF0) >> 4);
                 totalFloorsD = nbrBasementD + nbrFloorD;
 
                 for (int i = 0; i < totalFloorsD; i++) // for each floor in the dungeon
@@ -1967,8 +1972,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
             unsafe
             {
                 // NEED TO BE EXECUTED AFTER THE TILESET ARE LOADED NOT BEFORE -_-
-                byte* currentmapgfx8Data = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer(); // Loaded gfx for the current map (empty at this point)
-                byte* allgfxData = (byte*)GFX.allgfx16Ptr.ToPointer(); // All gfx of the game pack of 2048 bytes (4bpp)
+                byte* currentmapgfx8Data = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer; // Loaded gfx for the current map (empty at this point)
+                byte* allgfxData = (byte*)GFX.allgfxBitmap.Pointer; // All gfx of the game pack of 2048 bytes (4bpp)
                 for (int i = 0; i < 4; i++)
                 {
                     for (int j = 0; j < 2048; j++)
@@ -2001,7 +2006,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             for (int i = 0; i < 80; i++)
             {
-                cp.Entries[i + 32] = GFX.getColor(ROM.ReadRealShort(0xDE544 + (i * 2)));
+                cp.Entries[i + 32] = GFX.getColor(ROM.ReadInt16(0xDE544 + (i * 2)));
                 if ((i % 16) == 0)
                 {
                     cp.Entries[i + 32] = Color.Transparent;
@@ -2024,7 +2029,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             p = 4;
             byte* destPtr = (byte*)dungmaptiles8Ptr.ToPointer();
-            byte* srcPtr = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer();
+            byte* srcPtr = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer;
             int xx = 0;
             int yy = 0;
 
@@ -2050,7 +2055,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
         public unsafe void dungmapupdateTiles16()
         {
             byte* destPtr = (byte*)dungmaptiles16Ptr.ToPointer();
-            byte* srcPtr = (byte*)GFX.currentTileScreengfx16Ptr.ToPointer();
+            byte* srcPtr = (byte*)GFX.currentTileScreengfx16Bitmap.Pointer;
             int xx = 0;
             int yy = 0;
 
@@ -2062,10 +2067,10 @@ namespace ZeldaFullEditor.Gui.MainTabs
                     addr = Constants.dungeonMap_tile16Exp;
                 }
 
-                TileInfo t1 = GFX.gettilesinfo(ROM.ReadShort(addr + (i * 8))); // Top left
-                TileInfo t2 = GFX.gettilesinfo(ROM.ReadShort(addr + 2 + (i * 8))); // Top right
-                TileInfo t3 = GFX.gettilesinfo(ROM.ReadShort(addr + 4 + (i * 8))); // Bottom left
-                TileInfo t4 = GFX.gettilesinfo(ROM.ReadShort(addr + 6 + (i * 8))); // Bottom right
+                TileInfo t1 = GFX.gettilesinfo(ROM.Read16(addr + (i * 8))); // Top left
+                TileInfo t2 = GFX.gettilesinfo(ROM.Read16(addr + 2 + (i * 8))); // Top right
+                TileInfo t3 = GFX.gettilesinfo(ROM.Read16(addr + 4 + (i * 8))); // Bottom left
+                TileInfo t4 = GFX.gettilesinfo(ROM.Read16(addr + 6 + (i * 8))); // Bottom right
 
                 for (int y = 0; y < 8; y++)
                 {
@@ -2402,8 +2407,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         public void shiftAllGfx()
         {
-            int nbrBasementShift = (byte)(ROM.ReadShort(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF);
-            int nbrFloorShift = (byte)((ROM.ReadShort(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF0) >> 4);
+            int nbrBasementShift = (byte)(ROM.Read16(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF);
+            int nbrFloorShift = (byte)((ROM.Read16(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF0) >> 4);
         }
 
         private void dungmapaddfloorButton_Click(object? sender, EventArgs e)
@@ -2701,20 +2706,20 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                GFX.OverworldMapBitmap.Save(sfd.FileName, ImageFormat.Bmp);
+                GFX.OverworldMapBitmap.Bitmap.Save(sfd.FileName, ImageFormat.Bmp);
             }
         }
 
         private unsafe void button12_Click(object? sender, EventArgs e)
         {
-            OpenFileDialog ofd = new OpenFileDialog();
+            using OpenFileDialog ofd = new OpenFileDialog();
             ofd.Filter = UIText.BMP8Type;
 
             if (ofd.ShowDialog() == DialogResult.OK)
             {
                 Bitmap b = new Bitmap(ofd.FileName);
                 BitmapData bd = b.LockBits(Constants.Rect_0_0_128_128, ImageLockMode.ReadOnly, PixelFormat.Format8bppIndexed);
-                GFX.OverworldMapBitmap = new Bitmap(128, 128, 128, PixelFormat.Format8bppIndexed, GFX.OverworldMapPointer);
+                
                 int pos = 0;
 
                 // Mode 7
@@ -3164,11 +3169,11 @@ namespace ZeldaFullEditor.Gui.MainTabs
                         }
                     }
 
-                    int triforceVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceVerticesPointer) + 0x090000);
-                    int crystalVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalVerticesPointer) + 0x090000);
+                    int triforceVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.triforceVerticesPointer) + 0x090000);
+                    int crystalVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.crystalVerticesPointer) + 0x090000);
 
-                    int triforceFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceFacesPointer) + 0x090000);
-                    int crystalFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalFacesPointer) + 0x090000);
+                    int triforceFacePos = Utils.SnesToPc(ROM.Read16(Constants.triforceFacesPointer) + 0x090000);
+                    int crystalFacePos = Utils.SnesToPc(ROM.Read16(Constants.crystalFacesPointer) + 0x090000);
 
                     if (triforceRadio.Checked)
                     {

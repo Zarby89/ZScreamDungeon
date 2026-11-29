@@ -115,7 +115,7 @@ namespace ZeldaFullEditor.OWSceneModes
                 scene.selectedMapParent = scene.ow.AllMaps[scene.selectedMap].ParentID;
                 //scene.ow.allmaps[scene.mapHover + scene.ow.worldOffset].BuildMap();
 
-                scene.tileBitmapPtr = GFX.mapblockset16;
+                scene.tileBitmapPtr = GFX.mapblockset16Bitmap.Pointer;
                 scene.tileBitmap = new Bitmap(128, 8192, 128, PixelFormat.Format8bppIndexed, scene.tileBitmapPtr);
                 scene.tileBitmap.Palette = scene.ow.AllMaps[scene.ow.AllMaps[mapId].ParentID].GFXBitmap.Palette;
 
@@ -150,7 +150,7 @@ namespace ZeldaFullEditor.OWSceneModes
                                 if (scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] == 52)
                                 {
                                     scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                    scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                                    scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
                                 }
 
                                 x++;
@@ -166,7 +166,7 @@ namespace ZeldaFullEditor.OWSceneModes
                             if (scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] == 52)
                             {
                                 scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] = scene.selectedTile[0];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX) * 16) - (superX * 512), ((tileY) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX) * 16) - (superX * 512), ((tileY) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
 
                                 //scene.Invalidate(new Rectangle(e.X - 16, e.Y - 16, 32,  32));
                             }
@@ -189,7 +189,7 @@ namespace ZeldaFullEditor.OWSceneModes
                                 mapId = (superY * 8) + superX + scene.ow.WorldOffset;
                                 undotiles[i] = scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y];
                                 scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
 
                                 x++;
                                 if (x >= scene.selectedTileSizeX)
@@ -207,7 +207,7 @@ namespace ZeldaFullEditor.OWSceneModes
                             undoList.Add(new TileUndo(scene.globalmouseTileDownX, scene.globalmouseTileDownY, 1, new ushort[] { scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] }, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
                             redoList.Clear();
                             scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] = scene.selectedTile[0];
-                            scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX) * 16) - (superX * 512), ((tileY) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                            scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX) * 16) - (superX * 512), ((tileY) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
 
                             //scene.Invalidate(new Rectangle(e.X - 16, e.Y - 16, 32,  32));
                         }
@@ -243,7 +243,7 @@ namespace ZeldaFullEditor.OWSceneModes
                 scene.selectedMapParent = scene.ow.AllMaps[scene.selectedMap].ParentID;
                 //scene.ow.allmaps[scene.mapHover + scene.ow.worldOffset].BuildMap();
 
-                scene.tileBitmapPtr = GFX.mapblockset16;
+                scene.tileBitmapPtr = GFX.mapblockset16Bitmap.Pointer;
                 scene.tileBitmap = new Bitmap(128, 8192, 128, PixelFormat.Format8bppIndexed, scene.tileBitmapPtr);
                 scene.tileBitmap.Palette = scene.ow.AllMaps[scene.ow.AllMaps[mapId].ParentID].GFXBitmap.Palette;
 
@@ -277,7 +277,7 @@ namespace ZeldaFullEditor.OWSceneModes
                                 tileY = ((mapId / 8) * 32);
                                 undotiles[x + (y*32)] = scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y];
                                 scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y] = scene.selectedTile[tile];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[tile], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[tile], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
 
                             }
                         }
@@ -298,7 +298,7 @@ namespace ZeldaFullEditor.OWSceneModes
                                 tileY = ((mapId / 8) * 32);
                                 undotiles[x + (y * 32)] = scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y];
                                 scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y] = scene.selectedTile[0];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
                             }
                         }
                         undoList.Add(new TileUndo((superX * 32), (superY * 32), 32, undotiles, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
@@ -491,7 +491,7 @@ namespace ZeldaFullEditor.OWSceneModes
                                     if (scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] == 52)
                                     {
                                         scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                        scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                                        scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
                                     }
                                 }
 
@@ -524,7 +524,7 @@ namespace ZeldaFullEditor.OWSceneModes
                                 {
                                     undotiles[i] = scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y];
                                     scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                    scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16);
+                                    scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
                                 }
 
                                 x++;
@@ -578,7 +578,7 @@ namespace ZeldaFullEditor.OWSceneModes
 
                         if (mapId < Constants.NumberOfOWMaps)
                         {
-                            scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.selectedTile[i], scene.temptilesgfxPtr, GFX.mapblockset16);
+                            scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.selectedTile[i], scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
                         }
                     }
 

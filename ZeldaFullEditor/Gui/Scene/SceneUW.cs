@@ -1416,8 +1416,8 @@ namespace ZeldaFullEditor
 
         public unsafe void ClearBgGfx()
         {
-            byte* bg1data = (byte*)GFX.roomBg1Ptr.ToPointer();
-            byte* bg2data = (byte*)GFX.roomBg2Ptr.ToPointer();
+            byte* bg1data = (byte*)GFX.roomBg1Bitmap.Pointer;
+            byte* bg2data = (byte*)GFX.roomBg2Bitmap.Pointer;
 
             for (int i = 0; i < 512 * 512; i++)
             {

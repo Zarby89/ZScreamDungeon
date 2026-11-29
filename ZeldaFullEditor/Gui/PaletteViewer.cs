@@ -56,6 +56,7 @@ namespace ZeldaFullEditor
 
                         int x = i % 16;
                         int y = i / 16;
+#warning MEMORY LEAK
                         g.FillRectangle(new SolidBrush(palettes.Entries[i]), new Rectangle(x * 16, y * 16, 16, 16));
                     }
                 }
@@ -67,6 +68,7 @@ namespace ZeldaFullEditor
                         {
                             int x = i % xSize;
                             int y = i / xSize;
+#warning MEMORY LEAK
                             g.FillRectangle(new SolidBrush(colorpalettes[i]), new Rectangle(x * 16, y * 16, 16, 16));
                         }
                     }

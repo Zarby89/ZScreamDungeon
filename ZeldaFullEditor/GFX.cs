@@ -1,5 +1,4 @@
 ﻿using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
 using Sheeter;
 using Sheeter.Snes;
 using ZeldaFullEditor.Properties;
@@ -15,91 +14,56 @@ namespace ZeldaFullEditor
         public static readonly SpriteSheet[] AllSheets = new SpriteSheet[Constants.NumberOfSheets];
         public static readonly ZSBitmap FontSheet = new(128, 128);
 
-        public static IntPtr allgfx16Ptr = Marshal.AllocHGlobal((128 * 7136) / 2);
-        public static Bitmap allgfxBitmap;
+        public static readonly ZSBitmap allgfxBitmap = new ZSBitmap(128, 7136);
+        public static readonly ZSBitmap currentgfx16Bitmap = new ZSBitmap(128, 512);
 
-        public static IntPtr allgfx2bpp16Ptr = Marshal.AllocHGlobal((0x1000 * 10));
-        public static Bitmap allgfx2bppBitmap;
+        public static readonly ZSBitmap currentEditingfx16Bitmap = new ZSBitmap(128, 512);
+        public static readonly ZSBitmap currentTileScreengfx16Bitmap = new ZSBitmap(128, 512);
+        public static readonly ZSBitmap currentOWgfx16Bitmap = new ZSBitmap(128, 512);
 
-        public static IntPtr currentgfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
-        public static Bitmap currentgfx16Bitmap;
+        public static readonly ZSBitmap previewgfx16Bitmap = new ZSBitmap(128, 512);
+        public static readonly ZSBitmap editort16Bitmap = new ZSBitmap(128, 512);
+        public static readonly ZSBitmap editortileBitmap = new ZSBitmap(16, 16);
 
-        public static IntPtr currentEditinggfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
-        public static Bitmap currentEditingfx16Bitmap;
+        public static readonly ZSBitmap mapgfx16Bitmap = new ZSBitmap(128, 7520);
 
-        public static IntPtr currentTileScreengfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
-        public static Bitmap currentTileScreengfx16Bitmap;
+        public static readonly ZSBitmap fontgfxBitmap = new ZSBitmap(128, 128);
 
-        public static IntPtr currentOWgfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
-        public static Bitmap currentOWgfx16Bitmap;
+        public static readonly ZSBitmap currentfontgfx16Bitmap = new ZSBitmap(172, 4096);
 
-        public static IntPtr previewgfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
-        public static Bitmap previewgfx16Bitmap;
+        public static readonly ZSBitmap mapblockset16Bitmap = new ZSBitmap(128, 8192);
 
-        public static IntPtr editort16Ptr = Marshal.AllocHGlobal((128 * 512));
-        public static Bitmap editort16Bitmap;
+        public static readonly ZSBitmap scratchblockset16Bitmap = new ZSBitmap(256, 4096);
 
-        public static IntPtr editortilePtr = Marshal.AllocHGlobal((256));
-        public static Bitmap editortileBitmap;
+        public static readonly ZSBitmap OverworldMapBitmap = new ZSBitmap(128, 128);
+        public static readonly ZSBitmap OWActualMapBitmap = new ZSBitmap(512, 512);
 
-        public static IntPtr mapgfx16Ptr = Marshal.AllocHGlobal(1048576);
-        public static Bitmap mapgfx16Bitmap;
+        public static readonly ZSBitmap roomBgLayoutBitmap = new ZSBitmap(512, 512);
 
-        public static IntPtr fontgfx16Ptr; // = Marshal.AllocHGlobal((256 * 256));
-        public static Bitmap fontgfxBitmap;
-
-        public static IntPtr currentfontgfx16Ptr; // = Marshal.AllocHGlobal(172 * 20000);
-        public static Bitmap currentfontgfx16Bitmap;
-
-        public static IntPtr mapblockset16; // = Marshal.AllocHGlobal(1048576);
-        public static Bitmap mapblockset16Bitmap;
-
-        public static IntPtr scratchblockset16; // = Marshal.AllocHGlobal(1048576);
-        public static Bitmap scratchblockset16Bitmap;
-
-        public static IntPtr OverworldMapPointer; // = Marshal.AllocHGlobal(0x4000);
-        public static Bitmap OverworldMapBitmap;
-
-        public static IntPtr OWActualMapPointer; // = Marshal.AllocHGlobal(0x40000);
-        public static Bitmap OWActualMapBitmap;
-
-
-        public static IntPtr roomBgLayoutPtr = Marshal.AllocHGlobal(512 * 512);
-        public static Bitmap roomBgLayoutBitmap;
-
-        public static IntPtr[] previewObjectsPtr;
-        public static Bitmap[] previewObjectsBitmap;
-
-        public static IntPtr[] previewSpritesPtr;
-        public static Bitmap[] previewSpritesBitmap;
-
-        public static IntPtr[] previewChestsPtr;
-        public static Bitmap[] previewChestsBitmap;
+        public static readonly ZSBitmap[] previewObjectsBitmap;
+        public static readonly ZSBitmap[] previewSpritesBitmap;
+        public static readonly ZSBitmap[] previewChestsBitmap;
 
         public static ushort[] tilesBg1Buffer = new ushort[4096];
-        public static IntPtr roomBg1Ptr = Marshal.AllocHGlobal(512 * 512);
-        public static Bitmap roomBg1Bitmap;
+        public static readonly ZSBitmap roomBg1Bitmap = new ZSBitmap(512, 512);
 
         public static ushort[] tilesBg2Buffer = new ushort[4096];
-        public static IntPtr roomBg2Ptr = Marshal.AllocHGlobal(512 * 512);
-        public static Bitmap roomBg2Bitmap;
+        public static readonly ZSBitmap roomBg2Bitmap = new ZSBitmap(512, 512);
 
         public static ushort[] tilesObjectsBuffer = new ushort[4096];
-        public static IntPtr roomObjectsPtr = Marshal.AllocHGlobal(512 * 512);
-        public static Bitmap roomObjectsBitmap;
+        public static readonly ZSBitmap roomObjectsBitmap = new ZSBitmap(512, 512);
 
-        public static IntPtr editingtile16 = Marshal.AllocHGlobal(16 * 16);
-        public static Bitmap editingtile16Bitmap;
+        public static readonly ZSBitmap editingtile16Bitmap = new ZSBitmap(16, 16);
 
         public static int animated_frame = 0;
         public static int animation_timer = 0;
 
         public static bool useOverworldGFX = false;
 
-        public static Bitmap spriteFont;
-        public static Bitmap moveableBlock;
-        public static Bitmap favStar1;
-        public static Bitmap favStar2;
+        public static readonly Bitmap spriteFont;
+        public static readonly Bitmap moveableBlock;
+        public static readonly Bitmap favStar1;
+        public static readonly Bitmap favStar2;
 
         public static Color[] palettes = new Color[256];
 
@@ -114,8 +78,8 @@ namespace ZeldaFullEditor
 
         public static unsafe void DrawBG1()
         {
-            var alltilesData = (byte*)currentgfx16Ptr.ToPointer();
-            byte* ptr = (byte*)roomBg1Ptr.ToPointer();
+            var alltilesData = (byte*)currentgfx16Bitmap.Pointer;
+            byte* ptr = (byte*)roomBg1Bitmap.Pointer;
 
             for (int yy = 0; yy < 64; yy++) // For each tile on the tile buffer
             {
@@ -156,8 +120,8 @@ namespace ZeldaFullEditor
 
         public static unsafe void DrawBG2()
         {
-            var alltilesData = (byte*)currentgfx16Ptr.ToPointer();
-            byte* ptr = (byte*)roomBg2Ptr.ToPointer();
+            var alltilesData = (byte*)currentgfx16Bitmap.Pointer;
+            byte* ptr = (byte*)roomBg2Bitmap.Pointer;
 
             for (int yy = 0; yy < 64; yy++) // for each tile on the tile buffer
             {
@@ -191,27 +155,8 @@ namespace ZeldaFullEditor
             }
         }
 
-        public static void initGfx()
+        static GFX()
         {
-            roomBgLayoutBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, roomBgLayoutPtr);
-            roomBg1Bitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, roomBg1Ptr);
-            roomBg2Bitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, roomBg2Ptr);
-            allgfxBitmap = new Bitmap(128, 7136, 64, PixelFormat.Format4bppIndexed, allgfx16Ptr);
-            allgfx2bppBitmap = new Bitmap(128, 640, 64, PixelFormat.Format4bppIndexed, allgfx2bpp16Ptr);
-            //allgfxEDITBitmap = new Bitmap(128, 7104, 128, PixelFormat.Format8bppIndexed, allgfx16EDITPtr);
-            currentgfx16Bitmap = new Bitmap(128, 512, 64, PixelFormat.Format4bppIndexed, currentgfx16Ptr);
-            currentEditingfx16Bitmap = new Bitmap(128, 512, 64, PixelFormat.Format4bppIndexed, currentEditinggfx16Ptr);
-            currentTileScreengfx16Bitmap = new Bitmap(128, 512, 64, PixelFormat.Format4bppIndexed, currentEditinggfx16Ptr);
-            roomObjectsBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, roomObjectsPtr);
-            editingtile16Bitmap = new Bitmap(16, 16, 16, PixelFormat.Format8bppIndexed, roomObjectsPtr);
-            currentOWgfx16Bitmap = new Bitmap(128, 512, 64, PixelFormat.Format4bppIndexed, currentOWgfx16Ptr);
-            previewgfx16Bitmap = new Bitmap(128, 512, 64, PixelFormat.Format4bppIndexed, previewgfx16Ptr);
-            mapgfx16Bitmap = new Bitmap(128, 7520, 128, PixelFormat.Format8bppIndexed, mapgfx16Ptr);
-            editort16Bitmap = new Bitmap(128, 512, 128, PixelFormat.Format8bppIndexed, editort16Ptr);
-            editortileBitmap = new Bitmap(16, 16, 16, PixelFormat.Format8bppIndexed, editortilePtr);
-            mapblockset16Bitmap = new Bitmap(128, 8192, 128, PixelFormat.Format8bppIndexed, mapblockset16);
-            scratchblockset16Bitmap = new Bitmap(256, 4096, 256, PixelFormat.Format8bppIndexed, scratchblockset16);
-
             moveableBlock = new Bitmap(Resources.Mblock);
             spriteFont = new Bitmap(Resources.spriteFont);
             favStar1 = new Bitmap(Resources.starn);
@@ -220,28 +165,25 @@ namespace ZeldaFullEditor
             favStar1.MakeTransparent(Color.Fuchsia);
             favStar2.MakeTransparent(Color.Fuchsia);
 
-            previewObjectsPtr = new IntPtr[600];
-            previewObjectsBitmap = new Bitmap[600];
-            previewSpritesPtr = new IntPtr[256];
-            previewSpritesBitmap = new Bitmap[256];
-            previewChestsPtr = new IntPtr[76];
-            previewChestsBitmap = new Bitmap[76];
+            previewObjectsBitmap = new ZSBitmap[600];
+            previewSpritesBitmap = new ZSBitmap[256];
+            previewChestsBitmap = new ZSBitmap[76];
 
             for (int i = 0; i < 600; i++)
             {
-                previewObjectsPtr[i] = Marshal.AllocHGlobal(64 * 64);
-                previewObjectsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewObjectsPtr[i]);
+                previewObjectsBitmap[i] = new ZSBitmap(64, 64);
             }
+
             for (int i = 0; i < 256; i++)
             {
-                previewSpritesPtr[i] = Marshal.AllocHGlobal(64 * 64);
-                previewSpritesBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewSpritesPtr[i]);
+                previewSpritesBitmap[i] = new ZSBitmap(64, 64);
             }
+
             for (int i = 0; i < 76; i++)
             {
-                previewChestsPtr[i] = Marshal.AllocHGlobal(64 * 64);
-                previewChestsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewChestsPtr[i]);
+                previewChestsBitmap[i] = new ZSBitmap(64, 64);
             }
+
             for (int i = 0; i < 4096; i++)
             {
                 tilesBg1Buffer[i] = 0xFFFF;
@@ -262,12 +204,15 @@ namespace ZeldaFullEditor
             {
                 (bool is3bpp, bool isCompressed) = i switch
                 {
-                    >= 0x73 and <= 0x7E => (true, false), // uncompressed 3bpp
+                    // uncompressed 3bpp
+                    >= 0x73 and <= 0x7E => (true, false),
 
-                    0x71 or /*                           */ // weird pointer that dupes 0xDD
-                    (>= 0xDA and <= 0xDE) => (false, true), // compressed 2bpp
+                    // compressed 2bpp
+                    0x71 or // weird pointer that dupes 0xDD
+                    (>= 0xDA and <= 0xDE) => (false, true),
 
-                    _ => (true, true), /*               */ // Everything else is compressed 3bpp
+                    // Everything else is compressed 3bpp
+                    _ => (true, true),
                 };
 
                 SpriteSheet sheet;
@@ -292,20 +237,20 @@ namespace ZeldaFullEditor
                 AllSheets[i]?.Dispose();
                 AllSheets[i] = sheet;
 
-                // TODO create a TryDecompress method here to make sure data isn't too big and reuse buffer
-                int compressedSize = 0;
+                bool decompressed = Compression.TryDecompress(
+                    ROM.GetSpanAtSnesAddress(ROM.GetGfxSheetPointer(i)),
+                    decompBuffer,
+                    sheet.DataSize
+                );
 
-                byte[] data = ZCompressLibrary.Decompress.ALTTPDecompressGraphics(romData,
-                        GetPCGfxAddress(romData, (byte) i),
-                        Constants.UncompressedSheetSize,
-                        ref compressedSize);
-
-                if (data.Length != sheet.DataSize)
+                if (!decompressed)
                 {
                     // TODO throw or handle
                 }
                 else
                 {
+                    var data = decompBuffer.AsSpan(0, sheet.DataSize);
+
                     if (is3bpp)
                     {
                         Snes3bppTile.CreateSpanFromBytes(data).CopyToIndexedImage(sheet);
@@ -316,19 +261,6 @@ namespace ZeldaFullEditor
                     }
                 }
             }
-        }
-
-        public static int GetPCGfxAddress(byte[] romData, byte id)
-        {
-            int gfxPointer1 = Utils.SnesToPc((romData[Constants.gfx_1_pointer + 1] << 8) + (romData[Constants.gfx_1_pointer]));
-            int gfxPointer2 = Utils.SnesToPc((romData[Constants.gfx_2_pointer + 1] << 8) + (romData[Constants.gfx_2_pointer]));
-            int gfxPointer3 = Utils.SnesToPc((romData[Constants.gfx_3_pointer + 1] << 8) + (romData[Constants.gfx_3_pointer]));
-
-            byte gfxGamePointer1 = romData[gfxPointer1 + id];
-            byte gfxGamePointer2 = romData[gfxPointer2 + id];
-            byte gfxGamePointer3 = romData[gfxPointer3 + id];
-
-            return Utils.SnesToPc(Utils.AddressFromBytes(gfxGamePointer1, gfxGamePointer2, gfxGamePointer3));
         }
 
         public static TileInfo gettilesinfo(ushort tile)
@@ -599,38 +531,18 @@ namespace ZeldaFullEditor
 
         public static void LoadOverworldMap()
         {
-            OverworldMapBitmap = new Bitmap(128, 128, 128, PixelFormat.Format8bppIndexed, OverworldMapPointer);
-            OWActualMapBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, OWActualMapPointer);
+            var mode7gfx = ROM.GetSpanAtSnesAddress(0x18C000);
 
-            // Mode 7
-            unsafe
-            {
-                byte* pointer = (byte*)OverworldMapPointer.ToPointer();
-
-                int pos = 0;
-                for (int sy = 0; sy < 16; sy++)
-                {
-                    for (int sx = 0; sx < 16; sx++)
-                    {
-                        for (int y = 0; y < 8; y++)
-                        {
-                            for (int x = 0; x < 8; x++)
-                            {
-                                pointer[x + (sx * 8) + (y * 128) + (sy * 1024)] = ROM.DATA[0x0C4000 + pos];
-                                pos++;
-                            }
-                        }
-                    }
-                }
-            }
+            var tiles = SnesMode7Tile.CreateSpanFromBytes(mode7gfx[..0x4000]);
+            tiles.CopyToIndexedImage(OverworldMapBitmap);
 
             UpdatePalette(false);
         }
 
-        public static void UpdatePalette(bool DW)
+        public static void UpdatePalette(bool darkWorld)
         {
             int offset = 0;
-            if (DW)
+            if (darkWorld)
             {
                 offset = 1;
             }

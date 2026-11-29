@@ -61,6 +61,7 @@ namespace ZeldaFullEditor.Gui
             {
                 if (bigPalettes[i] != null)
                 {
+#warning MEMORY LEAK
                     e.Graphics.FillRectangle(new SolidBrush(bigPalettes[i]), new Rectangle((i % 16) * 8, (i / 16) * 8, 8, 8));
                 }
             }
@@ -185,6 +186,7 @@ namespace ZeldaFullEditor.Gui
             {
                 if (selectedPalette[i] != null)
                 {
+#warning MEMORY LEAK
                     e.Graphics.FillRectangle(new SolidBrush(selectedPalette[i]), new Rectangle(i * 32, 0, 32, 32));
                 }
             }

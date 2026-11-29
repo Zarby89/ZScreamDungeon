@@ -165,8 +165,8 @@ namespace ZeldaFullEditor
         {
             for (int i = 0; i < 0x2B; i++)
             {
-                LeftTileEntrance[i] = ROM.ReadShort(Constants.overworldEntranceAllowedTilesLeft + (i * 2));
-                RightTileEntrance[i] = ROM.ReadShort(Constants.overworldEntranceAllowedTilesRight + (i * 2));
+                LeftTileEntrance[i] = ROM.Read16(Constants.overworldEntranceAllowedTilesLeft + (i * 2));
+                RightTileEntrance[i] = ROM.Read16(Constants.overworldEntranceAllowedTilesRight + (i * 2));
 
                 /* Console.WriteLine(tileLeftEntrance[i].ToString("D4") + " , " + tileRightEntrance[i].ToString("D4")); */
             }
@@ -648,10 +648,10 @@ namespace ZeldaFullEditor
             var graves = new List<Gravestone>();
             for (int i = 0; i < AllGraves.Length; i++)
             {
-                ushort x = ROM.ReadShort(Constants.GravesXTilePos + (i * 2));
-                ushort y = ROM.ReadShort(Constants.GravesYTilePos + (i * 2));
-                ushort gfx = ROM.ReadShort(Constants.GravesGFX + (i * 2));
-                ushort tilemap = ROM.ReadShort(Constants.GravesTilemapPos + (i * 2));
+                ushort x = ROM.Read16(Constants.GravesXTilePos + (i * 2));
+                ushort y = ROM.Read16(Constants.GravesYTilePos + (i * 2));
+                ushort gfx = ROM.Read16(Constants.GravesGFX + (i * 2));
+                ushort tilemap = ROM.Read16(Constants.GravesTilemapPos + (i * 2));
                 graves.Add(new Gravestone(x, y, tilemap, gfx));
             }
 
@@ -1312,7 +1312,7 @@ namespace ZeldaFullEditor
 
                     // Beginning Sprites.
                     int ptrPos = Constants.overworldSpritesBeginingExpanded + (i * 2);
-                    int spriteAddress = Utils.SnesToPc((09 << 16) + ROM.ReadShort(ptrPos));
+                    int spriteAddress = Utils.SnesToPc((09 << 16) + ROM.Read16(ptrPos));
                     while (true)
                     {
                         byte b1 = ROM.DATA[spriteAddress];
@@ -1337,7 +1337,7 @@ namespace ZeldaFullEditor
 
                     // Zelda Saved Sprites.
                     ptrPos = Constants.overworldSpritesZeldaExpanded + (i * 2);
-                    spriteAddress = Utils.SnesToPc((09 << 16) + ROM.ReadShort(ptrPos));
+                    spriteAddress = Utils.SnesToPc((09 << 16) + ROM.Read16(ptrPos));
                     while (true)
                     {
                         byte b1 = ROM.DATA[spriteAddress];
@@ -1362,7 +1362,7 @@ namespace ZeldaFullEditor
 
                     // Agahnim Dead Sprites.
                     ptrPos = Constants.overworldSpritesAgahnimExpanded + (i * 2);
-                    spriteAddress = Utils.SnesToPc((09 << 16) + ROM.ReadShort(ptrPos));
+                    spriteAddress = Utils.SnesToPc((09 << 16) + ROM.Read16(ptrPos));
                     while (true)
                     {
                         byte b1 = ROM.DATA[spriteAddress];
@@ -1397,7 +1397,7 @@ namespace ZeldaFullEditor
 
                     // Beginning Sprites.
                     int ptrPos = Constants.overworldSpritesBegining + (i * 2);
-                    int spriteAddress = Utils.SnesToPc((09 << 16) + ROM.ReadShort(ptrPos));
+                    int spriteAddress = Utils.SnesToPc((09 << 16) + ROM.Read16(ptrPos));
                     while (true)
                     {
                         byte b1 = ROM.DATA[spriteAddress];
@@ -1429,7 +1429,7 @@ namespace ZeldaFullEditor
 
                     // Zelda Saved Sprites.
                     int ptrPos = Constants.overworldSpritesZelda + (i * 2);
-                    int spriteAddress = Utils.SnesToPc((09 << 16) + ROM.ReadShort(ptrPos));
+                    int spriteAddress = Utils.SnesToPc((09 << 16) + ROM.Read16(ptrPos));
                     while (true)
                     {
                         byte b1 = ROM.DATA[spriteAddress];
@@ -1463,7 +1463,7 @@ namespace ZeldaFullEditor
 
                     // Agahnim Dead Sprites.
                     ptrPos = Constants.overworldSpritesAgahnim + (i * 2);
-                    spriteAddress = Utils.SnesToPc((09 << 16) + ROM.ReadShort(ptrPos));
+                    spriteAddress = Utils.SnesToPc((09 << 16) + ROM.Read16(ptrPos));
                     while (true)
                     {
                         byte b1 = ROM.DATA[spriteAddress];

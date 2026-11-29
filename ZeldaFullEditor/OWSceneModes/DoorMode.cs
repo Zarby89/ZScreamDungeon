@@ -99,7 +99,7 @@ namespace ZeldaFullEditor.OWSceneModes
                             break;
                         }
 
-                        scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.selectedTile[i], scene.temptilesgfxPtr, GFX.mapblockset16);
+                        scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.selectedTile[i], scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
                     }
 
                     x++;

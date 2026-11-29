@@ -7,12 +7,15 @@ namespace ZeldaFullEditor
     public unsafe class ZSBitmap : IDisposable
     {
         public IndexedBitmap Image { get; private set; }
-        private Bitmap _bitmap;
+        public Bitmap Bitmap { get; private set; }
 
         public int Width => Image.Width;
         public int Height => Image.Height;
 
         public nint Pointer { get; private set; }
+
+        public TiledIndexedBitmapViewport TiledViewport => new(this);
+        public IndexedBitmapViewport Viewport => new(this);
 
         private bool _disposed;
 
@@ -27,7 +30,7 @@ namespace ZeldaFullEditor
 
             Image = new IndexedBitmap(width, height, stride, Pointer);
 
-            _bitmap = new(Image.Width, Image.Height, Image.PixelsPerRow, PixelFormat.Format8bppIndexed, Pointer);
+            Bitmap = new(Image.Width, Image.Height, Image.PixelsPerRow, PixelFormat.Format8bppIndexed, Pointer);
         }
 
         /// <summary>
@@ -49,11 +52,11 @@ namespace ZeldaFullEditor
             {
                 Image?.Dispose();
 
-                _bitmap?.Dispose();
+                Bitmap?.Dispose();
             }
 
             NativeMemory.AlignedFree((void*) Pointer);
-            _bitmap = null!;
+            Bitmap = null!;
             Image = null!;
             _disposed = true;
         }
@@ -69,19 +72,24 @@ namespace ZeldaFullEditor
         /// </summary>
         public ColorPalette Palette
         {
-            get => _bitmap.Palette;
-            set => _bitmap.Palette = value;
+            get => Bitmap.Palette;
+            set => Bitmap.Palette = value;
         }
 
         /// <summary>
-        /// Implicit conversion to <see cref="Bitmap"/>.
+        /// Implicit conversion to <see cref="System.Drawing.Bitmap"/>.
         /// </summary>
-        public static implicit operator Bitmap(ZSBitmap image) => image._bitmap;
+        public static implicit operator Bitmap(ZSBitmap image) => image.Bitmap;
 
         /// <summary>
         /// Implicit conversion to <see cref="IndexedBitmap"/>.
         /// </summary>
         public static implicit operator IndexedBitmap(ZSBitmap image) => image.Image;
+
+        public void Save(string path)
+        {
+            Bitmap.Save(path);
+        }
     }
 
 

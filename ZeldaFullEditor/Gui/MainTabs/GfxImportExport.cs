@@ -50,7 +50,7 @@ namespace ZeldaFullEditor.Gui
             int pos = data[0] + (nbrColor * 4); // Palette data useless for now
             unsafe
             {
-                byte* gdata = (byte*)GFX.allgfx16Ptr.ToPointer();
+                byte* gdata = (byte*)GFX.allgfxBitmap.Pointer;
                 int spos = 0;
                 //byte* allgfx16Data2 = (byte*)allgfx16EDITPtr.ToPointer();
 
@@ -233,10 +233,12 @@ namespace ZeldaFullEditor.Gui
             {
                 if (radioButton1.Checked)
                 {
+#warning MEMORY LEAK
                     e.Graphics.FillRectangle(new SolidBrush(GFX.roomBg1Bitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
                 }
                 else
                 {
+#warning MEMORY LEAK
                     e.Graphics.FillRectangle(new SolidBrush(GFX.mapgfx16Bitmap.Palette.Entries[i]), new Rectangle((i % 16) * 16, (i / 16) * 16, 16, 16));
                 }
             }

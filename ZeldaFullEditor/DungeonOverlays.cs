@@ -19,7 +19,7 @@ namespace ZeldaFullEditor.Data
 
                 if (i == 0x13)
                 {
-                    pointerdata = Utils.SnesToPc(ROM.ReadShort(Constants.DungeonOverlayWaterPtr1) + (ROM.ReadByte(Constants.DungeonOverlayWaterPtr1Bank) << 16));
+                    pointerdata = Utils.SnesToPc(ROM.Read16(Constants.DungeonOverlayWaterPtr1) + (ROM.ReadByte(Constants.DungeonOverlayWaterPtr1Bank) << 16));
                 }
 
                 int pos = pointerdata;

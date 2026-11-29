@@ -807,6 +807,7 @@ namespace ZeldaFullEditor
 
                     g.CompositingMode = CompositingMode.SourceCopy; // Why over?
 
+#warning MEMORY LEAK
                     g.FillRectangle(new SolidBrush(Palettes.OverworldBackgroundPalette[ow.AllMaps[i].ParentID]), new RectangleF(x * 512, y * 512, 512, 512));
 
                     // Draw the base image (either a BG color or tilemap like the pyramid BG).
@@ -1047,14 +1048,17 @@ namespace ZeldaFullEditor
 
                     if (t32.count == 1)
                     {
+#warning MEMORY LEAK
                         g.FillRectangle(new SolidBrush(Color.FromArgb(150, 55, 255, 0)), new Rectangle(t32.x - offsetx, t32.y, 32, 32));
                     }
                     else if (t32.count <= 5)
                     {
+#warning MEMORY LEAK
                         g.FillRectangle(new SolidBrush(Color.FromArgb(150, 255, 255, 0)), new Rectangle(t32.x - offsetx, t32.y, 32, 32));
                     }
                     else
                     {
+#warning MEMORY LEAK
                         g.FillRectangle(new SolidBrush(Color.FromArgb(alpha, 255, 0, 0)), new Rectangle(t32.x - offsetx, t32.y, 32, 32));
                     }
                 }
@@ -1134,7 +1138,8 @@ namespace ZeldaFullEditor
                     drawText(g, (msx * 512) + 4, (msy * 512) + 4, "use ctrl key + click to delete overlay tiles");
                 }
 
-                Pen p2 = new Pen(new SolidBrush(Color.FromArgb(255, 0, 0, 255)));
+#warning MEMORY LEAK
+                using Pen p2 = new Pen(new SolidBrush(Color.FromArgb(255, 0, 0, 255)));
                 if (overlayAnimationMode.selectedFrame != 0 || ModifierKeys == Keys.Shift)
                 {
                     if (ModifierKeys == Keys.Shift)
@@ -1154,7 +1159,8 @@ namespace ZeldaFullEditor
                     }
                     else
                     {
-                        Pen p = new Pen(new SolidBrush(Color.FromArgb(64, 0, 0, 255)));
+#warning MEMORY LEAK
+                        using Pen p = new Pen(new SolidBrush(Color.FromArgb(64, 0, 0, 255)));
                         for (int i = 0; i < ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1].Count; i++)
                         {
                             int xo = ow.AllAnimationOverlays[mid].FramesList[overlayAnimationMode.selectedFrame - 1][i].x * 16;
@@ -1251,6 +1257,7 @@ namespace ZeldaFullEditor
 
                     if (ow.AllMaps[selectedMap].TilesUsed[tileX, tileY] == selectedTile[0])
                     {
+#warning MEMORY LEAK
                         g.FillRectangle(new SolidBrush(Color.FromArgb(80, 150, 0, 210)), new Rectangle(tileX * 16, tileY * 16, 16, 16));
                     }
                 }

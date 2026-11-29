@@ -140,7 +140,7 @@ namespace ZeldaFullEditor
                 o.Size = 5;
                 unsafe
                 {
-                    byte* ptr = (byte*)GFX.previewObjectsPtr[o.previewId].ToPointer();
+                    byte* ptr = (byte*)GFX.previewObjectsBitmap[o.previewId].Pointer;
                     for (int i = 0; i < (64 * 64); i++)
                     {
                         ptr[i] = 0;

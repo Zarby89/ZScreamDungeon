@@ -338,8 +338,8 @@ namespace ZeldaFullEditor
 
         public unsafe void draw_item_tile(int x, int y, int srcx, int srcy, int pal, bool mirror_x = false, bool mirror_y = false, int sizex = 2, int sizey = 2)
         {
-            var alltilesData = (byte*)GFX.allgfx16Ptr.ToPointer();
-            byte* ptr = (byte*)GFX.roomBg1Ptr.ToPointer();
+            var alltilesData = (byte*)GFX.allgfxBitmap.Pointer;
+            byte* ptr = (byte*)GFX.roomBg1Bitmap.Pointer;
 
             if (!picker)
             {
@@ -382,7 +382,7 @@ namespace ZeldaFullEditor
             }
             else
             {
-                ptr = (byte*)GFX.previewChestsPtr[item].ToPointer();
+                ptr = (byte*)GFX.previewChestsBitmap[item].Pointer;
                 int drawid = (srcx + (srcy * 16));
 
                 for (var yl = 0; yl < sizey * 8; yl++)
