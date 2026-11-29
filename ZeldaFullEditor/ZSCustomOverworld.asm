@@ -1887,19 +1887,19 @@ Overworld_LoadMusicIfNeeded:
         SEI
         
         ; Shut down NMI until music loads.
-        STZ.w SNES.NMIVHCountJoypadEnable
+        STZ.w NMITIMEN
         
         ; Stop all HDMA.
-        STZ.w SNES.HDMAChannelEnable
+        STZ.w HDMAEN
         
         STZ.w $0136
         
-        LDA.b #$FF : STA.w SNES.APUIOPort0
+        LDA.b #$FF : STA.w APUIO
         
         JSL.l Sound_LoadLightWorldSongBank
         
         ; Re-enable NMI and joypad.
-        LDA.b #$81 : STA.w SNES.NMIVHCountJoypadEnable
+        LDA.b #$81 : STA.w NMITIMEN
     
     .no_music_load_needed
 
@@ -2341,7 +2341,7 @@ Overworld_ReloadSubscreenOverlay_Interrupt:
     ; Pull the 16 bit overlay from earlier and just discard the high byte.
     PLX : PLA
         
-    ; One possible configuration for SNES.AddSubtractSelectAndEnable (CGADSUB).
+    ; One possible configuration for CGADSUB.
     LDA.b #$72
         
     ; Comparing different screen types.
@@ -2351,8 +2351,7 @@ Overworld_ReloadSubscreenOverlay_Interrupt:
     CPX.b #$9D : BEQ .loadOverlay ; Fog 2
     CPX.b #$9E : BEQ .loadOverlay ; Tree canopy
     CPX.b #$9F : BEQ .loadOverlay ; Rain
-        ; Alternative setting for CGADSUB (only background is enabled on
-        ; subscreen).
+        ; Alternative setting for CGADSUB (only background is enabled on subscreen).
         LDA.b #$20 
         
         CPX.b #$95 : BEQ .loadOverlay ; Sky
@@ -3005,24 +3004,24 @@ NewOverworld_FinishTransGfx:
     ; the screen is still blue to cover up the change.
 
     ; Set the bank for the source to $7E.
-    LDA.b #$7E : STA.w DMA.0_SourceAddrBank
+    LDA.b #$7E : STA.w DMA0ADDRB
 
     REP #$20
 
-    LDA.w #DMA.0_TransferParameters : STA.w SNES.VRAMAddrReadWriteLow
+    LDA.w #DMAP0 : STA.w VMADDR
 
-    LDA.w $0ADC : STA.w DMA.0_SourceAddrOffsetLow
+    LDA.w $0ADC : STA.w DMA0ADDRL
     
     ; Set the target VRAM address.
-    LDA.w $0134 : STA.w SNES.VRAMAddrReadWriteLow
+    LDA.w $0134 : STA.w VMADDR
     
     ; Transfer #$400 = 4 * 256 = 1024 bytes = 1 Kbyte
-    LDA.w #$0400 : STA.w DMA.0_TransferSizeLow
+    LDA.w #$0400 : STA.w DMA0SIZE
 
     SEP #$20
     
     ; Activate line 0.
-    LDA.b #$01 : STA.w SNES.DMAChannelEnable
+    LDA.b #$01 : STA.w MDMAEN
 
     ; Move on to next submodule. This will get undone by the vanilla
     ; whirlpool code because it shared the function with the OW
@@ -4221,44 +4220,41 @@ NMI_UpdateChr_Bg2HalfAndAnimatedLONG:
 
     REP #$20
 
-    ; Increment on writes to SNES.VRAMDataWriteHigh.
-    LDY.b #$80 : STY.w SNES.VRAMAddrIncrementVal
+    LDY.b #$80 : STY.w VMAIN
         
-    ; Target is SNES.VRAMDataWriteLow, write two registers once
-    ; (SNES.VRAMDataWriteLow / SNES.VRAMDataWriteHigh).
-    LDA.w #$1801 : STA.w DMA.0_TransferParameters
+    LDA.w #$1801 : STA.w DMAP0
 
     LDA.w NewNMICount1 : BEQ .skipFirst
         ; Sheet 1
         ; Target address
-        LDA.w NewNMITarget1 : STA.w SNES.VRAMAddrReadWriteLow
+        LDA.w NewNMITarget1 : STA.w VMADDR
         
         ; Source address
-        LDA.w NewNMISource1 : STA.w DMA.0_SourceAddrOffsetLow
-        LDY.b #$7F          : STY.w DMA.0_SourceAddrBank
+        LDA.w NewNMISource1 : STA.w DMA0ADDRL
+        LDY.b #$7F          : STY.w DMA0ADDRB
         
         ; Write count
-        LDA.w NewNMICount1 : STA.w DMA.0_TransferSizeLow
+        LDA.w NewNMICount1 : STA.w DMA0SIZE
         
         ; Transfer data on channel 0.
-        LDY.b #$01 : STY.w SNES.DMAChannelEnable
+        LDY.b #$01 : STY.w MDMAEN
 
     .skipFirst
 
     LDA.w NewNMICount2 : BEQ .skipSecond
         ; Sheet 2
         ; Target address
-        LDA.w NewNMITarget2 : STA.w SNES.VRAMAddrReadWriteLow
+        LDA.w NewNMITarget2 : STA.w VMADDR
         
         ; Source address
-        LDA.w NewNMISource2 : STA.w DMA.0_SourceAddrOffsetLow
-        LDY.b #$7F          : STY.w DMA.0_SourceAddrBank
+        LDA.w NewNMISource2 : STA.w DMA0ADDRL
+        LDY.b #$7F          : STY.w DMA0ADDRB
         
         ; Write count
-        LDA.w NewNMICount2 : STA.w DMA.0_TransferSizeLow
+        LDA.w NewNMICount2 : STA.w DMA0SIZE
         
         ; Transfer data on channel 0.
-        LDY.b #$01 : STY.w SNES.DMAChannelEnable
+        LDY.b #$01 : STY.w MDMAEN
 
     .skipSecond
     
