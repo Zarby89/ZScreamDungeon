@@ -1,17 +1,10 @@
-﻿using Lidgren.Network;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.IO;
-using System.Windows.Forms;
-using ZeldaFullEditor.Properties;
+﻿using System.Drawing.Drawing2D;
 
 namespace ZeldaFullEditor.Gui
 {
     public partial class Tile16Editor : Form
     {
-        SceneOW scene;
+        readonly SceneOW scene;
         ushort tile8selected = 0;
         bool fromForm = false;
         byte[] tempTiletype = new byte[0x200];
@@ -382,8 +375,8 @@ namespace ZeldaFullEditor.Gui
 
         private void pictureboxTile8_Paint(object? sender, PaintEventArgs e)
         {
-            e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-            e.Graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighSpeed;
+            e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
+            e.Graphics.CompositingQuality = CompositingQuality.HighSpeed;
             e.Graphics.DrawImage(GFX.editort16Bitmap, Constants.Rect_0_0_256_1024);
 
             if (gridcheckBox.Checked)
@@ -402,7 +395,6 @@ namespace ZeldaFullEditor.Gui
             int y = (tile8selected / 16);
             int x = tile8selected - (y * 16);
 
-            
             e.Graphics.DrawRectangle(Pens.GreenYellow, new Rectangle(x * 16, y * 16, tiledrawsizeHexbox.HexValue*16, tiledrawsizeHexbox.HexValue * 16));
         }
 
@@ -420,16 +412,16 @@ namespace ZeldaFullEditor.Gui
             else
             {
                 tileTypeBox.Enabled = true;
-                tileTypeBox.SelectedIndex = (int)tempTiletype[tile8selected];
+                tileTypeBox.SelectedIndex = tempTiletype[tile8selected];
             }
         }
 
         private void pictureboxTile16_Paint(object? sender, PaintEventArgs e)
         {
-            e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-            e.Graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.Default;
-            e.Graphics.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
-            e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+            e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
+            e.Graphics.CompositingQuality = CompositingQuality.Default;
+            e.Graphics.CompositingMode = CompositingMode.SourceCopy;
+            e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
             //e.Graphics.DrawImage(GFX.editortileBitmap, new Rectangle(0, 0, 64, 64));
             e.Graphics.DrawImage(GFX.mapblockset16Bitmap, new RectangleF(0f, 0f, 256.5f, Constants.Tile16EdiorBitmapSizex2), new RectangleF(0, 0, 128, Constants.Tile16EdiorBitmapSize), GraphicsUnit.Pixel);
             //e.Graphics.DrawImage(GFX.mapblockset16Bitmap, new RectangleF(256f, 0f, 256.5f, 8000f), new RectangleF(0, 4000, 128, 4000-192), GraphicsUnit.Pixel);
@@ -447,8 +439,8 @@ namespace ZeldaFullEditor.Gui
                 }
             }
 
-            int xP = (scene.selectedTile[0] % 8) * 32;
-            int yP = ((scene.selectedTile[0] / 8)) * 32;
+            int xP = (scene.SelectedTiles[0] % 8) * 32;
+            int yP = ((scene.SelectedTiles[0] / 8)) * 32;
 
             if (searchedTile != 0xFFFF)
             {
@@ -566,9 +558,8 @@ namespace ZeldaFullEditor.Gui
             int t16 = offset + (e.X / 32) + ((e.Y / 32) * 8);
             int t8x = (e.X / 16) & 0x01;
             int t8y = (e.Y / 16) & 0x01;
-            int t8i = 0;
 
-            scene.selectedTile = new ushort[1] { (ushort)t16 };
+            scene.SelectedTiles = [(ushort)t16];
 
             tile16GroupBox.Text = "Selected tile 16: " + t16.ToString("X4");
 
@@ -720,17 +711,19 @@ namespace ZeldaFullEditor.Gui
             mirrorYCheckbox.Checked = t.V;
             inFrontCheckbox.Checked = t.O;
             
-            tileTypeBox.SelectedIndex = (int)tempTiletype[t.id%512];
+            tileTypeBox.SelectedIndex = tempTiletype[t.id%512];
             fromForm = false;
 
             updateTiles();
         }
 
+
+        private ReadOnlySpan<int> BuildOffsets => [0, 8, 1024, 1032];
+
         private unsafe void BuildTiles16Gfx()
         {
             var gfx16Data = (byte*)GFX.mapblockset16Bitmap.Pointer; //(byte*)allgfx8Ptr.ToPointer();
             var gfx8Data = (byte*)GFX.currentOWgfx16Bitmap.Pointer; //(byte*)allgfxBitmap.Pointer;
-            int[] offsets = { 0, 8, 1024, 1032 };
             var yy = 0;
             var xx = 0;
 
@@ -743,7 +736,7 @@ namespace ZeldaFullEditor.Gui
                 for (var tile = 0; tile < 4; tile++)
                 {
                     TileInfo info = tiles.TileInfoArray[tile];
-                    int offset = offsets[tile];
+                    int offset = BuildOffsets[tile];
 
                     for (var y = 0; y < 8; y++)
                     {
@@ -909,7 +902,7 @@ namespace ZeldaFullEditor.Gui
 
         private void Tile16Editor_Shown(object? sender, EventArgs e)
         {
-            panel1.VerticalScroll.Value = ((scene.selectedTile[0] / 8) * 32);
+            panel1.VerticalScroll.Value = ((scene.SelectedTiles[0] / 8) * 32);
             panel1.PerformLayout();
         }
 
@@ -924,13 +917,13 @@ namespace ZeldaFullEditor.Gui
 
         private void Tile16CopyBtn_Click(object? sender, EventArgs e)
         {
-            copiedTileLabel.Text = "Copied Tile: " + scene.selectedTile[0].ToString("X4");
-            copiedTile = allTiles[scene.selectedTile[0]];
+            copiedTileLabel.Text = "Copied Tile: " + scene.SelectedTiles[0].ToString("X4");
+            copiedTile = allTiles[scene.SelectedTiles[0]];
         }
 
         private void Tile16PasteBtn_Click(object? sender, EventArgs e)
         {
-            allTiles[scene.selectedTile[0]] = copiedTile;
+            allTiles[scene.SelectedTiles[0]] = copiedTile;
 
             BuildTiles16Gfx();
             pictureboxTile16.Refresh();
@@ -945,7 +938,7 @@ namespace ZeldaFullEditor.Gui
                 BinaryReader br = new BinaryReader(new FileStream(openFileDialog.FileName,FileMode.Open,FileAccess.Read));
                 //br.ReadUInt16();
                 //allTiles[scene.selectedTile[0]].Tile0
-                int tstart = scene.selectedTile[0];
+                int tstart = scene.SelectedTiles[0];
                 ushort[] tilemapdata = new ushort[(br.BaseStream.Length/2)];
                 int tilemapHeight = tilemapdata.Length / tilewidthimportHexbox.HexValue;
                 int tilemapWidth = tilewidthimportHexbox.HexValue;

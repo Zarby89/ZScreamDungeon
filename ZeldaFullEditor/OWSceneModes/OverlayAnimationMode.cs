@@ -49,13 +49,13 @@ namespace ZeldaFullEditor.OWSceneModes
 
                 if (e.Button == MouseButtons.Left)
                 {
-                    if (_scene.selectedTile.Length >= 1)
+                    if (_scene.SelectedTiles.Length >= 1)
                     {
                         int y = 0;
                         int x = 0;
-                        ushort[] undotiles = new ushort[_scene.selectedTile.Length];
+                        ushort[] undotiles = new ushort[_scene.SelectedTiles.Length];
 
-                        for (int i = 0; i < _scene.selectedTile.Length; i++)
+                        for (int i = 0; i < _scene.SelectedTiles.Length; i++)
                         {
                             superX = ((tileX + x) / 32);
                             superY = ((tileY + y) / 32);
@@ -67,7 +67,7 @@ namespace ZeldaFullEditor.OWSceneModes
                             scene.ow.allmaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.allmaps[mapId].gfxPtr, scene.ow.allmaps[mapId].blockset16);
                             */
 
-                            TilePos tp = new TilePos((byte)((_scene.globalmouseTileDownX + x) - superMX), (byte)((_scene.globalmouseTileDownY + y) - superMY), _scene.selectedTile[i]);
+                            TilePos tp = new TilePos((byte)((_scene.globalmouseTileDownX + x) - superMX), (byte)((_scene.globalmouseTileDownY + y) - superMY), _scene.SelectedTiles[i]);
                             TilePos tf = _scene.compareTilePosT(tp, _scene.ow.AllAnimationOverlays[mid].FramesList[selectedFrame].ToArray());
 
                             if (Control.ModifierKeys == Keys.Control)
@@ -136,13 +136,13 @@ namespace ZeldaFullEditor.OWSceneModes
                         {
                             if (tileX == _scene.globalmouseTileDownX && tileY == _scene.globalmouseTileDownY)
                             {
-                                _scene.selectedTile = new ushort[1] { _scene.ow.AllMaps[mapId].TilesUsed[_scene.globalmouseTileDownX, _scene.globalmouseTileDownY] };
+                                _scene.SelectedTiles = new ushort[1] { _scene.ow.AllMaps[mapId].TilesUsed[_scene.globalmouseTileDownX, _scene.globalmouseTileDownY] };
                                 _scene.selectedTileSizeX = 1;
                             }
                         }
                         else
                         {
-                            _scene.selectedTile = new ushort[1] { tf.tileId };
+                            _scene.SelectedTiles = new ushort[1] { tf.tileId };
                             _scene.selectedTileSizeX = 1;
                         }
                     }
@@ -166,7 +166,7 @@ namespace ZeldaFullEditor.OWSceneModes
                         }
 
                         _scene.selectedTileSizeX = sizeX;
-                        _scene.selectedTile = new ushort[(sizeX) * (sizeY)];
+                        _scene.SelectedTiles = new ushort[(sizeX) * (sizeY)];
                         for (int y = 0; y < sizeY; y++)
                         {
                             for (int x = 0; x < sizeX; x++)
@@ -177,14 +177,14 @@ namespace ZeldaFullEditor.OWSceneModes
                                 if (reverseX) { pX = tileX; }
                                 if (reverseY) { pY = tileY; }
 
-                                _scene.selectedTile[x + (y * sizeX)] = _scene.ow.AllMaps[mapId].TilesUsed[(pX) + x, (pY) + y];
+                                _scene.SelectedTiles[x + (y * sizeX)] = _scene.ow.AllMaps[mapId].TilesUsed[(pX) + x, (pY) + y];
                             }
                         }
                     }
 
-                    if (_scene.selectedTile.Length > 0)
+                    if (_scene.SelectedTiles.Length > 0)
                     {
-                        int scrollpos = (_scene.selectedTile[0] / 8) * 16;
+                        int scrollpos = (_scene.SelectedTiles[0] / 8) * 16;
                         if (scrollpos >= _scene.owForm.splitContainer1.Panel1.VerticalScroll.Maximum)
                         {
                             _scene.owForm.splitContainer1.Panel1.VerticalScroll.Value = _scene.owForm.splitContainer1.Panel1.VerticalScroll.Maximum;
@@ -244,13 +244,13 @@ namespace ZeldaFullEditor.OWSceneModes
                         int superMX = (mid % 8) * 32;
                         int superMY = (mid / 8) * 32;
 
-                        if (_scene.selectedTile.Length >= 1)
+                        if (_scene.SelectedTiles.Length >= 1)
                         {
-                            ushort[] undotiles = new ushort[_scene.selectedTile.Length];
+                            ushort[] undotiles = new ushort[_scene.SelectedTiles.Length];
                             int y = 0;
                             int x = 0;
 
-                            for (int i = 0; i < _scene.selectedTile.Length; i++)
+                            for (int i = 0; i < _scene.SelectedTiles.Length; i++)
                             {
                                 superX = ((tileX + x) / 32);
                                 superY = ((tileY + y) / 32);
@@ -263,7 +263,7 @@ namespace ZeldaFullEditor.OWSceneModes
                                     scene.ow.allmaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.allmaps[mapId].gfxPtr, scene.ow.allmaps[mapId].blockset16);
                                     */
 
-                                    TilePos tp = new TilePos((byte)(tileX - (superMX) + x), (byte)(tileY - (superMY) + y), _scene.selectedTile[i]);
+                                    TilePos tp = new TilePos((byte)(tileX - (superMX) + x), (byte)(tileY - (superMY) + y), _scene.SelectedTiles[i]);
                                     TilePos tf = _scene.compareTilePosT(tp, _scene.ow.AllAnimationOverlays[mid].FramesList[selectedFrame].ToArray());
                                     if (Control.ModifierKeys == Keys.Control)
                                     {
@@ -304,7 +304,7 @@ namespace ZeldaFullEditor.OWSceneModes
                 _scene.lastTileHoverY = mouseTileY;
 
                 // Refresh the tile preview
-                if (_scene.selectedTile.Length >= 1)
+                if (_scene.SelectedTiles.Length >= 1)
                 {
                     int sX = (mouseTileX / 32);
                     int sY = (mouseTileY / 32);
@@ -312,7 +312,7 @@ namespace ZeldaFullEditor.OWSceneModes
                     int x = 0;
                     int mapId = 0 + _scene.ow.WorldOffset;
 
-                    for (int i = 0; i < _scene.selectedTile.Length; i++)
+                    for (int i = 0; i < _scene.SelectedTiles.Length; i++)
                     {
                         if (_scene.globalmouseTileDownX + x < 255 && _scene.globalmouseTileDownY + y < 255)
                         {
@@ -327,7 +327,7 @@ namespace ZeldaFullEditor.OWSceneModes
 
                             if (mapId <= 159)
                             {
-                                _scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, _scene.selectedTile[i], _scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
+                                _scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, _scene.SelectedTiles[i], _scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
                             }
                         }
 

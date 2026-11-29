@@ -58,9 +58,9 @@ namespace ZeldaFullEditor.OWSceneModes
             string c = "ZSTD";
             c += scene.selectedTileSizeX.ToString("X4");
 
-            for (int i = 0; i < scene.selectedTile.Length; i++)
+            for (int i = 0; i < scene.SelectedTiles.Length; i++)
             {
-                c += scene.selectedTile[i].ToString("X4");
+                c += scene.SelectedTiles[i].ToString("X4");
             }
 
             Clipboard.SetText(c);
@@ -68,13 +68,6 @@ namespace ZeldaFullEditor.OWSceneModes
 
         public void Paste()
         {
-            /*TileData data = (TileData) Clipboard.GetData("owtiles");
-			Console.WriteLine("Paste ! " + data);
-			if (data != null)
-			{
-				scene.selectedTile = data.tiles;
-				scene.selectedTileSizeX = data.length;
-			}*/
             string c = Clipboard.GetText();
             if (c.Length < 5)
             {
@@ -84,10 +77,10 @@ namespace ZeldaFullEditor.OWSceneModes
             {
                 int p = 8;
                 scene.selectedTileSizeX = int.Parse(c.Substring(4, 4), NumberStyles.HexNumber);
-                scene.selectedTile = new ushort[((c.Length - 8) / 4)];
+                scene.SelectedTiles = new ushort[((c.Length - 8) / 4)];
                 for (int i = 0; i < ((c.Length - 8) / 4); i++)
                 {
-                    scene.selectedTile[i] = ushort.Parse(c.Substring(p, 4), NumberStyles.HexNumber);
+                    scene.SelectedTiles[i] = ushort.Parse(c.Substring(p, 4), NumberStyles.HexNumber);
                     p += 4;
                 }
             }
@@ -134,87 +127,12 @@ namespace ZeldaFullEditor.OWSceneModes
 
                 if (e.Button == MouseButtons.Left)
                 {
-                    if (Control.ModifierKeys == Keys.Control)
-                    {
-                        if (scene.selectedTile.Length >= 1)
-                        {
-                            int y = 0;
-                            int x = 0;
-                            ushort[] undotiles = new ushort[scene.selectedTile.Length];
-
-                            for (int i = 0; i < scene.selectedTile.Length; i++)
-                            {
-                                superX = ((tileX + x) / 32);
-                                superY = ((tileY + y) / 32);
-                                mapId = (superY * 8) + superX + scene.ow.WorldOffset;
-                                if (scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] == 52)
-                                {
-                                    scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                    scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-                                }
-
-                                x++;
-                                if (x >= scene.selectedTileSizeX)
-                                {
-                                    y++;
-                                    x = 0;
-                                }
-                            }
-                        }
-                        else
-                        {
-                            if (scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] == 52)
-                            {
-                                scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] = scene.selectedTile[0];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX) * 16) - (superX * 512), ((tileY) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-
-                                //scene.Invalidate(new Rectangle(e.X - 16, e.Y - 16, 32,  32));
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (scene.selectedTile.Length >= 1)
-                        {
-                            int y = 0;
-                            int x = 0;
-                            ushort[] undotiles = new ushort[scene.selectedTile.Length];
-
-                            for (int i = 0; i < scene.selectedTile.Length; i++)
-                            {
-                                superX = ((tileX + x) / 32);
-                                superY = ((tileY + y) / 32);
-                                mapId = (superY * 8) + superX + scene.ow.WorldOffset;
-                                undotiles[i] = scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y];
-                                scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-
-                                x++;
-                                if (x >= scene.selectedTileSizeX)
-                                {
-                                    y++;
-                                    x = 0;
-                                }
-                            }
-
-                            undoList.Add(new TileUndo(scene.globalmouseTileDownX, scene.globalmouseTileDownY, scene.selectedTileSizeX, undotiles, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
-                            redoList.Clear();
-                        }
-                        else
-                        {
-                            undoList.Add(new TileUndo(scene.globalmouseTileDownX, scene.globalmouseTileDownY, 1, new ushort[] { scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] }, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
-                            redoList.Clear();
-                            scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] = scene.selectedTile[0];
-                            scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX) * 16) - (superX * 512), ((tileY) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-
-                            //scene.Invalidate(new Rectangle(e.X - 16, e.Y - 16, 32,  32));
-                        }
-                    }
+                    WriteSelectedTilesToMouse(tileX, tileY, e);
                 }
                 else if (e.Button == MouseButtons.Right)
                 {
                     scene.selecting = true;
-                    scene.owForm.selectedTileLabel.Text = "Selected Tile : " + scene.selectedTile[0].ToString("X4");
+                    scene.owForm.selectedTileLabel.Text = $"Selected Tile : {scene.SelectedTiles[0]:X4}";
                 }
             }
         }
@@ -242,7 +160,6 @@ namespace ZeldaFullEditor.OWSceneModes
                 //scene.ow.allmaps[scene.mapHover + scene.ow.worldOffset].BuildMap();
 
                 scene.tileBitmapPtr = GFX.mapblockset16Bitmap.Pointer;
-                scene.tileBitmap = new Bitmap(128, 8192, 128, PixelFormat.Format8bppIndexed, scene.tileBitmapPtr);
                 scene.tileBitmap.Palette = scene.ow.AllMaps[scene.ow.AllMaps[mapId].ParentID].GFXBitmap.Palette;
 
                 if (scene.selectedMap >= Constants.NumberOfOWMaps)
@@ -258,62 +175,12 @@ namespace ZeldaFullEditor.OWSceneModes
 
                 if (e.Button == MouseButtons.Left)
                 {
-
-                    if (scene.selectedTile.Length >= 1)
-                    {
-                        int width = scene.selectedTileSizeX;
-                        int height = (scene.selectedTile.Length / width);
-
-                        ushort[] undotiles = new ushort[32*32];
-                        for (int y = 0; y < 32; y++)
-                        {
-                            for (int x = 0; x < 32; x++)
-                            {
-
-                                int tile = (x % width) + ((y % height) * width);
-                                tileX = ((mapId % 8) * 32);
-                                tileY = ((mapId / 8) * 32);
-                                undotiles[x + (y*32)] = scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y];
-                                scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y] = scene.selectedTile[tile];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[tile], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-
-                            }
-                        }
-                        undoList.Add(new TileUndo((superX * 32), (superY * 32), 32, undotiles, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
-                        redoList.Clear();
-
-
-                    }
-                    else
-                    {
-                        ushort[] undotiles = new ushort[32*32];
-                        for (int y = 0; y < 32; y++)
-                        {
-                            for (int x = 0; x < 32; x++)
-                            {
-                                
-                                tileX = ((mapId % 8) * 32);
-                                tileY = ((mapId / 8) * 32);
-                                undotiles[x + (y * 32)] = scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y];
-                                scene.ow.AllMaps[mapId].TilesUsed[(superX * 32) + x, (superY * 32) + y] = scene.selectedTile[0];
-                                scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[0], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-                            }
-                        }
-                        undoList.Add(new TileUndo((superX * 32), (superY * 32), 32, undotiles, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
-                        redoList.Clear();
-
-                    }
-                    //undoList.Add(new TileUndo(scene.globalmouseTileDownX, scene.globalmouseTileDownY, 1, new ushort[] { scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] }, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
-                    //redoList.Clear();
-
-
-
+                    WriteSelectedTilesToMouse(tileX, tileY, e);
                 }
                 else if (e.Button == MouseButtons.Right)
                 {
-                    scene.mouse_down = true;
                     scene.selecting = true;
-                    scene.owForm.selectedTileLabel.Text = "Selected Tile : " + scene.selectedTile[0].ToString("X4");
+                    scene.owForm.selectedTileLabel.Text = $"Selected Tile : {scene.SelectedTiles[0]:X4}";
                 }
             }
         }
@@ -334,7 +201,7 @@ namespace ZeldaFullEditor.OWSceneModes
                 {
                     if (tileX == scene.globalmouseTileDownX && tileY == scene.globalmouseTileDownY)
                     {
-                        scene.selectedTile = new ushort[1] { scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] };
+                        scene.SelectedTiles = [scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY]];
                         scene.selectedTileSizeX = 1;
                     }
                     else
@@ -357,7 +224,7 @@ namespace ZeldaFullEditor.OWSceneModes
                         }
 
                         scene.selectedTileSizeX = sizeX;
-                        scene.selectedTile = new ushort[(sizeX) * (sizeY)];
+                        scene.SelectedTiles = new ushort[(sizeX) * (sizeY)];
                         for (int y = 0; y < sizeY; y++)
                         {
                             for (int x = 0; x < sizeX; x++)
@@ -367,15 +234,15 @@ namespace ZeldaFullEditor.OWSceneModes
 
                                 if (reverseX) { pX = tileX; }
                                 if (reverseY) { pY = tileY; }
-                                scene.selectedTile[x + (y * sizeX)] =
+                                scene.SelectedTiles[x + (y * sizeX)] =
                                     scene.ow.AllMaps[mapId].TilesUsed[(pX) + x, (pY) + y];
                             }
                         }
                     }
 
-                    if (scene.selectedTile.Length > 0)
+                    if (scene.SelectedTiles.Length > 0)
                     {
-                        int scrollpos = ((scene.selectedTile[0] / 8) * 16);
+                        int scrollpos = ((scene.SelectedTiles[0] / 8) * 16);
                         if (scrollpos >= scene.owForm.splitContainer1.Panel1.VerticalScroll.Maximum)
                         {
                             scene.owForm.splitContainer1.Panel1.VerticalScroll.Value = scene.owForm.splitContainer1.Panel1.VerticalScroll.Maximum;
@@ -397,6 +264,74 @@ namespace ZeldaFullEditor.OWSceneModes
             //scene.mainForm.pictureboxOWTiles.Refresh();
             //scene.mainForm.pictureGroupTiles.Refresh();
         }
+
+        private void WriteSelectedTilesToMouse(int tileX, int tileY, MouseEventArgs e)
+        {
+            int superX = (tileX / 32);
+            int superY = (tileY / 32);
+            int mapId = (superY * 8) + superX;
+
+            ushort[] undotiles = new ushort[scene.SelectedTiles.Length];
+            Span<ushort> undos = undotiles;
+
+            if (Control.ModifierKeys is not Keys.Control)
+            {
+                if (scene.SelectedTiles.Length >= 1)
+                {
+                    undoList.Add(new TileUndo(scene.globalmouseTileDownX, scene.globalmouseTileDownY, scene.selectedTileSizeX, undotiles, [.. scene.SelectedTiles], ref scene.ow.AllMaps[mapId].TilesUsed));
+                    redoList.Clear();
+                }
+                else
+                {
+                    undoList.Add(new TileUndo(scene.globalmouseTileDownX, scene.globalmouseTileDownY, 1, [scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY]], [.. scene.SelectedTiles], ref scene.ow.AllMaps[mapId].TilesUsed));
+                    redoList.Clear();
+                }
+            }
+
+
+            if (scene.SelectedTiles.Length >= 1)
+            {
+                int y = 0;
+                int x = 0;
+
+                foreach (ushort s in scene.SelectedTiles)
+                {
+                    superX = ((tileX + x) / 32);
+                    superY = ((tileY + y) / 32);
+                    mapId = (superY * 8) + superX + scene.ow.WorldOffset;
+
+                    ref ushort atile = ref scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y];
+                    if (atile == 52)
+                    {
+                        atile = s;
+                        undos[0] = s;
+                        undos = undos[1..];
+#error fix this
+                        //scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.SelectedTiles[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
+
+                    }
+
+                    if (++x >= scene.selectedTileSizeX)
+                    {
+                        y++;
+                        x = 0;
+                    }
+                }
+            }
+            else
+            {
+                ref ushort atile = ref scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY];
+
+                if (atile == 52)
+                {
+                    undos[0] = atile = scene.SelectedTiles[0];
+#error fix this
+                    //scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.SelectedTiles[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
+
+                }
+            }
+        }
+
 
         public void OnMouseMove(MouseEventArgs e)
         {
@@ -434,15 +369,9 @@ namespace ZeldaFullEditor.OWSceneModes
             {
                 if (e.Button == MouseButtons.Left)
                 {
-                    int tileX = (e.X / 16);
-                    int tileY = (e.Y / 16);
+                    int tileX = int.Clamp(e.X / 16, 0, 255);
+                    int tileY = int.Clamp(e.Y / 16, 0, 255);
 
-                    tileX = tileX.Clamp(0, 255);
-                    tileY = tileY.Clamp(0, 255);
-
-                    int superX = (tileX / 32);
-                    int superY = (tileY / 32);
-                    int mapId = (superY * 8) + superX;
                     scene.globalmouseTileDownX = tileX;
                     scene.globalmouseTileDownY = tileY;
 
@@ -471,87 +400,13 @@ namespace ZeldaFullEditor.OWSceneModes
                         scene.globalmouseTileDownX = tileX = globalmouseTileDownXLOCK;
                     }
 
-                    if (Control.ModifierKeys == Keys.Control)
-                    {
-                        if (scene.selectedTile.Length >= 1)
-                        {
-                            ushort[] undotiles = new ushort[scene.selectedTile.Length];
-                            int y = 0;
-                            int x = 0;
-                            for (int i = 0; i < scene.selectedTile.Length; i++)
-                            {
-                                superX = ((tileX + x) / 32);
-                                superY = ((tileY + y) / 32);
-                                mapId = (superY * 8) + superX + scene.ow.WorldOffset;
-
-                                if (scene.globalmouseTileDownX + x < 256 && scene.globalmouseTileDownY + y < 256)
-                                {
-                                    if (scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] == 52)
-                                    {
-                                        scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                        scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-                                    }
-                                }
-
-                                x++;
-                                if (x >= scene.selectedTileSizeX)
-                                {
-                                    y++;
-                                    x = 0;
-                                }
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (scene.selectedTile.Length >= 1)
-                        {
-                            ushort[] undotiles = new ushort[scene.selectedTile.Length];
-                            int y = 0;
-                            int x = 0;
-
-                            for (int i = 0; i < scene.selectedTile.Length; i++)
-                            {
-                                superX = ((tileX + x) / 32);
-                                superY = ((tileY + y) / 32);
-                                mapId = (superY * 8) + superX + scene.ow.WorldOffset;
-
-                                if (scene.globalmouseTileDownX + x < 256 && scene.globalmouseTileDownY + y < 256)
-                                {
-                                    undotiles[i] = scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y];
-                                    scene.ow.AllMaps[mapId].TilesUsed[scene.globalmouseTileDownX + x, scene.globalmouseTileDownY + y] = scene.selectedTile[i];
-                                    scene.ow.AllMaps[mapId].CopyTile8bpp16(((tileX + x) * 16) - (superX * 512), ((tileY + y) * 16) - (superY * 512), scene.selectedTile[i], scene.ow.AllMaps[mapId].GFXPointer, GFX.mapblockset16Bitmap.Pointer);
-                                }
-
-                                x++;
-                                if (x >= scene.selectedTileSizeX)
-                                {
-                                    y++;
-                                    x = 0;
-                                }
-                            }
-
-                            undoList.Add(new TileUndo(scene.globalmouseTileDownX, scene.globalmouseTileDownY, scene.selectedTileSizeX, undotiles, (ushort[])scene.selectedTile.Clone(), ref scene.ow.AllMaps[mapId].TilesUsed));
-                            redoList.Clear();
-
-                            //scene.Invalidate(new Rectangle((scene.globalmouseTileDownX * 16), scene.globalmouseTileDownY * 16, scene.selectedTileSizeX * 16, y * 16));
-                            // }
-
-                            /*
-                            else
-                            {
-                                ow.allmaps[mapId].tilesUsed[scene.globalmouseTileDownX, scene.globalmouseTileDownY] = selectedTile[0];
-                                ow.allmaps[mapId].CopyTile8bpp16(((tileX) * 16) - (superX * 512), ((tileY) * 16) - (superY * 512), selectedTile[0], ow.allmaps[mapId].gfxPtr, ow.allmaps[mapId].blockset16);
-                                this.Invalidate(new Rectangle(e.X - 16, e.Y - 16, 32, 32));
-                            }
-                            */
-                        }
-                    }
+                    WriteSelectedTilesToMouse(tileX, tileY, e);
                 }
             }
 
+#error fix this is it required? can it be put into the above???
             // Refresh the tile preview
-            if (scene.selectedTile.Length >= 1)
+            if (scene.SelectedTiles.Length >= 1)
             {
                 int sX = mouseTileX / 32;
                 int sY = mouseTileY / 32;
@@ -559,7 +414,7 @@ namespace ZeldaFullEditor.OWSceneModes
                 int x = 0;
                 int mapId = 0 + scene.ow.WorldOffset;
 
-                for (int i = 0; i < scene.selectedTile.Length; i++)
+                for (int i = 0; i < scene.SelectedTiles.Length; i++)
                 {
                     if (scene.globalmouseTileDownX + x < 255 && scene.globalmouseTileDownY + y < 255)
                     {
@@ -574,7 +429,7 @@ namespace ZeldaFullEditor.OWSceneModes
 
                         if (mapId < Constants.NumberOfOWMaps)
                         {
-                            scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.selectedTile[i], scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
+                            scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.SelectedTiles[i], scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
                         }
                     }
 
@@ -597,33 +452,9 @@ namespace ZeldaFullEditor.OWSceneModes
                     scene.tilesgfxBitmap.Palette = scene.ow.AllMaps[mapId].GFXBitmap.Palette;
                 }
 
-                //scene.Invalidate(new Rectangle((scene.owForm.splitContainer1.Panel2.HorizontalScroll.Value), (scene.owForm.splitContainer1.Panel2.VerticalScroll.Value), (scene.owForm.splitContainer1.Panel2.Width), (scene.owForm.splitContainer1.Panel2.Height)));
-                //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
-                //this.Refresh();
-                //this.Invalidate(new Rectangle((mouseTileX * 16)-16, (mouseTileY * 16)-16, (selectedTileSizeX * 16)+32, (y * 16)+32));
+                scene.lastTileHoverX = mouseTileX;
+                scene.lastTileHoverY = mouseTileY;
             }
-
-            /*
-            if (selecting)
-            {
-                this.Invalidate(new Rectangle((globalmouseTileDownX * 16), (globalmouseTileDownY * 16), (mouseTileX * 16) - (globalmouseTileDownX * 16) + 48, (mouseTileY * 16) - (globalmouseTileDownY * 16) + 48));
-            }
-            */
-
-            scene.lastTileHoverX = mouseTileX;
-            scene.lastTileHoverY = mouseTileY;
-
-            /*
-            int tileX = (e.X / 16);
-            int tileY = (e.Y / 16);
-            int superX = (tileX / 32);
-            int superY = (tileY / 32);
-            int mapId = (superY * 8) + superX;
-            ow.allmapsTiles[tileX, tileY] = selectedTile[0];
-            ow.allmaps[mapId].CopyTile8bpp16(((e.X / 16)*16)-(superX*512), ((e.Y / 16)*16) - (superY * 512), selectedTile[0], ow.allmaps[mapId].gfxPtr, ow.allmaps[mapId].blockset16);
-            this.Invalidate(new Rectangle(e.X-16, e.Y-16, 48, 48));
-            //this.Refresh();
-            */
         }
     }
 }

@@ -21,7 +21,7 @@ namespace ZeldaFullEditor
         public Overworld ow;
         public bool initialized = false;
         public bool needRedraw = true;
-        public ushort[] selectedTile = new ushort[1] { 0 };
+        public ushort[] SelectedTiles = new ushort[1] { 0 };
         public int selectedTileSizeX = 1;
         public int globalmouseTileDownX = 0;
         public int globalmouseTileDownY = 0;
@@ -309,10 +309,10 @@ namespace ZeldaFullEditor
             {
                 tilemode.OnMouseUp(e);
 
-                text = "Selected Tile: " + selectedTile[0].ToString("X4") + "   Selected Map " + ow.AllMaps[selectedMap].ParentID.ToString("X2");
+                text = "Selected Tile: " + SelectedTiles[0].ToString("X4") + "   Selected Map " + ow.AllMaps[selectedMap].ParentID.ToString("X2");
 
                 owForm.SetSelectedObjectLabels(
-                        selectedTile[0].ToString("X4"),
+                        SelectedTiles[0].ToString("X4"),
                         (e.X / 16).ToString("X2"),
                         (e.Y / 16).ToString("X2"));
             }
@@ -321,7 +321,7 @@ namespace ZeldaFullEditor
                 text += "Overlay";
 
                 owForm.SetSelectedObjectLabels(
-                        selectedTile[0].ToString("X4"),
+                        SelectedTiles[0].ToString("X4"),
                         (e.X / 16).ToString("X2"),
                         (e.Y / 16).ToString("X2"));
 
@@ -477,22 +477,22 @@ namespace ZeldaFullEditor
             {
                 int x = ow.AllMaps[selectedMap].ParentID % 8;
                 int y = ow.AllMaps[selectedMap].ParentID / 8;
-                switch (ow.AllMaps[ow.AllMaps[selectedMap].ParentID].AreaSize)
+                switch (ow.AllMaps[ow.AllMaps[selectedMap].ParentID].Size)
                 {
-                    case AreaSizeEnum.SmallArea:
+                    case ScreenSize.Small:
                     default:
                         Invalidate(new Rectangle(x * 512, y * 512, 512, 512));
                         break;
 
-                    case AreaSizeEnum.LargeArea:
+                    case ScreenSize.Large:
                         Invalidate(new Rectangle(x * 512, y * 512, 1024, 1024));
                         break;
 
-                    case AreaSizeEnum.WideArea:
+                    case ScreenSize.Wide:
                         Invalidate(new Rectangle(x * 512, y * 512, 1024, 512));
                         break;
 
-                    case AreaSizeEnum.TallArea:
+                    case ScreenSize.Tall:
                         Invalidate(new Rectangle(x * 512, y * 512, 512, 1024));
                         break;
                 }
@@ -518,7 +518,6 @@ namespace ZeldaFullEditor
             }
 
             itemMode.lastselectedItem.ID = id;
-            itemMode.SendItemData(itemMode.lastselectedItem);
             InvalidateHighEnd();
         }
 
@@ -854,8 +853,8 @@ namespace ZeldaFullEditor
 
             if (selectedMode == ObjectMode.OWDoor || selectedMode == ObjectMode.Tile)
             {
-                g.DrawImage(tilesgfxBitmap, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
-                g.DrawRectangle(Pens.LightGreen, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16));
+                g.DrawImage(tilesgfxBitmap, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+                g.DrawRectangle(Pens.LightGreen, new Rectangle(MouseRealXScaled * 16, MouseRealYScaled * 16, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16));
             }
 
             if (showLinkCamera)
@@ -868,18 +867,18 @@ namespace ZeldaFullEditor
                 int maxSizeX = 512;
                 int maxSizeY = 512;
 
-                switch (ow.AllMaps[ow.AllMaps[mapHover].ParentID].AreaSize)
+                switch (ow.AllMaps[ow.AllMaps[mapHover].ParentID].Size)
                 {
-                    case AreaSizeEnum.LargeArea:
+                    case ScreenSize.Large:
                         maxSizeX = 1024;
                         maxSizeY = 1024;
                         break;
 
-                    case AreaSizeEnum.WideArea:
+                    case ScreenSize.Wide:
                         maxSizeX = 1024;
                         break;
 
-                    case AreaSizeEnum.TallArea:
+                    case ScreenSize.Tall:
                         maxSizeY = 1024;
                         break;
                 }
@@ -924,18 +923,18 @@ namespace ZeldaFullEditor
                 int maxSizeX = 512;
                 int maxSizeY = 512;
 
-                switch (ow.AllMaps[parentID].AreaSize)
+                switch (ow.AllMaps[parentID].Size)
                 {
-                    case AreaSizeEnum.LargeArea:
+                    case ScreenSize.Large:
                         maxSizeX = 1024;
                         maxSizeY = 1024;
                         break;
 
-                    case AreaSizeEnum.WideArea:
+                    case ScreenSize.Wide:
                         maxSizeX = 1024;
                         break;
 
-                    case AreaSizeEnum.TallArea:
+                    case ScreenSize.Tall:
                         maxSizeY = 1024;
                         break;
                 }
@@ -1112,8 +1111,8 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                g.DrawImage(tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
-                g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16));
+                g.DrawImage(tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+                g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16));
 
                 drawText(g, 4, 24, globalmouseTileDownX.ToString());
                 drawText(g, 4, 48, globalmouseTileDownY.ToString());
@@ -1233,8 +1232,8 @@ namespace ZeldaFullEditor
                     }
                 }
 
-                g.DrawImage(tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
-                g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (selectedTile.Length / selectedTileSizeX) * 16));
+                g.DrawImage(tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16), 0, 0, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+                g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, selectedTileSizeX * 16, (SelectedTiles.Length / selectedTileSizeX) * 16));
 
                 drawText(g, 4, 24, globalmouseTileDownX.ToString());
                 drawText(g, 4, 48, globalmouseTileDownY.ToString());
@@ -1249,7 +1248,7 @@ namespace ZeldaFullEditor
                     int tileX = j % 512;
                     int tileY = j / 512;
 
-                    if (ow.AllMaps[selectedMap].TilesUsed[tileX, tileY] == selectedTile[0])
+                    if (ow.AllMaps[selectedMap].TilesUsed[tileX, tileY] == SelectedTiles[0])
                     {
 #warning MEMORY LEAK
                         g.FillRectangle(new SolidBrush(Color.FromArgb(80, 150, 0, 210)), new Rectangle(tileX * 16, tileY * 16, 16, 16));
@@ -1262,18 +1261,18 @@ namespace ZeldaFullEditor
                 int gridSizeX = 512;
                 int gridSizeY = 512;
                 
-                switch (ow.AllMaps[ow.AllMaps[mapHover].ParentID].AreaSize)
+                switch (ow.AllMaps[ow.AllMaps[mapHover].ParentID].Size)
                 {
-                    case AreaSizeEnum.LargeArea:
+                    case ScreenSize.Large:
                         gridSizeX = 1024;
                         gridSizeY = 1024;
                         break;
 
-                    case AreaSizeEnum.WideArea:
+                    case ScreenSize.Wide:
                         gridSizeX = 1024;
                         break;
 
-                    case AreaSizeEnum.TallArea:
+                    case ScreenSize.Tall:
                         gridSizeY = 1024;
                         break;
                 }

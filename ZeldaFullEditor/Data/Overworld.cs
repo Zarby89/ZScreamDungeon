@@ -153,10 +153,6 @@ namespace ZeldaFullEditor
         /// </summary>
         public Gravestone[] AllGraves { get; set; } = new Gravestone[0x0F];
 
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="Overworld"/> class.
-        /// </summary>
-
         public OverlayAnimationData[] AllAnimationOverlays { get; set; } = new OverlayAnimationData[Constants.NumberOfOWMaps];
 
         public bool[] usedTiles16 = new bool[Constants.NumberOfMap16Ex];
@@ -330,46 +326,46 @@ namespace ZeldaFullEditor
 
                 if (!mapChecked[i])
                 {
-                    switch (allMaps[i].AreaSize)
+                    switch (allMaps[i].Size)
                     {
-                        case AreaSizeEnum.SmallArea:
+                        case ScreenSize.Small:
                             mapChecked[i] = true;
-                            allMaps[i].SetAreaSize(AreaSizeEnum.SmallArea);
+                            allMaps[i].SetAreaSize(ScreenSize.Small);
 
                             break;
 
-                        case AreaSizeEnum.LargeArea:
+                        case ScreenSize.Large:
                             mapChecked[i] = true;
-                            allMaps[i].SetAreaSize(AreaSizeEnum.LargeArea, (byte)i, 0);
+                            allMaps[i].SetAreaSize(ScreenSize.Large, (byte)i, ScreenQuadrant.TopRight);
 
                             mapChecked[i + 1] = true;
-                            allMaps[i + 1].SetAreaSize(AreaSizeEnum.LargeArea, (byte)i, 1);
+                            allMaps[i + 1].SetAreaSize(ScreenSize.Large, (byte)i, ScreenQuadrant.TopRight);
 
                             mapChecked[i + 8] = true;
-                            allMaps[i + 8].SetAreaSize(AreaSizeEnum.LargeArea, (byte)i, 2);
+                            allMaps[i + 8].SetAreaSize(ScreenSize.Large, (byte)i, ScreenQuadrant.BottomLeft);
 
                             mapChecked[i + 9] = true;
-                            allMaps[i + 9].SetAreaSize(AreaSizeEnum.LargeArea, (byte)i, 3);
+                            allMaps[i + 9].SetAreaSize(ScreenSize.Large, (byte)i, ScreenQuadrant.BottomRight);
 
                             xx++;
                             break;
 
-                        case AreaSizeEnum.WideArea:
+                        case ScreenSize.Wide:
                             mapChecked[i] = true;
-                            allMaps[i].SetAreaSize(AreaSizeEnum.WideArea, (byte)i, 0);
+                            allMaps[i].SetAreaSize(ScreenSize.Wide, (byte)i, ScreenQuadrant.TopRight);
 
                             mapChecked[i + 1] = true;
-                            allMaps[i + 1].SetAreaSize(AreaSizeEnum.WideArea, (byte)i, 1);
+                            allMaps[i + 1].SetAreaSize(ScreenSize.Wide, (byte)i, ScreenQuadrant.TopRight);
 
                             xx++;
                             break;
 
-                        case AreaSizeEnum.TallArea:
+                        case ScreenSize.Tall:
                             mapChecked[i] = true;
-                            allMaps[i].SetAreaSize(AreaSizeEnum.TallArea, (byte)i, 0);
+                            allMaps[i].SetAreaSize(ScreenSize.Tall, (byte)i, ScreenQuadrant.TopRight);
 
                             mapChecked[i + 8] = true;
-                            allMaps[i + 8].SetAreaSize(AreaSizeEnum.TallArea, (byte)i, 2);
+                            allMaps[i + 8].SetAreaSize(ScreenSize.Tall, (byte)i, ScreenQuadrant.BottomLeft);
 
                             break;
                     }
@@ -1063,7 +1059,7 @@ namespace ZeldaFullEditor
 
                 addr = Utils.SnesToPc(addr);
 
-                if (AllMaps[i].AreaSize != AreaSizeEnum.SmallArea)
+                if (AllMaps[i].Size != ScreenSize.Small)
                 {
                     if (AllMaps[i].ParentID != (byte)i)
                     {

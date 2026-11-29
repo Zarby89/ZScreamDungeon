@@ -1372,7 +1372,7 @@ namespace ZeldaFullEditor
             }
         }
 
-        public void updateMapStuff(short mapId, AreaSizeEnum areaSize)
+        public void updateMapStuff(short mapId, ScreenSize areaSize)
         {
             MapID = (byte)mapId;
 
@@ -1390,16 +1390,16 @@ namespace ZeldaFullEditor
             // If we are on a large map:
             switch (areaSize)
             {
-                case AreaSizeEnum.SmallArea:
+                case ScreenSize.Small:
                     x = x.Clamp(0, 31);
                     y = y.Clamp(0, 31);
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     y = y.Clamp(0, 31);
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     x = x.Clamp(0, 31);
                     break;
             }

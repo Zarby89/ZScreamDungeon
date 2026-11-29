@@ -80,14 +80,14 @@ namespace ZeldaFullEditor.OWSceneModes
             scene.globalmouseTileDownY = tileY;
 
             // Refresh the tile preview
-            if (scene.selectedTile.Length >= 1)
+            if (scene.SelectedTiles.Length >= 1)
             {
                 int sX = mouseTileX / 32;
                 int sY = mouseTileY / 32;
                 int y = 0;
                 int x = 0;
                 int mapId = 0;
-                for (int i = 0; i < scene.selectedTile.Length; i++)
+                for (int i = 0; i < scene.SelectedTiles.Length; i++)
                 {
                     if (scene.globalmouseTileDownX + x < 255 && scene.globalmouseTileDownY + y < 255)
                     {
@@ -99,7 +99,7 @@ namespace ZeldaFullEditor.OWSceneModes
                             break;
                         }
 
-                        scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.selectedTile[i], scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
+                        scene.ow.AllMaps[mapId].CopyTile8bpp16(x * 16, y * 16, scene.SelectedTiles[i], scene.temptilesgfxPtr, GFX.mapblockset16Bitmap.Pointer);
                     }
 
                     x++;

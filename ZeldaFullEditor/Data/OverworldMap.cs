@@ -1,7 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Imaging;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using ZeldaFullEditor.Gui;
 
 namespace ZeldaFullEditor
@@ -25,16 +24,15 @@ namespace ZeldaFullEditor
         public byte ParentID { get; set; } = 0;
 
         /// <summary>
-        ///     Gets a value indicating whether the map is part of a large area.
+        ///     Gets or sets the size of the screen
         /// </summary>
-        public AreaSizeEnum AreaSize { get; set; } = AreaSizeEnum.SmallArea;
+        public ScreenSize Size { get; set; } = ScreenSize.Small;
 
         /// <summary>
-        ///     Gets a value indicating what corner of a large area this map is.
-        ///     0 1
-        ///     2 3
+        ///     Gets or sets which quadrant this screen occupies,
+        ///     mainly relevant for larger screens.
         /// </summary>
-        public byte AreaSizeQuadrant { get; set; } = 0;
+        public ScreenQuadrant Quadrant { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the GFX index of the map.
@@ -90,13 +88,6 @@ namespace ZeldaFullEditor
         public (bool Up, bool Down, bool Left, bool Right) Mosaic { get; set; } = (false, false, false, false);
 
         /// <summary>
-        ///     Gets the GFX pointer for the map.
-        ///     TODO: Verify what this actually does.
-        ///     Needs to be removed.
-        /// </summary>
-        public IntPtr GFXPointer { get; internal set; } = Marshal.AllocHGlobal(512 * 512);
-
-        /// <summary>
         ///     Gets the GFX bitmap for the map.
         ///     TODO: Verify what this actually does.
         ///     Needs to be removed.
@@ -110,9 +101,6 @@ namespace ZeldaFullEditor
         public Span<byte> StaticGFX => _staticGfx;
         private StaticGfxHolder _staticGfx;
 
-
-        public Span<byte> TileGfx => _staticGfx.TileGfx;
-
         [InlineArray(17)]
         private struct StaticGfxHolder
         {
@@ -123,13 +111,13 @@ namespace ZeldaFullEditor
 
         }
 
-
-
-
         /// <summary>
         ///     Gets or sets the Animated GFX used to replace StaticGFX[7] with custom area specific animated GFX.
         /// </summary>
         public byte AnimatedGFX { get; set; }
+
+        public Span<byte> TileGfx => _tileGfx;
+        private InlineArray8<byte> _tileGfx;
 
         /// <summary>
         ///     Gets the used tiles.
@@ -142,7 +130,7 @@ namespace ZeldaFullEditor
         /// </summary>
         public bool NeedRefresh { get; set; } = true;
 
-        private Overworld overworld;
+        private readonly Overworld _overworld;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OverworldMap"/> class.
@@ -152,9 +140,9 @@ namespace ZeldaFullEditor
         public OverworldMap(byte index, Overworld overworld)
         {
             Index = index;
-            this.overworld = overworld;
+            _overworld = overworld;
             ParentID = index;
-            AreaSizeQuadrant = 0;
+            Quadrant = ScreenQuadrant.TopLeft;
             GFXBitmap = new ZSBitmap(512, 512);
             byte asmVersion = ROM.DATA[Constants.OverworldCustomASMHasBeenApplied];
 
@@ -168,34 +156,34 @@ namespace ZeldaFullEditor
                     switch (ROM.DATA[Constants.overworldScreenSize + (index & 0x3F)])
                     {
                         case 0:
-                            AreaSize = AreaSizeEnum.LargeArea;
+                            Size = ScreenSize.Large;
                             break;
 
                         case 1:
                         default:
-                            AreaSize = AreaSizeEnum.SmallArea;
+                            Size = ScreenSize.Small;
                             break;
 
                         // These values shouldn't be possible at this point, but just in case.
                         case 2:
-                            AreaSize = AreaSizeEnum.WideArea;
+                            Size = ScreenSize.Wide;
                             break;
 
                         case 3:
-                            AreaSize = AreaSizeEnum.TallArea;
+                            Size = ScreenSize.Tall;
                             break;
                     }
                 }
                 else
                 {
                     // Before ASM version 3, SW areas were also hardcoded.
-                    AreaSize = index == 0x81 || index == 0x82 || index == 0x89 || index == 0x81 ? AreaSizeEnum.LargeArea : AreaSizeEnum.SmallArea;
+                    Size = index == 0x81 || index == 0x82 || index == 0x89 || index == 0x81 ? ScreenSize.Large : ScreenSize.Small;
                 }
             }
             else
             {
                 MessageID = ROM.ReadInt16(Constants.overworldMessagesExpanded + (ParentID * 2));
-                AreaSize = (AreaSizeEnum)ROM.DATA[Constants.overworldScreenSize + index];
+                Size = (ScreenSize)ROM.DATA[Constants.overworldScreenSize + index];
             }
 
             if (index < 0x40)
@@ -406,7 +394,7 @@ namespace ZeldaFullEditor
                 }
 
                 // Main Blocksets
-                ROM.GetSpan(Constants.overworldgfxGroups2 + (indexWorld * 8), 8).CopyTo(TileGfx);
+                ROM.GetSpan(Constants.overworldgfxGroups2 + (indexWorld * 8), 8).CopyTo(_tileGfx);
 
                 // Replace the variable tiles with the variable ones.
                 byte temp = ROM.DATA[Constants.overworldgfxGroups + (GFX * 4) + 0];
@@ -509,7 +497,7 @@ namespace ZeldaFullEditor
                 }
 
                 // Main Blocksets
-                ROM.GetSpan(Constants.overworldgfxGroups2 + (indexWorld * 8), 8).CopyTo(TileGfx);
+                ROM.GetSpan(Constants.overworldgfxGroups2 + (indexWorld * 8), 8).CopyTo(_tileGfx);
 
                 // Replace the variable tiles with the variable ones.
                 // If the variable is 00 set it to 0xFF which is the new "don't load anything" value.
@@ -574,15 +562,13 @@ namespace ZeldaFullEditor
                 Mosaic = ((mosaicByte & 0x08) != 0x00, (mosaicByte & 0x04) != 0x00, (mosaicByte & 0x02) != 0x00, (mosaicByte & 0x01) != 0x00);
 
 
-                ROM.GetSpan(Constants.OverworldCustomTileGFXGroupArray + (index * 8), 8).CopyTo(TileGfx);
+                ROM.GetSpan(Constants.OverworldCustomTileGFXGroupArray + (index * 8), 8).CopyTo(_tileGfx);
 
                 AnimatedGFX = ROM.DATA[Constants.OverworldCustomAnimatedGFXArray + index];
 
                 SubscreenOverlay = ROM.DATA[Constants.OverworldCustomSubscreenOverlayArray + (index * 2)];
             }
         }
-
-
 
         public void TransferProperties(OverworldMap child)
         {
@@ -598,7 +584,6 @@ namespace ZeldaFullEditor
 
             child.BuildMap();
         }
-
 
         /// <summary>
         ///     Builds the area tile map from the GFX and puts them into the overworld bitmap.
@@ -616,21 +601,18 @@ namespace ZeldaFullEditor
 
             if (Index < 0x40)
             {
-                TilesUsed = overworld.AllMapTile32LW;
+                TilesUsed = _overworld.AllMapTile32LW;
             }
-            else if (Index < 0x80 && Index >= 0x40)
+            else if (Index is < 0x80 and >= 0x40)
             {
-                TilesUsed = overworld.AllMapTile32DW;
+                TilesUsed = _overworld.AllMapTile32DW;
                 world = 1;
             }
             else
             {
-                TilesUsed = overworld.AllMapTile32SW;
+                TilesUsed = _overworld.AllMapTile32SW;
                 world = 2;
             }
-
-
-
 
             int superY = (Index - (world * 0x40)) / 8;
             int superX = (Index - (world * 0x40)) - (superY * 8);
@@ -701,8 +683,8 @@ namespace ZeldaFullEditor
             byte pal2 = ROM.DATA[Constants.overworldMapPaletteGroup + (AuxPalette * 4) + 1]; // aux2
             byte pal3 = ROM.DATA[Constants.overworldMapPaletteGroup + (AuxPalette * 4) + 2]; // animated
 
-            byte pal4 = ROM.DATA[Constants.overworldSpritePaletteGroup + (SpritePalette[overworld.GameState] * 2)]; // spr3
-            byte pal5 = ROM.DATA[Constants.overworldSpritePaletteGroup + (SpritePalette[overworld.GameState] * 2) + 1]; // spr4
+            byte pal4 = ROM.DATA[Constants.overworldSpritePaletteGroup + (SpritePalette[_overworld.GameState] * 2)]; // spr3
+            byte pal5 = ROM.DATA[Constants.overworldSpritePaletteGroup + (SpritePalette[_overworld.GameState] * 2) + 1]; // spr4
 
             Color[] aux1, aux2, main, animated, hud, spr, spr2;
             Color bgr = Palettes.OverworldGrassPalettes[0];
@@ -784,7 +766,7 @@ namespace ZeldaFullEditor
                 }
             }
 
-            int mainPalette = overworld.AllMaps[ParentID].MainPalette;
+            int mainPalette = _overworld.AllMaps[ParentID].MainPalette;
             if (mainPalette >= 0)
             {
                 if (mainPalette < Palettes.OverworldMainPalettes.Length)
@@ -852,9 +834,9 @@ namespace ZeldaFullEditor
         public void Buildtileset()
         {
             // Replace the animated tiles with the custom set ones.
-            overworld.AllMaps[ParentID].TileGfx.CopyTo(_staticGfx.TileGfx);
+            _overworld.AllMaps[ParentID].TileGfx.CopyTo(_staticGfx.TileGfx);
 
-            StaticGFX[16] = overworld.AllMaps[ParentID].AnimatedGFX;
+            StaticGFX[16] = _overworld.AllMaps[ParentID].AnimatedGFX;
 
             // If the GFX are 0xFF they need to show the default GFX instead.
             int world = 0;
@@ -883,7 +865,7 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < 4; i++)
             {
-                StaticGFX[12 + i] = (byte)(ROM.DATA[Constants.sprite_blockset_pointer + (SpriteGFX[overworld.GameState] * 4) + i] + 115);
+                StaticGFX[12 + i] = (byte)(ROM.DATA[Constants.sprite_blockset_pointer + (SpriteGFX[_overworld.GameState] * 4) + i] + 115);
             }
 
             /*
@@ -933,9 +915,9 @@ namespace ZeldaFullEditor
         ///     Sets the size of the area.
         /// </summary>
         /// <param name="areaSize"> The area size. </param>
-        /// <param name="parentIndex"> The parent area. If null, this area will be its own parent. </param>
-        /// <param name="largeIndex"> The position of this area relative to the parent. The top left is the parent. 0 - top left, 1 - top right, 2 - bottom left, 3 bottom right. </param>
-        public void SetAreaSize(AreaSizeEnum areaSize, byte? parentIndex = null, byte largeIndex = 0)
+        /// <param name="parentIndex">The parent area. If null, this area will be its own parent.</param>
+        /// <param name="quadrant"> The position of this area relative to the parent.</param>
+        public void SetAreaSize(ScreenSize areaSize, byte? parentIndex = null, ScreenQuadrant quadrant = ScreenQuadrant.TopLeft)
         {
             if (parentIndex == null)
             {
@@ -946,8 +928,8 @@ namespace ZeldaFullEditor
                 ParentID = (byte)parentIndex;
             }
 
-            AreaSizeQuadrant = largeIndex;
-            AreaSize = areaSize;
+            Quadrant = quadrant;
+            Size = areaSize;
         }
 
         private unsafe void BuildTiles16Gfx()
@@ -965,7 +947,7 @@ namespace ZeldaFullEditor
                 // Var tiles = ow.tiles16[i];
                 for (var tile = 0; tile < 4; tile++)
                 {
-                    TileInfo info = overworld.Tile16List[i].TileInfoArray[tile];
+                    TileInfo info = _overworld.Tile16List[i].TileInfoArray[tile];
                     int offset = offsets[tile];
 
                     for (var y = 0; y < 8; y++)
@@ -1187,49 +1169,21 @@ namespace ZeldaFullEditor
                 // TODO: Add exception message.
             }
         }
+    }
 
-        public enum AreaSizeEnum
-        {
-            SmallArea = 0,
-            LargeArea = 1,
-            WideArea = 2,
-            TallArea = 3,
-        }
+    public enum ScreenSize
+    {
+        Small = 0,
+        Large = 1,
+        Wide = 2,
+        Tall = 3,
+    }
 
-
-        #region Unused
-
-        /// <summary>
-        ///     TODO: Unused?
-        /// </summary>
-        /// <param name="xP"> The X position? </param>
-        /// <param name="yP"> The Y position? </param>
-        /// <param name="tileID"> The tile index. </param>
-        /// <param name="destbmpPtr"> The destination bitmap pointer. </param>
-        /// <param name="sourcebmpPtr"> The source bitmap pointer. </param>
-        public unsafe void CopyTile8bpp16From8(int xP, int yP, int tileID, IntPtr destbmpPtr, IntPtr sourcebmpPtr)
-        {
-            var gfx16Data = (byte*)destbmpPtr.ToPointer(); // (byte*)allgfx8Ptr.ToPointer();
-            var gfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Bitmap.Pointer; // (byte*)allgfxBitmap.Pointer;
-            int[] offsets = { 0, 8, 4096, 4104 };
-
-            var tiles = overworld.Tile16List[tileID];
-
-            for (var tile = 0; tile < 4; tile++)
-            {
-                TileInfo info = tiles.TileInfoArray[tile];
-                int offset = offsets[tile];
-
-                for (var y = 0; y < 8; y++)
-                {
-                    for (var x = 0; x < 4; x++)
-                    {
-                        CopyTileToMap(x, y, xP, yP, offset, info, gfx16Data, gfx8Data);
-                    }
-                }
-            }
-        }
-
-        #endregion
+    public enum ScreenQuadrant
+    {
+        TopLeft = 0,
+        TopRight = 1,
+        BottomLeft = 2,
+        BottomRight = 3,
     }
 }

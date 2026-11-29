@@ -207,9 +207,9 @@ namespace ZeldaFullEditor
         {
             MapID = mapID;
 
-            AreaSizeEnum areaSize = overworld.AllMaps[mapID].AreaSize;
-            int areaSizeX = areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.WideArea ? 768 : 256;
-            int areaSizeY = areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.TallArea ? 768 : 256;
+            ScreenSize areaSize = overworld.AllMaps[mapID].Size;
+            int areaSizeX = areaSize == ScreenSize.Large || areaSize == ScreenSize.Wide ? 768 : 256;
+            int areaSizeY = areaSize == ScreenSize.Large || areaSize == ScreenSize.Tall ? 768 : 256;
 
             mapID %= 0x40;
 

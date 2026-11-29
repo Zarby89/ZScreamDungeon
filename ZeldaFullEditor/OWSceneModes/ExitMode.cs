@@ -328,26 +328,26 @@ namespace ZeldaFullEditor.OWSceneModes
                 scene.selectedMode = ObjectMode.OWDoor;
                 if (lastselectedExit.DoorType1 != 0) // Wooden door
                 {
-                    scene.selectedTile = new ushort[2];
+                    scene.SelectedTiles = new ushort[2];
                     scene.selectedTileSizeX = 2;
-                    scene.selectedTile[0] = 1865;
-                    scene.selectedTile[1] = 1866;
+                    scene.SelectedTiles[0] = 1865;
+                    scene.SelectedTiles[1] = 1866;
                 }
                 else if ((lastselectedExit.DoorType2 & 0x8000) != 0) // Castle door
                 {
-                    scene.selectedTile = new ushort[4];
+                    scene.SelectedTiles = new ushort[4];
                     scene.selectedTileSizeX = 2;
-                    scene.selectedTile[0] = 3510;
-                    scene.selectedTile[1] = 3511;
-                    scene.selectedTile[2] = 3512;
-                    scene.selectedTile[3] = 3513;
+                    scene.SelectedTiles[0] = 3510;
+                    scene.SelectedTiles[1] = 3511;
+                    scene.SelectedTiles[2] = 3512;
+                    scene.SelectedTiles[3] = 3513;
                 }
                 else if ((lastselectedExit.DoorType2 & 0x7FFF) != 0) // Sanctuary door
                 {
-                    scene.selectedTile = new ushort[2];
+                    scene.SelectedTiles = new ushort[2];
                     scene.selectedTileSizeX = 2;
-                    scene.selectedTile[0] = 3502;
-                    scene.selectedTile[1] = 3503;
+                    scene.SelectedTiles[0] = 3502;
+                    scene.SelectedTiles[1] = 3503;
                 }
             }
             else

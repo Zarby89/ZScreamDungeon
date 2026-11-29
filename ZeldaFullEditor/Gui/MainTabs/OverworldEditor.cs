@@ -1,18 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Drawing;
+﻿using System.Data;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
-using System.IO;
-using System.Linq;
 using System.Text;
-using System.Threading;
-using System.Windows.Forms;
-using Lidgren.Network;
 using ZeldaFullEditor.Gui.ExtraForms;
-using ZeldaFullEditor.Properties;
-using static ZeldaFullEditor.OverworldMap;
 
 namespace ZeldaFullEditor.Gui
 {
@@ -96,20 +86,25 @@ namespace ZeldaFullEditor.Gui
 
             for (int i = 0; i < overworld.AllEntrances.Length; i++)
             {
-                string tname = "OW[" + i.ToString("X2") + "] -> UW";
+                // TODO clean up with string builder
+                string tname;
+
                 if (overworld.AllEntrances[i].Deleted)
                 {
-                    tname = "OW[" + i.ToString("X2") + "] DELETED";
+                    tname = $"OW[{i:X2}] DELETED";
                     owentrancesListbox.Items.Add(tname);
-
                     continue;
+                }
+                else
+                {
+                    tname = $"OW[{i:X2}] -> UW";
                 }
 
                 foreach (DataRoom dataRoom in ROMStructure.dungeonsRoomList)
                 {
                     if (dataRoom.ID == DungeonsData.Entrances[overworld.AllEntrances[i].EntranceID].Room)
                     {
-                        tname += "[" + overworld.AllEntrances[i].EntranceID.ToString("X2") + "]" + dataRoom.Name;
+                        tname = $"{tname} [{overworld.AllEntrances[i].EntranceID:X2}] {dataRoom.Name}";
 
                         break;
                     }
@@ -118,6 +113,7 @@ namespace ZeldaFullEditor.Gui
                 owentrancesListbox.Items.Add(tname);
             }
 
+#warning string builder and interpolate
             for (int i = 0; i < overworld.AllExits.Length; i++)
             {
                 string tname = "0x" + i.ToString("X2") + ": Area 0x" + overworld.AllExits[i].MapID.ToString("X2") + " Room 0x" + overworld.AllExits[i].RoomID.ToString("X4");
@@ -171,6 +167,7 @@ namespace ZeldaFullEditor.Gui
 
         public void saveScratchPad()
         {
+# warning clean up to just write directly to stream
             byte[] file = new byte[(225 * 16) * 2];
 
             int t = 0;
@@ -214,7 +211,7 @@ namespace ZeldaFullEditor.Gui
             OWProperty_MainPalette.HexValue = map.MainPalette;
             OWProperty_SubscreenOverlay.HexValue = map.SubscreenOverlay;
 
-            AreaSizeComboBox.SelectedIndex = (int)map.AreaSize;
+            AreaSizeComboBox.SelectedIndex = (int)map.Size;
             leftmosaicCheckbox.Checked = map.Mosaic.Left;
             rightmosaicCheckbox.Checked = map.Mosaic.Right;
             topmosaicCheckbox.Checked = map.Mosaic.Up;
@@ -263,8 +260,11 @@ namespace ZeldaFullEditor.Gui
                 }
             }
 
-            (sender as ToolStripButton).Checked = true;
-            scene.selectedMode = (ObjectMode)(sender as ToolStripButton).Tag;
+            if (sender is ToolStripButton b)
+            {
+                b.Checked = true;
+                scene.selectedMode = (ObjectMode) (b?.Tag ?? 0);
+            }            
         }
 
         private void stateCombobox_SelectedIndexChanged(object? sender, EventArgs e)
@@ -344,15 +344,15 @@ namespace ZeldaFullEditor.Gui
 
             mapParent.BuildMap();
 
-            if (mapParent.AreaSize == AreaSizeEnum.WideArea)
+            if (mapParent.Size == ScreenSize.Wide)
             {
                 mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 1]);
             }
-            else if (mapParent.AreaSize == AreaSizeEnum.TallArea)
+            else if (mapParent.Size == ScreenSize.Tall)
             {
                 mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 8]);
             }
-            else if (mapParent.AreaSize == AreaSizeEnum.LargeArea)
+            else if (mapParent.Size == ScreenSize.Large)
             {
                 mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 1]);
                 mapParent.TransferProperties(scene.ow.AllMaps[mapParent.Index + 8]);
@@ -378,10 +378,10 @@ namespace ZeldaFullEditor.Gui
                 new Rectangle(0, 0, 128, 8192),
                 GraphicsUnit.Pixel);
 
-            if (scene.selectedTile.Length > 0)
+            if (scene.SelectedTiles.Length > 0)
             {
-                int x = (scene.selectedTile[0] % 8) * 32;
-                int y = (scene.selectedTile[0] / 8) * 32;
+                int x = (scene.SelectedTiles[0] % 8) * 32;
+                int y = (scene.SelectedTiles[0] / 8) * 32;
 
                 e.Graphics.DrawRectangle(selectionPen, new Rectangle(x, y, 32, 32));
             }
@@ -401,13 +401,13 @@ namespace ZeldaFullEditor.Gui
             if (highlightedTile16)
             {
                 e.Graphics.CompositingMode = CompositingMode.SourceOver;
-                e.Graphics.FillRectangle(highlightedTile, new Rectangle((scene.selectedTile[0] % 8) * 32, (scene.selectedTile[0] / 8) * 32, 32, 32));
+                e.Graphics.FillRectangle(highlightedTile, new Rectangle((scene.SelectedTiles[0] % 8) * 32, (scene.SelectedTiles[0] / 8) * 32, 32, 32));
             }
         }
 
         public void AdjustTile16BoxScrollBar()
         {
-            int y = (scene.selectedTile[0] / 8) * 32;
+            int y = (scene.SelectedTiles[0] / 8) * 32;
 
             if (y + tile16Tab.Size.Height > tilePictureBox.Size.Height)
             {
@@ -430,12 +430,12 @@ namespace ZeldaFullEditor.Gui
         {
             scene.selectedTileSizeX = 1;
 
-            scene.selectedTile = [(ushort)((e.X / 32) + ((e.Y / 32) * 8))];
+            scene.SelectedTiles = [(ushort)((e.X / 32) + ((e.Y / 32) * 8))];
 
             if (scene.selectedMode == ObjectMode.Tile || scene.selectedMode == ObjectMode.FillTile)
             {
-                objectGroupbox.Text = $"Selected Tile: {scene.selectedTile[0]:X4}   Selected Map {scene.ow.AllMaps[scene.selectedMap]:X2}";
-                SelectedObjectID.Text = $"{scene.selectedTile[0]:X4}";
+                objectGroupbox.Text = $"Selected Tile: {scene.SelectedTiles[0]:X4}   Selected Map {scene.ow.AllMaps[scene.selectedMap]:X2}";
+                SelectedObjectID.Text = $"{scene.SelectedTiles[0]:X4}";
             }
 
             if (e.Button == MouseButtons.Right)
@@ -507,7 +507,7 @@ namespace ZeldaFullEditor.Gui
 
         private void tilePictureBox_DoubleClick(object? sender, EventArgs e)
         {
-            Tile16Editor ted = new Tile16Editor(scene);
+            using Tile16Editor ted = new Tile16Editor(scene);
 
             if (ted.ShowDialog() == DialogResult.OK)
             {
@@ -611,17 +611,17 @@ namespace ZeldaFullEditor.Gui
 
             if (e.Button == MouseButtons.Left)
             {
-                if (scene.selectedTile.Length >= 1)
+                if (scene.SelectedTiles.Length >= 1)
                 {
                     int y = 0;
                     int x = 0;
                     //ushort[] undotiles = new ushort[scene.selectedTile.Length];
 
-                    for (int i = 0; i < scene.selectedTile.Length; i++)
+                    for (int i = 0; i < scene.SelectedTiles.Length; i++)
                     {
                         if (globalmouseTileDownX + x <= 15)
                         {
-                            scratchPadTiles[globalmouseTileDownX + x, globalmouseTileDownY + y] = scene.selectedTile[i];
+                            scratchPadTiles[globalmouseTileDownX + x, globalmouseTileDownY + y] = scene.SelectedTiles[i];
                         }
 
                         x++;
@@ -635,7 +635,7 @@ namespace ZeldaFullEditor.Gui
                 }
                 else
                 {
-                    scratchPadTiles[globalmouseTileDownX, globalmouseTileDownY] = scene.selectedTile[0];
+                    scratchPadTiles[globalmouseTileDownX, globalmouseTileDownY] = scene.SelectedTiles[0];
                 }
             }
             else if (e.Button == MouseButtons.Right)
@@ -658,7 +658,7 @@ namespace ZeldaFullEditor.Gui
                 {
                     if (tileX == globalmouseTileDownX && tileY == globalmouseTileDownY)
                     {
-                        scene.selectedTile = new ushort[1] { scratchPadTiles[globalmouseTileDownX, globalmouseTileDownY] };
+                        scene.SelectedTiles = new ushort[1] { scratchPadTiles[globalmouseTileDownX, globalmouseTileDownY] };
                         scene.selectedTileSizeX = 1;
                     }
                     else
@@ -706,13 +706,13 @@ namespace ZeldaFullEditor.Gui
                         }
 
                         scene.selectedTileSizeX = sizeX;
-                        scene.selectedTile = new ushort[sizeX * sizeY];
+                        scene.SelectedTiles = new ushort[sizeX * sizeY];
 
                         for (int y = 0; y < sizeY; y++)
                         {
                             for (int x = 0; x < sizeX; x++)
                             {
-                                scene.selectedTile[x + (y * sizeX)] = scratchPadTiles[pX + x, pY + y];
+                                scene.SelectedTiles[x + (y * sizeX)] = scratchPadTiles[pX + x, pY + y];
                             }
                         }
                     }
@@ -764,15 +764,15 @@ namespace ZeldaFullEditor.Gui
                             globalmouseTileDownX = tileX;
                             globalmouseTileDownY = tileY;
 
-                            if (scene.selectedTile.Length >= 1)
+                            if (scene.SelectedTiles.Length >= 1)
                             {
                                 int y = 0;
                                 int x = 0;
-                                for (int i = 0; i < scene.selectedTile.Length; i++)
+                                for (int i = 0; i < scene.SelectedTiles.Length; i++)
                                 {
                                     if (globalmouseTileDownX + x < 16 && globalmouseTileDownY + y < 225)
                                     {
-                                        scratchPadTiles[globalmouseTileDownX + x, globalmouseTileDownY + y] = scene.selectedTile[i];
+                                        scratchPadTiles[globalmouseTileDownX + x, globalmouseTileDownY + y] = scene.SelectedTiles[i];
                                     }
 
                                     x++;
@@ -849,13 +849,13 @@ namespace ZeldaFullEditor.Gui
                 g.DrawRectangle(Pens.White, new Rectangle((globalmouseTileDownX * 16), (globalmouseTileDownY * 16), (((mouseX_Real / 16) - globalmouseTileDownX) * 16) + 16, (((mouseY_Real / 16) - globalmouseTileDownY) * 16) + 16));
             }
 
-            g.DrawImage(scene.tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.selectedTile.Length / scene.selectedTileSizeX) * 16), 0, 0, scene.selectedTileSizeX * 16, (scene.selectedTile.Length / scene.selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+            g.DrawImage(scene.tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.SelectedTiles.Length / scene.selectedTileSizeX) * 16), 0, 0, scene.selectedTileSizeX * 16, (scene.SelectedTiles.Length / scene.selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
 
-            g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.selectedTile.Length / scene.selectedTileSizeX) * 16));
+            g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.SelectedTiles.Length / scene.selectedTileSizeX) * 16));
 
-            g.DrawImage(scene.tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.selectedTile.Length / scene.selectedTileSizeX) * 16), 0, 0, scene.selectedTileSizeX * 16, (scene.selectedTile.Length / scene.selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
+            g.DrawImage(scene.tilesgfxBitmap, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.SelectedTiles.Length / scene.selectedTileSizeX) * 16), 0, 0, scene.selectedTileSizeX * 16, (scene.SelectedTiles.Length / scene.selectedTileSizeX) * 16, GraphicsUnit.Pixel, ia);
 
-            g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.selectedTile.Length / scene.selectedTileSizeX) * 16));
+            g.DrawRectangle(Pens.LightGreen, new Rectangle((mouseX_Real / 16) * 16, (mouseY_Real / 16) * 16, scene.selectedTileSizeX * 16, (scene.SelectedTiles.Length / scene.selectedTileSizeX) * 16));
 
             g.CompositingMode = CompositingMode.SourceCopy;
             //hideText = false;
@@ -989,7 +989,7 @@ namespace ZeldaFullEditor.Gui
             tile8selected = 0;
             byte* destPtr = (byte*)GFX.editingtile16Bitmap.Pointer;
             byte* srcPtr = (byte*)GFX.currentOWgfx16Bitmap.Pointer;
-            Tile16 t = overworld.Tile16List[scene.selectedTile[0]];
+            Tile16 t = overworld.Tile16List[scene.SelectedTiles[0]];
 
             for (var y = 0; y < 8; y++)
             {
@@ -1261,10 +1261,10 @@ namespace ZeldaFullEditor.Gui
             }
 
             int parentID = scene.ow.AllMaps[scene.selectedMap].ParentID;
-            UpdateAreaSize(parentID, (AreaSizeEnum)AreaSizeComboBox.SelectedIndex, scene.ow.AllMaps[parentID].AreaSize);
+            UpdateAreaSize(parentID, (ScreenSize)AreaSizeComboBox.SelectedIndex, scene.ow.AllMaps[parentID].Size);
         }
 
-        public bool UpdateAreaSize(int mapID, AreaSizeEnum newAreaSize, AreaSizeEnum oldAreaSize)
+        public bool UpdateAreaSize(int mapID, ScreenSize newAreaSize, ScreenSize oldAreaSize)
         {
             if (newAreaSize == oldAreaSize)
             {
@@ -1276,19 +1276,19 @@ namespace ZeldaFullEditor.Gui
             List<int> areasToCheck = new List<int>();
             switch (newAreaSize)
             {
-                case AreaSizeEnum.LargeArea:
+                case ScreenSize.Large:
                     areasToCheck.Add(1);
                     areasToCheck.Add(8);
                     areasToCheck.Add(9);
 
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     areasToCheck.Add(1);
 
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     areasToCheck.Add(8);
 
                     break;
@@ -1301,7 +1301,7 @@ namespace ZeldaFullEditor.Gui
             foreach (int area in areasToCheck)
             {
                 OverworldMap currentArea = scene.ow.AllMaps[mapID + area];
-                if (currentArea.AreaSize != AreaSizeEnum.SmallArea)
+                if (currentArea.Size != ScreenSize.Small)
                 {
                     if (currentArea.ParentID != scene.ow.AllMaps[mapID].ParentID)
                     {
@@ -1338,19 +1338,19 @@ namespace ZeldaFullEditor.Gui
             List<int> areasToReset = new List<int>();
             switch (oldAreaSize)
             {
-                case AreaSizeEnum.LargeArea:
+                case ScreenSize.Large:
                     areasToReset.Add(1);
                     areasToReset.Add(8);
                     areasToReset.Add(9);
 
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     areasToReset.Add(1);
 
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     areasToReset.Add(8);
 
                     break;
@@ -1359,43 +1359,43 @@ namespace ZeldaFullEditor.Gui
             // Set the parent and old children area sizes to small just in case.
             foreach (int area in areasToReset)
             {
-                scene.ow.AllMaps[mapID + area].SetAreaSize(AreaSizeEnum.SmallArea);
+                scene.ow.AllMaps[mapID + area].SetAreaSize(ScreenSize.Small);
             }
 
             // Setup the areas that need to be added to the new parent area.
-            List<(int offset, int parentOffset)> areasToAdd = new List<(int, int)>();
+            List<(int offset, ScreenQuadrant parentOffset)> areasToAdd = new List<(int, ScreenQuadrant)>();
             switch (newAreaSize)
             {
-                case AreaSizeEnum.SmallArea:
-                    areasToAdd.Add((0, 0));
+                case ScreenSize.Small:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
 
                     break;
 
-                case AreaSizeEnum.LargeArea:
-                    areasToAdd.Add((0, 0));
-                    areasToAdd.Add((1, 1));
-                    areasToAdd.Add((8, 2));
-                    areasToAdd.Add((9, 3));
+                case ScreenSize.Large:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
+                    areasToAdd.Add((1, ScreenQuadrant.TopRight));
+                    areasToAdd.Add((8, ScreenQuadrant.BottomLeft));
+                    areasToAdd.Add((9, ScreenQuadrant.BottomRight));
 
                     break;
 
-                case AreaSizeEnum.WideArea:
-                    areasToAdd.Add((0, 0));
-                    areasToAdd.Add((1, 1));
+                case ScreenSize.Wide:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
+                    areasToAdd.Add((1, ScreenQuadrant.BottomRight));
 
                     break;
 
-                case AreaSizeEnum.TallArea:
-                    areasToAdd.Add((0, 0));
-                    areasToAdd.Add((8, 2));
+                case ScreenSize.Tall:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
+                    areasToAdd.Add((8, ScreenQuadrant.BottomLeft));
 
                     break;
             }
 
             // Set the parent and new children area sizes to the new size.
-            foreach ((int offset, int parentOffset) area in areasToAdd)
+            foreach ((int offset, ScreenQuadrant parentOffset) in areasToAdd)
             {
-                scene.ow.AllMaps[mapID + area.offset].SetAreaSize(newAreaSize, (byte)mapID, (byte)area.parentOffset);
+                scene.ow.AllMaps[mapID + offset].SetAreaSize(newAreaSize, (byte)mapID, parentOffset);
             }
 
             // TODO: I don't think this is needed but double check.
@@ -1404,7 +1404,7 @@ namespace ZeldaFullEditor.Gui
             Console.WriteLine("Updating object locations…");
 
             // Move all of the overworld objects to their non parent areas.
-            if (oldAreaSize != AreaSizeEnum.SmallArea)
+            if (oldAreaSize != ScreenSize.Small)
             {
                 // If the area was a small one, there will not be any objects to move back.
 
@@ -2202,7 +2202,7 @@ namespace ZeldaFullEditor.Gui
                     scene.entranceMode.lastselectedEntrance.X = (ushort)owentrance_property_x.HexValue;
                     scene.entranceMode.lastselectedEntrance.Y = (ushort)owentrance_property_y.HexValue;
 
-                    scene.entranceMode.lastselectedEntrance.UpdateMapStuff(scene.exitmode.lastselectedExit.MapID, scene.ow.AllMaps[scene.entranceMode.lastselectedEntrance.MapID].AreaSize);
+                    scene.entranceMode.lastselectedEntrance.UpdateMapStuff(scene.exitmode.lastselectedExit.MapID, scene.ow.AllMaps[scene.entranceMode.lastselectedEntrance.MapID].Size);
                     string tname = "OW[" + owentrancesListbox.SelectedIndex.ToString("X2") + "] -> UW";
                     foreach (DataRoom dataRoom in ROMStructure.dungeonsRoomList)
                     {
@@ -2407,26 +2407,26 @@ namespace ZeldaFullEditor.Gui
             scene.selectedMode = ObjectMode.OWDoor;
             if (scene.exitmode.lastselectedExit.DoorType1 != 0) // Wooden door
             {
-                scene.selectedTile = new ushort[2];
+                scene.SelectedTiles = new ushort[2];
                 scene.selectedTileSizeX = 2;
-                scene.selectedTile[0] = 1865;
-                scene.selectedTile[1] = 1866;
+                scene.SelectedTiles[0] = 1865;
+                scene.SelectedTiles[1] = 1866;
             }
             else if ((scene.exitmode.lastselectedExit.DoorType2 & 0x8000) != 0) // Castle door
             {
-                scene.selectedTile = new ushort[4];
+                scene.SelectedTiles = new ushort[4];
                 scene.selectedTileSizeX = 2;
-                scene.selectedTile[0] = 3510;
-                scene.selectedTile[1] = 3511;
-                scene.selectedTile[2] = 3512;
-                scene.selectedTile[3] = 3513;
+                scene.SelectedTiles[0] = 3510;
+                scene.SelectedTiles[1] = 3511;
+                scene.SelectedTiles[2] = 3512;
+                scene.SelectedTiles[3] = 3513;
             }
             else if ((scene.exitmode.lastselectedExit.DoorType2 & 0x7FFF) != 0) // Sanctuary door
             {
-                scene.selectedTile = new ushort[2];
+                scene.SelectedTiles = new ushort[2];
                 scene.selectedTileSizeX = 2;
-                scene.selectedTile[0] = 3502;
-                scene.selectedTile[1] = 3503;
+                scene.SelectedTiles[0] = 3502;
+                scene.SelectedTiles[1] = 3503;
             }
         }
     }

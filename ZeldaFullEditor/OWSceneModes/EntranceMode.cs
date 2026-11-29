@@ -87,7 +87,7 @@ namespace ZeldaFullEditor.OWSceneModes
                         scene.ow.AllHoles[i].Y = (ushort)((myRightclick / 16) * 16).Clamp(0, 4080);
                         scene.ow.AllHoles[i].EntranceID = entranceID;
 
-                        scene.ow.AllHoles[i].UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].AreaSize);
+                        scene.ow.AllHoles[i].UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].Size);
 
                         found = i;
                         selectedEntrance = scene.ow.AllHoles[i];
@@ -117,7 +117,7 @@ namespace ZeldaFullEditor.OWSceneModes
                         scene.ow.AllEntrances[i].Y = (ushort)((myRightclick / 16) * 16).Clamp(0, 4080);
                         scene.ow.AllEntrances[i].EntranceID = entranceID;
 
-                        scene.ow.AllEntrances[i].UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].AreaSize);
+                        scene.ow.AllEntrances[i].UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].Size);
 
                         found = i;
                         selectedEntrance = scene.ow.AllEntrances[i];
@@ -416,7 +416,7 @@ namespace ZeldaFullEditor.OWSceneModes
                         mapID = (byte)(scene.mapHover + scene.ow.WorldOffset);
                     }
 
-                    selectedEntrance.UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].AreaSize);
+                    selectedEntrance.UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].Size);
                     selectedEntrance = null;
                     scene.mouse_down = false;
                     scene.owForm.owentrancesListbox_SelectedIndexChanged(null, null);
@@ -533,7 +533,7 @@ namespace ZeldaFullEditor.OWSceneModes
                     scene.ow.AllEntrances[i].X = ((mxRightclick / 16) * 16).Clamp(0, 4080);
                     scene.ow.AllEntrances[i].Y = ((myRightclick / 16) * 16).Clamp(0, 4080);
 
-                    scene.ow.AllEntrances[i].UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].AreaSize);
+                    scene.ow.AllEntrances[i].UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].Size);
                     found = true;
                     //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
 
