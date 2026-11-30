@@ -1,15 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Drawing;
+﻿using System.Data;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Globalization;
-using System.IO;
-using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 using ZeldaFullEditor.Data;
 using ZeldaFullEditor.Gui.TextEditorExtra;
 
@@ -17,7 +12,7 @@ namespace ZeldaFullEditor
 {
     public partial class TextEditor : UserControl
     {
-
+        private const byte BankingId = 0x80;
         private const string BankSwapToken = "BANK";
         public const string DictionaryToken = "D";
         public const byte DictionaryBase = 0x88;
@@ -38,33 +33,30 @@ namespace ZeldaFullEditor
         bool skipNext = false;
         bool fromForm = false;
 
-        readonly List<MessageData> ListOfTexts = new List<MessageData>();
-        public List<MessageData> DisplayedMessages = new List<MessageData>();
+        public readonly List<MessageData> AllMessages = [];
+        public readonly List<MessageData> DisplayedMessages = new List<MessageData>();
         private MessageData? CurrentMessage;
 
         private static readonly Pen CharHilite = new Pen(Brushes.HotPink, 2);
         private static readonly Pen GridHilite = new Pen(Color.FromArgb(0x77CCCCCC), 2);
 
-        public static List<DictionaryEntry> AllDictionaries = new List<DictionaryEntry>();
+        public static readonly List<DictionaryEntry> WordDictionary = [];
 
         public TextEditor()
         {
-
             InitializeComponent();
-            TextCommandList.Items.AddRange(TextCommands);
-            SpecialsList.Items.AddRange(SpecialChars);
+            TextCommandList.Items.AddRange(TextCommands.Values.ToArray());
+            SpecialsList.Items.AddRange(SpecialChars.Values.ToArray());
             pictureBox1.MouseWheel += new MouseEventHandler(PictureBox1_MouseWheel);
             textListbox.DrawItem += TextListbox_DrawItem;
             textListbox.MeasureItem += TextListbox_MeasureItem;
-
-
         }
 
         public static string ReplaceAllDictionaryWords(string str)
         {
             string temp = str;
 
-            foreach (DictionaryEntry dictionaryEntry in AllDictionaries)
+            foreach (DictionaryEntry dictionaryEntry in WordDictionary)
             {
                 if (dictionaryEntry.ContainedInString(temp))
                 {
@@ -75,16 +67,11 @@ namespace ZeldaFullEditor
             return temp;
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="str"> The string to find. </param>
-        /// <returns></returns>
         internal static ParsedElement? FindMatchingElement(string str)
         {
             Match match;
 
-            foreach (TextElement textElement in TextCommands.Concat(SpecialChars))
+            foreach (TextElement textElement in SpecialChars.Values)
             {
                 match = textElement.MatchMe(str);
 
@@ -113,20 +100,22 @@ namespace ZeldaFullEditor
             return null;
         }
 
-        internal TextElement? FindMatchingCommand(byte b)
+        internal static TextElement? FindMatchingCommand(byte b)
         {
-            return TextCommands.FirstOrDefault(e => e.ID == b);
+            _ = TextCommands.TryGetValue(b, out var ret);
+            return ret;
         }
 
-        internal TextElement? FindMatchingSpecial(byte value)
+        internal static TextElement? FindMatchingSpecial(byte value)
         {
-            return SpecialChars.FirstOrDefault(e => e.ID == value);
+            _ = SpecialChars.TryGetValue(value, out var ret);
+            return ret;
         }
 
         // TODO: Modify this routine to take the dictionary as argument and return the value rather than the position.
-        public int FindDictionaryEntry(byte value)
+        public static int FindDictionaryEntry(byte value)
         {
-            if (value < DictionaryBase || value == 0xFF)
+            if (value is < DictionaryBase or 0xFF)
             {
                 return -1;
             }
@@ -152,7 +141,6 @@ namespace ZeldaFullEditor
             if (id < textListbox.Items.Count)
             {
                 textListbox.SelectedIndex = id;
-
                 return true;
             }
 
@@ -185,7 +173,7 @@ namespace ZeldaFullEditor
                         currentMessageParsed.ToString(),
                         tempBytesParsed.ToArray());
 
-                    ListOfTexts.Add(message);
+                    AllMessages.Add(message);
 
                     tempBytesRaw.Clear();
                     tempBytesParsed.Clear();
@@ -256,10 +244,10 @@ namespace ZeldaFullEditor
                 }
 
                 // Everything else.
-                if (CharEncoder.ContainsKey(value))
+                if (CharEncoder.TryGetValue(value, out char value2))
                 {
-                    currentMessageRaw.Append(CharEncoder[value]);
-                    currentMessageParsed.Append(CharEncoder[value]);
+                    currentMessageRaw.Append(value2);
+                    currentMessageParsed.Append(value2);
                     tempBytesParsed.Add(value);
                 }
             }
@@ -268,7 +256,7 @@ namespace ZeldaFullEditor
         }
 
         // TODO this needs to handle pointers being the same and considering that a stopping point probably
-        public void BuildDictionaryEntriesFromROM()
+        public static void BuildDictionaryEntriesFromROM()
         {
             for (int i = 0; i < NumberOfDictionaryEntries; i++)
             {
@@ -290,16 +278,18 @@ namespace ZeldaFullEditor
                     stringBuilder.Append(ParseTextDataByte(byteDictionary));
                 }
 
-                AllDictionaries.Add(new DictionaryEntry((byte) i, stringBuilder.ToString()));
+                WordDictionary.Add(new DictionaryEntry((byte) i, stringBuilder.ToString()));
             }
 
-            AllDictionaries.OrderByDescending(dictionary => dictionary.Length);
+            WordDictionary.Sort(DictionaryEntry.CompareDescending);
         }
 
         public static byte[] ParseMessageToData(string str)
         {
-            var bytes = new List<byte>();
+            var bytes = new List<byte>(0x8000);
+
             string tempString = str;
+
             int pos = 0;
 
             while (pos < tempString.Length)
@@ -347,14 +337,14 @@ namespace ZeldaFullEditor
                 }
             }
 
-            return bytes.ToArray();
+            return [.. bytes];
         }
 
-        public string ParseTextDataByte(byte value)
+        public static string ParseTextDataByte(byte value)
         {
-            if (CharEncoder.ContainsKey(value))
+            if (CharEncoder.TryGetValue(value, out char value2))
             {
-                return CharEncoder[value].ToString();
+                return value2.ToString();
             }
 
             // Check for command.
@@ -384,285 +374,6 @@ namespace ZeldaFullEditor
             return string.Empty;
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        // TODO have a way to restore vanilla
-        // TODO have a warning about time (if this takes too long during testing)
-        // TODO add a progress bar?
-        // TODO test and integrate
-        private void ReoptimizeDictionary()
-        {
-            var startOptimization =
-                MessageBox.Show(
-                    "You are about to replace the optimization dictionary with new data.\r\n" +
-                    "It may be posssible to further optimize the dictionary at a later point if message data is changed.\r\n" +
-                    "Do you wish to continue?",
-                    "Begin optimization?",
-                    MessageBoxButtons.OKCancel,
-                    MessageBoxIcon.Warning
-                );
-
-            if (startOptimization == DialogResult.Cancel)
-            {
-                MessageBox.Show(
-                    "Dictionary optimization cancelled.",
-                    "Optimization cancelled",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
-                return;
-            }
-
-            var newCandidates = new Dictionary<string, int>();
-            var allSubstrings = new List<string>();
-
-            // count bytes saved for current dictionary
-            int originalParsedsize = 0;
-            int originalCompressedsize = 0;
-
-            var sub = new StringBuilder();
-
-            // collect all valid substrings for parsing from the existing messages
-            foreach (var msg in ListOfTexts)
-            {
-
-                originalCompressedsize += msg.Data.Length + 1; // +1 because message data doesn't include the terminator
-                originalParsedsize += msg.DataParsed.Length + 1;
-
-                foreach (var b in msg.DataParsed) // check each byte
-                {
-                    // if the byte is a valid character
-                    // add it
-                    // valid characters are nonspecial and encoded as space or below
-                    if (b < 0x5A && CharEncoder.ContainsKey(b))
-                    {
-                        sub.Append(CharEncoder[b]);
-                        continue;
-                    }
-
-                    // if the byte is not a valid character
-                    // add the substring and start a new one
-                    // don't add anything that's empty or only 1 character, because that should never be an entry
-                    if (sub.Length > 1)
-                    {
-                        allSubstrings.Add(sub.ToString());
-                    }
-
-                    sub.Clear();
-                }
-
-                // add any leftovers
-                if (sub.Length > 1)
-                {
-                    allSubstrings.Add(sub.ToString());
-                }
-
-                sub.Clear();
-            }
-
-            // count up all the possible substrings
-            foreach (var s in allSubstrings)
-            {
-                for (int start = 0; start < s.Length - 1; start++)
-                {
-                    for (int length = 2; length < s.Length - start; length++)
-                    {
-                        string subD = s.Substring(start, length);
-
-                        if (newCandidates.ContainsKey(subD))
-                        {
-                            newCandidates[subD]++;
-                        }
-                        else
-                        {
-                            newCandidates[subD] = 1;
-                        }
-                    }
-                }
-            }
-
-            // project the substrings with their counts into a sortable thing
-            // also, remove anything with only 1 entry, since it's useless
-            var sortableCandidates = newCandidates.Where(kv => kv.Value > 1).Select(kv => kv).ToList();
-
-            SortSelectedCandidates(); // sorting should help with the scraping, but maybe not, depending on the algo
-
-            // TODO this number can be fine-tuned later for time
-            for (int passes = 0; passes < 5; passes++)
-            {
-                // remove candidates that are strict substrings of higher scoring entries
-                // TODO there's probably a better way to optimize this
-
-                var removedCandidates = new List<KeyValuePair<string, int>>();
-
-                foreach (var a in sortableCandidates)
-                {
-                    if (removedCandidates.Contains(a)) // skip removed entries
-                    {
-                        continue;
-                    }
-
-                    foreach (var b in sortableCandidates)
-                    {
-                        if (a.Key == b.Key) // skip self
-                        {
-                            continue;
-                        }
-
-                        if (removedCandidates.Contains(b)) // skip removed entries
-                        {
-                            continue;
-                        }
-
-                        // spaces are kinda special, so they shouldn't be too grossly optimized
-                        // TODO or maybe they should?
-
-                        if (a.Key.Contains(b.Key))
-                        {
-                            int ascore = ScoreEntry(a);
-                            int bscore = ScoreEntry(b);
-
-                            // TODO this is going to be the most important algorithm here
-                            if (a.Value > (b.Value * 5) && (ascore > bscore * 2))
-                            {
-                                removedCandidates.Add(b); // don't use this substring
-                            }
-                        }
-                    }
-                }
-
-                // remove deleted candidates
-                int changed = sortableCandidates.RemoveAll(kv => removedCandidates.Contains(kv));
-
-                // short circuit if too few removals
-                if (changed < 5)
-                {
-                    break;
-                }
-            }
-
-            // one more sort for good measure
-            SortSelectedCandidates();
-
-            // select candidates by score first, then try to optimize space
-            var selectedCandidates = new List<KeyValuePair<string, int>>();
-            int usedspace = 0;
-            int tokencount = 0;
-            int newCompressedSavings = 0;
-
-            foreach (var cand in sortableCandidates)
-            {
-                // check size
-                if (usedspace + cand.Key.Length > DictionarySize)
-                {
-                    continue;
-                }
-
-                usedspace += cand.Key.Length;
-                tokencount++;
-
-                selectedCandidates.Add(cand);
-
-                // count up total dictionary savings
-                newCompressedSavings += cand.Value * (cand.Key.Length - 1); // -1 because it's a 1 byte token
-
-                // stop at max tokens or space
-                if (tokencount == NumberOfDictionaryEntries || usedspace >= (DictionarySize - 1))
-                {
-                    break;
-                }
-            }
-
-            var replaceDictionary = MessageBox.Show(
-                $"You are about to replace the optimization dictionary with new data.\r\n" +
-                $"Your current message data is {originalParsedsize:D} bytes" +
-                $"or {originalCompressedsize:D} bytes with the existing dictionary" +
-                $"for a total savings of {originalParsedsize-originalCompressedsize:D} bytes\r\n" +
-                $"With the new dictionary, your savings will be {newCompressedSavings:D} bytes.\r\n" +
-                $"It may be possible to further optimize the message data if it is changed.\r\n\r\n" +
-                $"Do you wish to continue?",
-
-                "Confirm replacement",
-                MessageBoxButtons.OKCancel,
-                MessageBoxIcon.Warning);
-
-
-            // sort the dictionary by size, so that the longest phrases are the first to be checked
-            selectedCandidates.Sort((a, b) =>
-            {
-
-                int baseCompare = b.Key.Length.CompareTo(a.Key.Length); // compare it backwards to get a free descending sort
-
-                if (baseCompare == 0) // if both have the same length, just go alphabetically
-                {
-                    return b.Key.CompareTo(a.Key);
-                }
-
-                return baseCompare;
-            });
-
-            // create the new dictionary
-            AllDictionaries.Clear();
-            byte dID = 0; // dictionary ID
-            selectedCandidates.ForEach(kv =>
-            {
-                AllDictionaries.Add(new DictionaryEntry(dID++, kv.Key));
-            });
-
-            // refresh messages for the new dictionary
-            foreach (var msg in ListOfTexts)
-            {
-                msg.Refresh();
-            }
-
-
-            // sorts candidates by a score that indicates how much they help optimize the data
-            void SortSelectedCandidates()
-            {
-                sortableCandidates.Sort((a, b) =>
-                {
-                    int baseCompare = ScoreEntry(b).CompareTo(ScoreEntry(a)); // compare it backwards to get a free descending sort
-
-                    if (baseCompare == 0) // if both have the same score, give a better score to the shorter phrase
-                    {
-                        baseCompare = b.Key.Length.CompareTo(a.Key.Length);
-
-                        if (baseCompare == 0) // if they still have the same score, just go alphabetically
-                        {
-                            return b.Key.CompareTo(a.Key);
-                        }
-
-                    }
-
-                    return baseCompare;
-                });
-            }
-
-            // creates a score for how many bytes are saved by doing count*length
-            int ScoreEntry(KeyValuePair<string, int> scoredCandidate)
-            {
-                return scoredCandidate.Key.Length * scoredCandidate.Value;
-            }
-        }
-
-
         public void InitializeOnOpen()
         {
             panel1.Enabled = true;
@@ -682,29 +393,25 @@ namespace ZeldaFullEditor
                 Color.DarkOrange,
             };
 
-            ColorPalette colorPallete = GFX.fontgfxBitmap.Palette;
+            ColorPalette palette = GFX.fontgfxBitmap.Palette;
             for (int i = 0; i < previewColors.Length; i++)
             {
-                colorPallete.Entries[i] = previewColors[i];
+                palette.Entries[i] = previewColors[i];
             }
 
-            GFX.fontgfxBitmap.Palette = colorPallete;
+            GFX.fontgfxBitmap.Palette = palette;
 
             BuildDictionaryEntriesFromROM();
             ReadAllTextDataFromROM();
 
-            // TODO AddRange
-            foreach (MessageData messageData in ListOfTexts)
-            {
-                DisplayedMessages.Add(messageData);
-            }
+            DisplayedMessages.AddRange(AllMessages);
+
 
             textListbox.BeginUpdate();
             textListbox.DataSource = DisplayedMessages;
             textListbox.EndUpdate();
 
             textListbox.DisplayMember = "Text";
-
 
             pictureBox2.Refresh();
 
@@ -721,20 +428,20 @@ namespace ZeldaFullEditor
 
         public static string AddNewLinesToCommands(string str)
         {
-            return Regex.Replace(str, @"\[[123V]\]", "\r\n$0");
+            return LineCommandRegex().Replace(str, "\r\n$0");
         }
 
-        SolidBrush bg1 = new SolidBrush(Color.FromArgb(255, 240, 240, 255));
-        SolidBrush bg2 = new SolidBrush(Color.FromArgb(255, 212, 212, 255));
-
-        Font boldFont = new Font("Microsoft Sans Serif", 8, FontStyle.Bold);
+        private static readonly SolidBrush bg1 = new SolidBrush(Color.FromArgb(255, 240, 240, 255));
+        private static readonly SolidBrush bg2 = new SolidBrush(Color.FromArgb(255, 212, 212, 255));
+        private static readonly Font boldFont = new Font("Microsoft Sans Serif", 8, FontStyle.Bold);
+       
         private void TextListbox_DrawItem(object? sender, DrawItemEventArgs e)
         {
             // TODO POST MIGRATION - span
             string? s = textListbox.Items[e.Index].ToString();
             string? id = s?.Substring(0, 3);
             string? msg = s?.Substring(6);
-            s = Regex.Replace(msg, @"\[[123V]\]", "\r\n");
+            s = LineCommandRegex().Replace(msg, "\r\n");
             if (textListbox.SelectedIndex != e.Index)
             {
 
@@ -753,6 +460,7 @@ namespace ZeldaFullEditor
             {
                 e.DrawBackground();
             }
+
             e.Graphics.DrawString(id, boldFont, new SolidBrush(e.ForeColor), new RectangleF(e.Bounds.X, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
             e.Graphics.DrawString(s, e.Font, new SolidBrush(e.ForeColor), new RectangleF(e.Bounds.X + 32, e.Bounds.Y, e.Bounds.Width, e.Bounds.Height));
 
@@ -853,7 +561,7 @@ namespace ZeldaFullEditor
                     textLine = 2;
                 }
                 // command with parameters
-                else if (value == 0x6B || value == 0x6D || value == 0x6E || value == 0x77 || value == 0x78 || value == 0x79 || value == 0x7A)
+                else if (value is 0x6B or 0x6D or 0x6E or 0x77 or 0x78 or 0x79 or 0x7A)
                 {
                     skipNext = true;
 
@@ -871,9 +579,9 @@ namespace ZeldaFullEditor
                     // Includes parentheses to be longer, since player names can be up to 6 characters.
                     DrawStringToPreview("(NAME)");
                 }
-                else if (value >= DictionaryBase && value < (DictionaryBase + NumberOfDictionaryEntries))
+                else if (value is >= DictionaryBase and < (DictionaryBase + NumberOfDictionaryEntries))
                 {
-                    var dictionaryEntry = AllDictionaries.FirstOrDefault(dictionary => dictionary.RealID == value);
+                    var dictionaryEntry = WordDictionary.FirstOrDefault(dictionary => dictionary.RealID == value);
                     if (dictionaryEntry != null)
                     {
                         DrawCharacterToPreview(dictionaryEntry.Data);
@@ -939,7 +647,7 @@ namespace ZeldaFullEditor
             string searchText = searchTextbox.Text.ToLower();
 
             // TODO use Where
-            foreach (MessageData messageData in ListOfTexts)
+            foreach (MessageData messageData in AllMessages)
             {
                 if (messageData.ContentsParsed.ToLower().Contains(searchText))
                 {
@@ -1035,62 +743,50 @@ namespace ZeldaFullEditor
 
         private void Button2_Click(object? sender, EventArgs e)
         {
-            using (var saveFileDialog = new SaveFileDialog())
+            using var saveFileDialog = new SaveFileDialog();
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                if (saveFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    byte[] data = new byte[0x1000];
-                    for (int i = 0; i < 0x1000; i++)
-                    {
-                        data[i] = ROM.DATA[Constants.gfx_font + i];
-                    }
-
-                    using (var fs = new FileStream(saveFileDialog.FileName, FileMode.OpenOrCreate, FileAccess.Write))
-                    {
-                        fs.Write(data, 0, 0x1000);
-                        fs.Write(widthArray, 0, NumberOfCharacters);
-                        fs.Close();
-                    }
-                }
+                using var fs = new FileStream(saveFileDialog.FileName, FileMode.OpenOrCreate, FileAccess.Write);
+                fs.Write(ROM.DATA.AsSpan(Constants.gfx_font, 0x1000));
+                fs.Write(widthArray, 0, NumberOfCharacters);
             }
         }
 
         private void Button3_Click(object? sender, EventArgs e)
         {
-            using (var openFileDialog = new OpenFileDialog())
+            using var openFileDialog = new OpenFileDialog();
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                byte[] data = new byte[0x1000 + NumberOfCharacters];
+
+                // TODO read directly into ROM instead of using data[]
+                using (var fileStream = new FileStream(openFileDialog.FileName, FileMode.Open, FileAccess.Read))
                 {
-                    byte[] data = new byte[0x1000 + NumberOfCharacters];
-
-                    // TODO read directly into ROM instead of using data[]
-                    using (var fileStream = new FileStream(openFileDialog.FileName, FileMode.Open, FileAccess.Read))
-                    {
-                        fileStream.Read(data, 0, 0x1000 + NumberOfCharacters);
-                        fileStream.Close();
-                    }
-                    // TODO use Write(addr, byte[])
-                    for (int i = 0; i < 0x1000; i++)
-                    {
-                        /*
-                        ROM.DATA[Constants.gfx_font + i] = data[i];
-                        */
-
-                        ROM.Write(Constants.gfx_font + i, data[i], WriteType.FontData);
-                    }
-
-                    for (int i = 0; i < NumberOfCharacters; i++)
-                    {
-                        /*
-                        ROM.DATA[Constants.characters_width + i] = data[i + 0x1000];
-                        */
-
-                        ROM.Write(Constants.characters_width + i, data[i + 0x1000], WriteType.FontData);
-                    }
-
-                    GFX.CreateFontGfxData(ROM.DATA);
-                    pictureBox2.Refresh();
+                    fileStream.Read(data, 0, 0x1000 + NumberOfCharacters);
+                    fileStream.Close();
                 }
+
+                // TODO use Write(addr, byte[])
+                for (int i = 0; i < 0x1000; i++)
+                {
+                    /*
+                    ROM.DATA[Constants.gfx_font + i] = data[i];
+                    */
+
+                    ROM.Write(Constants.gfx_font + i, data[i], WriteType.FontData);
+                }
+
+                for (int i = 0; i < NumberOfCharacters; i++)
+                {
+                    /*
+                    ROM.DATA[Constants.characters_width + i] = data[i + 0x1000];
+                    */
+
+                    ROM.Write(Constants.characters_width + i, data[i + 0x1000], WriteType.FontData);
+                }
+
+                GFX.CreateFontGfxData(ROM.DATA);
+                pictureBox2.Refresh();
             }
         }
 
@@ -1111,7 +807,7 @@ namespace ZeldaFullEditor
             int pos = Constants.text_data;
             bool inSecondBank = false;
 
-            foreach (MessageData message in ListOfTexts)
+            foreach (MessageData message in AllMessages)
             {
                 foreach (byte value in message.Data)
                 {
@@ -1198,7 +894,7 @@ namespace ZeldaFullEditor
         /// </summary>
         /// <param name="pos"> The last position written to. </param>
         /// <param name="bank"> True = first bank of text, False = second bank of text. </param>
-        private void CryAboutTooMuchText(int pos, bool bank)
+        private static void CryAboutTooMuchText(int pos, bool bank)
         {
             int space = bank ? Constants.text_data_end - Constants.text_data : Constants.text_data2_end - Constants.text_data2;
             string bankSTR = bank ? "1st" : "2nd";
@@ -1228,7 +924,7 @@ namespace ZeldaFullEditor
             fromForm = true;
             numericUpDown1.Value = widthArray[selectedTile];
             fromForm = false;
-            SelectedTileID.Text = selectedTile.ToString("X2");
+            SelectedTileID.Text = $"{selectedTile:X2}";
             SelectedTileASCII.Text = ParseTextDataByte((byte) selectedTile);
             pictureBox2.Refresh();
             pictureBox3.Refresh();
@@ -1251,7 +947,10 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void InsertCommandButton_Click_1(object? sender, EventArgs e)
         {
-            InsertSelectedText(TextCommands[TextCommandList.SelectedIndex].GetParameterizedToken((byte) ParamsBox.HexValue));
+            if (TextCommandList.SelectedItem is TextElement de)
+            {
+                InsertSelectedText(de.GetParameterizedToken((byte) ParamsBox.HexValue));
+            }
         }
 
         /// <summary>
@@ -1261,7 +960,10 @@ namespace ZeldaFullEditor
         /// <param name="e"></param>
         private void InsertSpecialButton_Click(object? sender, EventArgs e)
         {
-            InsertSelectedText(SpecialChars[SpecialsList.SelectedIndex].GetParameterizedToken());
+            if (SpecialsList.SelectedItem is TextElement de)
+            {
+                InsertSelectedText(de.GetParameterizedToken());
+            }
         }
 
         private void InsertSelectedText(string str)
@@ -1281,7 +983,7 @@ namespace ZeldaFullEditor
         {
             if (textListbox.SelectedItem != null)
             {
-                CurrentMessage.SetMessage(Regex.Replace(textBox1.Text, @"[\r\n]", string.Empty));
+                CurrentMessage.SetMessage(NewLineRegex().Replace(textBox1.Text, string.Empty));
                 DrawMessagePreview();
                 pictureBox1.Refresh();
             }
@@ -1292,7 +994,7 @@ namespace ZeldaFullEditor
             var dictionariesForm = new DictionariesForm();
             dictionariesForm.DictionaryTable.Items.Clear();
 
-            foreach (var dictEnt in AllDictionaries)
+            foreach (var dictEnt in WordDictionary)
             {
                 dictionariesForm.DictionaryTable.Items.Insert(dictEnt.ID, dictEnt.ToPrettyString());
             }
@@ -1302,7 +1004,7 @@ namespace ZeldaFullEditor
 
         private void DumpTextsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
-            File.WriteAllLines("dump.txt", ListOfTexts.Select(msg => msg.GetDumpedContents()));
+            File.WriteAllLines("dump.txt", AllMessages.Select(msg => msg.GetDumpedContents()));
         }
 
         private void Button5_Click(object? sender, EventArgs e)
@@ -1315,11 +1017,9 @@ namespace ZeldaFullEditor
             }
 
             // TODO isn't this wrong...?
-            using (var fileStream = new FileStream(romname, FileMode.OpenOrCreate, FileAccess.Write))
-            {
-                fileStream.Write(ROM.DATA, 0, ROM.DATA.Length);
-                fileStream.Close();
-            }
+            using var fileStream = new FileStream(romname, FileMode.OpenOrCreate, FileAccess.Write);
+            fileStream.Write(ROM.DATA, 0, ROM.DATA.Length);
+            fileStream.Close();
         }
 
         // TODO: needs a rewrite.
@@ -1349,15 +1049,13 @@ namespace ZeldaFullEditor
 
         private void ToolStripButton1_Click(object? sender, EventArgs e)
         {
-            using (var saveFileDialog = new SaveFileDialog())
+            using var saveFileDialog = new SaveFileDialog();
+            saveFileDialog.DefaultExt = ".txt";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                saveFileDialog.DefaultExt = ".txt";
-                if (saveFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    File.WriteAllLines(saveFileDialog.FileName,
-                        ListOfTexts.Select(msg =>
-                        $"{msg.ID:x3} : {msg.ContentsParsed}\r\n\r\n"));
-                }
+                File.WriteAllLines(saveFileDialog.FileName,
+                    AllMessages.Select(msg =>
+                    $"{msg.ID:x3} : {msg.ContentsParsed}\r\n\r\n"));
             }
         }
 
@@ -1435,7 +1133,8 @@ namespace ZeldaFullEditor
 
         private void ListBox1_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            ParamsBox.Enabled = TextCommands[TextCommandList.SelectedIndex].HasArgument;
+            ParamsBox.Enabled =
+                (TextCommandList.SelectedItem as TextElement)?.HasArgument ?? false;
         }
 
         private void BytesDDD_Click(object? sender, EventArgs e)
@@ -1445,7 +1144,7 @@ namespace ZeldaFullEditor
                 return;
             }
 
-            var byter = new MessageAsBytes();
+            using var byter = new MessageAsBytes();
             byter.ShowBytes(CurrentMessage);
         }
 
@@ -1522,5 +1221,10 @@ namespace ZeldaFullEditor
             }
 
         }
+
+        [GeneratedRegex(@"\[[123V]\]")]
+        private static partial Regex LineCommandRegex();
+        [GeneratedRegex(@"[\r\n]")]
+        private static partial Regex NewLineRegex();
     }
 }

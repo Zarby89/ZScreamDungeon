@@ -1,72 +1,59 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using System.Drawing.Imaging;
-using System.IO;
-using ZeldaFullEditor.Gui;
-using System.Text.RegularExpressions;
-using System.Globalization;
+﻿using System.Text.RegularExpressions;
 
 namespace ZeldaFullEditor
 {
     public partial class TextEditor
     {
-        private const byte BANKID = 0x80;
 
         private static readonly TextElement DictionaryElement = new TextElement(0x80, DictionaryToken, true, "Dictionary");
 
-        private static readonly TextElement[] TextCommands = new TextElement[] {
-            new TextElement(0x6B, "W", true, "Window border"),
-            new TextElement(0x6D, "P", true, "Window position"),
-            new TextElement(0x6E, "SPD", true, "Scroll speed"),
-            new TextElement(0x7A, "S", true, "Text draw speed"),
-            new TextElement(0x77, "C", true, "Text color"),
-            new TextElement(0x6A, "L", false, "Player name"),
-            new TextElement(0x74, "1", false, "Line 1"),
-            new TextElement(0x75, "2", false, "Line 2"),
-            new TextElement(0x76, "3", false, "Line 3"),
-            new TextElement(0x7B, "K", false, "Wait for key"),
-            new TextElement(0x73, "V", false, "Scroll text"),
-            new TextElement(0x78, "WT", true, "Delay X"),
-            new TextElement(0x6C, "N", true, "BCD number"),
-            new TextElement(0x79, "SFX", true, "Sound effect"),
-            new TextElement(0x71, "CH3", false, "Choose 3"),
-            new TextElement(0x72, "CH2", false, "Choose 2 high"),
-            new TextElement(0x6F, "CH2L", false, "Choose 2 low"),
-            new TextElement(0x68, "CH2I", false, "Choose 2 indented"),
-            new TextElement(0x69, "CHI", false, "Choose item"),
-            new TextElement(0x67, "IMG", false, "Next attract image"),
-            new TextElement(BANKID, BankSwapToken, false, "Bank marker (automatic)"),
-            new TextElement(0x70, "NONO", false, "Crash"),
+        private static readonly Dictionary<int, TextElement> TextCommands = new () {
+            [0x6B] = new TextElement(0x6B, "W", true, "Window border"),
+            [0x6D] = new TextElement(0x6D, "P", true, "Window position"),
+            [0x6E] = new TextElement(0x6E, "SPD", true, "Scroll speed"),
+            [0x7A] = new TextElement(0x7A, "S", true, "Text draw speed"),
+            [0x77] = new TextElement(0x77, "C", true, "Text color"),
+            [0x6A] = new TextElement(0x6A, "L", false, "Player name"),
+            [0x74] = new TextElement(0x74, "1", false, "Line 1"),
+            [0x75] = new TextElement(0x75, "2", false, "Line 2"),
+            [0x76] = new TextElement(0x76, "3", false, "Line 3"),
+            [0x7B] = new TextElement(0x7B, "K", false, "Wait for key"),
+            [0x73] = new TextElement(0x73, "V", false, "Scroll text"),
+            [0x78] = new TextElement(0x78, "WT", true, "Delay X"),
+            [0x6C] = new TextElement(0x6C, "N", true, "BCD number"),
+            [0x79] = new TextElement(0x79, "SFX", true, "Sound effect"),
+            [0x71] = new TextElement(0x71, "CH3", false, "Choose 3"),
+            [0x72] = new TextElement(0x72, "CH2", false, "Choose 2 high"),
+            [0x6F] = new TextElement(0x6F, "CH2L", false, "Choose 2 low"),
+            [0x68] = new TextElement(0x68, "CH2I", false, "Choose 2 indented"),
+            [0x69] = new TextElement(0x69, "CHI", false, "Choose item"),
+            [0x67] = new TextElement(0x67, "IMG", false, "Next attract image"),
+            [BankingId] = new TextElement(BankingId, BankSwapToken, false, "Bank marker (automatic)"),
+            [0x70] = new TextElement(0x70, "NONO", false, "Crash"),
         };
 
-        private static readonly TextElement[] SpecialChars = new TextElement[] {
-            new TextElement(0x43, "...", false, "Ellipsis …"),
-            new TextElement(0x4D, "UP", false, "Arrow ↑"),
-            new TextElement(0x4E, "DOWN", false, "Arrow ↓"),
-            new TextElement(0x4F, "LEFT", false, "Arrow ←"),
-            new TextElement(0x50, "RIGHT", false, "Arrow →"),
-            new TextElement(0x5B, "A", false, "Button Ⓐ"),
-            new TextElement(0x5C, "B", false, "Button Ⓑ"),
-            new TextElement(0x5D, "X", false, "Button ⓧ"),
-            new TextElement(0x5E, "Y", false, "Button ⓨ"),
-            new TextElement(0x52, "HP1L", false, "1 HP left" ),
-            new TextElement(0x53, "HP1R", false, "1 HP right" ),
-            new TextElement(0x54, "HP2L", false, "2 HP left" ),
-            new TextElement(0x55, "HP3L", false, "3 HP left" ),
-            new TextElement(0x56, "HP3R", false, "3 HP right" ),
-            new TextElement(0x57, "HP4L", false, "4 HP left" ),
-            new TextElement(0x58, "HP4R", false, "4 HP right" ),
-            new TextElement(0x47, "HY0", false, "Hieroglyph ☥"),
-            new TextElement(0x48, "HY1", false, "Hieroglyph 𓈗"),
-            new TextElement(0x49, "HY2", false, "Hieroglyph Ƨ"),
-            new TextElement(0x4A, "LFL", false, "Link face left"),
-            new TextElement(0x4B, "LFR", false, "Link face right"),
-
+        private static readonly Dictionary<int, TextElement> SpecialChars = new () {
+            [0x43] = new TextElement(0x43, "...", false, "Ellipsis …"),
+            [0x4D] = new TextElement(0x4D, "UP", false, "Arrow ↑"),
+            [0x4E] = new TextElement(0x4E, "DOWN", false, "Arrow ↓"),
+            [0x4F] = new TextElement(0x4F, "LEFT", false, "Arrow ←"),
+            [0x50] = new TextElement(0x50, "RIGHT", false, "Arrow →"),
+            [0x5B] = new TextElement(0x5B, "A", false, "Button Ⓐ"),
+            [0x5C] = new TextElement(0x5C, "B", false, "Button Ⓑ"),
+            [0x5D] = new TextElement(0x5D, "X", false, "Button ⓧ"),
+            [0x5E] = new TextElement(0x5E, "Y", false, "Button ⓨ"),
+            [0x52] = new TextElement(0x52, "HP1L", false, "1 HP left" ),
+            [0x53] = new TextElement(0x53, "HP1R", false, "1 HP right" ),
+            [0x54] = new TextElement(0x54, "HP2L", false, "2 HP left" ),
+            [0x55] = new TextElement(0x55, "HP3L", false, "3 HP left" ),
+            [0x56] = new TextElement(0x56, "HP3R", false, "3 HP right" ),
+            [0x57] = new TextElement(0x57, "HP4L", false, "4 HP left" ),
+            [0x58] = new TextElement(0x58, "HP4R", false, "4 HP right" ),
+            [0x47] = new TextElement(0x47, "HY0", false, "Hieroglyph ☥"),
+            [0x48] = new TextElement(0x48, "HY1", false, "Hieroglyph 𓈗"),
+            [0x49] = new TextElement(0x49, "HY2", false, "Hieroglyph Ƨ"),
+            [0x4A] = new TextElement(0x4A, "LFL", false, "Link face left"),
+            [0x4B] = new TextElement(0x4B, "LFR", false, "Link face right"),
         };
 
         private static readonly Dictionary<byte, char> CharEncoder = new Dictionary<byte, char> {
@@ -164,6 +151,7 @@ namespace ZeldaFullEditor
             public byte ID { get; }
             public string GenericToken { get; }
 
+            // TODO cache and optimize the regex
             public TextElement(byte a, string t, bool arg, string d)
             {
                 Token = t;
@@ -221,8 +209,6 @@ namespace ZeldaFullEditor
             }
         }
 
-        private static readonly List<DictionaryEntry> AllDicts = new List<DictionaryEntry>();
-
         public class DictionaryEntry
         {
             public byte ID { get; }
@@ -244,7 +230,7 @@ namespace ZeldaFullEditor
 
             public bool ContainedInString(string s)
             {
-                return s.IndexOf(Contents) >= 0;
+                return s.Contains(Contents, StringComparison.CurrentCulture);
             }
 
             public string ReplaceInstancesOfIn(string s)
@@ -254,6 +240,23 @@ namespace ZeldaFullEditor
             public string ToPrettyString()
             {
                 return $"{ID:X2} [{ID + DictionaryBase:X2}] - {Contents.Replace(" ", "[Space]")}";
+            }
+
+            public static int Compare(DictionaryEntry a, DictionaryEntry b)
+            {
+                int cmp = a.Length.CompareTo(b.Length);
+
+                if (cmp is 0)
+                {
+                    return a.Contents.CompareTo(b.Contents);
+                }
+
+                return cmp;
+            }
+
+            public static int CompareDescending(DictionaryEntry a, DictionaryEntry b)
+            {
+                return Compare(b, a);
             }
         }
     }
