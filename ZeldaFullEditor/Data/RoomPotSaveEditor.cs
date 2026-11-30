@@ -83,7 +83,7 @@ namespace ZeldaFullEditor
         ///     Updates the item info when needed. Generally when moving items around in editor.
         /// </summary>
         /// <param name="roomMapId"> The dungeon room ID or overworld area ID where the item was moved to. </param>
-        public void UpdateMapStuff(short roomMapId, AreaSizeEnum areaSize)
+        public void UpdateMapStuff(short roomMapId, ScreenSize areaSize)
         {
             RoomMapID = (ushort)roomMapId;
 
@@ -100,16 +100,16 @@ namespace ZeldaFullEditor
 
             switch (areaSize)
             {
-                case AreaSizeEnum.SmallArea:
+                case ScreenSize.Small:
                     GameX = byte.Clamp(GameX, 0, 31);
                     GameY = byte.Clamp(GameY, 0, 31);
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     GameY = byte.Clamp(GameY, 0, 31);
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     GameX = byte.Clamp(GameX, 0, 31);
                     break;
             }

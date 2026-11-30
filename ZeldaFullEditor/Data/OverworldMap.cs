@@ -14,7 +14,6 @@ namespace ZeldaFullEditor
     {
         /// <summary>
         ///     Gets the index of the map.
-        ///     00 is the lost woods
         /// </summary>
         public byte Index { get; internal set; } = 0;
 
@@ -24,17 +23,9 @@ namespace ZeldaFullEditor
         /// </summary>
         public byte ParentID { get; internal set; } = 0;
 
-        /// <summary>
-        ///     Gets a value indicating whether the map is part of a large area.
-        /// </summary>
-        public AreaSizeEnum AreaSize { get; internal set; } = AreaSizeEnum.SmallArea;
+        public ScreenSize Size { get; internal set; } = ScreenSize.Small;
 
-        /// <summary>
-        ///     Gets a value indicating what corner of a large area this map is.
-        ///     0 1
-        ///     2 3
-        /// </summary>
-        public byte AreaSizeQuadrant { get; internal set; } = 0;
+        public ScreenQuadrant Quadrant { get; internal set; }
 
         /// <summary>
         ///     Gets or sets the GFX index of the map.
@@ -177,7 +168,7 @@ namespace ZeldaFullEditor
             Index = index;
             this.overworld = overworld;
             ParentID = index;
-            AreaSizeQuadrant = 0;
+            Quadrant = 0;
             GFXBitmap = new Bitmap(512, 512, 512, PixelFormat.Format8bppIndexed, GFXPointer);
             byte asmVersion = ROM.DATA[Constants.OverworldCustomASMHasBeenApplied];
 
@@ -191,34 +182,34 @@ namespace ZeldaFullEditor
                     switch (ROM.DATA[Constants.overworldScreenSize + (index & 0x3F)])
                     {
                         case 0:
-                            AreaSize = AreaSizeEnum.LargeArea;
+                            Size = ScreenSize.Large;
                             break;
 
                         case 1:
                         default:
-                            AreaSize = AreaSizeEnum.SmallArea;
+                            Size = ScreenSize.Small;
                             break;
 
                         // These values shouldn't be possible at this point, but just in case.
                         case 2:
-                            AreaSize = AreaSizeEnum.WideArea;
+                            Size = ScreenSize.Wide;
                             break;
 
                         case 3:
-                            AreaSize = AreaSizeEnum.TallArea;
+                            Size = ScreenSize.Tall;
                             break;
                     }
                 }
                 else
                 {
                     // Before ASM version 3, SW areas were also hardcoded.
-                    AreaSize = index == 0x81 || index == 0x82 || index == 0x89 || index == 0x81 ? AreaSizeEnum.LargeArea : AreaSizeEnum.SmallArea;
+                    Size = index == 0x81 || index == 0x82 || index == 0x89 || index == 0x81 ? ScreenSize.Large : ScreenSize.Small;
                 }
             }
             else
             {
                 MessageID = (short)ROM.ReadShort(Constants.overworldMessagesExpanded + (ParentID * 2));
-                AreaSize = (AreaSizeEnum)ROM.DATA[Constants.overworldScreenSize + index];
+                Size = (ScreenSize)ROM.DATA[Constants.overworldScreenSize + index];
             }
 
             if (index < 0x40)
@@ -968,7 +959,7 @@ namespace ZeldaFullEditor
         /// <param name="areaSize"> The area size. </param>
         /// <param name="parentIndex"> The parent area. If null, this area will be its own parent. </param>
         /// <param name="largeIndex"> The position of this area relative to the parent. The top left is the parent. 0 - top left, 1 - top right, 2 - bottom left, 3 bottom right. </param>
-        public void SetAreaSize(AreaSizeEnum areaSize, byte? parentIndex = null, byte largeIndex = 0)
+        public void SetAreaSize(ScreenSize areaSize, byte? parentIndex = null, ScreenQuadrant largeIndex = ScreenQuadrant.TopLeft)
         {
             if (parentIndex == null)
             {
@@ -979,8 +970,8 @@ namespace ZeldaFullEditor
                 ParentID = (byte)parentIndex;
             }
 
-            AreaSizeQuadrant = largeIndex;
-            AreaSize = areaSize;
+            Quadrant = largeIndex;
+            Size = areaSize;
         }
 
         private unsafe void BuildTiles16Gfx()
@@ -1220,49 +1211,21 @@ namespace ZeldaFullEditor
                 // TODO: Add exception message.
             }
         }
+    }
 
-        public enum AreaSizeEnum
-        {
-            SmallArea = 0,
-            LargeArea = 1,
-            WideArea = 2,
-            TallArea = 3,
-        }
+    public enum ScreenSize
+    {
+        Small = 0,
+        Large = 1,
+        Wide = 2,
+        Tall = 3,
+    }
 
-
-        #region Unused
-
-        /// <summary>
-        ///     TODO: Unused?
-        /// </summary>
-        /// <param name="xP"> The X position? </param>
-        /// <param name="yP"> The Y position? </param>
-        /// <param name="tileID"> The tile index. </param>
-        /// <param name="destbmpPtr"> The destination bitmap pointer. </param>
-        /// <param name="sourcebmpPtr"> The source bitmap pointer. </param>
-        public unsafe void CopyTile8bpp16From8(int xP, int yP, int tileID, IntPtr destbmpPtr, IntPtr sourcebmpPtr)
-        {
-            var gfx16Data = (byte*)destbmpPtr.ToPointer(); // (byte*)allgfx8Ptr.ToPointer();
-            var gfx8Data = (byte*)ZeldaFullEditor.GFX.currentOWgfx16Ptr.ToPointer(); // (byte*)allgfx16Ptr.ToPointer();
-            int[] offsets = { 0, 8, 4096, 4104 };
-
-            var tiles = overworld.Tile16List[tileID];
-
-            for (var tile = 0; tile < 4; tile++)
-            {
-                TileInfo info = tiles.TileInfoArray[tile];
-                int offset = offsets[tile];
-
-                for (var y = 0; y < 8; y++)
-                {
-                    for (var x = 0; x < 4; x++)
-                    {
-                        CopyTileToMap(x, y, xP, yP, offset, info, gfx16Data, gfx8Data);
-                    }
-                }
-            }
-        }
-
-        #endregion
+    public enum ScreenQuadrant
+    {
+        TopLeft = 0,
+        TopRight = 1,
+        BottomLeft = 2,
+        BottomRight = 3,
     }
 }

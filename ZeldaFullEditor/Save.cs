@@ -1825,7 +1825,7 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < Constants.NumberOfOWMaps; i++)
             {
-                ROM.Write(Constants.overworldScreenSize + i, (byte)scene.ow.AllMaps[i].AreaSize);
+                ROM.Write(Constants.overworldScreenSize + i, (byte)scene.ow.AllMaps[i].Size);
 
                 // Check 1: Write the map parent ID.
                 ROM.Write(Constants.overworldMapParentIDExpanded + i, scene.ow.AllMaps[i].ParentID);
@@ -1931,9 +1931,9 @@ namespace ZeldaFullEditor
 
                 // This switch case sets up a bunch of camera transition related vars depending on what their neighbors are.
                 // The vars will change depending on how different sized areas are tiled against eachother.
-                switch (scene.ow.AllMaps[i].AreaSize)
+                switch (scene.ow.AllMaps[i].Size)
                 {
-                    case AreaSizeEnum.SmallArea:
+                    case ScreenSize.Small:
                         ROM.WriteShort(Constants.transition_target_northExpanded + (i * 2), (ushort)((parentyPos * 0x0200) - 0x00E0));
                         ROM.WriteShort(Constants.transition_target_westExpanded + (i * 2), (ushort)((parentxPos * 0x0200) - 0x0100));
 
@@ -1954,7 +1954,7 @@ namespace ZeldaFullEditor
                             // │ 2│ 3│->│ 0│
                             // └──┴──┘  └──┘
                             // A right transition from the bottom right quadrant of a large area to a small area.
-                            if (westNeighbor.AreaSize == AreaSizeEnum.LargeArea && westNeighbor.AreaSizeQuadrant == 3)
+                            if (westNeighbor.Size == ScreenSize.Large && westNeighbor.Quadrant == ScreenQuadrant.BottomRight)
                             {
                                 byScreen1Small = 0xF060;
                             }
@@ -1965,7 +1965,7 @@ namespace ZeldaFullEditor
                             // │ 2│->│ 0│
                             // └──┘  └──┘
                             // A right transition from the bottom quadrant of a tall area to a small area.
-                            if (westNeighbor.AreaSize == AreaSizeEnum.TallArea && westNeighbor.AreaSizeQuadrant == 2)
+                            if (westNeighbor.Size == ScreenSize.Tall && westNeighbor.Quadrant == ScreenQuadrant.BottomLeft)
                             {
                                 byScreen1Small = 0xF060;
                             }
@@ -1987,7 +1987,7 @@ namespace ZeldaFullEditor
                             // │ 0│<-│ 2│ 3│
                             // └──┘  └──┴──┘
                             // A left transition from the bottom left quadrant of a large area to a small area.
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.LargeArea && eastNeighbor.AreaSizeQuadrant == 2)
+                            if (eastNeighbor.Size == ScreenSize.Large && eastNeighbor.Quadrant == ScreenQuadrant.BottomLeft)
                             {
                                 byScreen2Small = 0xF040;
                             }
@@ -1998,7 +1998,7 @@ namespace ZeldaFullEditor
                             // │ 0│<-│ 2│
                             // └──┘  └──┘
                             // A left transition from the bottom quadrant of a tall area to a small area.
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.TallArea && eastNeighbor.AreaSizeQuadrant == 2)
+                            if (eastNeighbor.Size == ScreenSize.Tall && eastNeighbor.Quadrant == ScreenQuadrant.BottomLeft)
                             {
                                 byScreen2Small = 0xF040;
                             }
@@ -2024,7 +2024,7 @@ namespace ZeldaFullEditor
                             //    │ 0│
                             //    └──┘
                             // A down transition from the bottom right quadrant of a large area to a small area.
-                            if (northNeighbor.AreaSize == AreaSizeEnum.LargeArea && northNeighbor.AreaSizeQuadrant == 3)
+                            if (northNeighbor.Size == ScreenSize.Large && northNeighbor.Quadrant == ScreenQuadrant.BottomRight)
                             {
                                 byScreen3Small = 0x17C0;
                             }
@@ -2037,7 +2037,7 @@ namespace ZeldaFullEditor
                             //    │ 0│
                             //    └──┘
                             // A down transition from the right quadrant of a wide area to a small area.
-                            if (northNeighbor.AreaSize == AreaSizeEnum.WideArea && northNeighbor.AreaSizeQuadrant == 1)
+                            if (northNeighbor.Size == ScreenSize.Wide && northNeighbor.Quadrant == ScreenQuadrant.TopRight)
                             {
                                 byScreen3Small = 0x17C0;
                             }
@@ -2063,7 +2063,7 @@ namespace ZeldaFullEditor
                             // │ 2│ 3│
                             // └──┴──┘
                             // An up transition from the top right quadrant of a large area to a small area.
-                            if (southNeighbor.AreaSize == AreaSizeEnum.LargeArea && southNeighbor.AreaSizeQuadrant == 1)
+                            if (southNeighbor.Size == ScreenSize.Large && southNeighbor.Quadrant == ScreenQuadrant.TopRight)
                             {
                                 byScreen4Small = 0x0FC0;
                             }
@@ -2077,7 +2077,7 @@ namespace ZeldaFullEditor
                             // │ 0│ 1│
                             // └──┴──┘
                             // An up transition from the right quadrant of a wide area to a small area.
-                            if (southNeighbor.AreaSize == AreaSizeEnum.WideArea && southNeighbor.AreaSizeQuadrant == 1)
+                            if (southNeighbor.Size == ScreenSize.Wide && southNeighbor.Quadrant == ScreenQuadrant.TopRight)
                             {
                                 byScreen4Small = 0x0FC0;
                             }
@@ -2089,7 +2089,7 @@ namespace ZeldaFullEditor
 
                         break;
 
-                    case AreaSizeEnum.LargeArea:
+                    case ScreenSize.Large:
                         // Check 5 and 6
                         ROM.WriteShort(Constants.transition_target_northExpanded + (i * 2) + 00, (ushort)((parentyPos * 0x0200) - 0x00E0)); // (ushort) is used to reduce the int to 2 bytes.
                         ROM.WriteShort(Constants.transition_target_westExpanded + (i * 2) + 00, (ushort)((parentxPos * 0x0200) - 0x0100));
@@ -2126,9 +2126,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap westNeighbor = scene.ow.AllMaps[i - 1];
 
-                            if (westNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (westNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (westNeighbor.AreaSizeQuadrant)
+                                switch (westNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐  ┌──┬──┐
                                     // │ 0│ 1│  │ 0│ 1│
@@ -2136,7 +2136,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│->│ 2│ 3│
                                     // └──┴──┘  └──┴──┘
                                     // A right transition from the bottom right quadrant of a large area to the bototm left quadrant of a large area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen1Large[2] = 0x0060;
                                         break;
 
@@ -2148,15 +2148,15 @@ namespace ZeldaFullEditor
                                     //          │ 2│ 3│
                                     //          └──┴──┘
                                     // A right transition from the bottom right quadrant of a large area to the top left quadrant of a large area.
-                                    case 3:
+                                    case ScreenQuadrant.BottomRight:
                                         byScreen1Large[0] = 0xF060;
                                         break;
                                 }
                             }
 
-                            if (westNeighbor.AreaSize == AreaSizeEnum.TallArea)
+                            if (westNeighbor.Size == ScreenSize.Tall)
                             {
-                                switch (westNeighbor.AreaSizeQuadrant)
+                                switch (westNeighbor.Quadrant)
                                 {
                                     // ┌──┐  ┌──┬──┐
                                     // │ 0│  │ 0│ 1│
@@ -2164,7 +2164,7 @@ namespace ZeldaFullEditor
                                     // │ 2│->│ 2│ 3│
                                     // └──┘  └──┴──┘
                                     // A right transition from the bottom quadrant of a tall area to the bototm left quadrant of a large area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen1Large[2] = 0x0060;
                                         break;
 
@@ -2176,7 +2176,7 @@ namespace ZeldaFullEditor
                                     //       │ 2│ 3│
                                     //       └──┴──┘
                                     // A right transition from the bottom quadrant of a tall area to the top left quadrant of a large area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen1Large[0] = 0xF060;
                                         break;
                                 }
@@ -2196,9 +2196,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap eastNeighbor = scene.ow.AllMaps[i + 2];
 
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (eastNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (eastNeighbor.AreaSizeQuadrant)
+                                switch (eastNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐  ┌──┬──┐
                                     // │ 0│ 1│  │ 0│ 1│
@@ -2206,7 +2206,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│<-│ 2│ 3│
                                     // └──┴──┘  └──┴──┘
                                     // A left transition from the bottom left quadrant of a large area to the bottom right quadrant of a large area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen2Large[3] = 0x0080;
                                         break;
 
@@ -2218,15 +2218,15 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘  
                                     // A left transition from the bottom left quadrant of a large area to the top right quadrant of a large area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen2Large[1] = 0xF080;
                                         break;
                                 }
                             }
 
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.TallArea)
+                            if (eastNeighbor.Size == ScreenSize.Tall)
                             {
-                                switch (eastNeighbor.AreaSizeQuadrant)
+                                switch (eastNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐  ┌──┐
                                     // │ 0│ 1│  │ 0│
@@ -2234,7 +2234,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│<-│ 2│
                                     // └──┴──┘  └──┘
                                     // A left transition from the bottom quadrant of a tall area to the bottom right quadrant of a large area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen2Large[3] = 0x0080;
                                         break;
 
@@ -2246,7 +2246,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘  
                                     // A left transition from the bottom quadrant of a tall area to the top right quadrant of a large area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen2Large[1] = 0xF080;
                                         break;
                                 }
@@ -2266,9 +2266,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap northNeighbor = scene.ow.AllMaps[i - 8];
 
-                            if (northNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (northNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (northNeighbor.AreaSizeQuadrant)
+                                switch (northNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2282,7 +2282,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘
                                     // A down transition from the bottom right quadrant of a large area to the top right quadrant of a large area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen3Large[1] = 0x1800;
                                         break;
 
@@ -2299,15 +2299,15 @@ namespace ZeldaFullEditor
                                     //     │ 2│ 3│
                                     //     └──┴──┘
                                     // A down transition from the bottom right quadrant of a large area to the top left quadrant of a large area.
-                                    case 3:
+                                    case ScreenQuadrant.BottomRight:
                                         byScreen3Large[0] = 0x17C0;
                                         break;
                                 }
                             }
 
-                            if (northNeighbor.AreaSize == AreaSizeEnum.WideArea)
+                            if (northNeighbor.Size == ScreenSize.Wide)
                             {
-                                switch (northNeighbor.AreaSizeQuadrant)
+                                switch (northNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2319,7 +2319,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘
                                     // A down transition from the right quadrant of a wide area to the top right quadrant of a large area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen3Large[1] = 0x1800;
                                         break;
 
@@ -2333,7 +2333,7 @@ namespace ZeldaFullEditor
                                     //     │ 2│ 3│
                                     //     └──┴──┘
                                     // A down transition from the right quadrant of a wide area to the top left quadrant of a large area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen3Large[0] = 0x17C0;
                                         break;
                                 }
@@ -2353,9 +2353,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap southNeighbor = scene.ow.AllMaps[i + 16];
 
-                            if (southNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (southNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (southNeighbor.AreaSizeQuadrant)
+                                switch (southNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2369,7 +2369,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘
                                     // An up transition from the top right quadrant of a large area to the bottom right quadrant of a large area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen4Large[3] = 0x2000;
                                         break;
 
@@ -2385,15 +2385,15 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘
                                     // An up transition from the top right quadrant of a large area to the bottom left quadrant of a large area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen4Large[2] = 0x1FC0;
                                         break;
                                 }
                             }
 
-                            if (southNeighbor.AreaSize == AreaSizeEnum.WideArea)
+                            if (southNeighbor.Size == ScreenSize.Wide)
                             {
-                                switch (southNeighbor.AreaSizeQuadrant)
+                                switch (southNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2405,7 +2405,7 @@ namespace ZeldaFullEditor
                                     // │ 0│ 1│
                                     // └──┴──┘
                                     // An up transition from the right quadrant of a wide area to the bottom right quadrant of a large area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen4Large[3] = 0x2000;
                                         break;
 
@@ -2419,7 +2419,7 @@ namespace ZeldaFullEditor
                                     // │ 0│ 1│
                                     // └──┴──┘
                                     // An up transition from the right quadrant of a wide area to the bottom left quadrant of a large area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen4Large[2] = 0x1FC0;
                                         break;
                                 }
@@ -2438,7 +2438,7 @@ namespace ZeldaFullEditor
 
                         break;
 
-                    case AreaSizeEnum.WideArea:
+                    case ScreenSize.Wide:
                         // Check 5 and 6
                         ROM.WriteShort(Constants.transition_target_northExpanded + (i * 2) + 00, (ushort)((parentyPos * 0x0200) - 0x00E0)); // (ushort) is used to reduce the int to 2 bytes.
                         ROM.WriteShort(Constants.transition_target_westExpanded + (i * 2) + 00, (ushort)((parentxPos * 0x0200) - 0x0100));
@@ -2469,7 +2469,7 @@ namespace ZeldaFullEditor
                             // │ 2│ 3│->│ 0│ 1│
                             // └──┴──┘  └──┴──┘
                             // A right transition from the bottom right quadrant of a large area to the left quadrant of a wide area.
-                            if (westNeighbor.AreaSize == AreaSizeEnum.LargeArea && westNeighbor.AreaSizeQuadrant == 3)
+                            if (westNeighbor.Size == ScreenSize.Large && westNeighbor.Quadrant == ScreenQuadrant.BottomRight)
                             {
                                 byScreen1Wide[0] = 0xF060;
                             }
@@ -2481,7 +2481,7 @@ namespace ZeldaFullEditor
                             // └──┘  └──┴──┘
                             // A right transition from the bottom quadrant of a tall area to the left quadrant of a wide area.
                             // If the area to the west of the left quadrant is the bottom quadrant of a tall area:
-                            if (westNeighbor.AreaSize == AreaSizeEnum.TallArea && westNeighbor.AreaSizeQuadrant == 2)
+                            if (westNeighbor.Size == ScreenSize.Tall && westNeighbor.Quadrant == ScreenQuadrant.BottomLeft)
                             {
                                 byScreen1Wide[0] = 0xF060;
                             }
@@ -2504,9 +2504,9 @@ namespace ZeldaFullEditor
                             // │ 0│ 1│<-│ 2│ 3│
                             // └──┴──┘  └──┴──┘
                             // A left transition from the bottom left quadrant of a large area to the right quadrant of a wide area.
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (eastNeighbor.Size == ScreenSize.Large)
                             {
-                                if (eastNeighbor.AreaSizeQuadrant == 2)
+                                if (eastNeighbor.Quadrant == ScreenQuadrant.BottomLeft)
                                 {
                                     byScreen2Wide[1] = 0xF080;
                                 }
@@ -2518,9 +2518,9 @@ namespace ZeldaFullEditor
                             // │ 0│ 1│<-│ 2│
                             // └──┴──┘  └──┘
                             // A left transition from the bottom quadrant of a tall area to the right quadrant of a wide area.
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.TallArea)
+                            if (eastNeighbor.Size == ScreenSize.Tall)
                             {
-                                if (eastNeighbor.AreaSizeQuadrant == 2)
+                                if (eastNeighbor.Quadrant == ScreenQuadrant.BottomLeft)
                                 {
                                     byScreen2Wide[1] = 0xF080;
                                 }
@@ -2538,9 +2538,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap northNeighbor = scene.ow.AllMaps[i - 8];
 
-                            if (northNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (northNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (northNeighbor.AreaSizeQuadrant)
+                                switch (northNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2552,7 +2552,7 @@ namespace ZeldaFullEditor
                                     // │ 0│ 1│
                                     // └──┴──┘
                                     // A down transition from the bottom right quadrant of a large area to the right quadrant of a wide area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen3Wide[1] = 0x1800;
                                         break;
 
@@ -2567,15 +2567,15 @@ namespace ZeldaFullEditor
                                     //     └──┴──┘
                                     // A down transition from the bottom right quadrant of a large area to the left quadrant of a tall area.
                                     // If the area to the north of the left quadrant is the bottom right quadrant of a large area:
-                                    case 3:
+                                    case ScreenQuadrant.BottomRight:
                                         byScreen3Wide[0] = 0x17C0;
                                         break;
                                 }
                             }
 
-                            if (northNeighbor.AreaSize == AreaSizeEnum.WideArea)
+                            if (northNeighbor.Size == ScreenSize.Wide)
                             {
-                                switch (northNeighbor.AreaSizeQuadrant)
+                                switch (northNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2586,7 +2586,7 @@ namespace ZeldaFullEditor
                                     // └──┴──┘
                                     // A down transition from the right quadrant of a wide area to the right quadrant of a wide area.
                                     // If the area to the north of the left quadrant is the left quadrant of a wide area:
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen3Wide[1] = 0x1800;
                                         break;
 
@@ -2598,7 +2598,7 @@ namespace ZeldaFullEditor
                                     //     │ 0│ 1│
                                     //     └──┴──┘
                                     // A down transition from the right quadrant of a wide area to the left quadrant of a wide area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen3Wide[0] = 0x07C0;
                                         break;
                                 }
@@ -2616,9 +2616,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap southNeighbor = scene.ow.AllMaps[i + 8];
 
-                            if (southNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (southNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (southNeighbor.AreaSizeQuadrant)
+                                switch (southNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2630,7 +2630,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘
                                     // An up transition from the top right quadrant of a large area to the right quadrant of a wide area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen4Wide[1] = 0x1000;
                                         break;
 
@@ -2644,21 +2644,21 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│
                                     // └──┴──┘
                                     // An up transition from the top right quadrant of a large area to the left quadrant of a wide area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen4Wide[0] = 0x0FC0;
                                         break;
                                 }
                             }
 
                             // If the area to the south of the left quadrant is the right quadrant of a wide area:
-                            if (southNeighbor.AreaSize == AreaSizeEnum.WideArea)
+                            if (southNeighbor.Size == ScreenSize.Wide)
                             {
-                                if (southNeighbor.AreaSizeQuadrant == 1)
+                                if (southNeighbor.Quadrant == ScreenQuadrant.TopRight)
                                 {
                                     byScreen4Wide[0] = 0x0FC0;
                                 }
 
-                                switch (southNeighbor.AreaSizeQuadrant)
+                                switch (southNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐
                                     // │ 0│ 1│
@@ -2668,7 +2668,7 @@ namespace ZeldaFullEditor
                                     // │ 0│ 1│
                                     // └──┴──┘
                                     // An up transition from the right quadrant of a wide area to the right quadrant of a wide area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen4Wide[1] = 0x1000;
                                         break;
 
@@ -2680,7 +2680,7 @@ namespace ZeldaFullEditor
                                     // │ 0│ 1│
                                     // └──┴──┘
                                     // An up transition from the right quadrant of a wide area to the left quadrant of a wide area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen4Wide[0] = 0x0FC0;
                                         break;
                                 }
@@ -2695,7 +2695,7 @@ namespace ZeldaFullEditor
 
                         break;
 
-                    case AreaSizeEnum.TallArea:
+                    case ScreenSize.Tall:
                         // Check 5 and 6
                         ROM.WriteShort(Constants.transition_target_northExpanded + (i * 2) + 00, (ushort)((parentyPos * 0x0200) - 0x00E0)); // (ushort) is used to reduce the int to 2 bytes.
                         ROM.WriteShort(Constants.transition_target_westExpanded + (i * 2) + 00, (ushort)((parentxPos * 0x0200) - 0x0100));
@@ -2720,9 +2720,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap westNeighbor = scene.ow.AllMaps[i - 1];
 
-                            if (westNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (westNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (westNeighbor.AreaSizeQuadrant)
+                                switch (westNeighbor.Quadrant)
                                 {
                                     // ┌──┬──┐  ┌──┐
                                     // │ 0│ 1│  │ 0│
@@ -2730,7 +2730,7 @@ namespace ZeldaFullEditor
                                     // │ 2│ 3│->│ 2│
                                     // └──┴──┘  └──┘
                                     // A right transition from the bottom right quadrant of a large area to the bottom quadrant of a tall area.
-                                    case 1:
+                                    case ScreenQuadrant.TopRight:
                                         byScreen1Tall[1] = 0x0060;
                                         break;
 
@@ -2742,15 +2742,15 @@ namespace ZeldaFullEditor
                                     //          │ 2│
                                     //          └──┘
                                     // A right transition from the bottom right quadrant of a large area to the top quadrant of a tall area.
-                                    case 3:
+                                    case ScreenQuadrant.BottomRight:
                                         byScreen1Tall[0] = 0xF060;
                                         break;
                                 }
                             }
 
-                            if (westNeighbor.AreaSize == AreaSizeEnum.TallArea)
+                            if (westNeighbor.Size == ScreenSize.Tall)
                             {
-                                switch (westNeighbor.AreaSizeQuadrant)
+                                switch (westNeighbor.Quadrant)
                                 {
                                     // ┌──┐  ┌──┐
                                     // │ 0│  │ 0│
@@ -2758,7 +2758,7 @@ namespace ZeldaFullEditor
                                     // │ 2│->│ 2│
                                     // └──┘  └──┘
                                     // A right transition from the bottom quadrant of a tall area to the bottom quadrant of a tall area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen1Tall[1] = 0x0060;
                                         break;
 
@@ -2770,7 +2770,7 @@ namespace ZeldaFullEditor
                                     //       │ 2│
                                     //       └──┘
                                     // A right transition from the bottom quadrant of a tall area to the top quadrant of a tall area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen1Tall[0] = 0xF060;
                                         break;
                                 }
@@ -2788,9 +2788,9 @@ namespace ZeldaFullEditor
                         {
                             OverworldMap eastNeighbor = scene.ow.AllMaps[i + 1];
 
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.LargeArea)
+                            if (eastNeighbor.Size == ScreenSize.Large)
                             {
-                                switch (eastNeighbor.AreaSizeQuadrant)
+                                switch (eastNeighbor.Quadrant)
                                 {
                                     // ┌──┐  ┌──┬──┐
                                     // │ 0│  │ 0│ 1│
@@ -2798,7 +2798,7 @@ namespace ZeldaFullEditor
                                     // │ 2│<-│ 2│ 3│
                                     // └──┘  └──┴──┘
                                     // A left transition from the bottom left quadrant of a large area to the bottom quadrant of a tall area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen2Tall[1] = 0x0040;
                                         break;
 
@@ -2810,15 +2810,15 @@ namespace ZeldaFullEditor
                                     // │ 2│
                                     // └──┘  
                                     // A left transition from the bottom left quadrant of a large area to the top quadrant of a tall area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen2Tall[0] = 0xF040;
                                         break;
                                 }
                             }
 
-                            if (eastNeighbor.AreaSize == AreaSizeEnum.TallArea)
+                            if (eastNeighbor.Size == ScreenSize.Tall)
                             {
-                                switch (eastNeighbor.AreaSizeQuadrant)
+                                switch (eastNeighbor.Quadrant)
                                 {
                                     // ┌──┐  ┌──┐
                                     // │ 0│  │ 0│
@@ -2826,7 +2826,7 @@ namespace ZeldaFullEditor
                                     // │ 2│<-│ 2│
                                     // └──┘  └──┘
                                     // A left transition from the bottom quadrant of a tall area to the bottom quadrant of a tall area.
-                                    case 0:
+                                    case ScreenQuadrant.TopLeft:
                                         byScreen2Tall[1] = 0x0040;
                                         break;
 
@@ -2838,7 +2838,7 @@ namespace ZeldaFullEditor
                                     // │ 2│
                                     // └──┘  
                                     // A left transition from the bottom quadrant of a tall area to the top quadrant of a tall area.
-                                    case 2:
+                                    case ScreenQuadrant.BottomLeft:
                                         byScreen2Tall[0] = 0xF040;
                                         break;
                                 }
@@ -2868,7 +2868,7 @@ namespace ZeldaFullEditor
                             //    │ 2│
                             //    └──┘
                             // A down transition from the bottom right quadrant of a large area to the top quadrant of a tall area.
-                            if (northNeighbor.AreaSize == AreaSizeEnum.LargeArea && northNeighbor.AreaSizeQuadrant == 3)
+                            if (northNeighbor.Size == ScreenSize.Large && northNeighbor.Quadrant == ScreenQuadrant.BottomRight)
                             {
                                 byScreen3Tall[0] = 0x17C0;
                             }
@@ -2883,7 +2883,7 @@ namespace ZeldaFullEditor
                             //    │ 2│
                             //    └──┘
                             // A down transition from the right quadrant of a wide area to the top quadrant of a tall area.
-                            if (northNeighbor.AreaSize == AreaSizeEnum.WideArea && northNeighbor.AreaSizeQuadrant == 1)
+                            if (northNeighbor.Size == ScreenSize.Wide && northNeighbor.Quadrant == ScreenQuadrant.TopRight)
                             {
                                 byScreen3Tall[0] = 0x17C0;
                             }
@@ -2912,7 +2912,7 @@ namespace ZeldaFullEditor
                             // │ 2│ 3│
                             // └──┴──┘
                             // An up transition from the top right quadrant of a large area to the bottom quadrant of a tall area.
-                            if (southNeighbor.AreaSize == AreaSizeEnum.LargeArea && southNeighbor.AreaSizeQuadrant == 1)
+                            if (southNeighbor.Size == ScreenSize.Large && southNeighbor.Quadrant == ScreenQuadrant.TopRight)
                             {
                                 byScreen4Tall[1] = 0x1FC0;
                             }
@@ -2927,7 +2927,7 @@ namespace ZeldaFullEditor
                             // │ 0│ 1│
                             // └──┴──┘
                             // An up transition from the right quadrant of a wide area to the bottom quadrant of a tall area.
-                            if (southNeighbor.AreaSize == AreaSizeEnum.WideArea && southNeighbor.AreaSizeQuadrant == 1)
+                            if (southNeighbor.Size == ScreenSize.Wide && southNeighbor.Quadrant == ScreenQuadrant.TopRight)
                             {
                                 byScreen4Tall[1] = 0x1FC0;
                             }

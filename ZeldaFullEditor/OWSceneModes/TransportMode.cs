@@ -163,8 +163,8 @@ namespace ZeldaFullEditor.OWSceneModes
 
                 if (shifted)
                 {
-                    AreaSizeEnum areaSize = scene.ow.AllMaps[lastselectedTransport.MapID].AreaSize;
-                    if (areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.TallArea)
+                    ScreenSize areaSize = scene.ow.AllMaps[lastselectedTransport.MapID].Size;
+                    if (areaSize == ScreenSize.Large || areaSize == ScreenSize.Tall)
                     {
                         lastselectedTransport.playerY -= 512; 
                     }

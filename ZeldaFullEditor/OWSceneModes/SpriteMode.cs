@@ -93,7 +93,7 @@ namespace ZeldaFullEditor.OWSceneModes
                     mid = (byte)(scene.mapHover + scene.ow.WorldOffset);
                 }
 
-                scene.selectedFormSprite.updateMapStuff(mid, scene.ow.AllMaps[scene.ow.AllMaps[scene.mapHover + scene.ow.WorldOffset].ParentID].AreaSize);
+                scene.selectedFormSprite.updateMapStuff(mid, scene.ow.AllMaps[scene.ow.AllMaps[scene.mapHover + scene.ow.WorldOffset].ParentID].Size);
                 int gs = scene.ow.GameState;
                 scene.ow.AllSprites[gs].Add(scene.selectedFormSprite);
                 selectedSprite = scene.ow.AllSprites[gs].Last();
@@ -116,7 +116,7 @@ namespace ZeldaFullEditor.OWSceneModes
                     mapID = (byte)(scene.mapHover + scene.ow.WorldOffset);
                 }
 
-                AreaSizeEnum areaSize = scene.ow.AllMaps[scene.ow.AllMaps[scene.mapHover + scene.ow.WorldOffset].ParentID].AreaSize;
+                ScreenSize areaSize = scene.ow.AllMaps[scene.ow.AllMaps[scene.mapHover + scene.ow.WorldOffset].ParentID].Size;
 
                 if (scene.selectedFormSprite != null)
                 {
@@ -188,7 +188,7 @@ namespace ZeldaFullEditor.OWSceneModes
                     mapID = (byte)(scene.mapHover + scene.ow.WorldOffset);
                 }
 
-                scene.selectedFormSprite.updateMapStuff(mapID, scene.ow.AllMaps[scene.ow.AllMaps[scene.mapHover + scene.ow.WorldOffset].ParentID].AreaSize);
+                scene.selectedFormSprite.updateMapStuff(mapID, scene.ow.AllMaps[scene.ow.AllMaps[scene.mapHover + scene.ow.WorldOffset].ParentID].Size);
                 int gameState = scene.ow.GameState;
 
                 scene.ow.AllSprites[gameState].Add(scene.selectedFormSprite);
@@ -255,18 +255,18 @@ namespace ZeldaFullEditor.OWSceneModes
                     int maxSizeX = 512;
                     int maxSizeY = 512;
 
-                    switch (scene.ow.AllMaps[scene.ow.AllMaps[scene.selectedMap].ParentID].AreaSize)
+                    switch (scene.ow.AllMaps[scene.ow.AllMaps[scene.selectedMap].ParentID].Size)
                     {
-                        case AreaSizeEnum.LargeArea:
+                        case ScreenSize.Large:
                             maxSizeX = 1024;
                             maxSizeY = 1024;
                             break;
 
-                        case AreaSizeEnum.WideArea:
+                        case ScreenSize.Wide:
                             maxSizeX = 1024;
                             break;
 
-                        case AreaSizeEnum.TallArea:
+                        case ScreenSize.Tall:
                             maxSizeY = 1024;
                             break;
                     }

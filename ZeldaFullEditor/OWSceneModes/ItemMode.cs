@@ -97,7 +97,7 @@ namespace ZeldaFullEditor.OWSceneModes
                         mapID = (byte)(scene.mapHover + scene.ow.WorldOffset);
                     }
 
-                    selectedItem.UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].AreaSize);
+                    selectedItem.UpdateMapStuff(mapID, scene.ow.AllMaps[mapID].Size);
                     lastselectedItem = selectedItem;
                     SendItemData(lastselectedItem);
                     selectedItem = null;

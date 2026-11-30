@@ -51,12 +51,12 @@ namespace ZeldaFullEditor
 
         public void updateMapStuff(byte mapID, Overworld ow)
         {
-            AreaSizeEnum areaSize = ow.AllMaps[mapID].AreaSize;
+            ScreenSize areaSize = ow.AllMaps[mapID].Size;
             int areaSizeX = 256;
             int areaSizeY = 256;
 
-            areaSizeX = areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.WideArea ? 768 : 256;
-            areaSizeY = areaSize == AreaSizeEnum.LargeArea || areaSize == AreaSizeEnum.TallArea ? 768 : 256;
+            areaSizeX = areaSize == ScreenSize.Large || areaSize == ScreenSize.Wide ? 768 : 256;
+            areaSizeY = areaSize == ScreenSize.Large || areaSize == ScreenSize.Tall ? 768 : 256;
 
             MapID = mapID;
             var mapx = (mapID & 7) << 9;

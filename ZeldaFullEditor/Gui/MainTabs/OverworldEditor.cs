@@ -214,7 +214,7 @@ namespace ZeldaFullEditor.Gui
             OWProperty_MainPalette.HexValue = map.MainPalette;
             OWProperty_SubscreenOverlay.HexValue = map.SubscreenOverlay;
 
-            AreaSizeComboBox.SelectedIndex = (int)map.AreaSize;
+            AreaSizeComboBox.SelectedIndex = (int)map.Size;
             leftmosaicCheckbox.Checked = map.Mosaic.Left;
             rightmosaicCheckbox.Checked = map.Mosaic.Right;
             topmosaicCheckbox.Checked = map.Mosaic.Up;
@@ -344,7 +344,7 @@ namespace ZeldaFullEditor.Gui
 
             mapParent.BuildMap();
 
-            if (mapParent.AreaSize == AreaSizeEnum.WideArea || mapParent.AreaSize == AreaSizeEnum.LargeArea)
+            if (mapParent.Size == ScreenSize.Wide || mapParent.Size == ScreenSize.Large)
             {
                 scene.ow.AllMaps[mapParent.Index + 1].GFX = mapParent.GFX;
                 scene.ow.AllMaps[mapParent.Index + 1].TileGFX0 = mapParent.TileGFX0;
@@ -364,7 +364,7 @@ namespace ZeldaFullEditor.Gui
                 scene.ow.AllMaps[mapParent.Index + 1].BuildMap();
             }
 
-            if (mapParent.AreaSize == AreaSizeEnum.TallArea || mapParent.AreaSize == AreaSizeEnum.LargeArea)
+            if (mapParent.Size == ScreenSize.Tall || mapParent.Size == ScreenSize.Large)
             {
                 scene.ow.AllMaps[mapParent.Index + 8].GFX = mapParent.GFX;
                 scene.ow.AllMaps[mapParent.Index + 8].TileGFX0 = mapParent.TileGFX0;
@@ -384,7 +384,7 @@ namespace ZeldaFullEditor.Gui
                 scene.ow.AllMaps[mapParent.Index + 8].BuildMap();
             }
 
-            if (mapParent.AreaSize == AreaSizeEnum.LargeArea)
+            if (mapParent.Size == ScreenSize.Large)
             {
                 scene.ow.AllMaps[mapParent.Index + 9].GFX = mapParent.GFX;
                 scene.ow.AllMaps[mapParent.Index + 9].TileGFX0 = mapParent.TileGFX0;
@@ -1330,14 +1330,14 @@ namespace ZeldaFullEditor.Gui
             }
 
             int parentID = scene.ow.AllMaps[scene.selectedMap].ParentID;
-            bool success = UpdateAreaSize(parentID, (AreaSizeEnum)AreaSizeComboBox.SelectedIndex, scene.ow.AllMaps[parentID].AreaSize);
+            bool success = UpdateAreaSize(parentID, (ScreenSize)AreaSizeComboBox.SelectedIndex, scene.ow.AllMaps[parentID].Size);
             if (success)
             {
-                SendLargeMapChanged(parentID, (AreaSizeEnum)AreaSizeComboBox.SelectedIndex);
+                SendLargeMapChanged(parentID, (ScreenSize)AreaSizeComboBox.SelectedIndex);
             }
         }
 
-        public bool UpdateAreaSize(int mapID, AreaSizeEnum newAreaSize, AreaSizeEnum oldAreaSize)
+        public bool UpdateAreaSize(int mapID, ScreenSize newAreaSize, ScreenSize oldAreaSize)
         {
             if (newAreaSize == oldAreaSize)
             {
@@ -1349,19 +1349,19 @@ namespace ZeldaFullEditor.Gui
             List<int> areasToCheck = new List<int>();
             switch (newAreaSize)
             {
-                case AreaSizeEnum.LargeArea:
+                case ScreenSize.Large:
                     areasToCheck.Add(1);
                     areasToCheck.Add(8);
                     areasToCheck.Add(9);
 
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     areasToCheck.Add(1);
 
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     areasToCheck.Add(8);
 
                     break;
@@ -1374,7 +1374,7 @@ namespace ZeldaFullEditor.Gui
             foreach (int area in areasToCheck)
             {
                 OverworldMap currentArea = scene.ow.AllMaps[mapID + area];
-                if (currentArea.AreaSize != AreaSizeEnum.SmallArea)
+                if (currentArea.Size != ScreenSize.Small)
                 {
                     if (currentArea.ParentID != scene.ow.AllMaps[mapID].ParentID)
                     {
@@ -1411,19 +1411,19 @@ namespace ZeldaFullEditor.Gui
             List<int> areasToReset = new List<int>();
             switch (oldAreaSize)
             {
-                case AreaSizeEnum.LargeArea:
+                case ScreenSize.Large:
                     areasToReset.Add(1);
                     areasToReset.Add(8);
                     areasToReset.Add(9);
 
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     areasToReset.Add(1);
 
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     areasToReset.Add(8);
 
                     break;
@@ -1432,43 +1432,43 @@ namespace ZeldaFullEditor.Gui
             // Set the parent and old children area sizes to small just in case.
             foreach (int area in areasToReset)
             {
-                scene.ow.AllMaps[mapID + area].SetAreaSize(AreaSizeEnum.SmallArea);
+                scene.ow.AllMaps[mapID + area].SetAreaSize(ScreenSize.Small);
             }
 
             // Setup the areas that need to be added to the new parent area.
-            List<(int offset, int parentOffset)> areasToAdd = new List<(int, int)>();
+            List<(int offset, ScreenQuadrant parentOffset)> areasToAdd = new List<(int, ScreenQuadrant)>();
             switch (newAreaSize)
             {
-                case AreaSizeEnum.SmallArea:
-                    areasToAdd.Add((0, 0));
+                case ScreenSize.Small:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
 
                     break;
 
-                case AreaSizeEnum.LargeArea:
-                    areasToAdd.Add((0, 0));
-                    areasToAdd.Add((1, 1));
-                    areasToAdd.Add((8, 2));
-                    areasToAdd.Add((9, 3));
+                case ScreenSize.Large:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
+                    areasToAdd.Add((1, ScreenQuadrant.TopRight));
+                    areasToAdd.Add((8, ScreenQuadrant.BottomLeft));
+                    areasToAdd.Add((9, ScreenQuadrant.BottomRight));
 
                     break;
 
-                case AreaSizeEnum.WideArea:
-                    areasToAdd.Add((0, 0));
-                    areasToAdd.Add((1, 1));
+                case ScreenSize.Wide:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
+                    areasToAdd.Add((1, ScreenQuadrant.TopRight));
 
                     break;
 
-                case AreaSizeEnum.TallArea:
-                    areasToAdd.Add((0, 0));
-                    areasToAdd.Add((8, 2));
+                case ScreenSize.Tall:
+                    areasToAdd.Add((0, ScreenQuadrant.TopLeft));
+                    areasToAdd.Add((8, ScreenQuadrant.BottomLeft));
 
                     break;
             }
 
             // Set the parent and new children area sizes to the new size.
-            foreach ((int offset, int parentOffset) area in areasToAdd)
+            foreach ((int offset, ScreenQuadrant parentOffset) area in areasToAdd)
             {
-                scene.ow.AllMaps[mapID + area.offset].SetAreaSize(newAreaSize, (byte)mapID, (byte)area.parentOffset);
+                scene.ow.AllMaps[mapID + area.offset].SetAreaSize(newAreaSize, (byte)mapID, area.parentOffset);
             }
 
             // TODO: I don't think this is needed but double check.
@@ -1477,7 +1477,7 @@ namespace ZeldaFullEditor.Gui
             Console.WriteLine("Updating object locations…");
 
             // Move all of the overworld objects to their non parent areas.
-            if (oldAreaSize != AreaSizeEnum.SmallArea)
+            if (oldAreaSize != ScreenSize.Small)
             {
                 // If the area was a small one, there will not be any objects to move back.
 
@@ -2061,7 +2061,7 @@ namespace ZeldaFullEditor.Gui
             scene.ow.AllMaps[parentID].Mosaic = tempMosaic;
         }
 
-        public void SendLargeMapChanged(int m, AreaSizeEnum areaSize)
+        public void SendLargeMapChanged(int m, ScreenSize areaSize)
         {
             if (!NetZS.connected)
             {
@@ -2318,7 +2318,7 @@ namespace ZeldaFullEditor.Gui
                     scene.entranceMode.lastselectedEntrance.X = (ushort)owentrance_property_x.HexValue;
                     scene.entranceMode.lastselectedEntrance.Y = (ushort)owentrance_property_y.HexValue;
 
-                    scene.entranceMode.lastselectedEntrance.UpdateMapStuff(scene.exitmode.lastselectedExit.MapID, scene.ow.AllMaps[scene.entranceMode.lastselectedEntrance.MapID].AreaSize);
+                    scene.entranceMode.lastselectedEntrance.UpdateMapStuff(scene.exitmode.lastselectedExit.MapID, scene.ow.AllMaps[scene.entranceMode.lastselectedEntrance.MapID].Size);
                     string tname = "OW[" + owentrancesListbox.SelectedIndex.ToString("X2") + "] -> UW";
                     foreach (DataRoom dataRoom in ROMStructure.dungeonsRoomList)
                     {

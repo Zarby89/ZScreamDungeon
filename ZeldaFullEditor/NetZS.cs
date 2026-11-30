@@ -728,8 +728,8 @@ namespace ZeldaFullEditor.Properties
             buffer.ReadByte(); // cmd id 12
             buffer.ReadByte(); // user id
             int map = buffer.ReadInt(); // unique id
-            AreaSizeEnum oldAreaSize = form.overworldEditor.scene.ow.AllMaps[map].AreaSize;
-            form.overworldEditor.UpdateAreaSize(map, (AreaSizeEnum)buffer.ReadByte(), oldAreaSize);
+            ScreenSize oldAreaSize = form.overworldEditor.scene.ow.AllMaps[map].Size;
+            form.overworldEditor.UpdateAreaSize(map, (ScreenSize)buffer.ReadByte(), oldAreaSize);
         }
 
         private void ReceivedMapProperties(NetIncomingMessage im)
@@ -755,7 +755,7 @@ namespace ZeldaFullEditor.Properties
 
                 owmap.BuildMap();
 
-                if (owmap.AreaSize == AreaSizeEnum.WideArea || owmap.AreaSize == AreaSizeEnum.LargeArea)
+                if (owmap.Size == ScreenSize.Wide || owmap.Size == ScreenSize.Large)
                 {
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 1].GFX = owmap.GFX;
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 1].SpriteGFX = owmap.SpriteGFX;
@@ -765,7 +765,7 @@ namespace ZeldaFullEditor.Properties
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 1].BuildMap();
                 }
 
-                if (owmap.AreaSize == AreaSizeEnum.TallArea || owmap.AreaSize == AreaSizeEnum.LargeArea)
+                if (owmap.Size == ScreenSize.Tall || owmap.Size == ScreenSize.Large)
                 {
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 8].GFX = owmap.GFX;
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 8].SpriteGFX = owmap.SpriteGFX;
@@ -775,7 +775,7 @@ namespace ZeldaFullEditor.Properties
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 8].BuildMap();
                 }
 
-                if (owmap.AreaSize == AreaSizeEnum.LargeArea)
+                if (owmap.Size == ScreenSize.Large)
                 {
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 9].GFX = owmap.GFX;
                     form.overworldEditor.scene.ow.AllMaps[owmap.Index + 9].SpriteGFX = owmap.SpriteGFX;

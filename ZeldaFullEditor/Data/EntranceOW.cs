@@ -102,7 +102,7 @@ namespace ZeldaFullEditor
         ///     Updates certain entrance properties based on the given area map ID.
         /// </summary>
         /// <param name="mapID"> The ID of the area map. </param>
-        public void UpdateMapStuff(short mapID, AreaSizeEnum areaSize)
+        public void UpdateMapStuff(short mapID, ScreenSize areaSize)
         {
             MapID = mapID;
 
@@ -121,16 +121,16 @@ namespace ZeldaFullEditor
             // If we are on a large map:
             switch (areaSize)
             {
-                case AreaSizeEnum.SmallArea:
+                case ScreenSize.Small:
                     AreaX = AreaX.Clamp(0, 31);
                     AreaY = AreaY.Clamp(0, 31);
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     AreaY = AreaY.Clamp(0, 31);
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     AreaX = AreaX.Clamp(0, 31);
                     break;
             }

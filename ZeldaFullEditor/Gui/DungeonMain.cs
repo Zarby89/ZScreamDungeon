@@ -4630,7 +4630,7 @@ namespace ZeldaFullEditor
             }
 
             // TODO: This may need to be updated to reflect the new area sizes, but I'm unsure how to do that, ask Zarby.
-            if (oweditor2.scene.ow.AllMaps[oweditor2.scene.selectedMap].AreaSize != AreaSizeEnum.SmallArea)
+            if (oweditor2.scene.ow.AllMaps[oweditor2.scene.selectedMap].Size != ScreenSize.Small)
             {
                 Console.Write("Is large map");
                 selectedMap = oweditor2.scene.selectedMap + 1;
@@ -6687,19 +6687,19 @@ namespace ZeldaFullEditor
             colorpal.Entries[10 + (7 * 16)] = colorShade3;
 
             parentMap.GFXBitmap.Palette = colorpal;
-            switch (parentMap.AreaSize)
+            switch (parentMap.Size)
             {
-                case AreaSizeEnum.LargeArea:
+                case ScreenSize.Large:
                     overworldEditor.overworld.AllMaps[overworldEditor.scene.selectedMapParent + 1].GFXBitmap.Palette = colorpal;
                     overworldEditor.overworld.AllMaps[overworldEditor.scene.selectedMapParent + 8].GFXBitmap.Palette = colorpal;
                     overworldEditor.overworld.AllMaps[overworldEditor.scene.selectedMapParent + 9].GFXBitmap.Palette = colorpal;
                     break;
 
-                case AreaSizeEnum.WideArea:
+                case ScreenSize.Wide:
                     overworldEditor.overworld.AllMaps[overworldEditor.scene.selectedMapParent + 1].GFXBitmap.Palette = colorpal;
                     break;
 
-                case AreaSizeEnum.TallArea:
+                case ScreenSize.Tall:
                     overworldEditor.overworld.AllMaps[overworldEditor.scene.selectedMapParent + 8].GFXBitmap.Palette = colorpal;
                     break;
             }
