@@ -1,9 +1,4 @@
-  lorom
-  
-!ADD = "CLC : ADC"
-!SUB = "SEC : SBC"
-!BLT = "BCC"
-!BGE = "BCS"
+﻿  lorom
 
 ;Load Overworld Sprites hook
   org $09C4AC

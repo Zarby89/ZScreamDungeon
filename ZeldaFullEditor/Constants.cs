@@ -47,6 +47,7 @@
         public const int Tile16EdiorBitmapSizex2 = Tile16EdiorBitmapSize * 2;
 
         public const int VanillaROMSize = 0x10_0000;
+        public const int RomHeaderSize = 0x200;
 
 		// TODO zarby stop making magic numbers
 		public const int IDKZarby = 0x054727;

@@ -6726,7 +6726,7 @@ namespace ZeldaFullEditor
         }
 
         private void uploadVanillaCopyToolStripMenuItem_Click(object? sender, EventArgs e) {
-            VanillaROM.SetVanillaROM();
+            VanillaROM.TryLoadVanilla();
         }
 
         private void applyFastROMToolStripMenuItem_Click(object? sender, EventArgs e) {
@@ -6742,7 +6742,6 @@ namespace ZeldaFullEditor
                     "Perhaps your ROM has already been adjusted."
                 );
             } else {
-
                 UIText.ShowNotice(
                     $"Successfully adjusted {count} known address{(count == 1 ? "" : "es")} for FastROM",
                     "Success"
