@@ -1045,7 +1045,7 @@ namespace ZeldaFullEditor
             mapPicturebox.Refresh();
 
             int compsize = 0;
-            byte[] dcompData = ZCompressLibrary.Decompress.ALTTPDecompressOverworld(ROM.ReadBlock(Constants.Sprite_DamageTaken, 0x1000), 0, 0x1000, ref compsize);
+            byte[] dcompData = ZCompressLibrary.Decompress.ALTTPDecompressOverworld([..ROM.ReadBlock(Constants.Sprite_DamageTaken, 0x1000)], 0, 0x1000, ref compsize);
             for(int i = 0; i < dcompData.Length; i++)
             {
                 DungeonsData.SpriteDamageTaken[i] = dcompData[i];
@@ -1056,9 +1056,9 @@ namespace ZeldaFullEditor
                 DungeonsData.SpriteProperties.Add(new SpriteProperty((byte)i));
             }
 
-            DungeonsData.GlobalDamages = ROM.ReadBlock(Constants.DamageClass, 0x80);
+            DungeonsData.GlobalDamages = [..ROM.ReadBlock(Constants.DamageClass, 0x80)];
 
-            DungeonsData.BumpDamagesGroup = ROM.ReadBlock(Constants.BumpDamageGroups, 30);
+            DungeonsData.BumpDamagesGroup = [..ROM.ReadBlock(Constants.BumpDamageGroups, 30)];
             // TODO: We should probably move this to a better spot and include all the save settings but this will work for now.
             if (ROM.DATA[Constants.OverworldCustomAreaSpecificBGEnabled] != 0x00)
             {

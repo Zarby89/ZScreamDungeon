@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -48,7 +49,7 @@ namespace ZeldaFullEditor
 			Write(addr, value, true, info.Text);
 		}
 
-		public static void Write(int addr, byte value, bool log = true, string info = null)
+		public static void Write(int addr, byte value, bool log = true, string? info = null)
 		{
 			DATA[addr] = value;
 			AdjustBlock(addr + 1);
@@ -66,7 +67,7 @@ namespace ZeldaFullEditor
 			Write(addr, value, true, info.Text);
 		}
 
-		public static void Write(int addr, byte[] value, bool log = true, string info = null)
+		public static void Write(int addr, byte[] value, bool log = true, string? info = null)
 		{
 			AdjustBlock(addr + value.Length);
 
@@ -81,7 +82,7 @@ namespace ZeldaFullEditor
 			}
 		}
 
-		public static void WriteLong(int addr, int value, bool log = true, string info = null)
+		public static void WriteLong(int addr, int value, bool log = true, string? info = null)
 		{
 			DATA[addr] = (byte) value;
 			DATA[addr + 1] = (byte) (value >> 8);
@@ -102,12 +103,11 @@ namespace ZeldaFullEditor
 			WriteShort(addr, value, true, w.Text);
 		}
 
-		public static void WriteShort(int addr, int value, bool log = true, string info = null)
+		public static void WriteShort(int addr, int value, bool log = true, string? info = null)
 		{
-			DATA[addr] = (byte) value;
-			DATA[addr + 1] = (byte) (value >> 8);
+            BinaryPrimitives.WriteUInt16LittleEndian(DATA.AsSpan(addr), (ushort) value);
 
-			AdjustBlock(addr + 2);
+            AdjustBlock(addr + 2);
 
 			if (AdvancedLogs && log)
 			{
@@ -124,40 +124,34 @@ namespace ZeldaFullEditor
 
 		public static Tile16 ReadTile16(int addr)
 		{
-			ushort t1 = (ushort) ((DATA[addr + 1] << 8) | DATA[addr]);
-			ushort t2 = (ushort) ((DATA[addr + 3] << 8) | DATA[addr + 2]);
-			ushort t3 = (ushort) ((DATA[addr + 5] << 8) | DATA[addr + 4]);
-			ushort t4 = (ushort) ((DATA[addr + 7] << 8) | DATA[addr + 6]);
-			return new Tile16((ulong) ((t1 << 48) | (t2 << 32) | (t3 << 16) | t4));
+            ulong read = BinaryPrimitives.ReadUInt64LittleEndian(DATA.AsSpan(addr));
+            return new Tile16(read);
 		}
 
 		public static ushort ReadShort(int addr)
 		{
-			return (ushort) ((DATA[addr + 1] << 8) | DATA[addr]);
-		}
+			return BinaryPrimitives.ReadUInt16LittleEndian(DATA.AsSpan(addr));
+        }
 
 		public static short ReadRealShort(int addr)
 		{
-			return (short) ((DATA[addr + 1] << 8) | DATA[addr]);
-		}
+			return BinaryPrimitives.ReadInt16LittleEndian(DATA.AsSpan(addr));
+        }
 
 		public static byte ReadByte(int addr)
 		{
 			return DATA[addr];
 		}
 
-		public static byte[] ReadBlock(int addr, int length)
+		public static Span<byte> ReadBlock(int addr, int length)
 		{
-			byte[] arr = new byte[length];
-			Array.Copy(DATA, addr, arr, 0, length);
-
-			return arr;
+			return DATA.AsSpan(addr, length);
 		}
 
 		public static short ReadReverseShort(int addr)
 		{
-			return (short) ((DATA[addr] << 8) | DATA[addr + 1]);
-		}
+			return BinaryPrimitives.ReadInt16BigEndian(DATA.AsSpan(addr));
+        }
 
 		public static void SaveLogs()
 		{
