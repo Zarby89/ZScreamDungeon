@@ -1,7 +1,4 @@
-﻿using System;
-using static ZeldaFullEditor.OverworldMap;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     public class TransportOW
     {

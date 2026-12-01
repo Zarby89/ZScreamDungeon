@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using ZeldaFullEditor.Data;
+﻿using ZeldaFullEditor.Data;
 
 namespace ZeldaFullEditor
 {

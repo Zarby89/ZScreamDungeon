@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.ObjectModel;
-using System.IO;
+﻿using System.Collections.ObjectModel;
 using System.IO.IsolatedStorage;
-using System.Linq;
-using System.Windows.Forms;
 
 namespace ZeldaFullEditor {
 	// TODO allow headered ROMs to work by trimming the header

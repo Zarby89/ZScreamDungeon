@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     /// <summary>
     ///     An object containing data about each dungeon map.

@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace ZeldaFullEditor.Data
+﻿namespace ZeldaFullEditor.Data
 {
     /// <summary>
     ///		A list of default names and values for objects within the game.

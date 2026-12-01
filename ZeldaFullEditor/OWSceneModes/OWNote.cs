@@ -1,8 +1,4 @@
-﻿using System;
-using System.Drawing;
-using System.Linq;
-
-namespace ZeldaFullEditor.OWSceneModes
+﻿namespace ZeldaFullEditor.OWSceneModes
 {
     public class OWNote
     {

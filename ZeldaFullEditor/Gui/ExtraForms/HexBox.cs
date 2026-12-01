@@ -1,7 +1,5 @@
-﻿using System;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 
 namespace ZeldaFullEditor.Gui.ExtraForms
 {

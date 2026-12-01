@@ -1,7 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
-
-namespace ZeldaFullEditor.Gui.ExtraForms
+﻿namespace ZeldaFullEditor.Gui.ExtraForms
 {
     public partial class OWMusicForm : Form
     {

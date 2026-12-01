@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace ZeldaFullEditor.Data
+﻿namespace ZeldaFullEditor.Data
 {
     public static class DungeonOverlays
     {

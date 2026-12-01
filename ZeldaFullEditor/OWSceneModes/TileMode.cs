@@ -1,9 +1,6 @@
-﻿using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing;
+﻿using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.Globalization;
-using System.Windows.Forms;
 using Lidgren.Network;
 using ZeldaFullEditor.Properties;
 

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Drawing;
-using static ZeldaFullEditor.OverworldMap;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     [Serializable]
     public class Sprite

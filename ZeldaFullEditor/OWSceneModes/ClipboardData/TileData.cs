@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace ZeldaFullEditor.OWSceneModes.ClipboardData
+﻿namespace ZeldaFullEditor.OWSceneModes.ClipboardData
 {
     [Serializable]
     public class TileData

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
-using static ZeldaFullEditor.OverworldMap;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     /// <summary>
     ///     A data class containing all the info for oveworld exits.

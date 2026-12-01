@@ -1,6 +1,4 @@
-﻿using static ZeldaFullEditor.OverworldMap;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     /// <summary>
     ///     A data class containing data for individual dungeon pot or overworld items.

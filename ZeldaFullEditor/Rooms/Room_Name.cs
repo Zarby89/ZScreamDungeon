@@ -1,5 +1,4 @@
-﻿using System.IO;
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
 
     public static class Room_Name

@@ -1,6 +1,4 @@
-﻿using System.Drawing;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     /// <summary>
     ///     This is a class to hold all addresses, "magic numbers", and other constants used accross the editor.

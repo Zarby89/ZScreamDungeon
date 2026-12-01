@@ -1,6 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
-using ZeldaFullEditor.Data;
+﻿using ZeldaFullEditor.Data;
 
 namespace ZeldaFullEditor.Gui.MainTabs
 {

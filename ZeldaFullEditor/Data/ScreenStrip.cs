@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     class ScreenStrip
     {

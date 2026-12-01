@@ -5,7 +5,6 @@ using System.Runtime.InteropServices;
 using ZeldaFullEditor.Gui;
 using ZeldaFullEditor.OWSceneModes;
 using ZeldaFullEditor.Properties;
-using static ZeldaFullEditor.OverworldMap;
 
 namespace ZeldaFullEditor
 {

@@ -1,12 +1,8 @@
-﻿using System;
-using System.Drawing;
-using System.Drawing.Drawing2D;
+﻿using System.Drawing.Drawing2D;
 using System.Globalization;
-using System.Windows.Forms;
 using Lidgren.Network;
 using ZeldaFullEditor.Gui.ExtraForms;
 using ZeldaFullEditor.Properties;
-using static ZeldaFullEditor.OverworldMap;
 
 namespace ZeldaFullEditor.OWSceneModes
 {

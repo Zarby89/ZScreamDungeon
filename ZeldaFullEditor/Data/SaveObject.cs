@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     /// <summary>
     ///     A data class containing data for individual dungeon sprites, objects, and pot items when saving.

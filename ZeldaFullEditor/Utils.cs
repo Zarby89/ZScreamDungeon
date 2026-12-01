@@ -1,8 +1,4 @@
-﻿using System;
-using System.Drawing;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Windows.Forms;
+﻿using System.Runtime.CompilerServices;
 
 namespace ZeldaFullEditor
 {

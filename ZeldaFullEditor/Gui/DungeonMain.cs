@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
-using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
-using System.IO;
-using System.Linq;
 using System.Net;
 using System.Runtime.InteropServices;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
-using System.Threading;
-using System.Windows.Forms;
 using Lidgren.Network;
 using Microsoft.VisualBasic;
 using ZeldaFullEditor.Data;
@@ -21,7 +13,6 @@ using ZeldaFullEditor.Gui;
 using ZeldaFullEditor.Gui.ExtraForms;
 using ZeldaFullEditor.Gui.MainTabs;
 using ZeldaFullEditor.Properties;
-using static ZeldaFullEditor.OverworldMap;
 using static ZeldaFullEditor.Room_Object;
 
 namespace ZeldaFullEditor

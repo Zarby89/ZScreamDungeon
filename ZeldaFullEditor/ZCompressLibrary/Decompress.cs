@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace ZCompressLibrary
+﻿namespace ZCompressLibrary
 {
     public static class Decompress
     {

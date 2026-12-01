@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace ZeldaFullEditor.Data
+﻿namespace ZeldaFullEditor.Data
 {
     [System.ComponentModel.DefaultBindingProperty]
     public class SpriteProperty

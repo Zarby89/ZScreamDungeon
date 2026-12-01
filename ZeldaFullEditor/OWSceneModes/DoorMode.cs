@@ -1,6 +1,4 @@
-﻿using System.Windows.Forms;
-
-namespace ZeldaFullEditor.OWSceneModes
+﻿namespace ZeldaFullEditor.OWSceneModes
 {
     public class DoorMode
     {

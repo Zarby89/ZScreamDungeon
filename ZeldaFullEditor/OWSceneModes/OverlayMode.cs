@@ -1,6 +1,4 @@
-﻿using System.Drawing;
-using System.Drawing.Imaging;
-using System.Windows.Forms;
+﻿using System.Drawing.Imaging;
 using Lidgren.Network;
 using ZeldaFullEditor.Properties;
 

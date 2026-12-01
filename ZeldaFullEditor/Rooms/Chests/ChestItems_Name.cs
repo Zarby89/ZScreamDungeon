@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     [Serializable]
     public static class ChestItems_Name

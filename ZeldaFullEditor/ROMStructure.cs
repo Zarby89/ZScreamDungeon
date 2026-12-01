@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     public static class ROMStructure
     {

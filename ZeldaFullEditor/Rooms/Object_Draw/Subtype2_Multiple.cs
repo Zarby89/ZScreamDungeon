@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace ZeldaFullEditor
+﻿namespace ZeldaFullEditor
 {
     [Serializable]
     public class Subtype2_Multiple : Room_Object

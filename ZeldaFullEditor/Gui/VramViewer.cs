@@ -1,6 +1,4 @@
-﻿using System.Drawing;
-using System.Windows.Forms;
-using System.Drawing.Imaging;
+﻿using System.Drawing.Imaging;
 
 namespace ZeldaFullEditor.Gui
 {

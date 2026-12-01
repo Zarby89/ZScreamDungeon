@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace ZCompressLibrary
+﻿namespace ZCompressLibrary
 {
     internal class compression_piece
     {
