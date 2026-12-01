@@ -1,4 +1,7 @@
-﻿using static ZeldaFullEditor.Room_Object;
+﻿using System.Runtime.CompilerServices;
+using System.Runtime.Serialization.Formatters.Binary;
+using System.Text;
+using static ZeldaFullEditor.Room_Object;
 
 namespace ZeldaFullEditor
 {
@@ -6,14 +9,13 @@ namespace ZeldaFullEditor
     public class Room : ICloneable
     {
         //List<SpriteName> stringtodraw = new List<SpriteName>();
-        public int index;
-        public short RoomID => (short) index;
+        public int RoomID;
         int header_location;
         public bool has_changed = false;
         public string name;
 
-        public bool light;
-        public byte[] blocks = new byte[16];
+        public bool light => bg2 is Background2.DarkRoom;
+        public InlineArray16<byte> blocks;
         public List<Chest> chest_list = new List<Chest>();
         public List<Room_Object> tilesObjects = new List<Room_Object>();
         public byte[] collisionMap = new byte[4096];
@@ -22,20 +24,9 @@ namespace ZeldaFullEditor
         public List<object> selectedObject = new List<object>();
         public List<Room_Object> tilesLayoutObjects = new List<Room_Object>();
         public bool objectInitialized = false;
-        public bool onlyLayout = false;
 
-        public string fromExported = "";
-		public Color RoomColor => GFX.LoadDungeonPalette(_palette)[4, 2];
-		public bool IsEmpty => tilesObjects.Count == 0;
-
-
-		private byte _layout;
-        private byte _floor1;
-        private byte _floor2;
-        private byte _blockset;
-        private byte _spriteset;
-        private byte _palette;
-        private Background2 _bg2;
+        public Color RoomColor => GFX.LoadDungeonPalette(palette)[4, 2];
+        public bool IsEmpty => tilesObjects.Count == 0;
 
         public TagKey tag1 { get; set; }
 
@@ -45,153 +36,99 @@ namespace ZeldaFullEditor
 
         public EffectKey effect { get; set; }
 
-        private byte _holewarp;
-        private byte _holewarp_plane;
-
-        private short _messageid;
-
         public bool damagepit { get; set; }
 
         public bool sortsprites { get; set; }
 
-        public byte[] staircase_rooms = new byte[4];
+        public InlineArray4<byte> staircase_rooms;
 
-        private byte[] staircase_plane = new byte[4];
+        private InlineArray4<byte> staircase_plane;
 
-        short[] stairsObjects = new short[] { 0x139, 0x138, 0x13B, 0x12E, 0x12D };
+        static short[] stairsObjects => [ 0x139, 0x138, 0x13B, 0x12E, 0x12D ];
+
         public List<StaircaseRoom> staircaseRooms = new List<StaircaseRoom>();
-
-        public int roomSize = 0;
 
         public List<CollisionRectangle> collision_rectangles = new List<CollisionRectangle>();
 
         public byte layout
         {
-            get => _layout;
-            set => _layout = Utils.Clamp(value, 0, 7);
+            get;
+            set => field = byte.Clamp(value, 0, 7);
         }
 
         public byte floor1
         {
-            get => _floor1;
-            set => _floor1 = Utils.Clamp(value, 0, 15);
+            get;
+            set => field = byte.Clamp(value, 0, 15);
         }
 
         public byte floor2
         {
-            get => _floor2;
-            set => _floor2 = Utils.Clamp(value, 0, 15);
+            get;
+            set => field = byte.Clamp(value, 0, 15);
         }
 
         public byte blockset
         {
-            get => _blockset;
-            set => _blockset = Utils.Clamp(value, 0, 23);
+            get;
+            set => field = byte.Clamp(value, 0, 23);
         }
 
         public byte spriteset
         {
-            get => _spriteset;
-            set => _spriteset = Utils.Clamp(value, 0, 64);
+            get;
+            set => field = byte.Clamp(value, 0, 64);
         }
 
         public byte palette
         {
-            get => _palette;
-            set => _palette = Utils.Clamp(value, 0, 71);
+            get;
+            set => field = byte.Clamp(value, 0, 71);
         }
 
         public Background2 bg2
         {
-            get => _bg2;
-            set
-            {
-                _bg2 = value;
-                if (_bg2 == Background2.DarkRoom)
-                {
-                    light = true;
-                }
-                else
-                {
-                    light = false;
-                }
-            }
+            get;
+            set;
         }
 
         public short messageid
         {
-            get => _messageid;
-            set => _messageid = Utils.Clamp(value, 0, 397);
+            get;
+            set => field = short.Clamp(value, 0, 397);
         }
 
         public byte holewarp
         {
-            get => _holewarp;
-            set => _holewarp = Utils.Clamp(value, 0, 255);
+            get;
+            set => field = byte.Clamp(value, 0, 255);
         }
 
-        public byte staircase1
-        {
-            get => staircase_rooms[0];
-            set => staircase_rooms[0] = Utils.Clamp(value, 0, 255);
-        }
+        public ref byte staircase1 => ref staircase_rooms[0];
 
-        public byte staircase2
-        {
-            get => staircase_rooms[1];
-            set => staircase_rooms[1] = Utils.Clamp(value, 0, 255);
-        }
+        public ref byte staircase2 => ref staircase_rooms[1];
 
-        public byte staircase3
-        {
-            get => staircase_rooms[2];
-            set => staircase_rooms[2] = Utils.Clamp(value, 0, 255);
-        }
+        public ref byte staircase3 => ref staircase_rooms[2];
 
-        public byte staircase4
-        {
-            get => staircase_rooms[3];
-            set => staircase_rooms[3] = Utils.Clamp(value, 0, 255);
-        }
+        public ref byte staircase4 => ref staircase_rooms[3];
 
-        public byte holewarp_plane
-        {
-            get => _holewarp_plane;
-            set => _holewarp_plane = value;
-        }
+        public byte holewarp_plane { get; set; }
 
-        public byte staircase1Plane
-        {
-            get => staircase_plane[0];
-            set => staircase_plane[0] = value;
-        }
+        public ref byte staircase1Plane => ref staircase_plane[0];
 
-        public byte staircase2Plane
-        {
-            get => staircase_plane[1];
-            set => staircase_plane[1] = value;
-        }
+        public ref byte staircase2Plane => ref staircase_plane[1];
 
-        public byte staircase3Plane
-        {
-            get => staircase_plane[2];
-            set => staircase_plane[2] = value;
-        }
+        public ref byte staircase3Plane => ref staircase_plane[2];
 
-        public byte staircase4Plane
-        {
-            get => staircase_plane[3];
-            set => staircase_plane[3] = value;
-        }
+        public ref byte staircase4Plane => ref staircase_plane[3];
 
-        public Room(int index, string fromExported = "")
+        public Room(int index, string? fromExported = null)
         {
-            this.fromExported = fromExported;
-            this.index = index;
+            RoomID = index;
             loadHeader();
             loadLayoutObjects();
 
-            if (fromExported != "")
+            if (fromExported is not null)
             {
                 Console.WriteLine(fromExported + "\\ExportedRooms\\" + "room" + index.ToString("D3") + ".bin");
 
@@ -216,11 +153,7 @@ namespace ZeldaFullEditor
                 loadTilesObjects();
             }
 
-            for (int i = 0; i < 4096; i++)
-            {
-                collisionMap[i] = 0xFF; // Null byte
-            }
-
+            collisionMap.AsSpan().Fill(0xFF);
             addSprites();
             addBlocks();
             addTorches();
@@ -228,12 +161,12 @@ namespace ZeldaFullEditor
             addPotsItems();
             isdamagePit();
             //palette
-            byte aux1 = (byte)ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 1];
-            byte aux2 = (byte)ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 2];
-            byte aux3 = (byte)ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 3];
+            byte aux1 = ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 1];
+            byte aux2 = ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 2];
+            byte aux3 = ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 3];
 
             name = ROMStructure.roomsNames[index];
-            messageid = (short)((ROM.DATA[Constants.messages_id_dungeon + (index * 2) + 1] << 8) + ROM.DATA[Constants.messages_id_dungeon + (index * 2)]);
+            messageid = ROM.ReadInt16(Constants.messages_id_dungeon + (index * 2));
 
             LoadCustomCollisionFromRom();
         }
@@ -258,7 +191,7 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < pitCount; i++)
             {
-                if (((ROM.DATA[pitPointer + 1 + (i * 2)] << 8) + (ROM.DATA[pitPointer + (i * 2)])) == index)
+                if (((ROM.DATA[pitPointer + 1 + (i * 2)] << 8) + (ROM.DATA[pitPointer + (i * 2)])) == RoomID)
                 {
                     damagepit = true;
                     return;
@@ -266,9 +199,6 @@ namespace ZeldaFullEditor
             }
         }
 
-
-        // @author: scawful
-        // @brief: Data structure for storing rectangles of tile data 
         [Serializable]
         public struct CollisionRectangle
         {
@@ -284,24 +214,8 @@ namespace ZeldaFullEditor
                 index_data = id;
                 tile_data = td;
             }
-
-            public string ToString()
-            {
-                string temp = "[width: " + width + " height: " + height + " index_data: " + index_data + " TileData: ";
-                foreach (ushort u in tile_data)
-                {
-                    temp += u + ", ";
-                }
-
-                temp = temp.Remove(temp.Length - 2, 2);
-
-                temp += "]";
-                return temp;
-            }
         }
 
-        // @author: scawful
-        // @brief: Creates a list of valid rectangles from user inputted collision 
         public void loadCollisionLayout(bool output = false)
         {
             Dictionary<int, bool> collision_validity = new Dictionary<int, bool>();
@@ -311,7 +225,6 @@ namespace ZeldaFullEditor
                 collision_validity[i] = false;
             }
 
-            int rectangle_index = 0;
             for (int i = 0; i < collisionMap.Length; ++i)
             {
                 if (collisionMap[i] != 0xFF && !collision_validity[i])
@@ -439,13 +352,13 @@ namespace ZeldaFullEditor
         public void LoadCustomCollisionFromRom()
         {
             int room_pointer = Constants.customCollisionRoomPointers;
-            room_pointer = room_pointer + (3 * index);
+            room_pointer = room_pointer + (3 * RoomID);
 
             int data_pointer = ROM.ReadLong(room_pointer);
 
             if (data_pointer >= Constants.customCollisionDataPosition)
             {
-                Console.WriteLine("valid Custom collision data pointer found for room " + index + " " + data_pointer.ToString("X"));
+                Console.WriteLine("valid Custom collision data pointer found for room " + RoomID + " " + data_pointer.ToString("X"));
 
                 while (ROM.ReadShort(Utils.SnesToPc(data_pointer)) != 0x00FFFF)
                 {
@@ -499,7 +412,7 @@ namespace ZeldaFullEditor
             for (int i = 0; i < 8; i++)
             {
                 blocks[i] = GfxGroups.mainGfx[blockset][i];
-                if (i >= 6 && i <= 6)
+                if (i is >= 6 and <= 6)
                 {
                     if (entrance_blockset != 0xFF && entrance_blockset < GfxGroups.roomGfx.Length) //3-6
                     {
@@ -552,8 +465,8 @@ namespace ZeldaFullEditor
             int spritePointer = (04 << 16) + (ROM.DATA[Constants.rooms_sprite_pointer + 1] << 8) + (ROM.DATA[Constants.rooms_sprite_pointer]);
             // 09 bank ? Need to check if HM change that
             int sprite_address_snes = (09 << 16) +
-            (ROM.DATA[spritePointer + (index * 2) + 1] << 8) +
-            ROM.DATA[spritePointer + (index * 2)];
+            (ROM.DATA[spritePointer + (RoomID * 2) + 1] << 8) +
+            ROM.DATA[spritePointer + (RoomID * 2)];
 
             int sprite_address = Utils.SnesToPc(sprite_address_snes);
             sortsprites = ROM.DATA[sprite_address] == 1;
@@ -574,7 +487,7 @@ namespace ZeldaFullEditor
                     Sprite spr = sprites[sprites.Count - 1];
                     Sprite prevSprite = sprites[sprites.Count - 2];
 
-                    if (spr.id == 0xE4 && spr.x == 0x00 && spr.y == 0x1E && spr.layer == 1 && ((spr.subtype)) == 0x18)
+                    if (spr.SpriteId == 0xE4 && spr.X == 0x00 && spr.Y == 0x1E && spr.Layer == 1 && ((spr.Subtype)) == 0x18)
                     {
                         if (prevSprite != null)
                         {
@@ -583,7 +496,7 @@ namespace ZeldaFullEditor
                         }
                     }
 
-                    if (spr.id == 0xE4 && spr.x == 0x00 && spr.y == 0x1D && spr.layer == 1 && ((spr.subtype)) == 0x18)
+                    if (spr.SpriteId == 0xE4 && spr.X == 0x00 && spr.Y == 0x1D && spr.Layer == 1 && ((spr.Subtype)) == 0x18)
                     {
                         if (prevSprite != null)
                         {
@@ -605,53 +518,53 @@ namespace ZeldaFullEditor
                 DungeonLimits dl = obj.LimitClass;
 
                 switch (dl) {
-					case DungeonLimits.Chest:
-					case DungeonLimits.StarTile:
-					case DungeonLimits.StairsNorth:
-					case DungeonLimits.StairsSouth:
-					case DungeonLimits.StairsTransition:
-					case DungeonLimits.SomariaLine:
-					case DungeonLimits.Watergate:
-					case DungeonLimits.WaterVomit:
-						limList[dl]++;
-						break;
-
-					case DungeonLimits.GeneralManipulable:
-						limList[DungeonLimits.GeneralManipulable]++;
-						break;
-
-					case DungeonLimits.GeneralManipulable4x:
-						limList[DungeonLimits.GeneralManipulable] += 4;
-						break;
-
-					case DungeonLimits.GeneralManipulableLengthy:
-						limList[DungeonLimits.GeneralManipulable] += obj.Size + 1;
-						break;
-
-					case DungeonLimits.Doors:
-						limList[DungeonLimits.Doors]++;
+                    case DungeonLimits.Chest:
+                    case DungeonLimits.StarTile:
+                    case DungeonLimits.StairsNorth:
+                    case DungeonLimits.StairsSouth:
+                    case DungeonLimits.StairsTransition:
+                    case DungeonLimits.SomariaLine:
+                    case DungeonLimits.Watergate:
+                    case DungeonLimits.WaterVomit:
+                        limList[dl]++;
                         break;
 
-					case DungeonLimits.SpecialDoors:
-						limList[DungeonLimits.SpecialDoors]++;
-						limList[DungeonLimits.Doors]++;
+                    case DungeonLimits.GeneralManipulable:
+                        limList[DungeonLimits.GeneralManipulable]++;
                         break;
 
-					case DungeonLimits.ExitMods:
-						limList[DungeonLimits.ExitMods]++;
-						limList[DungeonLimits.Doors]++;
+                    case DungeonLimits.GeneralManipulable4x:
+                        limList[DungeonLimits.GeneralManipulable] += 4;
                         break;
-				}
+
+                    case DungeonLimits.GeneralManipulableLengthy:
+                        limList[DungeonLimits.GeneralManipulable] += obj.Size + 1;
+                        break;
+
+                    case DungeonLimits.Doors:
+                        limList[DungeonLimits.Doors]++;
+                        break;
+
+                    case DungeonLimits.SpecialDoors:
+                        limList[DungeonLimits.SpecialDoors]++;
+                        limList[DungeonLimits.Doors]++;
+                        break;
+
+                    case DungeonLimits.ExitMods:
+                        limList[DungeonLimits.ExitMods]++;
+                        limList[DungeonLimits.Doors]++;
+                        break;
+                }
             }
 
 
             foreach (var sp in sprites) {
                 if (sp.IsOverlord) {
-					limList[DungeonLimits.Overlords]++;
-				} else {
-					limList[DungeonLimits.Sprites]++;
-				}
-			}
+                    limList[DungeonLimits.Overlords]++;
+                } else {
+                    limList[DungeonLimits.Sprites]++;
+                }
+            }
 
             return limList;
         }
@@ -670,46 +583,46 @@ namespace ZeldaFullEditor
             objectInitialized = true;
         }
 
-		public void drawSpritesAsBoxes(bool layer1 = true, bool layer2 = true) {
-			foreach (Sprite spr in sprites) {
-				if (!layer1) {
-					if (spr.layer == 0) {
-						continue;
-					}
-				}
-				if (!layer2) {
-					if (spr.layer == 1) {
-						continue;
-					}
-				}
-				//if (spr.id != 0xE4)
-				//{
-				spr.DrawAsBox();
-				//} // 1D big key
-				if (spr.keyDrop == 1) {
-					spr.DrawKey();
-				}
-				if (spr.keyDrop == 2) {
-					spr.DrawKey(true);
-				}
-			}
-		}
+        public void drawSpritesAsBoxes(bool layer1 = true, bool layer2 = true) {
+            foreach (Sprite spr in sprites) {
+                if (!layer1) {
+                    if (spr.Layer == 0) {
+                        continue;
+                    }
+                }
+                if (!layer2) {
+                    if (spr.Layer == 1) {
+                        continue;
+                    }
+                }
+                //if (spr.id != 0xE4)
+                //{
+                spr.DrawAsBox();
+                //} // 1D big key
+                if (spr.keyDrop == 1) {
+                    spr.DrawKey();
+                }
+                if (spr.keyDrop == 2) {
+                    spr.DrawKey(true);
+                }
+            }
+        }
 
 
-		public void drawSprites(bool layer1 = true, bool layer2 = true)
+        public void drawSprites(bool layer1 = true, bool layer2 = true)
         {
             foreach (Sprite spr in sprites)
             {
                 if (!layer1)
                 {
-                    if (spr.layer == 0)
+                    if (spr.Layer == 0)
                     {
                         continue;
                     }
                 }
                 if (!layer2)
                 {
-                    if (spr.layer == 1)
+                    if (spr.Layer == 1)
                     {
                         continue;
                     }
@@ -1021,7 +934,7 @@ namespace ZeldaFullEditor
                 byte b3 = blocksdata[i + 2];
                 byte b4 = blocksdata[i + 3];
 
-                if (((b2 << 8) + b1) == index)
+                if (((b2 << 8) + b1) == RoomID)
                 {
                     if (b3 == 0xFF && b4 == 0xFF) { break; }
                     int address = ((b4 & 0x1F) << 8 | b3) >> 1;
@@ -1049,7 +962,7 @@ namespace ZeldaFullEditor
 
                 if (b1 == 0xFF && b2 == 0xFF) { continue; }
 
-                if (((b2 << 8) + b1) == index) // If roomindex = indexread
+                if (((b2 << 8) + b1) == RoomID) // If roomindex = indexread
                 {
                     i += 2;
                     while (true)
@@ -1096,8 +1009,8 @@ namespace ZeldaFullEditor
 
             int ptrOfPointers = ROM.ReadLong(Constants.room_items_pointers_ptr);
             int item_address_snes = (ptrOfPointers & 0xFF0000) +
-            (ROM.DATA[Utils.SnesToPc(ptrOfPointers) + (index * 2) + 1] << 8) +
-            ROM.DATA[Utils.SnesToPc(ptrOfPointers) + (index * 2)];
+            (ROM.DATA[Utils.SnesToPc(ptrOfPointers) + (RoomID * 2) + 1] << 8) +
+            ROM.DATA[Utils.SnesToPc(ptrOfPointers) + (RoomID * 2)];
 
             int item_address = Utils.SnesToPc(item_address_snes);
 
@@ -1139,7 +1052,7 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < clength; i++)
             {
-                if ((((ROM.DATA[cpos + (i * 3) + 1] << 8) + (ROM.DATA[cpos + (i * 3)])) & 0x7FFF) == index)
+                if ((((ROM.DATA[cpos + (i * 3) + 1] << 8) + (ROM.DATA[cpos + (i * 3)])) & 0x7FFF) == RoomID)
                 {
                     //There's a chest in that room !
                     bool big = false;
@@ -1158,7 +1071,7 @@ namespace ZeldaFullEditor
             // Adddress of the room objects
             int objectPointer = (ROM.DATA[Constants.room_object_pointer + 2] << 16) + (ROM.DATA[Constants.room_object_pointer + 1] << 8) + (ROM.DATA[Constants.room_object_pointer]);
             objectPointer = Utils.SnesToPc(objectPointer);
-            int room_address = objectPointer + (index * 3);
+            int room_address = objectPointer + (RoomID * 3);
 
             int tile_address =
                 (ROM.DATA[room_address + 2] << 16) +
@@ -1169,7 +1082,7 @@ namespace ZeldaFullEditor
 
             if (objects_location == 0x52CA2)
             {
-                Console.WriteLine("Room ID : " + index);
+                Console.WriteLine("Room ID : " + RoomID);
             }
 
             if (floor)
@@ -1266,7 +1179,7 @@ namespace ZeldaFullEditor
 
                     if (oid == 0x31 || oid == 0x32)
                     {
-                        Console.WriteLine("0x31 or 0x32 found in room  " + index.ToString("X3"));
+                        Console.WriteLine("0x31 or 0x32 found in room  " + RoomID.ToString("X3"));
                     }
 
                     Room_Object r = addObject(oid, posX, posY, sizeXY, (byte)layer);
@@ -1302,7 +1215,7 @@ namespace ZeldaFullEditor
                         if (chests_in_room.Count > 0)
                         {
                             tilesObjects[tilesObjects.Count - 1].options |= ObjectOption.Chest;
-                            chest_list.Add(new Chest(posX, posY, chests_in_room[0].itemIn, false));
+                            chest_list.Add(new Chest(posX, posY, chests_in_room[0].ItemId, false));
                             chests_in_room.RemoveAt(0);
                         }
                     }
@@ -1311,7 +1224,7 @@ namespace ZeldaFullEditor
                         if (chests_in_room.Count > 0)
                         {
                             tilesObjects[tilesObjects.Count - 1].options |= ObjectOption.Chest;
-                            chest_list.Add(new Chest((byte)(posX + 1), posY, chests_in_room[0].itemIn, true));
+                            chest_list.Add(new Chest((byte)(posX + 1), posY, chests_in_room[0].ItemId, true));
                             chests_in_room.RemoveAt(0);
                         }
                     }
@@ -1448,7 +1361,7 @@ namespace ZeldaFullEditor
                         if (chests_in_room.Count > 0)
                         {
                             tilesObjects[tilesObjects.Count - 1].options |= ObjectOption.Chest;
-                            chest_list.Add(new Chest(posX, posY, chests_in_room[0].itemIn, false));
+                            chest_list.Add(new Chest(posX, posY, chests_in_room[0].ItemId, false));
                             chests_in_room.RemoveAt(0);
                         }
                     }
@@ -1457,7 +1370,7 @@ namespace ZeldaFullEditor
                         if (chests_in_room.Count > 0)
                         {
                             tilesObjects[tilesObjects.Count - 1].options |= ObjectOption.Chest;
-                            chest_list.Add(new Chest((byte)(posX + 1), posY, chests_in_room[0].itemIn, true));
+                            chest_list.Add(new Chest((byte)(posX + 1), posY, chests_in_room[0].ItemId, true));
                             chests_in_room.RemoveAt(0);
                         }
                     }
@@ -2762,16 +2675,15 @@ namespace ZeldaFullEditor
             headerPointer = Utils.SnesToPc(headerPointer);
 
             int address = (ROM.DATA[Constants.room_header_pointers_bank] << 16) +
-                            (ROM.DATA[(headerPointer + 1) + (index * 2)] << 8) +
-                            ROM.DATA[(headerPointer) + (index * 2)];
+                            (ROM.DATA[(headerPointer + 1) + (RoomID * 2)] << 8) +
+                            ROM.DATA[(headerPointer) + (RoomID * 2)];
 
             header_location = Utils.SnesToPc(address);
 
             bg2 = (Background2)((ROM.DATA[header_location] >> 5) & 0x07);
             collision = (CollisionKey)((ROM.DATA[header_location] >> 2) & 0x07);
-            light = ((ROM.DATA[header_location]) & 0x01) == 1;
 
-            if (light)
+            if (((ROM.DATA[header_location]) & 0x01) == 1)
             {
                 bg2 = Background2.DarkRoom;
             }
@@ -2791,23 +2703,23 @@ namespace ZeldaFullEditor
 
             if (holewarp_plane == 2)
             {
-                Console.WriteLine("Room Index Plane 1 : Used in room id = " + index.ToString("X2"));
+                Console.WriteLine("Room Index Plane 1 : Used in room id = " + RoomID.ToString("X2"));
             }
             else if (staircase_plane[0] == 2)
             {
-                Console.WriteLine("Room Index Plane 1 : Used in room id = " + index.ToString("X2"));
+                Console.WriteLine("Room Index Plane 1 : Used in room id = " + RoomID.ToString("X2"));
             }
             else if (staircase_plane[1] == 2)
             {
-                Console.WriteLine("Room Index Plane 1 : Used in room id = " + index.ToString("X2"));
+                Console.WriteLine("Room Index Plane 1 : Used in room id = " + RoomID.ToString("X2"));
             }
             else if (staircase_plane[2] == 2)
             {
-                Console.WriteLine("Room Index Plane 1 : Used in room id = " + index.ToString("X2"));
+                Console.WriteLine("Room Index Plane 1 : Used in room id = " + RoomID.ToString("X2"));
             }
             else if (staircase_plane[3] == 2)
             {
-                Console.WriteLine("Room Index Plane 1 : Used in room id = " + index.ToString("X2"));
+                Console.WriteLine("Room Index Plane 1 : Used in room id = " + RoomID.ToString("X2"));
             }
 
             holewarp = (ROM.DATA[header_location + 9]);
@@ -2817,19 +2729,19 @@ namespace ZeldaFullEditor
             staircase_rooms[3] = (ROM.DATA[header_location + 13]);
         }
 
+        // TODO REPLACE BINARY FORMATTER
+#warning REPLACE BINARY FORMATTER
         public object Clone()
         {
-            // TODO POST MIGRATION: REMOVE BINARYFORMATTER
-            return this;
-
-           //using (var ms = new MemoryStream())
-           //{
-           //    var formatter = new BinaryFormatter();
-           //    formatter.Serialize(ms, this);
-           //    ms.Position = 0;
-           //    Console.WriteLine("Size of serializing for room " + index.ToString() + " : " + ms.Length.ToString() + "Bytes");
-           //    return (Room)formatter.Deserialize(ms);
-           //}
+            using (var ms = new MemoryStream())
+            {
+#pragma warning disable SYSLIB0011 // Type or member is obsolete
+                var formatter = new BinaryFormatter();
+#pragma warning restore SYSLIB0011 // Type or member is obsolete
+                formatter.Serialize(ms, this);
+                ms.Position = 0;
+                return (Room) formatter.Deserialize(ms);
+            }
         }
 
         public void Delete()
@@ -2840,40 +2752,15 @@ namespace ZeldaFullEditor
             sprites.Clear();
         }
 
+#warning Do not use a finalizer. We should be managing object disposal manually and deterministically
         ~Room()
         {
-            for (int i = 0; i < chest_list.Count; i++)
-            {
-                chest_list[i] = null;
-            }
-            for (int i = 0; i < tilesObjects.Count; i++)
-            {
-                tilesObjects[i] = null;
-            }
-            for (int i = 0; i < tilesLayoutObjects.Count; i++)
-            {
-                tilesLayoutObjects[i].tiles.Clear();
-                tilesLayoutObjects[i] = null;
-            }
-            for (int i = 0; i < sprites.Count; i++)
-            {
-                sprites[i] = null;
-            }
-            for (int i = 0; i < pot_items.Count; i++)
-            {
-                pot_items[i] = null;
-            }
-            for (int i = 0; i < selectedObject.Count; i++)
-            {
-                selectedObject[i] = null;
-            }
-
-            chest_list = null;
-            tilesObjects = null;
-            tilesLayoutObjects = null;
-            sprites = null;
-            pot_items = null;
-            selectedObject = null;
+            chest_list.Clear();
+            tilesObjects.Clear();
+            sprites.Clear();
+            pot_items.Clear();
+            selectedObject.Clear();
+            tilesLayoutObjects.Clear();
 
             Console.WriteLine("Room was deleted");
         }
@@ -2882,43 +2769,43 @@ namespace ZeldaFullEditor
     [Serializable]
     public class SpriteName
     {
-        public int x;
-        public int y;
-        public string name;
+        public int X;
+        public int Y;
+        public string Name;
 
         public SpriteName(int x, int y, string name)
         {
-            this.x = x;
-            this.y = y;
-            this.name = name;
+            X = x;
+            Y = y;
+            Name = name;
         }
     }
 
     [Serializable]
     public class StaircaseRoom
     {
-        public int x;
-        public int y;
-        public string name;
+        public int X;
+        public int Y;
+        public string Name;
 
         public StaircaseRoom(int x, int y, string name)
         {
-            this.x = x;
-            this.y = y;
-            this.name = name;
+            X = x;
+            Y = y;
+            Name = name;
         }
     }
 
     [Serializable]
     public class ChestData
     {
-        public bool bigChest = false;
-        public byte itemIn = 0;
+        public bool BigChest = false;
+        public byte ItemId = 0;
 
         public ChestData(byte itemIn, bool bigChest)
         {
-            this.itemIn = itemIn;
-            this.bigChest = bigChest;
+            ItemId = itemIn;
+            BigChest = bigChest;
         }
     }
 }

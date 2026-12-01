@@ -579,12 +579,12 @@ namespace ZeldaFullEditor.Properties
                 spr = sprites[0];
             }
 
-            spr.id = sprid;
+            spr.SpriteId = sprid;
             spr.MapID = buffer.ReadByte();
-            spr.map_x = buffer.ReadInt();
-            spr.map_y = buffer.ReadInt();
-            spr.x = buffer.ReadByte();
-            spr.y = buffer.ReadByte();
+            spr.MapX = buffer.ReadInt();
+            spr.MapY = buffer.ReadInt();
+            spr.X = buffer.ReadByte();
+            spr.Y = buffer.ReadByte();
             spr.deleted = (buffer.ReadByte() == 1 ? true : false); // deleted?
 
             form.overworldEditor.scene.Invalidate();

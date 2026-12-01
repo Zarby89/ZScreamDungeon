@@ -301,9 +301,9 @@ namespace ZeldaFullEditor
                             tabPage.Text = tabPage.Text.Trim('*');
                         }
 
-                        DungeonsData.AllRooms[room.index] = (Room)room.Clone();
+                        DungeonsData.AllRooms[room.RoomID] = (Room)room.Clone();
                         room.has_changed = false;
-                        DungeonsData.AllRooms[room.index].has_changed = false;
+                        DungeonsData.AllRooms[room.RoomID].has_changed = false;
                     }
                 }
             }
@@ -1831,7 +1831,7 @@ namespace ZeldaFullEditor
                     activeScene.updating_info = true;
                     foreach (Sprite sprite in activeScene.room.selectedObject)
                     {
-                        sprite.layer = 0;
+                        sprite.Layer = 0;
                     }
 
                     activeScene.updating_info = false;
@@ -1872,7 +1872,7 @@ namespace ZeldaFullEditor
                     activeScene.updating_info = true;
                     foreach (Sprite sprite in activeScene.room.selectedObject)
                     {
-                        sprite.layer = 1;
+                        sprite.Layer = 1;
                     }
 
                     activeScene.updating_info = false;
@@ -1940,7 +1940,7 @@ namespace ZeldaFullEditor
 
             if (anychange)
             {
-                DungeonsData.AllRooms[activeScene.room.index] = activeScene.room;
+                DungeonsData.AllRooms[activeScene.room.RoomID] = activeScene.room;
 
                 saved_changed = true;
             }
@@ -2225,7 +2225,7 @@ namespace ZeldaFullEditor
 
             spritesView1.items.AddRange(listofspritesobjects
 			   .Where(x => (x?.name ?? "").ToLower().Contains(searchText))
-				.OrderBy(x => x.id)
+				.OrderBy(x => x.SpriteId)
                 );
 
             customPanel1.VerticalScroll.Value = 0;
@@ -2316,7 +2316,7 @@ namespace ZeldaFullEditor
             bool alreadyFound = false;
             foreach (Room room in opened_rooms)
             {
-                if (room.index == roomId)
+                if (room.RoomID == roomId)
                 {
                     alreadyFound = true;
 
@@ -2330,7 +2330,7 @@ namespace ZeldaFullEditor
                 //MessageBox.Show("That room is already opened !");
                 foreach (TabPage tabPage in DunRoomTabControl.TabPages)
                 {
-                    if ((tabPage.Tag as Room).index == roomId)
+                    if ((tabPage.Tag as Room).RoomID == roomId)
                     {
                         DunRoomTabControl.SelectTab(tabPage);
 
@@ -2360,7 +2360,7 @@ namespace ZeldaFullEditor
                 //string tn = r.index.ToString("D3");
                 //if (showRoomsInHexToolStripMenuItem.Checked)
                 //{
-                string tn = room.index.ToString("X3");
+                string tn = room.RoomID.ToString("X3");
                 //}
 
                 TabPage tabPage = new TabPage(tn);
@@ -2694,7 +2694,7 @@ namespace ZeldaFullEditor
         {
             propertiesChangedFromForm = prevent;
 
-            headerGroupbox.Text = $"Room header - {room.index:X2} {Room_Name.room_name[room.index]}";
+            headerGroupbox.Text = $"Room header - {room.RoomID:X2} {Room_Name.room_name[room.RoomID]}";
 
             roomProperty_bg2.SelectedIndex = (int)room.bg2;
             roomProperty_tag1.SelectedIndex = (int)room.tag1;
@@ -2923,7 +2923,7 @@ namespace ZeldaFullEditor
             int closedRoom = -1;
             for (int j = 0; j < opened_rooms.Count; j++)
             {
-                if (opened_rooms[j].index == index)
+                if (opened_rooms[j].RoomID == index)
                 {
                     closedRoom = j;
                     break;
@@ -2941,7 +2941,7 @@ namespace ZeldaFullEditor
         {
             if (NetZS.connected)
             {
-                closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).RoomID);
                 DunRoomTabControl.TabPages.RemoveAt(i);
                 if (DunRoomTabControl.TabPages.Count == 0)
                 {
@@ -2959,8 +2959,8 @@ namespace ZeldaFullEditor
                 switch (UIText.WarnAboutSaving(UIText.RoomWarning))
                 {
                     case DialogResult.Yes:
-                        DungeonsData.AllRooms[(DunRoomTabControl.TabPages[i].Tag as Room).index] = (Room)(DunRoomTabControl.TabPages[i].Tag as Room).Clone();
-                        closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                        DungeonsData.AllRooms[(DunRoomTabControl.TabPages[i].Tag as Room).RoomID] = (Room)(DunRoomTabControl.TabPages[i].Tag as Room).Clone();
+                        closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).RoomID);
                         DunRoomTabControl.TabPages.RemoveAt(i);
 
                         // TODO: This needs to be made a function.
@@ -2974,7 +2974,7 @@ namespace ZeldaFullEditor
                         break;
 
                     case DialogResult.No:
-                        closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                        closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).RoomID);
                         DunRoomTabControl.TabPages.RemoveAt(i);
 
                         if (DunRoomTabControl.TabPages.Count == 0)
@@ -2989,7 +2989,7 @@ namespace ZeldaFullEditor
             }
             else
             {
-                closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).index);
+                closeRoom((DunRoomTabControl.TabPages[i].Tag as Room).RoomID);
                 DunRoomTabControl.TabPages.RemoveAt(i);
                 if (DunRoomTabControl.TabPages.Count == 0)
                 {
@@ -3015,7 +3015,7 @@ namespace ZeldaFullEditor
                 activeScene.room = DunRoomTabControl.TabPages[DunRoomTabControl.SelectedIndex].Tag as Room;
                 activeScene.updateRoomInfos(this);
 
-                if (DungeonsData.UndoRoom[activeScene.room.index].Count > 0)
+                if (DungeonsData.UndoRoom[activeScene.room.RoomID].Count > 0)
                 {
                     undoButton.Enabled = true;
                     undoToolStripMenuItem.Enabled = true;
@@ -3027,7 +3027,7 @@ namespace ZeldaFullEditor
                     redoToolStripMenuItem.Enabled = false;
                 }
 
-                if (DungeonsData.RedoRoom[activeScene.room.index].Count > 0)
+                if (DungeonsData.RedoRoom[activeScene.room.RoomID].Count > 0)
                 {
                     redoButton.Enabled = true;
                     redoToolStripMenuItem.Enabled = true;
@@ -3167,8 +3167,8 @@ namespace ZeldaFullEditor
 
         private void spritesView1_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            activeScene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
-            overworldEditor.scene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.id, spritesView1.selectedObject.name, spritesView1.selectedObject.subtype);
+            activeScene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.SpriteId, spritesView1.selectedObject.name, spritesView1.selectedObject.Subtype);
+            overworldEditor.scene.selectedDragSprite = new SelectedObject(spritesView1.selectedObject.SpriteId, spritesView1.selectedObject.name, spritesView1.selectedObject.Subtype);
         }
 
         private void ExportDungeonPNGToolStripClick(object? sender, EventArgs e)
@@ -3293,7 +3293,7 @@ namespace ZeldaFullEditor
             {
                 if (activeScene.room.selectedObject.Count != 0 && activeScene.room.selectedObject[0] is Sprite sprite)
                 {
-                    sprite.subtype = (byte)spritesubtypeUpDown.Value;
+                    sprite.Subtype = (byte)spritesubtypeUpDown.Value;
                 }
 
                 Console.WriteLine("WTF?!?!?");
@@ -3340,13 +3340,13 @@ namespace ZeldaFullEditor
 			int yoff = 0;
 			e.Graphics.Clear(SystemColors.ScrollBar);
 
-			var selectedRoomID = (DunRoomTabControl.SelectedTab?.Tag as Room)?.index ?? -999;
+			var selectedRoomID = (DunRoomTabControl.SelectedTab?.Tag as Room)?.RoomID ?? -999;
 
 
 			for (int i = 0; i < Constants.NumberOfRooms; i++) {
 				var room = DungeonsData.AllRooms[i];
 
-				bool roomOpened = opened_rooms.Any(r => r.index == room.index);
+				bool roomOpened = opened_rooms.Any(r => r.RoomID == room.RoomID);
 
 				int alpha = roomOpened ? 255 : (HoveredRoom == i) ? 210 : 140;
 
@@ -3357,10 +3357,10 @@ namespace ZeldaFullEditor
 
 				Pen outline;
 
-				if (selectedRoomID == room.index) {
+				if (selectedRoomID == room.RoomID) {
 					outline = SelectedRoomOutline;
 				} else {
-					bool roomSelected = selectedMapPng.Contains(room.RoomID);
+					bool roomSelected = selectedMapPng.Contains((short) room.RoomID);
 					if (roomOpened) {
 						if (roomSelected) {
 							outline = OpenedExportedRoomOutline;
@@ -3859,7 +3859,7 @@ namespace ZeldaFullEditor
 				RedrawPreviewRoom();
 			} else if (e.Button == MouseButtons.Middle) {
 				for (int i = 0; i < DunRoomTabControl.TabPages.Count; i++) {
-					if ((DunRoomTabControl.TabPages[i].Tag as Room).index == HoveredRoom) {
+					if ((DunRoomTabControl.TabPages[i].Tag as Room).RoomID == HoveredRoom) {
 						CloseTab(i);
 						break;
 					}
@@ -4035,7 +4035,7 @@ namespace ZeldaFullEditor
                 e.Graphics.DrawImage(GFX.roomBg2Bitmap, Constants.Rect_0_0_256_256, 0, 0, 512, 512, GraphicsUnit.Pixel);
             }
 
-            activeScene.drawText(e.Graphics, 0, 0, $"ROOM: {previewRoom.index:X2}");
+            activeScene.drawText(e.Graphics, 0, 0, $"ROOM: {previewRoom.RoomID:X2}");
         }
 
         private void MapPicturebox_MouseUp(object? sender, MouseEventArgs e)
@@ -4116,7 +4116,7 @@ namespace ZeldaFullEditor
         {
             if (activeScene.room != null)
             {
-                int id = activeScene.room.index + 1;
+                int id = activeScene.room.RoomID + 1;
                 if (id < Constants.NumberOfRooms)
                 {
                     AddRoomTab((short)id);
@@ -4132,7 +4132,7 @@ namespace ZeldaFullEditor
         {
             if (activeScene.room != null)
             {
-                int id = activeScene.room.index - 1;
+                int id = activeScene.room.RoomID - 1;
                 if (id >= 0)
                 {
                     AddRoomTab((short)id);
@@ -4148,7 +4148,7 @@ namespace ZeldaFullEditor
         {
             if (activeScene.room != null)
             {
-                int id = activeScene.room.index - 16;
+                int id = activeScene.room.RoomID - 16;
                 if (id >= 0)
                 {
                     AddRoomTab((short)id);
@@ -4171,7 +4171,7 @@ namespace ZeldaFullEditor
         {
             if (activeScene.room != null)
             {
-                int id = activeScene.room.index + 16;
+                int id = activeScene.room.RoomID + 16;
                 if (id < Constants.NumberOfRooms)
                 {
                     AddRoomTab((short)id);
@@ -4741,11 +4741,11 @@ namespace ZeldaFullEditor
             int pos = 1;
             sprites_buffer[0] = 0x00;
 
-            foreach (Sprite spr in DungeonsData.AllRooms[activeScene.room.index].sprites) // 3bytes
+            foreach (Sprite spr in DungeonsData.AllRooms[activeScene.room.RoomID].sprites) // 3bytes
             {
-                sprites_buffer[pos++] = (byte)((spr.layer << 7) + ((spr.subtype & 0x18) << 2) + spr.y);
-                sprites_buffer[pos++] = (byte)(((spr.subtype & 0x07) << 5) + spr.x);
-                sprites_buffer[pos++] = spr.id;
+                sprites_buffer[pos++] = (byte)((spr.Layer << 7) + ((spr.Subtype & 0x18) << 2) + spr.Y);
+                sprites_buffer[pos++] = (byte)(((spr.Subtype & 0x07) << 5) + spr.X);
+                sprites_buffer[pos++] = spr.SpriteId;
             }
 
             sprites_buffer[pos] = 0xFF;
@@ -5022,11 +5022,11 @@ namespace ZeldaFullEditor
             {
                 if (showRoomsInHexToolStripMenuItem.Checked)
                 {
-                    tabPage.Text = (tabPage.Tag as Room).index.ToString("X3");
+                    tabPage.Text = (tabPage.Tag as Room).RoomID.ToString("X3");
                 }
                 else
                 {
-                    tabPage.Text = (tabPage.Tag as Room).index.ToString("D3");
+                    tabPage.Text = (tabPage.Tag as Room).RoomID.ToString("D3");
                 }
             }
         }
@@ -6109,7 +6109,7 @@ namespace ZeldaFullEditor
                     binaryWriter.Write(opened_rooms.Count);
                     foreach (Room room in opened_rooms)
                     {
-                        binaryWriter.Write(room.index);
+                        binaryWriter.Write(room.RoomID);
                         byte[] roomObjects = room.getTilesBytes();
                         binaryWriter.Write(roomObjects.Length);
                         binaryWriter.Write(roomObjects);
@@ -6119,11 +6119,11 @@ namespace ZeldaFullEditor
                         foreach(Sprite sprite in room.sprites)
                         {
                             binaryWriter.Write(sprite.roomid); // short
-                            binaryWriter.Write(sprite.id); // byte
-                            binaryWriter.Write(sprite.x); // byte
-                            binaryWriter.Write(sprite.y); // byte
-                            binaryWriter.Write(sprite.subtype); // byte
-                            binaryWriter.Write(sprite.layer); // byte
+                            binaryWriter.Write(sprite.SpriteId); // byte
+                            binaryWriter.Write(sprite.X); // byte
+                            binaryWriter.Write(sprite.Y); // byte
+                            binaryWriter.Write(sprite.Subtype); // byte
+                            binaryWriter.Write(sprite.Layer); // byte
                         }
 
                         byte itemCount = (byte)room.pot_items.Count;
@@ -6265,7 +6265,6 @@ namespace ZeldaFullEditor
                         DungeonsData.AllRooms[rIndex].floor1 = binaryReader.ReadByte();
                         DungeonsData.AllRooms[rIndex].floor2 = binaryReader.ReadByte();
                         DungeonsData.AllRooms[rIndex].collision = (CollisionKey)binaryReader.ReadByte();
-                        DungeonsData.AllRooms[rIndex].light = binaryReader.ReadBoolean();
                         DungeonsData.AllRooms[rIndex].blockset = binaryReader.ReadByte();
                         DungeonsData.AllRooms[rIndex].layout = binaryReader.ReadByte();
                     }
@@ -6314,11 +6313,11 @@ namespace ZeldaFullEditor
                     heartPiecesCount += room.chest_list.Count(x => x.item == 0x17);
                     heartContainerCount += room.chest_list.Count(x => ((x.item == 0x26) || (x.item == 0x3E) || (x.item == 0x3F)) );
 
-                    heartPiecesCount += room.sprites.Count(x => ((x.id == 0xEB) && (x.subtype & 7) != 7));
+                    heartPiecesCount += room.sprites.Count(x => ((x.SpriteId == 0xEB) && (x.Subtype & 7) != 7));
 
                     if (room.tag1 != TagKey.Kill_boss_Again && room.tag2 != TagKey.Kill_boss_Again)
                     {
-                        if (room.sprites.Where(x => bosses.Contains(x.id) && (x.subtype & 7) != 7).ToArray().Length > 0)
+                        if (room.sprites.Where(x => bosses.Contains(x.SpriteId) && (x.Subtype & 7) != 7).ToArray().Length > 0)
                         {
                             bossContainer += 1;
                             //roomWTF += room.index;

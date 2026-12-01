@@ -129,7 +129,7 @@ namespace ZeldaFullEditor
 			return BinaryPrimitives.ReadUInt16LittleEndian(DATA.AsSpan(addr));
         }
 
-		public static short ReadRealShort(int addr)
+		public static short ReadInt16(int addr)
 		{
 			return BinaryPrimitives.ReadInt16LittleEndian(DATA.AsSpan(addr));
         }

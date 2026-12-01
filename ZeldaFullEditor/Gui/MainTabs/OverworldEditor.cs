@@ -1573,10 +1573,10 @@ namespace ZeldaFullEditor.Gui
                 foreach (Sprite sprite0 in scene.ow.AllSprites[0].Where(x => x.MapID == mapID))
                 {
                     // If the x is >= 32 we need to add 1.
-                    int pos = sprite0.x >= 32 ? 1 : 0;
+                    int pos = sprite0.X >= 32 ? 1 : 0;
 
                     // If the y is >= 32 we need to add 8.
-                    pos += sprite0.y >= 32 ? 8 : 0;
+                    pos += sprite0.Y >= 32 ? 8 : 0;
 
                     sprite0.updateMapStuff(scene.ow.AllMaps[mapID + pos].Index, newAreaSize);
 
@@ -1589,10 +1589,10 @@ namespace ZeldaFullEditor.Gui
                 foreach (Sprite sprite1 in scene.ow.AllSprites[1].Where(x => x.MapID == mapID))
                 {
                     // If the x is >= 32 we need to add 1.
-                    int pos = sprite1.x >= 32 ? 1 : 0;
+                    int pos = sprite1.X >= 32 ? 1 : 0;
 
                     // If the y is >= 32 we need to add 8.
-                    pos += sprite1.y >= 32 ? 8 : 0;
+                    pos += sprite1.Y >= 32 ? 8 : 0;
 
                     sprite1.updateMapStuff(scene.ow.AllMaps[mapID + pos].Index, newAreaSize);
 
@@ -1605,10 +1605,10 @@ namespace ZeldaFullEditor.Gui
                 foreach (Sprite sprite2 in scene.ow.AllSprites[2].Where(x => x.MapID == mapID))
                 {
                     // If the x is >= 32 we need to add 1.
-                    int pos = sprite2.x >= 32 ? 1 : 0;
+                    int pos = sprite2.X >= 32 ? 1 : 0;
 
                     // If the y is >= 32 we need to add 8.
-                    pos += sprite2.y >= 32 ? 8 : 0;
+                    pos += sprite2.Y >= 32 ? 8 : 0;
 
                     sprite2.updateMapStuff(scene.ow.AllMaps[mapID + pos].Index, newAreaSize);
 

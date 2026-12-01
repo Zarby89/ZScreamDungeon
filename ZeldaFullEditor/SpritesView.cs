@@ -29,7 +29,7 @@ namespace ZeldaFullEditor
             {
                 unsafe
                 {
-                    byte* ptr = (byte*)GFX.previewSpritesPtr[o.id].ToPointer();
+                    byte* ptr = (byte*)GFX.previewSpritesPtr[o.SpriteId].ToPointer();
                     for (int i = 0; i < (64 * 64); i++)
                     {
                         ptr[i] = 0;
@@ -38,7 +38,7 @@ namespace ZeldaFullEditor
 
                 o.Draw();
 
-                e.Graphics.DrawImage(GFX.previewSpritesBitmap[o.id], new Point((xpos * 64) + (xpos * 4), (ypos * 64) + (ypos * 4)));
+                e.Graphics.DrawImage(GFX.previewSpritesBitmap[o.SpriteId], new Point((xpos * 64) + (xpos * 4), (ypos * 64) + (ypos * 4)));
 
                 if (selectedObject == o)
                 {
@@ -46,16 +46,16 @@ namespace ZeldaFullEditor
                 }
 
                 e.Graphics.DrawRectangle(Pens.LightGray, new Rectangle(xpos * 64 + (xpos * 4), ypos * 64 + (ypos * 4), 64, 64));
-                if (o.subtype == 0)
+                if (o.Subtype == 0)
                 {
-                    e.Graphics.DrawString(Sprites_Names.name[o.id], Constants.Arial7, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + (ypos * 4) + 40, 64, 24));
+                    e.Graphics.DrawString(Sprites_Names.name[o.SpriteId], Constants.Arial7, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + (ypos * 4) + 40, 64, 24));
                     //e.Graphics.DrawString(Sprites_Names.name[o.id].Substring(0, 2), this.Font, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + (ypos * 4), 64, 24));
 
                 }
                 else
                 {
-                    e.Graphics.DrawString((o.id).ToString("X2"), Font, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + (ypos * 4), 64, 24));
-                    e.Graphics.DrawString(Sprites_Names.overlordnames[o.id - 1], Constants.Arial7, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + 40 + (ypos * 4), 64, 24));
+                    e.Graphics.DrawString((o.SpriteId).ToString("X2"), Font, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + (ypos * 4), 64, 24));
+                    e.Graphics.DrawString(Sprites_Names.overlordnames[o.SpriteId - 1], Constants.Arial7, Brushes.White, new Rectangle(xpos * 64 + (xpos * 4), (ypos * 64) + 40 + (ypos * 4), 64, 24));
                 }
 
                 xpos++;
@@ -92,7 +92,7 @@ namespace ZeldaFullEditor
 
             if (items.Count > 0)
             {
-                palettes = GFX.previewSpritesBitmap[items[0].id].Palette;
+                palettes = GFX.previewSpritesBitmap[items[0].SpriteId].Palette;
 
                 int pindex = 0;
                 for (int y = 0; y < GFX.loadedPalettes.GetLength(1); y++)
@@ -126,7 +126,7 @@ namespace ZeldaFullEditor
                 {
                     if (palettes != null)
                     {
-                        GFX.previewSpritesBitmap[o.id].Palette = palettes;
+                        GFX.previewSpritesBitmap[o.SpriteId].Palette = palettes;
                     }
                 }
             }

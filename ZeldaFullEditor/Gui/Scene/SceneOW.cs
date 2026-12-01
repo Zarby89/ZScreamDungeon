@@ -410,11 +410,11 @@ namespace ZeldaFullEditor
                 if (spriteMode.lastselectedSprite != null)
                 {
                     owForm.SetSelectedObjectLabels(
-                        spriteMode.lastselectedSprite.id,
-                        spriteMode.lastselectedSprite.x,
-                        spriteMode.lastselectedSprite.y);
+                        spriteMode.lastselectedSprite.SpriteId,
+                        spriteMode.lastselectedSprite.X,
+                        spriteMode.lastselectedSprite.Y);
                     owForm.objCombobox.Items.AddRange(Sprites_Names.name);
-                    owForm.objCombobox.SelectedIndex = spriteMode.lastselectedSprite.id;
+                    owForm.objCombobox.SelectedIndex = spriteMode.lastselectedSprite.SpriteId;
 
                     owForm.objCombobox.SelectedIndexChanged += ObjCombobox_SelectedIndexChangedSprite;
                 }
@@ -468,7 +468,7 @@ namespace ZeldaFullEditor
 
         private void ObjCombobox_SelectedIndexChangedSprite(object? sender, EventArgs e)
         {
-            spriteMode.lastselectedSprite.id = (byte)owForm.objCombobox.SelectedIndex;
+            spriteMode.lastselectedSprite.SpriteId = (byte)owForm.objCombobox.SelectedIndex;
             spriteMode.lastselectedSprite.name = owForm.objCombobox.Text;
 
             InvalidateHighEnd();

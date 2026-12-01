@@ -616,7 +616,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             for (int i = 0; i < 80; i++)
             {
-                cp.Entries[i + 32] = GFX.getColor(ROM.ReadRealShort(0xDE544 + (i * 2)));
+                cp.Entries[i + 32] = GFX.getColor(ROM.ReadInt16(0xDE544 + (i * 2)));
                 if ((i % 16) == 0)
                 {
                     cp.Entries[i + 32] = Color.Transparent;
@@ -1366,7 +1366,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                             break;
                         }
 
-                        short xData = ROM.ReadRealShort(addresses[i] + e * 2);
+                        short xData = ROM.ReadInt16(addresses[i] + e * 2);
 
                         if (xData < 0)
                         {
@@ -1374,7 +1374,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                         }
 
                         xPos = (short)(xData >> 4);
-                        short yData = ROM.ReadRealShort((addresses[i] + 18) + e * 2);
+                        short yData = ROM.ReadInt16((addresses[i] + 18) + e * 2);
                         yPos = (short)(yData >> 4);
                         // rc->top = ((short*)(rom + wmmark_ofs[i] + 18))[b] >> 4
                     }
@@ -1382,7 +1382,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                     short gfx = 0;
                     if (e != 9)
                     {
-                        gfx = ROM.ReadRealShort(addressesgfx[i] + (e * 2));
+                        gfx = ROM.ReadInt16(addressesgfx[i] + (e * 2));
                     }
 
                     allMapIcons[e].Add(new MapIcon(xPos, yPos, (ushort)gfx));
@@ -1756,9 +1756,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
             e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
 
-            Color r1 = GFX.getColor(ROM.ReadRealShort(0xDE56E));
-            Color r2 = GFX.getColor(ROM.ReadRealShort(0xDE570));
-            Color gridcolor = GFX.getColor(ROM.ReadRealShort(0xDE572));
+            Color r1 = GFX.getColor(ROM.ReadInt16(0xDE56E));
+            Color r2 = GFX.getColor(ROM.ReadInt16(0xDE570));
+            Color gridcolor = GFX.getColor(ROM.ReadInt16(0xDE572));
             Pen ppp = new Pen(gridcolor, 2);
 
             e.Graphics.DrawRectangle(new Pen(r2, 2), Constants.Rect_1_1_182_182);
@@ -1996,7 +1996,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             for (int i = 0; i < 80; i++)
             {
-                cp.Entries[i + 32] = GFX.getColor(ROM.ReadRealShort(0xDE544 + (i * 2)));
+                cp.Entries[i + 32] = GFX.getColor(ROM.ReadInt16(0xDE544 + (i * 2)));
                 if ((i % 16) == 0)
                 {
                     cp.Entries[i + 32] = Color.Transparent;

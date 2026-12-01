@@ -62,11 +62,11 @@
         /// <param name="sprite"> The sprite. </param>
         public SaveObject(Sprite sprite) // Sprite Format
         {
-            X = sprite.x;
-            Y = sprite.y;
-            ID = sprite.id;
-            Layer = sprite.layer;
-            Subtype = sprite.subtype;
+            X = sprite.X;
+            Y = sprite.Y;
+            ID = sprite.SpriteId;
+            Layer = sprite.Layer;
+            Subtype = sprite.Subtype;
             Type = typeof(Sprite);
         }
 

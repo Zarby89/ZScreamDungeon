@@ -48,7 +48,7 @@ namespace ZeldaFullEditor.OWSceneModes
                 
                 foreach (Sprite spr in scene.ow.AllSprites[gs]) // TODO : Check if that need to be changed to LINQ mapid == maphover
                 {
-                    if (e.X >= spr.map_x && e.X <= spr.map_x + 16 && e.Y >= spr.map_y && e.Y <= spr.map_y + 16 && spr.MapID == scene.selectedMapParent)
+                    if (e.X >= spr.MapX && e.X <= spr.MapX + 16 && e.Y >= spr.MapY && e.Y <= spr.MapY + 16 && spr.MapID == scene.selectedMapParent)
                     {
                         selectedSprite = spr;
                     }
@@ -63,14 +63,14 @@ namespace ZeldaFullEditor.OWSceneModes
         public void Copy()
         {
             Clipboard.Clear();
-            int sd = lastselectedSprite.id;
+            int sd = lastselectedSprite.SpriteId;
             Clipboard.SetData("owsprite", sd);
         }
 
         public void Cut()
         {
             Clipboard.Clear();
-            int sd = lastselectedSprite.id;
+            int sd = lastselectedSprite.SpriteId;
             Clipboard.SetData("owsprite", sd);
             SendSpriteData(lastselectedSprite);
             //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
@@ -210,8 +210,8 @@ namespace ZeldaFullEditor.OWSceneModes
 
             if (scene.selectedFormSprite != null)
             {
-                scene.selectedFormSprite.map_x = (e.X / 16) * 16;
-                scene.selectedFormSprite.map_y = (e.Y / 16) * 16;
+                scene.selectedFormSprite.MapX = (e.X / 16) * 16;
+                scene.selectedFormSprite.MapY = (e.Y / 16) * 16;
 
                 //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
             }
@@ -220,12 +220,12 @@ namespace ZeldaFullEditor.OWSceneModes
             {
                 if (selectedSprite != null)
                 {
-                    selectedSprite.map_x = (e.X / 16) * 16;
-                    selectedSprite.map_y = (e.Y / 16) * 16;
+                    selectedSprite.MapX = (e.X / 16) * 16;
+                    selectedSprite.MapY = (e.Y / 16) * 16;
 
                     // Prevent the sprite from moving outside of the map.
-                    selectedSprite.map_x = selectedSprite.map_x.Clamp(0, 4080);
-                    selectedSprite.map_y = selectedSprite.map_y.Clamp(0, 4080);
+                    selectedSprite.MapX = selectedSprite.MapX.Clamp(0, 4080);
+                    selectedSprite.MapY = selectedSprite.MapY.Clamp(0, 4080);
 
                     //scene.Invalidate(new Rectangle(scene.mainForm.panel5.HorizontalScroll.Value, scene.mainForm.panel5.VerticalScroll.Value, scene.mainForm.panel5.Width, scene.mainForm.panel5.Height));
                 }
@@ -316,9 +316,9 @@ namespace ZeldaFullEditor.OWSceneModes
                         }
                         */
 
-                        g.FillRectangle(bgrBrush, new Rectangle(spr.map_x, spr.map_y, 16, 16));
-                        g.DrawRectangle(Constants.Black200, new Rectangle(spr.map_x, spr.map_y, 16, 16));
-                        scene.drawText(g, spr.map_x + 4, spr.map_y + 4, spr.name);
+                        g.FillRectangle(bgrBrush, new Rectangle(spr.MapX, spr.MapY, 16, 16));
+                        g.DrawRectangle(Constants.Black200, new Rectangle(spr.MapX, spr.MapY, 16, 16));
+                        scene.drawText(g, spr.MapX + 4, spr.MapY + 4, spr.name);
                     }
                 }
 
@@ -352,9 +352,9 @@ namespace ZeldaFullEditor.OWSceneModes
                         }
                         */
 
-                        g.FillRectangle(bgrBrush, new Rectangle(spr.map_x, spr.map_y, 16, 16));
-                        g.DrawRectangle(Constants.Black200, new Rectangle(spr.map_x, spr.map_y, 16, 16));
-                        scene.drawText(g, spr.map_x + 4, spr.map_y + 4, spr.name);
+                        g.FillRectangle(bgrBrush, new Rectangle(spr.MapX, spr.MapY, 16, 16));
+                        g.DrawRectangle(Constants.Black200, new Rectangle(spr.MapX, spr.MapY, 16, 16));
+                        scene.drawText(g, spr.MapX + 4, spr.MapY + 4, spr.name);
                     }
                 }
 
@@ -432,12 +432,12 @@ namespace ZeldaFullEditor.OWSceneModes
             buffer.Write((byte)NetZS.userID); //user ID
             buffer.Write((int)spr.uniqueID);
             buffer.Write((byte)scene.ow.GameState);
-            buffer.Write((byte)spr.id);
+            buffer.Write((byte)spr.SpriteId);
             buffer.Write((byte)spr.MapID);
-            buffer.Write((int)spr.map_x);
-            buffer.Write((int)spr.map_y);
-            buffer.Write((byte)spr.x);
-            buffer.Write((byte)spr.y);
+            buffer.Write((int)spr.MapX);
+            buffer.Write((int)spr.MapY);
+            buffer.Write((byte)spr.X);
+            buffer.Write((byte)spr.Y);
             buffer.Write((byte)(spr.deleted ? 1 : 0));
             NetOutgoingMessage msg = NetZS.client.CreateMessage();
             msg.Write(buffer.buffer);

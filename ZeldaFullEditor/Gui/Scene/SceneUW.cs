@@ -73,7 +73,7 @@ namespace ZeldaFullEditor
                         NetZSBuffer buffer = new NetZSBuffer(12);
                         buffer.Write((byte)20); // tile data cmd
                         buffer.Write(NetZS.userID); // user id
-                        buffer.Write(room.index); //room index 4
+                        buffer.Write(room.RoomID); //room index 4
                         buffer.Write((room.selectedObject[0] as Room_Object).uniqueID); // 4
                         buffer.Write((room.selectedObject[0] as Room_Object).Size); //byte
 
@@ -388,8 +388,8 @@ namespace ZeldaFullEditor
             {
                 if (mainForm.selectedEntrance != null)
                 {
-                    int ey = 512 * (room.index >> 4);
-                    int ex = 512 * (room.index & 0xF);
+                    int ey = 512 * (room.RoomID >> 4);
+                    int ex = 512 * (room.RoomID & 0xF);
                     int adjustedMouseX = MX;
                     int adjustedMouseY = MY;
 
@@ -541,8 +541,8 @@ namespace ZeldaFullEditor
             {
                 if (o is Sprite sp)
                 {
-                    sp.nx = (byte)(sp.x + move_x);
-                    sp.ny = (byte)(sp.y + move_y);
+                    sp.nx = (byte)(sp.X + move_x);
+                    sp.ny = (byte)(sp.Y + move_y);
 
                     if (sp.nx > 80)
                     {
@@ -648,8 +648,8 @@ namespace ZeldaFullEditor
             drawSelection(g);
 
             drawGrid(g);
-            int superY = (room.index / 16);
-            int superX = room.index - (superY * 16);
+            int superY = (room.RoomID / 16);
+            int superX = room.RoomID - (superY * 16);
 
             int roomX = superX * 512;
             int roomY = superY * 512;
@@ -766,7 +766,7 @@ namespace ZeldaFullEditor
 						g.DrawRectangle(Constants.VibrantMagenta200, spr.nx * 16, spr.ny * 16, 16, 16);
 
 						drawText(g, spr.nx * 16 + 4, spr.ny * 16 + 4,
-							mainForm.showSpriteText ? spr.name : $"{spr.id:X2}");
+							mainForm.showSpriteText ? spr.name : $"{spr.SpriteId:X2}");
 
 					} else if (mainForm.showSpriteText) {
                         drawText(g, spr.nx * 16, spr.ny * 16, spr.name);
@@ -1361,12 +1361,12 @@ namespace ZeldaFullEditor
                     mainForm.spritepropertyPanel.Visible = true;
                     mainForm.spritepropertyPanel.BringToFront();
                     updating_info = true;
-                    string name = Sprites_Names.name[sp.id];
-                    if ((sp.subtype & 0x07) == 0x07)
+                    string name = Sprites_Names.name[sp.SpriteId];
+                    if ((sp.Subtype & 0x07) == 0x07)
                     {
-                        if (sp.id <= 0x1A && sp.id > 0x00)
+                        if (sp.SpriteId <= 0x1A && sp.SpriteId > 0x00)
                         {
-                            name = Sprites_Names.overlordnames[sp.id - 1];
+                            name = Sprites_Names.overlordnames[sp.SpriteId - 1];
                         }
 
                         mainForm.spriteoverlordCheckbox.Checked = true;
@@ -1938,8 +1938,8 @@ namespace ZeldaFullEditor
                 {
                     foreach (Object o in room.selectedObject)
                     {
-                        (o as Sprite).x = (o as Sprite).nx;
-                        (o as Sprite).y = (o as Sprite).ny;
+                        (o as Sprite).X = (o as Sprite).nx;
+                        (o as Sprite).Y = (o as Sprite).ny;
                         //(o as Sprite).boundingbox
                     }
                 }
@@ -2307,18 +2307,18 @@ namespace ZeldaFullEditor
                     {
                         spr.ny = 31;
                     }
-                    if (spr.layer >= 2)
+                    if (spr.Layer >= 2)
                     {
-                        spr.layer = 1;
+                        spr.Layer = 1;
                     }
 
                     objx = spr.nx;
                     objy = spr.ny;
-                    objl = spr.layer;
+                    objl = spr.Layer;
 
-                    mainForm.spritesubtypeUpDown.Value = spr.subtype;
+                    mainForm.spritesubtypeUpDown.Value = spr.Subtype;
 
-                    mainForm.spriteoverlordCheckbox.Checked = (spr.subtype & 0x07) == 0x07;
+                    mainForm.spriteoverlordCheckbox.Checked = (spr.Subtype & 0x07) == 0x07;
                     mainForm.comboBox1.SelectedIndex = spr.keyDrop;
 
                     updating_info = false;
@@ -2958,7 +2958,7 @@ namespace ZeldaFullEditor
             NetZSBuffer buffer = new NetZSBuffer((short)((room.selectedObject.Count * 15) + 12));
             buffer.Write((byte)19); // tile data cmd
             buffer.Write(NetZS.userID); // user id
-            buffer.Write(room.index); //room index 4
+            buffer.Write(room.RoomID); //room index 4
             buffer.Write(room.selectedObject.Count); //4
                                                      //DungeonsData.all_rooms[0].tilesObjects = DungeonsData.all_rooms[0].tilesObjects.OrderBy(x => x.posinarray);
 

@@ -64,7 +64,7 @@ namespace ZeldaFullEditor
 
         public static string FormatSelectedSprite(Sprite s, string n)
         {
-            return string.Format("Selected sprite: {0:X2} {1}", s.id, n);
+            return string.Format("Selected sprite: {0:X2} {1}", s.SpriteId, n);
         }
 
         public static string FormatSelectedPotItem(PotItem p, string n)

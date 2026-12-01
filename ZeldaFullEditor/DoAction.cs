@@ -16,7 +16,7 @@
                 {
                     if ((parameters[0] as Sprite[]).Length == 1)
                     {
-                        Name = "Sprite[" + (parameters[0] as Sprite[])[0].id + "]" + "Deleted from position : " + (parameters[1] as int[])[0].ToString();
+                        Name = "Sprite[" + (parameters[0] as Sprite[])[0].SpriteId + "]" + "Deleted from position : " + (parameters[1] as int[])[0].ToString();
                     }
                     else
                     {
@@ -30,7 +30,7 @@
                 {
                     if ((parameters[0] as Sprite[]).Length == 1)
                     {
-                        Name = "Sprite[" + (parameters[0] as Sprite[])[0].id + "]" + "Moved from position : X:" + (parameters[1] as int[])[0].ToString() + ",Y:" + (parameters[2] as int[])[0].ToString();
+                        Name = "Sprite[" + (parameters[0] as Sprite[])[0].SpriteId + "]" + "Moved from position : X:" + (parameters[1] as int[])[0].ToString() + ",Y:" + (parameters[2] as int[])[0].ToString();
                     }
                     else
                     {
@@ -42,7 +42,7 @@
             {
                 if ((parameters[0] as Sprite[]).Length == 1)
                 {
-                    Name = "Sprite[" + (parameters[0] as Sprite[])[0].id + "]" + "Changed to ID : :" + (parameters[1] as int[])[0].ToString();
+                    Name = "Sprite[" + (parameters[0] as Sprite[])[0].SpriteId + "]" + "Changed to ID : :" + (parameters[1] as int[])[0].ToString();
                 }
                 else
                 {
@@ -83,12 +83,12 @@
                 {
                     for (int i = 0; i < (parameters[0] as Sprite[]).Length; i++)
                     {
-                        int new_old_x = (parameters[0] as Sprite[])[i].x;
-                        int new_old_y = (parameters[0] as Sprite[])[i].y;
-                        (parameters[0] as Sprite[])[i].x = (byte)(parameters[1] as int[])[i]; // return to old_x
-                        (parameters[0] as Sprite[])[i].y = (byte)(parameters[2] as int[])[i]; // return to old_y
-                        (parameters[0] as Sprite[])[i].nx = (parameters[0] as Sprite[])[i].x;
-                        (parameters[0] as Sprite[])[i].ny = (parameters[0] as Sprite[])[i].y;
+                        int new_old_x = (parameters[0] as Sprite[])[i].X;
+                        int new_old_y = (parameters[0] as Sprite[])[i].Y;
+                        (parameters[0] as Sprite[])[i].X = (byte)(parameters[1] as int[])[i]; // return to old_x
+                        (parameters[0] as Sprite[])[i].Y = (byte)(parameters[2] as int[])[i]; // return to old_y
+                        (parameters[0] as Sprite[])[i].nx = (parameters[0] as Sprite[])[i].X;
+                        (parameters[0] as Sprite[])[i].ny = (parameters[0] as Sprite[])[i].Y;
                         (parameters[1] as int[])[i] = new_old_x; // Set them to oldpos for the redo function
                         (parameters[2] as int[])[i] = new_old_y; // Set them to oldpos for the redo function
                     }
@@ -128,8 +128,8 @@
                 {
                     for (int i = 0; i < (parameters[0] as Sprite[]).Length; i++)
                     {
-                        int new_old_id = (parameters[0] as Sprite[])[i].id;
-                        (parameters[0] as Sprite[])[i].id = (byte)(parameters[1] as int[])[i]; // return to old_x
+                        int new_old_id = (parameters[0] as Sprite[])[i].SpriteId;
+                        (parameters[0] as Sprite[])[i].SpriteId = (byte)(parameters[1] as int[])[i]; // return to old_x
                         (parameters[1] as int[])[i] = new_old_id; // Set them to oldid for the undo function
                         (parameters[0] as Sprite[])[i].updateBBox();
                     }
@@ -213,12 +213,12 @@
                 {
                     for (int i = 0; i < (parameters[0] as Sprite[]).Length; i++)
                     {
-                        int new_old_x = (parameters[0] as Sprite[])[i].x;
-                        int new_old_y = (parameters[0] as Sprite[])[i].y;
-                        (parameters[0] as Sprite[])[i].x = (byte)(parameters[1] as int[])[i]; // return to old_x
-                        (parameters[0] as Sprite[])[i].y = (byte)(parameters[2] as int[])[i]; // return to old_y
-                        (parameters[0] as Sprite[])[i].nx = (parameters[0] as Sprite[])[i].x;
-                        (parameters[0] as Sprite[])[i].ny = (parameters[0] as Sprite[])[i].y;
+                        int new_old_x = (parameters[0] as Sprite[])[i].X;
+                        int new_old_y = (parameters[0] as Sprite[])[i].Y;
+                        (parameters[0] as Sprite[])[i].X = (byte)(parameters[1] as int[])[i]; // return to old_x
+                        (parameters[0] as Sprite[])[i].Y = (byte)(parameters[2] as int[])[i]; // return to old_y
+                        (parameters[0] as Sprite[])[i].nx = (parameters[0] as Sprite[])[i].X;
+                        (parameters[0] as Sprite[])[i].ny = (parameters[0] as Sprite[])[i].Y;
                         (parameters[1] as int[])[i] = new_old_x; // Set them to oldpos for the undo function
                         (parameters[2] as int[])[i] = new_old_y; // Set them to oldpos for the undo function
                     }
@@ -258,8 +258,8 @@
                 {
                     for (int i = 0; i < (parameters[0] as Sprite[]).Length; i++)
                     {
-                        int new_old_id = (parameters[0] as Sprite[])[i].id;
-                        (parameters[0] as Sprite[])[i].id = (byte)(parameters[1] as int[])[i]; // return to old_x
+                        int new_old_id = (parameters[0] as Sprite[])[i].SpriteId;
+                        (parameters[0] as Sprite[])[i].SpriteId = (byte)(parameters[1] as int[])[i]; // return to old_x
                         (parameters[1] as int[])[i] = new_old_id; // Set them to oldid for the undo function
                         (parameters[0] as Sprite[])[i].updateBBox();
                     }
