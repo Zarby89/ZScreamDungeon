@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-#error MAJOR MEMORY LEAKS
+#warning MAJOR MEMORY LEAKS
 namespace ZeldaFullEditor
 {
     public static class ImgClipboard

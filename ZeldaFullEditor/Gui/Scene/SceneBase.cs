@@ -36,9 +36,9 @@ namespace ZeldaFullEditor
         public SelectedObject selectedDragSprite = null;
         public bool updating_info = false;
 
-        byte[] spriteFontSpacing = Utils.DeepCopyBytes(Constants.FontSpacings);
+        byte[] spriteFontSpacing = [..Constants.FontSpacings];
 
-        public void drawText(Graphics g, int x, int y, string text, ImageAttributes ai = null, bool x2 = false)
+        public void drawText(Graphics g, int x, int y, string text, ImageAttributes? ai = null, bool x2 = false)
         {
             if (showTexts)
             {

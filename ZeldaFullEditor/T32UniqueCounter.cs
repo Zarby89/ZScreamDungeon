@@ -2,17 +2,17 @@
 {
     public class T32UniqueCounter
     {
-        public int x = 0;
-        public int y = 0;
-        public int count = 0;
-        public ulong tileid = 0;
+        public int X = 0;
+        public int Y = 0;
+        public int Count = 0;
+        public ulong ID = 0;
 
         public T32UniqueCounter(int x, int y, int count, ulong tileid)
         {
-            this.x = x;
-            this.y = y;
-            this.count = count;
-            this.tileid = tileid;
+            X = x;
+            Y = y;
+            Count = count;
+            ID = tileid;
         }
     }
 }

@@ -12,7 +12,6 @@ namespace ZeldaFullEditor
 		public static StringBuilder romLog = new StringBuilder();
 		public static bool logBlock = false;
 		private static int biggerAddress = 0;
-		private static string blockName = "";
 		public static bool AdvancedLogs = true;
 		public static List<LogInfos> advancedLogData = new List<LogInfos>();
 		public static int uniqueSpriteID = 0;
@@ -30,7 +29,6 @@ namespace ZeldaFullEditor
 			//romLog.Append(s);
 			advancedLogData.Add(new LogInfos(addr, s));
 			biggerAddress = addr;
-			blockName = name;
 			logBlock = false;
 		}
 
@@ -124,12 +122,12 @@ namespace ZeldaFullEditor
             return new Tile16(read);
 		}
 
-		public static ushort ReadShort(int addr)
+		public static ushort Read16(int addr)
 		{
 			return BinaryPrimitives.ReadUInt16LittleEndian(DATA.AsSpan(addr));
         }
 
-		public static short ReadInt16(int addr)
+		public static short ReadSigned16(int addr)
 		{
 			return BinaryPrimitives.ReadInt16LittleEndian(DATA.AsSpan(addr));
         }

@@ -230,8 +230,8 @@ namespace ZeldaFullEditor
                 {
                     currentMessageRaw.Append($"[{DictionaryToken}:{dictionary:X2}]");
 
-                    int address = Utils.Get24LocalFromPC(Constants.pointers_dictionaries + (dictionary * 2));
-                    int addressEnd = Utils.Get24LocalFromPC(Constants.pointers_dictionaries + ((dictionary + 1) * 2));
+                    int address = Utils.GetReadPcPointerFromOffset(Constants.pointers_dictionaries + (dictionary * 2));
+                    int addressEnd = Utils.GetReadPcPointerFromOffset(Constants.pointers_dictionaries + ((dictionary + 1) * 2));
 
                     for (int i = address; i < addressEnd; i++)
                     {

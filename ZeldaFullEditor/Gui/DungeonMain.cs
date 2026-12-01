@@ -927,7 +927,7 @@ namespace ZeldaFullEditor
             GFX.previewChestsPtr = new IntPtr[76];
             GFX.previewChestsBitmap = new Bitmap[76];
 
-            // pretty sure this is a redundant memory leak...............................
+#warning pretty sure this is a redundant memory leak...............................
             for (int i = 0; i < 600; i++)
             {
                 GFX.previewObjectsPtr[i] = (nint) NativeMemory.Alloc(64 * 64);
@@ -2032,8 +2032,8 @@ namespace ZeldaFullEditor
 
             // 128 - 383 is the valid X range where the camera can be placed and 112 - 392 is the valid Y range where the camera can be placed.
             // Any less or more than the valid would result in the camera showing outside of the room and the camera not clipping correctly to walls.
-            int cameraTriggerX = Utils.Clamp((ushort)mouseX, Constants.CameraTriggerXLow, Constants.CameraTriggerXHigh);
-            int cameraTriggerY = Utils.Clamp((ushort)mouseY, Constants.CameraTriggerYLow, Constants.CameraTriggerYHigh);
+            int cameraTriggerX = int.Clamp((ushort)mouseX, Constants.CameraTriggerXLow, Constants.CameraTriggerXHigh);
+            int cameraTriggerY = int.Clamp((ushort)mouseY, Constants.CameraTriggerYLow, Constants.CameraTriggerYHigh);
 
             // Add 7 so that it rounds correctly one block to the right.
             cameraTriggerX += 7;
@@ -6510,10 +6510,10 @@ namespace ZeldaFullEditor
                         }
                         else
                         {
-                            T32UniqueCounter t = tilesToDraw.Find(x => x.tileid == tilelong);
+                            T32UniqueCounter t = tilesToDraw.Find(x => x.ID == tilelong);
                             if (t != null)
                             {
-                                t.count++;
+                                t.Count++;
                             }
                         }
 
@@ -6524,10 +6524,10 @@ namespace ZeldaFullEditor
                         }
                         else
                         {
-                            T32UniqueCounter t = tilesToDraw.Find(x => x.tileid == tilelong2);
+                            T32UniqueCounter t = tilesToDraw.Find(x => x.ID == tilelong2);
                             if (t != null)
                             {
-                                t.count++;
+                                t.Count++;
                             }
                         }
 
@@ -6538,10 +6538,10 @@ namespace ZeldaFullEditor
                         }
                         else
                         {
-                            T32UniqueCounter t = tilesToDraw.Find(x => x.tileid == tilelong3);
+                            T32UniqueCounter t = tilesToDraw.Find(x => x.ID == tilelong3);
                             if (t != null)
                             {
-                                t.count++;
+                                t.Count++;
                             }
                         }
                     }

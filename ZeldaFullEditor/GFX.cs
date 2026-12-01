@@ -119,7 +119,7 @@ namespace ZeldaFullEditor
 
         public static Color[,] loadedSprPalettes = new Color[1, 1];
 
-        public static byte[] spriteFontSpacing = Utils.DeepCopyBytes(Constants.FontSpacings);
+        public static byte[] spriteFontSpacing = [..Constants.FontSpacings];
         
         public static byte[] bpp2SheetsIndex = new byte[] {0x71, 0x72, 0xDA, 0xDB, 0xDC, 0xDD, 0xDE };
 

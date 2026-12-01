@@ -1010,9 +1010,9 @@ namespace ZeldaFullEditor
             {
                 foreach (T32UniqueCounter t32 in mainForm.tilesToDraw)
                 {
-                    byte alpha = (byte)(40 + t32.count);
+                    byte alpha = (byte)(40 + t32.Count);
                     int offsetx = 0;
-                    if (t32.x >= 8192)
+                    if (t32.X >= 8192)
                     {
                         //SW
                         if (ow.WorldOffset != 0x80)
@@ -1022,7 +1022,7 @@ namespace ZeldaFullEditor
 
                         offsetx = 8192;
                     }
-                    else if (t32.x >= 4096)
+                    else if (t32.X >= 4096)
                     {
                         // DW
                         if (ow.WorldOffset != 0x40)
@@ -1048,17 +1048,17 @@ namespace ZeldaFullEditor
                         alpha = 160;
                     }
 
-                    if (t32.count == 1)
+                    if (t32.Count == 1)
                     {
-                        g.FillRectangle(new SolidBrush(Color.FromArgb(150, 55, 255, 0)), new Rectangle(t32.x - offsetx, t32.y, 32, 32));
+                        g.FillRectangle(new SolidBrush(Color.FromArgb(150, 55, 255, 0)), new Rectangle(t32.X - offsetx, t32.Y, 32, 32));
                     }
-                    else if (t32.count <= 5)
+                    else if (t32.Count <= 5)
                     {
-                        g.FillRectangle(new SolidBrush(Color.FromArgb(150, 255, 255, 0)), new Rectangle(t32.x - offsetx, t32.y, 32, 32));
+                        g.FillRectangle(new SolidBrush(Color.FromArgb(150, 255, 255, 0)), new Rectangle(t32.X - offsetx, t32.Y, 32, 32));
                     }
                     else
                     {
-                        g.FillRectangle(new SolidBrush(Color.FromArgb(alpha, 255, 0, 0)), new Rectangle(t32.x - offsetx, t32.y, 32, 32));
+                        g.FillRectangle(new SolidBrush(Color.FromArgb(alpha, 255, 0, 0)), new Rectangle(t32.X - offsetx, t32.Y, 32, 32));
                     }
                 }
             }

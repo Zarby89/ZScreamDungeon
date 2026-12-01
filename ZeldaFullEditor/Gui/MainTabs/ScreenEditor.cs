@@ -146,11 +146,11 @@ namespace ZeldaFullEditor.Gui.MainTabs
             triforceface3Ds = new Face3D[ROM.DATA[Constants.triforceFaceCount]];
             crystalface3Ds = new Face3D[ROM.DATA[Constants.crystalFaceCount]];
 
-            int triforceVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceVerticesPointer) + 0x090000);
-            int crystalVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalVerticesPointer) + 0x090000);
+            int triforceVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.triforceVerticesPointer) + 0x090000);
+            int crystalVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.crystalVerticesPointer) + 0x090000);
 
-            int triforceFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceFacesPointer) + 0x090000);
-            int crystalFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalFacesPointer) + 0x090000);
+            int triforceFacePos = Utils.SnesToPc(ROM.Read16(Constants.triforceFacesPointer) + 0x090000);
+            int crystalFacePos = Utils.SnesToPc(ROM.Read16(Constants.crystalFacesPointer) + 0x090000);
 
             // Triforce
             for (int i = 0; i < ROM.DATA[Constants.triforceVerticesCount]; i++)
@@ -434,7 +434,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 int posB = pos;
                 while (j < (length / 2) + 1)
                 {
-                    ushort tiledata = ROM.ReadShort(pos);
+                    ushort tiledata = ROM.Read16(pos);
                     if (destAddr >= 0x1000)
                     {
                         // destAddr -= 0x1000;
@@ -616,7 +616,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             for (int i = 0; i < 80; i++)
             {
-                cp.Entries[i + 32] = GFX.getColor(ROM.ReadInt16(0xDE544 + (i * 2)));
+                cp.Entries[i + 32] = GFX.getColor(ROM.ReadSigned16(0xDE544 + (i * 2)));
                 if ((i % 16) == 0)
                 {
                     cp.Entries[i + 32] = Color.Transparent;
@@ -1366,7 +1366,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                             break;
                         }
 
-                        short xData = ROM.ReadInt16(addresses[i] + e * 2);
+                        short xData = ROM.ReadSigned16(addresses[i] + e * 2);
 
                         if (xData < 0)
                         {
@@ -1374,7 +1374,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                         }
 
                         xPos = (short)(xData >> 4);
-                        short yData = ROM.ReadInt16((addresses[i] + 18) + e * 2);
+                        short yData = ROM.ReadSigned16((addresses[i] + 18) + e * 2);
                         yPos = (short)(yData >> 4);
                         // rc->top = ((short*)(rom + wmmark_ofs[i] + 18))[b] >> 4
                     }
@@ -1382,7 +1382,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
                     short gfx = 0;
                     if (e != 9)
                     {
-                        gfx = ROM.ReadInt16(addressesgfx[i] + (e * 2));
+                        gfx = ROM.ReadSigned16(addressesgfx[i] + (e * 2));
                     }
 
                     allMapIcons[e].Add(new MapIcon(xPos, yPos, (ushort)gfx));
@@ -1756,9 +1756,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
             e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
 
-            Color r1 = GFX.getColor(ROM.ReadInt16(0xDE56E));
-            Color r2 = GFX.getColor(ROM.ReadInt16(0xDE570));
-            Color gridcolor = GFX.getColor(ROM.ReadInt16(0xDE572));
+            Color r1 = GFX.getColor(ROM.ReadSigned16(0xDE56E));
+            Color r2 = GFX.getColor(ROM.ReadSigned16(0xDE570));
+            Color gridcolor = GFX.getColor(ROM.ReadSigned16(0xDE572));
             Pen ppp = new Pen(gridcolor, 2);
 
             e.Graphics.DrawRectangle(new Pen(r2, 2), Constants.Rect_1_1_182_182);
@@ -1808,16 +1808,16 @@ namespace ZeldaFullEditor.Gui.MainTabs
             {
                 currentFloorRoomsD.Clear();
                 currentFloorGfxD.Clear();
-                int ptr = ROM.ReadShort(Constants.dungeonMap_rooms_ptr + (d * 2));
-                int ptrGFX = ROM.ReadShort(Constants.dungeonMap_gfx_ptr + (d * 2));
+                int ptr = ROM.Read16(Constants.dungeonMap_rooms_ptr + (d * 2));
+                int ptrGFX = ROM.Read16(Constants.dungeonMap_gfx_ptr + (d * 2));
                 ptr |= 0x0A0000; // Add bank to the short ptr
                 ptrGFX |= 0x0A0000; // Add bank to the short ptr
                 int pcPtr = Utils.SnesToPc(ptr); // Contains data for the next 25 rooms
                 int pcPtrGFX = Utils.SnesToPc(ptrGFX); // Contains data for the next 25 rooms
 
-                ushort bossRoomD = ROM.ReadShort(Constants.dungeonMap_bossrooms + (d * 2));
-                nbrBasementD = (byte)(ROM.ReadShort(Constants.dungeonMap_floors + (d * 2)) & 0xF);
-                nbrFloorD = (byte)((ROM.ReadShort(Constants.dungeonMap_floors + (d * 2)) & 0xF0) >> 4);
+                ushort bossRoomD = ROM.Read16(Constants.dungeonMap_bossrooms + (d * 2));
+                nbrBasementD = (byte)(ROM.Read16(Constants.dungeonMap_floors + (d * 2)) & 0xF);
+                nbrFloorD = (byte)((ROM.Read16(Constants.dungeonMap_floors + (d * 2)) & 0xF0) >> 4);
                 totalFloorsD = nbrBasementD + nbrFloorD;
 
                 for (int i = 0; i < totalFloorsD; i++) // for each floor in the dungeon
@@ -1996,7 +1996,7 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
             for (int i = 0; i < 80; i++)
             {
-                cp.Entries[i + 32] = GFX.getColor(ROM.ReadInt16(0xDE544 + (i * 2)));
+                cp.Entries[i + 32] = GFX.getColor(ROM.ReadSigned16(0xDE544 + (i * 2)));
                 if ((i % 16) == 0)
                 {
                     cp.Entries[i + 32] = Color.Transparent;
@@ -2057,10 +2057,10 @@ namespace ZeldaFullEditor.Gui.MainTabs
                     addr = Constants.dungeonMap_tile16Exp;
                 }
 
-                TileInfo t1 = GFX.gettilesinfo(ROM.ReadShort(addr + (i * 8))); // Top left
-                TileInfo t2 = GFX.gettilesinfo(ROM.ReadShort(addr + 2 + (i * 8))); // Top right
-                TileInfo t3 = GFX.gettilesinfo(ROM.ReadShort(addr + 4 + (i * 8))); // Bottom left
-                TileInfo t4 = GFX.gettilesinfo(ROM.ReadShort(addr + 6 + (i * 8))); // Bottom right
+                TileInfo t1 = GFX.gettilesinfo(ROM.Read16(addr + (i * 8))); // Top left
+                TileInfo t2 = GFX.gettilesinfo(ROM.Read16(addr + 2 + (i * 8))); // Top right
+                TileInfo t3 = GFX.gettilesinfo(ROM.Read16(addr + 4 + (i * 8))); // Bottom left
+                TileInfo t4 = GFX.gettilesinfo(ROM.Read16(addr + 6 + (i * 8))); // Bottom right
 
                 for (int y = 0; y < 8; y++)
                 {
@@ -2397,8 +2397,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         public void shiftAllGfx()
         {
-            int nbrBasementShift = (byte)(ROM.ReadShort(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF);
-            int nbrFloorShift = (byte)((ROM.ReadShort(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF0) >> 4);
+            int nbrBasementShift = (byte)(ROM.Read16(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF);
+            int nbrFloorShift = (byte)((ROM.Read16(Constants.dungeonMap_floors + (dungmapListbox.SelectedIndex * 2)) & 0xF0) >> 4);
         }
 
         private void dungmapaddfloorButton_Click(object? sender, EventArgs e)
@@ -2755,18 +2755,18 @@ namespace ZeldaFullEditor.Gui.MainTabs
             {
                 if (triforceRadio.Checked)
                 {
-                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].x, 126 + triforceVertices[i].y, 4, 4));
+                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].X, 126 + triforceVertices[i].Y, 4, 4));
                     if (selectedVertex == triforceVertices[i])
                     {
-                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + triforceVertices[i].x, 126 + triforceVertices[i].y, 4, 4));
+                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + triforceVertices[i].X, 126 + triforceVertices[i].Y, 4, 4));
                     }
                 }
                 else
                 {
-                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + crystalVertices[i].x, 126 + crystalVertices[i].y, 4, 4));
+                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + crystalVertices[i].X, 126 + crystalVertices[i].Y, 4, 4));
                     if (selectedVertex == crystalVertices[i])
                     {
-                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + crystalVertices[i].x, 126 + crystalVertices[i].y, 4, 4));
+                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + crystalVertices[i].X, 126 + crystalVertices[i].Y, 4, 4));
                     }
                 }
             }
@@ -2778,18 +2778,18 @@ namespace ZeldaFullEditor.Gui.MainTabs
             {
                 if (triforceRadio.Checked)
                 {
-                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].x, 126 + triforceVertices[i].z, 4, 4));
+                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].X, 126 + triforceVertices[i].Z, 4, 4));
                     if (selectedVertex == triforceVertices[i])
                     {
-                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + triforceVertices[i].x, 126 + triforceVertices[i].z, 4, 4));
+                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + triforceVertices[i].X, 126 + triforceVertices[i].Z, 4, 4));
                     }
                 }
                 else
                 {
-                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + crystalVertices[i].x, 126 + crystalVertices[i].z, 4, 4));
+                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + crystalVertices[i].X, 126 + crystalVertices[i].Z, 4, 4));
                     if (selectedVertex == crystalVertices[i])
                     {
-                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + crystalVertices[i].x, 126 + crystalVertices[i].z, 4, 4));
+                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + crystalVertices[i].X, 126 + crystalVertices[i].Z, 4, 4));
                     }
                 }
             }
@@ -2801,20 +2801,20 @@ namespace ZeldaFullEditor.Gui.MainTabs
             {
                 if (triforceRadio.Checked)
                 {
-                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
+                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].Z, 126 + triforceVertices[i].Y, 4, 4));
 
                     if (selectedVertex == triforceVertices[i])
                     {
-                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
+                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + triforceVertices[i].Z, 126 + triforceVertices[i].Y, 4, 4));
                     }
                 }
                 else
                 {
-                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + crystalVertices[i].z, 126 + crystalVertices[i].y, 4, 4));
+                    e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + crystalVertices[i].Z, 126 + crystalVertices[i].Y, 4, 4));
 
                     if (selectedVertex == crystalVertices[i])
                     {
-                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + crystalVertices[i].z, 126 + crystalVertices[i].y, 4, 4));
+                        e.Graphics.DrawRectangle(Pens.Blue, new Rectangle(126 + crystalVertices[i].Z, 126 + crystalVertices[i].Y, 4, 4));
                     }
                 }
             }
@@ -2827,9 +2827,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 if (triforceRadio.Checked)
                 {
                     // e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
-                    if (e.X >= triforceVertices[i].x + 124 && e.X <= triforceVertices[i].x + 130)
+                    if (e.X >= triforceVertices[i].X + 124 && e.X <= triforceVertices[i].X + 130)
                     {
-                        if (e.Y >= triforceVertices[i].y + 124 && e.Y <= triforceVertices[i].y + 130)
+                        if (e.Y >= triforceVertices[i].Y + 124 && e.Y <= triforceVertices[i].Y + 130)
                         {
                             selectedVertex = triforceVertices[i];
                         }
@@ -2838,9 +2838,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 else
                 {
                     // e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
-                    if (e.X >= crystalVertices[i].x + 124 && e.X <= crystalVertices[i].x + 130)
+                    if (e.X >= crystalVertices[i].X + 124 && e.X <= crystalVertices[i].X + 130)
                     {
-                        if (e.Y >= crystalVertices[i].y + 124 && e.Y <= crystalVertices[i].y + 130)
+                        if (e.Y >= crystalVertices[i].Y + 124 && e.Y <= crystalVertices[i].Y + 130)
                         {
                             selectedVertex = crystalVertices[i];
                         }
@@ -2858,8 +2858,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
         {
             if (mdown)
             {
-                selectedVertex.x = (sbyte)(e.X - 128);
-                selectedVertex.y = (sbyte)(e.Y - 128);
+                selectedVertex.X = (sbyte)(e.X - 128);
+                selectedVertex.Y = (sbyte)(e.Y - 128);
                 triforcebox1.Refresh();
                 triforcebox2.Refresh();
                 triforcebox3.Refresh();
@@ -2878,9 +2878,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 for (int i = 0; i < 6; i++)
                 {
                     // e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
-                    if (e.X >= triforceVertices[i].x + 124 && e.X <= triforceVertices[i].x + 130)
+                    if (e.X >= triforceVertices[i].X + 124 && e.X <= triforceVertices[i].X + 130)
                     {
-                        if (e.Y >= triforceVertices[i].z + 124 && e.Y <= triforceVertices[i].z + 130)
+                        if (e.Y >= triforceVertices[i].Z + 124 && e.Y <= triforceVertices[i].Z + 130)
                         {
                             selectedVertex = triforceVertices[i];
                         }
@@ -2892,9 +2892,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 for (int i = 0; i < 6; i++)
                 {
                     // e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
-                    if (e.X >= crystalVertices[i].x + 124 && e.X <= crystalVertices[i].x + 130)
+                    if (e.X >= crystalVertices[i].X + 124 && e.X <= crystalVertices[i].X + 130)
                     {
-                        if (e.Y >= crystalVertices[i].z + 124 && e.Y <= crystalVertices[i].z + 130)
+                        if (e.Y >= crystalVertices[i].Z + 124 && e.Y <= crystalVertices[i].Z + 130)
                         {
                             selectedVertex = crystalVertices[i];
                         }
@@ -2915,9 +2915,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 if (triforceRadio.Checked)
                 {
                     // e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
-                    if (e.X >= triforceVertices[i].z + 124 && e.X <= triforceVertices[i].z + 130)
+                    if (e.X >= triforceVertices[i].Z + 124 && e.X <= triforceVertices[i].Z + 130)
                     {
-                        if (e.Y >= triforceVertices[i].y + 124 && e.Y <= triforceVertices[i].y + 130)
+                        if (e.Y >= triforceVertices[i].Y + 124 && e.Y <= triforceVertices[i].Y + 130)
                         {
                             selectedVertex = triforceVertices[i];
                         }
@@ -2926,9 +2926,9 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 else
                 {
                     // e.Graphics.DrawRectangle(Pens.Yellow, new Rectangle(126 + triforceVertices[i].z, 126 + triforceVertices[i].y, 4, 4));
-                    if (e.X >= crystalVertices[i].z + 124 && e.X <= crystalVertices[i].z + 130)
+                    if (e.X >= crystalVertices[i].Z + 124 && e.X <= crystalVertices[i].Z + 130)
                     {
-                        if (e.Y >= crystalVertices[i].y + 124 && e.Y <= crystalVertices[i].y + 130)
+                        if (e.Y >= crystalVertices[i].Y + 124 && e.Y <= crystalVertices[i].Y + 130)
                         {
                             selectedVertex = crystalVertices[i];
                         }
@@ -2957,8 +2957,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
         {
             if (mdown)
             {
-                selectedVertex.x = (sbyte)((e.X - 128));
-                selectedVertex.z = (sbyte)((e.Y - 128));
+                selectedVertex.X = (sbyte)((e.X - 128));
+                selectedVertex.Z = (sbyte)((e.Y - 128));
                 triforcebox1.Refresh();
                 triforcebox2.Refresh();
                 triforcebox3.Refresh();
@@ -2969,8 +2969,8 @@ namespace ZeldaFullEditor.Gui.MainTabs
         {
             if (mdown)
             {
-                selectedVertex.z = (sbyte)(e.X - 128);
-                selectedVertex.y = (sbyte)(e.Y - 128);
+                selectedVertex.Z = (sbyte)(e.X - 128);
+                selectedVertex.Y = (sbyte)(e.Y - 128);
                 triforcebox1.Refresh();
                 triforcebox2.Refresh();
                 triforcebox3.Refresh();
@@ -3069,15 +3069,15 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 sb.Append("g Triforce\r\n");
                 for (int i = 0; i < triforceVertices.Length; i++)
                 {
-                    sb.Append("v " + triforceVertices[i].x + " " + triforceVertices[i].y + " " + triforceVertices[i].z + "\r\n");
+                    sb.Append("v " + triforceVertices[i].X + " " + triforceVertices[i].Y + " " + triforceVertices[i].Z + "\r\n");
                 }
 
                 for (int i = 0; i < triforceface3Ds.Length; i++)
                 {
                     sb.Append("f ");
-                    for (int j = 0; j < triforceface3Ds[i].vertex.Length; j++)
+                    for (int j = 0; j < triforceface3Ds[i].Vertice.Length; j++)
                     {
-                        sb.Append(triforceface3Ds[i].vertex[j] + 1 + " ");
+                        sb.Append(triforceface3Ds[i].Vertice[j] + 1 + " ");
                     }
 
                     sb.Append("\r\n");
@@ -3088,15 +3088,15 @@ namespace ZeldaFullEditor.Gui.MainTabs
                 sb.Append("g Crystal\r\n");
                 for (int i = 0; i < crystalVertices.Length; i++)
                 {
-                    sb.Append("v " + crystalVertices[i].x + " " + crystalVertices[i].y + " " + crystalVertices[i].z + "\r\n");
+                    sb.Append("v " + crystalVertices[i].X + " " + crystalVertices[i].Y + " " + crystalVertices[i].Z + "\r\n");
                 }
 
                 for (int i = 0; i < crystalface3Ds.Length; i++)
                 {
                     sb.Append("f ");
-                    for (int j = 0; j < crystalface3Ds[i].vertex.Length; j++)
+                    for (int j = 0; j < crystalface3Ds[i].Vertice.Length; j++)
                     {
-                        sb.Append((crystalface3Ds[i].vertex[j] + 1) + " ");
+                        sb.Append((crystalface3Ds[i].Vertice[j] + 1) + " ");
                     }
                     sb.Append("\r\n");
                 }
@@ -3159,11 +3159,11 @@ namespace ZeldaFullEditor.Gui.MainTabs
                         }
                     }
 
-                    int triforceVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceVerticesPointer) + 0x090000);
-                    int crystalVerticesPos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalVerticesPointer) + 0x090000);
+                    int triforceVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.triforceVerticesPointer) + 0x090000);
+                    int crystalVerticesPos = Utils.SnesToPc(ROM.Read16(Constants.crystalVerticesPointer) + 0x090000);
 
-                    int triforceFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.triforceFacesPointer) + 0x090000);
-                    int crystalFacePos = Utils.SnesToPc(ROM.ReadShort(Constants.crystalFacesPointer) + 0x090000);
+                    int triforceFacePos = Utils.SnesToPc(ROM.Read16(Constants.triforceFacesPointer) + 0x090000);
+                    int crystalFacePos = Utils.SnesToPc(ROM.Read16(Constants.crystalFacesPointer) + 0x090000);
 
                     if (triforceRadio.Checked)
                     {

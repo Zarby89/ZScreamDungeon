@@ -95,55 +95,55 @@
             Health = ROM.ReadByte(Constants.Sprite_Health + id);
 
             // $0E40
-            Harmless = addr0DB080.BitIsOn(0x80);
-            DeathPrevent = addr0DB080.BitIsOn(0x40);
-            LiteTileHit = addr0DB080.BitIsOn(0x20);
+            Harmless = addr0DB080.BitIsSet(0x80);
+            DeathPrevent = addr0DB080.BitIsSet(0x40);
+            LiteTileHit = addr0DB080.BitIsSet(0x20);
             OAMAllocation = (byte)(addr0DB080 & 0x1F);
 
             // $0CD2
-            RecoilWithoutCollision = addr0DB266.BitIsOn(0x80);
-            BeeTarget = addr0DB266.BitIsOn(0x40);
-            ImmunePowder = addr0DB266.BitIsOn(0x20);
-            AllowedBossFight = addr0DB266.BitIsOn(0x10);
+            RecoilWithoutCollision = addr0DB266.BitIsSet(0x80);
+            BeeTarget = addr0DB266.BitIsSet(0x40);
+            ImmunePowder = addr0DB266.BitIsSet(0x20);
+            AllowedBossFight = addr0DB266.BitIsSet(0x10);
             BumpDamageClass = (byte)(addr0DB266 & 0x0F);
 
             // $0E60 and $0F50 (only last 4 bits go into $0F50)
-            CustomDeathAnimation = addr0DB359.BitIsOn(0x80);
-            Invulnerable = addr0DB359.BitIsOn(0x40);
-            SmallShadow = addr0DB359.BitIsOn(0x20);
-            DrawShadow = addr0DB359.BitIsOn(0x10);
-            GraphicsPage = addr0DB359.BitIsOn(0x01);
+            CustomDeathAnimation = addr0DB359.BitIsSet(0x80);
+            Invulnerable = addr0DB359.BitIsSet(0x40);
+            SmallShadow = addr0DB359.BitIsSet(0x20);
+            DrawShadow = addr0DB359.BitIsSet(0x10);
+            GraphicsPage = addr0DB359.BitIsSet(0x01);
             Palette = (byte)((addr0DB359 & 0x0E) >> 1); // Bit shifted to make it easier to set later. Before we save to rom we shift it back.
 
             // $0F60
-            Singlelayercollision = addr0DB44C.BitIsOn(0x80);
-            Ignoredbykillrooms = addr0DB44C.BitIsOn(0x40);
-            StayActiveOffScreen = addr0DB44C.BitIsOn(0x20);
+            Singlelayercollision = addr0DB44C.BitIsSet(0x80);
+            Ignoredbykillrooms = addr0DB44C.BitIsSet(0x40);
+            StayActiveOffScreen = addr0DB44C.BitIsSet(0x20);
             Hitbox = (byte)(addr0DB44C & 0x1F);
 
             // $0B6B
             TileHitBox = addr0DB53F.GetHighNibble(); // Bit shifted to make it easier to set later. Before we save to rom we shift it back.
-            Deflectarrows = addr0DB53F.BitIsOn(0x08);
-            AllowNondamagingHits = addr0DB53F.BitIsOn(0x04);
-            DieLikeABoss = addr0DB53F.BitIsOn(0x02);
-            Invertpitbehavior = addr0DB53F.BitIsOn(0x01);
+            Deflectarrows = addr0DB53F.BitIsSet(0x08);
+            AllowNondamagingHits = addr0DB53F.BitIsSet(0x04);
+            DieLikeABoss = addr0DB53F.BitIsSet(0x02);
+            Invertpitbehavior = addr0DB53F.BitIsSet(0x01);
 
             // $0BE0
-            IgnorePitConveyors = addr0DB632.BitIsOn(0x80);
-            CheckForWater = addr0DB632.BitIsOn(0x40);
-            BlockedByShield = addr0DB632.BitIsOn(0x20);
-            AltDamageSound = addr0DB632.BitIsOn(0x10);
+            IgnorePitConveyors = addr0DB632.BitIsSet(0x80);
+            CheckForWater = addr0DB632.BitIsSet(0x40);
+            BlockedByShield = addr0DB632.BitIsSet(0x20);
+            AltDamageSound = addr0DB632.BitIsSet(0x10);
             PrizePack = addr0DB632.GetLowNibble(); ;
 
             // $0CAA
-            RemainAliveOffScreenOnOverworld = addr0DB725.BitIsOn(0x80);
-            DieOffScreen = addr0DB725.BitIsOn(0x40);
-            HiddenProp = addr0DB725.BitIsOn(0x20);
-            HiddenUnused = addr0DB725.BitIsOn(0x10);
-            ProjectileLikeCollision = addr0DB725.BitIsOn(0x08);
-            ImmuneToSwordHammer = addr0DB725.BitIsOn(0x04);
-            Bonkitem = addr0DB725.BitIsOn(0x02);
-            NoPermaDeathInDungeons = addr0DB725.BitIsOn(0x01);
+            RemainAliveOffScreenOnOverworld = addr0DB725.BitIsSet(0x80);
+            DieOffScreen = addr0DB725.BitIsSet(0x40);
+            HiddenProp = addr0DB725.BitIsSet(0x20);
+            HiddenUnused = addr0DB725.BitIsSet(0x10);
+            ProjectileLikeCollision = addr0DB725.BitIsSet(0x08);
+            ImmuneToSwordHammer = addr0DB725.BitIsSet(0x04);
+            Bonkitem = addr0DB725.BitIsSet(0x02);
+            NoPermaDeathInDungeons = addr0DB725.BitIsSet(0x01);
 
             if (id < 0xD8)
             {

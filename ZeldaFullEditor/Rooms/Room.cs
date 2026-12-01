@@ -166,7 +166,7 @@ namespace ZeldaFullEditor
             byte aux3 = ROM.DATA[Constants.dungeons_palettes_groups + (palette * 4) + 3];
 
             name = ROMStructure.roomsNames[index];
-            messageid = ROM.ReadInt16(Constants.messages_id_dungeon + (index * 2));
+            messageid = ROM.ReadSigned16(Constants.messages_id_dungeon + (index * 2));
 
             LoadCustomCollisionFromRom();
         }
@@ -360,9 +360,9 @@ namespace ZeldaFullEditor
             {
                 Console.WriteLine("valid Custom collision data pointer found for room " + RoomID + " " + data_pointer.ToString("X"));
 
-                while (ROM.ReadShort(Utils.SnesToPc(data_pointer)) != 0x00FFFF)
+                while (ROM.Read16(Utils.SnesToPc(data_pointer)) != 0x00FFFF)
                 {
-                    int offset = ROM.ReadShort(Utils.SnesToPc(data_pointer));
+                    int offset = ROM.Read16(Utils.SnesToPc(data_pointer));
                     data_pointer += 2;
 
                     int width = ROM.ReadByte(Utils.SnesToPc(data_pointer));

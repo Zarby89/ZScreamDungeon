@@ -172,7 +172,7 @@ namespace ZeldaFullEditor
 
             if (asmVersion < 3 || asmVersion == 0xFF)
             {
-                MessageID = (short)ROM.ReadShort(Constants.overworldMessages + (ParentID * 2));
+                MessageID = (short)ROM.Read16(Constants.overworldMessages + (ParentID * 2));
 
                 if (index < 0x80)
                 {
@@ -206,7 +206,7 @@ namespace ZeldaFullEditor
             }
             else
             {
-                MessageID = (short)ROM.ReadShort(Constants.overworldMessagesExpanded + (ParentID * 2));
+                MessageID = (short)ROM.Read16(Constants.overworldMessagesExpanded + (ParentID * 2));
                 Size = (ScreenSize)ROM.DATA[Constants.overworldScreenSize + index];
             }
 

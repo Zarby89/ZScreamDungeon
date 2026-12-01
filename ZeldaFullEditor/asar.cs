@@ -1,5 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 
+#pragma warning disable
+
 namespace AsarCLR
 {
     /// <summary>
@@ -578,3 +580,4 @@ namespace AsarCLR
         NoRom
     }
 }
+#pragma warning enable
