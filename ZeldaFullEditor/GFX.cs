@@ -6,68 +6,68 @@ using ZeldaFullEditor.Properties;
 // TODO: Move all the magic numbers to the constants.cs file.
 namespace ZeldaFullEditor
 {
-    public static class GFX
+    public static unsafe class GFX
     {
-        public static IntPtr allgfx16Ptr = Marshal.AllocHGlobal((128 * 7136) / 2);
+        public static IntPtr allgfx16Ptr = (nint) NativeMemory.Alloc((128 * 7136) / 2);
         public static Bitmap allgfxBitmap;
 
-        public static IntPtr allgfx2bpp16Ptr = Marshal.AllocHGlobal((0x1000 * 10));
+        public static IntPtr allgfx2bpp16Ptr = (nint) NativeMemory.Alloc((0x1000 * 10));
         public static Bitmap allgfx2bppBitmap;
 
         public static StringBuilder DEBUGSB = new StringBuilder();
 
         /*
-        public static IntPtr allgfx16EDITPtr = Marshal.AllocHGlobal((128 * 7136));
+        public static IntPtr allgfx16EDITPtr = (nint) NativeMemory.Alloc((128 * 7136));
         public static Bitmap allgfxEDITBitmap;
         */
 
-        public static IntPtr currentgfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
+        public static IntPtr currentgfx16Ptr = (nint) NativeMemory.Alloc((128 * 512) / 2);
         public static Bitmap currentgfx16Bitmap;
 
-        public static IntPtr currentEditinggfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
+        public static IntPtr currentEditinggfx16Ptr = (nint) NativeMemory.Alloc((128 * 512) / 2);
         public static Bitmap currentEditingfx16Bitmap;
 
-        public static IntPtr currentTileScreengfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
+        public static IntPtr currentTileScreengfx16Ptr = (nint) NativeMemory.Alloc((128 * 512) / 2);
         public static Bitmap currentTileScreengfx16Bitmap;
 
-        public static IntPtr currentOWgfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
+        public static IntPtr currentOWgfx16Ptr = (nint) NativeMemory.Alloc((128 * 512) / 2);
         public static Bitmap currentOWgfx16Bitmap;
 
-        public static IntPtr previewgfx16Ptr = Marshal.AllocHGlobal((128 * 512) / 2);
+        public static IntPtr previewgfx16Ptr = (nint) NativeMemory.Alloc((128 * 512) / 2);
         public static Bitmap previewgfx16Bitmap;
 
-        public static IntPtr editort16Ptr = Marshal.AllocHGlobal((128 * 512));
+        public static IntPtr editort16Ptr = (nint) NativeMemory.Alloc((128 * 512));
         public static Bitmap editort16Bitmap;
 
-        public static IntPtr editortilePtr = Marshal.AllocHGlobal((256));
+        public static IntPtr editortilePtr = (nint) NativeMemory.Alloc((256));
         public static Bitmap editortileBitmap;
 
-        public static IntPtr mapgfx16Ptr = Marshal.AllocHGlobal(1048576);
+        public static IntPtr mapgfx16Ptr = (nint) NativeMemory.Alloc(1048576);
         public static Bitmap mapgfx16Bitmap;
 
-        public static IntPtr fontgfx16Ptr; // = Marshal.AllocHGlobal((256 * 256));
+        public static IntPtr fontgfx16Ptr; // = (nint) NativeMemory.Alloc((256 * 256));
         public static Bitmap fontgfxBitmap;
 
-        public static IntPtr currentfontgfx16Ptr; // = Marshal.AllocHGlobal(172 * 20000);
+        public static IntPtr currentfontgfx16Ptr; // = (nint) NativeMemory.Alloc(172 * 20000);
         public static Bitmap currentfontgfx16Bitmap;
 
-        public static IntPtr mapblockset16; // = Marshal.AllocHGlobal(1048576);
+        public static IntPtr mapblockset16; // = (nint) NativeMemory.Alloc(1048576);
         public static Bitmap mapblockset16Bitmap;
 
-        public static IntPtr scratchblockset16; // = Marshal.AllocHGlobal(1048576);
+        public static IntPtr scratchblockset16; // = (nint) NativeMemory.Alloc(1048576);
         public static Bitmap scratchblockset16Bitmap;
 
-        public static IntPtr OverworldMapPointer; // = Marshal.AllocHGlobal(0x4000);
+        public static IntPtr OverworldMapPointer; // = (nint) NativeMemory.Alloc(0x4000);
         public static Bitmap OverworldMapBitmap;
 
-        public static IntPtr OWActualMapPointer; // = Marshal.AllocHGlobal(0x40000);
+        public static IntPtr OWActualMapPointer; // = (nint) NativeMemory.Alloc(0x40000);
         public static Bitmap OWActualMapBitmap;
 
         public static bool[] isbpp3 = new bool[Constants.NumberOfSheets];
 
         public static byte[] gfxdata;
 
-        public static IntPtr roomBgLayoutPtr = Marshal.AllocHGlobal(512 * 512);
+        public static IntPtr roomBgLayoutPtr = (nint) NativeMemory.Alloc(512 * 512);
         public static Bitmap roomBgLayoutBitmap;
 
         public static IntPtr[] previewObjectsPtr;
@@ -80,18 +80,18 @@ namespace ZeldaFullEditor
         public static Bitmap[] previewChestsBitmap;
 
         public static ushort[] tilesBg1Buffer = new ushort[4096];
-        public static IntPtr roomBg1Ptr = Marshal.AllocHGlobal(512 * 512);
+        public static IntPtr roomBg1Ptr = (nint) NativeMemory.Alloc(512 * 512);
         public static Bitmap roomBg1Bitmap;
 
         public static ushort[] tilesBg2Buffer = new ushort[4096];
-        public static IntPtr roomBg2Ptr = Marshal.AllocHGlobal(512 * 512);
+        public static IntPtr roomBg2Ptr = (nint) NativeMemory.Alloc(512 * 512);
         public static Bitmap roomBg2Bitmap;
 
         public static ushort[] tilesObjectsBuffer = new ushort[4096];
-        public static IntPtr roomObjectsPtr = Marshal.AllocHGlobal(512 * 512);
+        public static IntPtr roomObjectsPtr = (nint) NativeMemory.Alloc(512 * 512);
         public static Bitmap roomObjectsBitmap;
 
-        public static IntPtr editingtile16 = Marshal.AllocHGlobal(16 * 16);
+        public static IntPtr editingtile16 = (nint) NativeMemory.Alloc(16 * 16);
         public static Bitmap editingtile16Bitmap;
 
         public static int animated_frame = 0;
@@ -241,17 +241,17 @@ namespace ZeldaFullEditor
 
             for (int i = 0; i < 600; i++)
             {
-                previewObjectsPtr[i] = Marshal.AllocHGlobal(64 * 64);
+                previewObjectsPtr[i] = (nint) NativeMemory.Alloc(64 * 64);
                 previewObjectsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewObjectsPtr[i]);
             }
             for (int i = 0; i < 256; i++)
             {
-                previewSpritesPtr[i] = Marshal.AllocHGlobal(64 * 64);
+                previewSpritesPtr[i] = (nint) NativeMemory.Alloc(64 * 64);
                 previewSpritesBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewSpritesPtr[i]);
             }
             for (int i = 0; i < 76; i++)
             {
-                previewChestsPtr[i] = Marshal.AllocHGlobal(64 * 64);
+                previewChestsPtr[i] = (nint) NativeMemory.Alloc(64 * 64);
                 previewChestsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewChestsPtr[i]);
             }
             for (int i = 0; i < 4096; i++)

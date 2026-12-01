@@ -9,7 +9,7 @@ using static ZeldaFullEditor.Point3D;
 
 namespace ZeldaFullEditor.Gui.MainTabs
 {
-    public partial class ScreenEditor : UserControl
+    public unsafe partial class ScreenEditor : UserControl
     {
         private Point3D[] triforceVertices;
         private Point3D[] crystalVertices;
@@ -25,24 +25,24 @@ namespace ZeldaFullEditor.Gui.MainTabs
 
         public OverworldEditor oweditor;
 
-        public IntPtr dungmaptiles8Ptr = Marshal.AllocHGlobal(0x8000);
+        public IntPtr dungmaptiles8Ptr = (nint) NativeMemory.Alloc(0x8000);
         public Bitmap dungmaptiles8Bitmap;
 
-        public IntPtr dungmaptiles16Ptr = Marshal.AllocHGlobal(0x20000);
+        public IntPtr dungmaptiles16Ptr = (nint) NativeMemory.Alloc(0x20000);
         public Bitmap dungmaptiles16Bitmap;
 
-        public IntPtr tiles8Ptr = Marshal.AllocHGlobal(0x20000);
+        public IntPtr tiles8Ptr = (nint) NativeMemory.Alloc(0x20000);
         public Bitmap tiles8Bitmap;
 
         public ushort[] tilesBG1Buffer = new ushort[0x1000];
-        public IntPtr tilesBG1Ptr = Marshal.AllocHGlobal(0x80000);
+        public IntPtr tilesBG1Ptr = (nint) NativeMemory.Alloc(0x80000);
         public Bitmap tilesBG1Bitmap;
 
         public ushort[] tilesBG2Buffer = new ushort[0x1000];
-        public IntPtr tilesBG2Ptr = Marshal.AllocHGlobal(0x80000);
+        public IntPtr tilesBG2Ptr = (nint) NativeMemory.Alloc(0x80000);
         public Bitmap tilesBG2Bitmap;
 
-        public IntPtr oamBGPtr = Marshal.AllocHGlobal(0x80000);
+        public IntPtr oamBGPtr = (nint) NativeMemory.Alloc(0x80000);
         public Bitmap oamBGBitmap;
 
         private byte palSelected = 0;

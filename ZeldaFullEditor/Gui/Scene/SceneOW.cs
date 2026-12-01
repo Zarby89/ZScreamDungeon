@@ -8,7 +8,7 @@ using ZeldaFullEditor.Properties;
 
 namespace ZeldaFullEditor
 {
-    public class SceneOW : Scene
+    public unsafe class SceneOW : Scene
     {
         //public IntPtr allgfx8array = Marshal.AllocHGlobal(32768);
 
@@ -31,8 +31,8 @@ namespace ZeldaFullEditor
         public int mapHover = 0;
         public int lastHover = -1;
         public bool selecting = false;
-        public IntPtr overlaygfxPtr = Marshal.AllocHGlobal(1024 * 1024);
-        public IntPtr temptilesgfxPtr = Marshal.AllocHGlobal(1024 * 1024);
+        public IntPtr overlaygfxPtr = (nint) NativeMemory.Alloc(1024 * 1024);
+        public IntPtr temptilesgfxPtr = (nint) NativeMemory.Alloc(1024 * 1024);
         public Bitmap tilesgfxBitmap;
         public Bitmap tileBitmap;
         public IntPtr tileBitmapPtr;

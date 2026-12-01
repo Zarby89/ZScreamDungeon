@@ -8,7 +8,7 @@ namespace ZeldaFullEditor
     ///     A data class containing the temporary overwold data that is shown in the overworld editor window.
     ///     This class should only be used to keep values in, not for loading anything !!
     /// </summary>
-    public class OverworldMap
+    public unsafe class OverworldMap
     {
         /// <summary>
         ///     Gets the index of the map.
@@ -83,7 +83,7 @@ namespace ZeldaFullEditor
         ///     TODO: Verify what this actually does.
         ///     Needs to be removed.
         /// </summary>
-        public IntPtr GFXPointer { get; internal set; } = Marshal.AllocHGlobal(512 * 512);
+        public IntPtr GFXPointer { get; internal set; } = (nint) NativeMemory.Alloc(512 * 512);
 
         /// <summary>
         ///     Gets the GFX bitmap for the map.

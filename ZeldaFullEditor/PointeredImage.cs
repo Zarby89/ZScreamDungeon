@@ -1,6 +1,7 @@
 ﻿using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 
+#warning we need to replace this class with Sheeter types, but implementing that is going to suck because ZScream is spaghetti
 public unsafe class PointeredImage
     {
 
@@ -74,7 +75,7 @@ public unsafe class PointeredImage
             this.height = height;
             bufferLength = ((width * height));
             indexedSize = bufferLength;
-            indexedptr = Marshal.AllocHGlobal(width * height);
+            indexedptr = (nint) NativeMemory.Alloc((nuint) (width * height));
             bitmap = new Bitmap(width, height, width, PixelFormat.Format8bppIndexed, indexedptr);
 
             ColorPalette cp = bitmap.Palette;

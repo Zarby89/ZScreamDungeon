@@ -40,7 +40,7 @@ namespace ZeldaFullEditor
 
         public TextEditor textEditor = new TextEditor();
         public PrizePacksEditor prizePackEditor = new PrizePacksEditor();
-		public OverworldEditor overworldEditor = new OverworldEditor();
+        public OverworldEditor overworldEditor = new OverworldEditor();
         private Object_Designer objDesigner = new Object_Designer();
         public GfxImportExport gfxEditor;
         private DungeonViewer dungeonViewer = new DungeonViewer();
@@ -96,10 +96,10 @@ namespace ZeldaFullEditor
         private int lasttpHotTracked = -2;
 
         public int lastRoomID = -1;
-		private int HoveredRoom = -1;
-		private bool rightClickingRoom = false;
+        private int HoveredRoom = -1;
+        private bool rightClickingRoom = false;
 
-		private OverworldEditor oweditor2;
+        private OverworldEditor oweditor2;
 
         private ushort[,] lwmdata = new ushort[512, 512];
         private ushort[,] dwmdata = new ushort[512, 512];
@@ -141,29 +141,29 @@ namespace ZeldaFullEditor
         public DungeonMain()
         {
             InitializeComponent();
-			Text = $"{UIText.APPNAME} - {UIText.VERSION}";
+            Text = $"{UIText.APPNAME} - {UIText.VERSION}";
 
-			tileTypeCombobox.Items.AddRange(Utils.CreateIndexedList(Constants.TileTypeNames));
+            tileTypeCombobox.Items.AddRange(Utils.CreateIndexedList(Constants.TileTypeNames));
             EntranceProperties_FloorSel.Items.AddRange(Constants.floors);
         }
 
-        private void Form1_Load(object? sender, EventArgs e)
+        private unsafe void Form1_Load(object? sender, EventArgs e)
         {
             DoorIndex = DefaultEntities.Doors.Keys.ToArray();
             comboBox2.Items.AddRange(
             DefaultEntities.Doors.Values.ToArray());
 
-            GFX.fontgfx16Ptr = Marshal.AllocHGlobal(256 * 256);
+            GFX.fontgfx16Ptr = (nint) NativeMemory.Alloc(256 * 256);
 
-            GFX.currentfontgfx16Ptr = Marshal.AllocHGlobal(172 * 20000);
+            GFX.currentfontgfx16Ptr = (nint) NativeMemory.Alloc(172 * 20000);
 
-            GFX.mapblockset16 = Marshal.AllocHGlobal(1048576);
+            GFX.mapblockset16 = (nint) NativeMemory.Alloc(1048576);
 
-            GFX.scratchblockset16 = Marshal.AllocHGlobal(1048576);
+            GFX.scratchblockset16 = (nint) NativeMemory.Alloc(1048576);
 
-            GFX.OverworldMapPointer = Marshal.AllocHGlobal(0x40000);
+            GFX.OverworldMapPointer = (nint) NativeMemory.Alloc(0x40000);
 
-            GFX.OWActualMapPointer = Marshal.AllocHGlobal(0x40000);
+            GFX.OWActualMapPointer = (nint) NativeMemory.Alloc(0x40000);
 
             if (Settings.Default.favoriteObjects.Count < 0xFFF)
             {
@@ -689,18 +689,18 @@ namespace ZeldaFullEditor
                 }
 
                 if (save.SaveDungeonHolesOverlay()) {
-					knownException = true;
-					UIText.CryAboutSaving("Problem saving dungeons holes overlays (probably using too much space) try removing objects");
+                    knownException = true;
+                    UIText.CryAboutSaving("Problem saving dungeons holes overlays (probably using too much space) try removing objects");
                     throw new Exception();
                 }
 
-				if (save.SavePrizePacks()) {
-					knownException = true;
-					UIText.CryAboutSaving("problem saving prize packs");
-					throw new Exception();
-				}
-				// If we made it here, everything was fine.
-			}
+                if (save.SavePrizePacks()) {
+                    knownException = true;
+                    UIText.CryAboutSaving("problem saving prize packs");
+                    throw new Exception();
+                }
+                // If we made it here, everything was fine.
+            }
             catch (Exception)
             {
                 ROM.DATA = (byte[])romBackup.Clone(); // Restore previous ROM data to prevent corrupting anything.
@@ -830,9 +830,9 @@ namespace ZeldaFullEditor
             openToolStripMenuItem.Enabled = false;
             openfileButton.Enabled = false;
             recentROMToolStripMenuItem.Enabled = false;
-			applyFastROMToolStripMenuItem.Enabled = true;
+            applyFastROMToolStripMenuItem.Enabled = true;
 
-			Text = string.Format("{0} - {1}", UIText.APPNAME, filename);
+            Text = string.Format("{0} - {1}", UIText.APPNAME, filename);
 
             textSpriteToolStripMenuItem.Checked = Settings.Default.spriteText;
             activeScene.showSpriteText = Settings.Default.spriteText;
@@ -927,21 +927,22 @@ namespace ZeldaFullEditor
             GFX.previewChestsPtr = new IntPtr[76];
             GFX.previewChestsBitmap = new Bitmap[76];
 
+            // pretty sure this is a redundant memory leak...............................
             for (int i = 0; i < 600; i++)
             {
-                GFX.previewObjectsPtr[i] = Marshal.AllocHGlobal(64 * 64);
+                GFX.previewObjectsPtr[i] = (nint) NativeMemory.Alloc(64 * 64);
                 GFX.previewObjectsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewObjectsPtr[i]);
             }
 
             for (int i = 0; i < 266; i++)
             {
-                GFX.previewSpritesPtr[i] = Marshal.AllocHGlobal(64 * 64);
+                GFX.previewSpritesPtr[i] = (nint) NativeMemory.Alloc(64 * 64);
                 GFX.previewSpritesBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewSpritesPtr[i]);
             }
 
             for (int i = 0; i < 76; i++)
             {
-                GFX.previewChestsPtr[i] = Marshal.AllocHGlobal(64 * 64);
+                GFX.previewChestsPtr[i] = (nint) NativeMemory.Alloc(64 * 64);
                 GFX.previewChestsBitmap[i] = new Bitmap(64, 64, 64, PixelFormat.Format8bppIndexed, GFX.previewChestsPtr[i]);
             }
 
@@ -2181,8 +2182,8 @@ namespace ZeldaFullEditor
 
                 // ListView1
                 objectViewer1.items.AddRange(listoftilesobjects
-					.Where(x => (x?.name ?? "").ToLower().Contains(searchText))
-					.Where(x => Settings.Default.favoriteObjects[x.id] == "true")
+                    .Where(x => (x?.name ?? "").ToLower().Contains(searchText))
+                    .Where(x => Settings.Default.favoriteObjects[x.id] == "true")
                     .OrderBy(x => x.id)
                     );
 
@@ -2208,8 +2209,8 @@ namespace ZeldaFullEditor
 
                     // ListView1
                     objectViewer1.items.AddRange(listoftilesobjects
-						.Where(x => (x?.name ?? "").ToLower().Contains(searchText))
-						.OrderBy(x => x.id)
+                        .Where(x => (x?.name ?? "").ToLower().Contains(searchText))
+                        .OrderBy(x => x.id)
                         );
                     objectViewer1.updateSize();
                     panel1.VerticalScroll.Value = 0;
@@ -2224,8 +2225,8 @@ namespace ZeldaFullEditor
             string searchText = searchspriteTextbox.Text.ToLower();
 
             spritesView1.items.AddRange(listofspritesobjects
-			   .Where(x => (x?.name ?? "").ToLower().Contains(searchText))
-				.OrderBy(x => x.SpriteId)
+               .Where(x => (x?.name ?? "").ToLower().Contains(searchText))
+                .OrderBy(x => x.SpriteId)
                 );
 
             customPanel1.VerticalScroll.Value = 0;
@@ -2438,24 +2439,24 @@ namespace ZeldaFullEditor
 
         private void mapPicturebox_MouseDoubleClick_1(object? sender, MouseEventArgs e)
         {
-			if (HoveredRoom == -1) {
-				return;
-			}
+            if (HoveredRoom == -1) {
+                return;
+            }
 
-			short roomId = (short) HoveredRoom;
+            short roomId = (short) HoveredRoom;
 
-			if (ModifierKeys == Keys.Control) {
-				if (selectedMapPng.Contains(roomId)) {
-					selectedMapPng.Remove(roomId);
-				} else {
-					selectedMapPng.Add(roomId);
-				}
-			} else {
-				AddRoomTab(roomId);
-			}
+            if (ModifierKeys == Keys.Control) {
+                if (selectedMapPng.Contains(roomId)) {
+                    selectedMapPng.Remove(roomId);
+                } else {
+                    selectedMapPng.Add(roomId);
+                }
+            } else {
+                AddRoomTab(roomId);
+            }
 
-			mapPicturebox.Refresh();
-		}
+            mapPicturebox.Refresh();
+        }
 
         public void runtestButton_Click(object? sender, EventArgs e)
         {
@@ -2559,41 +2560,41 @@ namespace ZeldaFullEditor
                 Console.WriteLine(error.Fullerrdata.ToString());
             }
 
-			// TODO: KAN REFACTOR Remove these dumb &FFs.
-			data[Constants.startingentrance_room + 1] = (byte)((selectedEntrance.Room >> 8) & 0xFF);
+            // TODO: KAN REFACTOR Remove these dumb &FFs.
+            data[Constants.startingentrance_room + 1] = (byte)((selectedEntrance.Room >> 8) & 0xFF);
             data[Constants.startingentrance_room] = (byte)(selectedEntrance.Room & 0xFF);
 
-			data[Constants.startingentrance_yposition + 1] = (byte) (selectedEntrance.YPosition >> 8);
-			data[Constants.startingentrance_yposition] = (byte) selectedEntrance.YPosition;
+            data[Constants.startingentrance_yposition + 1] = (byte) (selectedEntrance.YPosition >> 8);
+            data[Constants.startingentrance_yposition] = (byte) selectedEntrance.YPosition;
 
-			data[Constants.startingentrance_xposition + 1] = (byte) (selectedEntrance.XPosition >> 8);
-			data[Constants.startingentrance_xposition] = (byte) selectedEntrance.XPosition;
+            data[Constants.startingentrance_xposition + 1] = (byte) (selectedEntrance.XPosition >> 8);
+            data[Constants.startingentrance_xposition] = (byte) selectedEntrance.XPosition;
 
-			data[Constants.startingentrance_camerax + 1] = (byte) (selectedEntrance.CameraX >> 8);
-			data[Constants.startingentrance_camerax] = (byte) selectedEntrance.CameraX;
+            data[Constants.startingentrance_camerax + 1] = (byte) (selectedEntrance.CameraX >> 8);
+            data[Constants.startingentrance_camerax] = (byte) selectedEntrance.CameraX;
 
-			data[Constants.startingentrance_cameray + 1] = (byte) (selectedEntrance.CameraY >> 8);
-			data[Constants.startingentrance_cameray] = (byte) selectedEntrance.CameraY;
+            data[Constants.startingentrance_cameray + 1] = (byte) (selectedEntrance.CameraY >> 8);
+            data[Constants.startingentrance_cameray] = (byte) selectedEntrance.CameraY;
 
-			data[Constants.startingentrance_cameraxtrigger + 1] = (byte) (selectedEntrance.CameraTriggerX >> 8);
-			data[Constants.startingentrance_cameraxtrigger] = (byte) selectedEntrance.CameraTriggerX;
+            data[Constants.startingentrance_cameraxtrigger + 1] = (byte) (selectedEntrance.CameraTriggerX >> 8);
+            data[Constants.startingentrance_cameraxtrigger] = (byte) selectedEntrance.CameraTriggerX;
 
-			data[Constants.startingentrance_cameraytrigger + 1] = (byte) (selectedEntrance.CameraTriggerY >> 8);
-			data[Constants.startingentrance_cameraytrigger] = (byte) selectedEntrance.CameraTriggerY;
+            data[Constants.startingentrance_cameraytrigger + 1] = (byte) (selectedEntrance.CameraTriggerY >> 8);
+            data[Constants.startingentrance_cameraytrigger] = (byte) selectedEntrance.CameraTriggerY;
 
-			data[Constants.startingentrance_exit + 1] = (byte) (selectedEntrance.Exit >> 8);
-			data[Constants.startingentrance_exit] = (byte) selectedEntrance.Exit;
+            data[Constants.startingentrance_exit + 1] = (byte) (selectedEntrance.Exit >> 8);
+            data[Constants.startingentrance_exit] = (byte) selectedEntrance.Exit;
 
-			data[Constants.startingentrance_blockset] = (byte) selectedEntrance.Blockset;
-			data[Constants.startingentrance_music] = (byte) selectedEntrance.Music;
-			data[Constants.startingentrance_dungeon] = (byte) selectedEntrance.DungeonID;
+            data[Constants.startingentrance_blockset] = (byte) selectedEntrance.Blockset;
+            data[Constants.startingentrance_music] = (byte) selectedEntrance.Music;
+            data[Constants.startingentrance_dungeon] = (byte) selectedEntrance.DungeonID;
 
-			//data[Constants.startingentrance_door] = (byte)(selectedEntrance.Door );
-			data[Constants.startingentrance_floor] = (byte) (selectedEntrance.Floor);
-			data[Constants.startingentrance_ladderbg] = (byte) (selectedEntrance.LadderBG);
-			data[Constants.startingentrance_scrolling] = (byte) (selectedEntrance.Scrolling);
-			data[Constants.startingentrance_scrollquadrant] = (byte) (selectedEntrance.ScrollQuadrant);
-			data[Constants.startingentrance_scrolledge + 0] = selectedEntrance.CameraBoundaryQN; // 8 bytes per room, HU, FU, HD, FD, HL, FL, HR, FR
+            //data[Constants.startingentrance_door] = (byte)(selectedEntrance.Door );
+            data[Constants.startingentrance_floor] = (byte) (selectedEntrance.Floor);
+            data[Constants.startingentrance_ladderbg] = (byte) (selectedEntrance.LadderBG);
+            data[Constants.startingentrance_scrolling] = (byte) (selectedEntrance.Scrolling);
+            data[Constants.startingentrance_scrollquadrant] = (byte) (selectedEntrance.ScrollQuadrant);
+            data[Constants.startingentrance_scrolledge + 0] = selectedEntrance.CameraBoundaryQN; // 8 bytes per room, HU, FU, HD, FD, HL, FL, HR, FR
             data[Constants.startingentrance_scrolledge + 1] = selectedEntrance.CameraBoundaryFN;
             data[Constants.startingentrance_scrolledge + 2] = selectedEntrance.CameraBoundaryQS;
             data[Constants.startingentrance_scrolledge + 3] = selectedEntrance.CameraBoundaryFS;
@@ -2637,22 +2638,22 @@ namespace ZeldaFullEditor
         }
 
         private void SpriteDisplayMenuItem_Click(object? sender, EventArgs e) {
-			boxesToolStripMenuItem.Checked = false;
-			graphicsToolStripMenuItem.Checked = false;
+            boxesToolStripMenuItem.Checked = false;
+            graphicsToolStripMenuItem.Checked = false;
 
-			(sender as ToolStripMenuItem).Checked = true;
+            (sender as ToolStripMenuItem).Checked = true;
 
-			if (boxesToolStripMenuItem.Checked) {
-				showSpritePrev = showSprite = 1;
-			}
+            if (boxesToolStripMenuItem.Checked) {
+                showSpritePrev = showSprite = 1;
+            }
 
-			if (graphicsToolStripMenuItem.Checked) {
-				showSpritePrev = showSprite = 2;
-			}
+            if (graphicsToolStripMenuItem.Checked) {
+                showSpritePrev = showSprite = 2;
+            }
 
-			hideSpritesToolStripMenuItem.Checked = true;
-			activeScene.Refresh();
-		}
+            hideSpritesToolStripMenuItem.Checked = true;
+            activeScene.Refresh();
+        }
 
 
         private void X8ToolStripMenuItem_Click(object? sender, EventArgs e)
@@ -2734,7 +2735,7 @@ namespace ZeldaFullEditor
         }
 
 
-		public void UpdateRoomInfo()
+        public void UpdateRoomInfo()
         {
             if (!propertiesChangedFromForm && activeScene.room != null)
             {
@@ -3315,77 +3316,77 @@ namespace ZeldaFullEditor
             chestEditorForm.ShowDialog();
         }
 
-		private static Pen SelectedRoomOutline = new Pen(Settings.Default.SelectedRoomOutline, Settings.Default.SelectedRoomOutlineSize);
-		private static Pen OpenedRoomOutline = new Pen(Settings.Default.OpenedRoomOutline, Settings.Default.OpenedRoomOutlineSize);
-		private static Pen ExportedRoomOutline = new Pen(Settings.Default.ExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
-		private static Pen OpenedExportedRoomOutline = new Pen(Settings.Default.OpenedExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
+        private static Pen SelectedRoomOutline = new Pen(Settings.Default.SelectedRoomOutline, Settings.Default.SelectedRoomOutlineSize);
+        private static Pen OpenedRoomOutline = new Pen(Settings.Default.OpenedRoomOutline, Settings.Default.OpenedRoomOutlineSize);
+        private static Pen ExportedRoomOutline = new Pen(Settings.Default.ExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
+        private static Pen OpenedExportedRoomOutline = new Pen(Settings.Default.OpenedExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
 
-		private static void updatePensColors() {
-			SelectedRoomOutline = new Pen(Settings.Default.SelectedRoomOutline, Settings.Default.SelectedRoomOutlineSize);
-			OpenedRoomOutline = new Pen(Settings.Default.OpenedRoomOutline, Settings.Default.OpenedRoomOutlineSize);
-			ExportedRoomOutline = new Pen(Settings.Default.ExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
-			OpenedExportedRoomOutline = new Pen(Settings.Default.OpenedExportedRoomOutline, Settings.Default.OpenedExportedRoomOutlineSize);
-		}
+        private static void updatePensColors() {
+            SelectedRoomOutline = new Pen(Settings.Default.SelectedRoomOutline, Settings.Default.SelectedRoomOutlineSize);
+            OpenedRoomOutline = new Pen(Settings.Default.OpenedRoomOutline, Settings.Default.OpenedRoomOutlineSize);
+            ExportedRoomOutline = new Pen(Settings.Default.ExportedRoomOutline, Settings.Default.ExportedRoomOutlineSize);
+            OpenedExportedRoomOutline = new Pen(Settings.Default.OpenedExportedRoomOutline, Settings.Default.OpenedExportedRoomOutlineSize);
+        }
 
-		// TODO: KAN REFACTOR - alpha on unloaded rooms.
-		private void MapPicturebox_Paint(object? sender, PaintEventArgs e)
+        // TODO: KAN REFACTOR - alpha on unloaded rooms.
+        private void MapPicturebox_Paint(object? sender, PaintEventArgs e)
         {
             if (!projectLoaded)
             {
                 return;
             }
 
-			int xd = 0;
-			int yd = 0;
-			int yoff = 0;
-			e.Graphics.Clear(SystemColors.ScrollBar);
+            int xd = 0;
+            int yd = 0;
+            int yoff = 0;
+            e.Graphics.Clear(SystemColors.ScrollBar);
 
-			var selectedRoomID = (DunRoomTabControl.SelectedTab?.Tag as Room)?.RoomID ?? -999;
+            var selectedRoomID = (DunRoomTabControl.SelectedTab?.Tag as Room)?.RoomID ?? -999;
 
 
-			for (int i = 0; i < Constants.NumberOfRooms; i++) {
-				var room = DungeonsData.AllRooms[i];
+            for (int i = 0; i < Constants.NumberOfRooms; i++) {
+                var room = DungeonsData.AllRooms[i];
 
-				bool roomOpened = opened_rooms.Any(r => r.RoomID == room.RoomID);
+                bool roomOpened = opened_rooms.Any(r => r.RoomID == room.RoomID);
 
-				int alpha = roomOpened ? 255 : (HoveredRoom == i) ? 210 : 140;
+                int alpha = roomOpened ? 255 : (HoveredRoom == i) ? 210 : 140;
 
-				var boxColor = new SolidBrush(Color.FromArgb(alpha, room.IsEmpty ? Color.Black : room.RoomColor));
+                var boxColor = new SolidBrush(Color.FromArgb(alpha, room.IsEmpty ? Color.Black : room.RoomColor));
 
-				e.Graphics.FillRectangle(boxColor, new Rectangle(xd, yd + yoff, 16, 16));
-				e.Graphics.DrawRectangle(Pens.LightSlateGray, new Rectangle(xd, yd + yoff, 16, 16));
+                e.Graphics.FillRectangle(boxColor, new Rectangle(xd, yd + yoff, 16, 16));
+                e.Graphics.DrawRectangle(Pens.LightSlateGray, new Rectangle(xd, yd + yoff, 16, 16));
 
-				Pen outline;
+                Pen outline;
 
-				if (selectedRoomID == room.RoomID) {
-					outline = SelectedRoomOutline;
-				} else {
-					bool roomSelected = selectedMapPng.Contains((short) room.RoomID);
-					if (roomOpened) {
-						if (roomSelected) {
-							outline = OpenedExportedRoomOutline;
-						} else {
-							outline = OpenedRoomOutline;
-						}
-					} else if (roomSelected) {
-						outline = ExportedRoomOutline;
-					} else {
-						outline = null;
-					}
-				}
+                if (selectedRoomID == room.RoomID) {
+                    outline = SelectedRoomOutline;
+                } else {
+                    bool roomSelected = selectedMapPng.Contains((short) room.RoomID);
+                    if (roomOpened) {
+                        if (roomSelected) {
+                            outline = OpenedExportedRoomOutline;
+                        } else {
+                            outline = OpenedRoomOutline;
+                        }
+                    } else if (roomSelected) {
+                        outline = ExportedRoomOutline;
+                    } else {
+                        outline = null;
+                    }
+                }
 
-				if (outline != null) {
-					e.Graphics.DrawRectangle(outline, xd + 1, yd + yoff + 1, 14, 14);
-				}
+                if (outline != null) {
+                    e.Graphics.DrawRectangle(outline, xd + 1, yd + yoff + 1, 14, 14);
+                }
 
-				xd += 16;
-				if (xd == 16 * 16) {
-					yd += 16;
-					yoff = (yd > 15 * 16) ? 8 : 0;
-					xd = 0;
-				}
-			}
-		}
+                xd += 16;
+                if (xd == 16 * 16) {
+                    yd += 16;
+                    yoff = (yd > 15 * 16) ? 8 : 0;
+                    xd = 0;
+                }
+            }
+        }
 
         private void HideSpritesToolStripMenuItem_CheckStateChanged(object? sender, EventArgs e)
         {
@@ -3852,23 +3853,23 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void MapPicturebox_MouseDown(object? sender, MouseEventArgs e) {
-			if (e.Button == MouseButtons.Right) {
-				rightClickingRoom = true;
-				RecalculateHoveredRoom(e);
-				RedrawPreviewRoom();
-			} else if (e.Button == MouseButtons.Middle) {
-				for (int i = 0; i < DunRoomTabControl.TabPages.Count; i++) {
-					if ((DunRoomTabControl.TabPages[i].Tag as Room).RoomID == HoveredRoom) {
-						CloseTab(i);
-						break;
-					}
-				}
-			}
-			mapPicturebox.Refresh();
-		}
+        private void MapPicturebox_MouseDown(object? sender, MouseEventArgs e) {
+            if (e.Button == MouseButtons.Right) {
+                rightClickingRoom = true;
+                RecalculateHoveredRoom(e);
+                RedrawPreviewRoom();
+            } else if (e.Button == MouseButtons.Middle) {
+                for (int i = 0; i < DunRoomTabControl.TabPages.Count; i++) {
+                    if ((DunRoomTabControl.TabPages[i].Tag as Room).RoomID == HoveredRoom) {
+                        CloseTab(i);
+                        break;
+                    }
+                }
+            }
+            mapPicturebox.Refresh();
+        }
 
-		public unsafe void ClearBgGfx()
+        public unsafe void ClearBgGfx()
         {
             byte* bg1data = (byte*)GFX.roomBg1Ptr.ToPointer();
             byte* bg2data = (byte*)GFX.roomBg2Ptr.ToPointer();
@@ -4040,77 +4041,77 @@ namespace ZeldaFullEditor
 
         private void MapPicturebox_MouseUp(object? sender, MouseEventArgs e)
         {
-			rightClickingRoom = false;
-			thumbnailBox.Visible = maphoverCheckbox.Checked;
-		}
+            rightClickingRoom = false;
+            thumbnailBox.Visible = maphoverCheckbox.Checked;
+        }
 
-		private void RecalculateHoveredRoom(MouseEventArgs e) {
-			HoveredRoom = -1;
+        private void RecalculateHoveredRoom(MouseEventArgs e) {
+            HoveredRoom = -1;
 
-			int yc = e.Y;
+            int yc = e.Y;
 
-			if (yc >= 256) {
-				if (yc <= 264) {
-					return;
-				}
+            if (yc >= 256) {
+                if (yc <= 264) {
+                    return;
+                }
 
-				yc -= 8;
-			}
+                yc -= 8;
+            }
 
-			HoveredRoom = (e.X / 16) + (yc & ~0xF);
+            HoveredRoom = (e.X / 16) + (yc & ~0xF);
 
-			if (HoveredRoom >= Constants.NumberOfRooms) {
-				HoveredRoom = -1;
-			}
-		}
+            if (HoveredRoom >= Constants.NumberOfRooms) {
+                HoveredRoom = -1;
+            }
+        }
 
-		private void MapPicturebox_MouseMove(object? sender, MouseEventArgs e) {
-			RecalculateHoveredRoom(e);
+        private void MapPicturebox_MouseMove(object? sender, MouseEventArgs e) {
+            RecalculateHoveredRoom(e);
 
-			if (HoveredRoom == -1) {
-				thumbnailBox.Visible = false;
-				mapPicturebox.Refresh();
-				return;
-			}
+            if (HoveredRoom == -1) {
+                thumbnailBox.Visible = false;
+                mapPicturebox.Refresh();
+                return;
+            }
 
-			if (lastRoomID != HoveredRoom) {
-				RedrawPreviewRoom();
+            if (lastRoomID != HoveredRoom) {
+                RedrawPreviewRoom();
                 mapPicturebox.Refresh();
             }
 
-			lastRoomID = HoveredRoom;
-		}
+            lastRoomID = HoveredRoom;
+        }
 
-		private void RedrawPreviewRoom() {
-			if (HoveredRoom == -1) {
-				thumbnailBox.Visible = false;
-				return;
-			}
+        private void RedrawPreviewRoom() {
+            if (HoveredRoom == -1) {
+                thumbnailBox.Visible = false;
+                return;
+            }
 
-			if (!(thumbnailBox.Visible = maphoverCheckbox.Checked | rightClickingRoom)) {
-				return;
-			}
+            if (!(thumbnailBox.Visible = maphoverCheckbox.Checked | rightClickingRoom)) {
+                return;
+            }
 
-			previewRoom = DungeonsData.AllRooms[HoveredRoom];
-			previewRoom.reloadGfx();
-			GFX.loadedPalettes = GFX.LoadDungeonPalette(previewRoom.palette);
-			DrawRoom();
-			thumbnailBox.Refresh();
+            previewRoom = DungeonsData.AllRooms[HoveredRoom];
+            previewRoom.reloadGfx();
+            GFX.loadedPalettes = GFX.LoadDungeonPalette(previewRoom.palette);
+            DrawRoom();
+            thumbnailBox.Refresh();
 
-			if (activeScene.room != null) {
-				GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
-				activeScene.room.reloadGfx();
-				activeScene.DrawRoom();
-			}
-		}
+            if (activeScene.room != null) {
+                GFX.loadedPalettes = GFX.LoadDungeonPalette(activeScene.room.palette);
+                activeScene.room.reloadGfx();
+                activeScene.DrawRoom();
+            }
+        }
 
-		private void MapPicturebox_MouseLeave(object? sender, EventArgs e)
+        private void MapPicturebox_MouseLeave(object? sender, EventArgs e)
         {
-			HoveredRoom = -1;
-			thumbnailBox.Visible = false;
-			rightClickingRoom = false;
-			mapPicturebox.Refresh();
-		}
+            HoveredRoom = -1;
+            thumbnailBox.Visible = false;
+            rightClickingRoom = false;
+            mapPicturebox.Refresh();
+        }
 
         private void openRightRoomToolStripMenuItem_Click(object? sender, EventArgs e)
         {
@@ -4582,7 +4583,7 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void ExportMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
+        private void ExportMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             int selectedMap = oweditor2.scene.selectedMap;
             if (selectedMap >= 64)
@@ -4721,7 +4722,7 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void CaptureMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
+        private void CaptureMapJPdoNotUseToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             lwmdata = new ushort[512, 512];
             dwmdata = new ushort[512, 512];
@@ -4780,12 +4781,12 @@ namespace ZeldaFullEditor
                         {
                             for (int x = 0; x < 32; x++)
                             {
-								mapArrayData[p++] = (byte) overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)];
-								mapArrayData[p++] = (byte) (overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)] >> 8);
-								mapArrayData[p++] = (byte) overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)];
-								mapArrayData[p++] = (byte) (overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] >> 8);
+                                mapArrayData[p++] = (byte) overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)];
+                                mapArrayData[p++] = (byte) (overworldEditor.overworld.AllMapTile32LW[x + (sx * 32), y + (sy * 32)] >> 8);
+                                mapArrayData[p++] = (byte) overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)];
+                                mapArrayData[p++] = (byte) (overworldEditor.overworld.AllMapTile32DW[x + (sx * 32), y + (sy * 32)] >> 8);
 
-								if (i < 32)
+                                if (i < 32)
                                 {
                                     mapArrayData[p++] = (byte)(overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] & 0xFF);
                                     mapArrayData[p++] = (byte)((overworldEditor.overworld.AllMapTile32SW[x + (sx * 32), y + (sy * 32)] >> 8) & 0xFF);
@@ -5907,20 +5908,20 @@ namespace ZeldaFullEditor
         private void CRC32timer_Tick(object? sender, EventArgs e)
         {
             /*int checksum = 0;
-			for(int x = 0; x < 256; x++ )
-			{
-				for (int y = 0; y < 256; y++)
-				{
-					checksum += overworldEditor.scene.ow.allmapsTilesLW[x, y];
-				}
-			}
-			byte[] data = new byte[6] { 3, NetZS.userID, (byte) checksum, (byte) (checksum >> 8), (byte) (checksum >> 16), (byte) (checksum >> 24) };
+            for(int x = 0; x < 256; x++ )
+            {
+                for (int y = 0; y < 256; y++)
+                {
+                    checksum += overworldEditor.scene.ow.allmapsTilesLW[x, y];
+                }
+            }
+            byte[] data = new byte[6] { 3, NetZS.userID, (byte) checksum, (byte) (checksum >> 8), (byte) (checksum >> 16), (byte) (checksum >> 24) };
 
-			// write CRC
-			NetOutgoingMessage msg = NetZS.client.CreateMessage();
-			msg.Write(data);
-			NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
-			NetZS.client.FlushSendQueue();*/
+            // write CRC
+            NetOutgoingMessage msg = NetZS.client.CreateMessage();
+            msg.Write(data);
+            NetZS.client.SendMessage(msg, NetDeliveryMethod.ReliableOrdered);
+            NetZS.client.FlushSendQueue();*/
 
             if (!NetZS.connected)
             {
@@ -5940,81 +5941,81 @@ namespace ZeldaFullEditor
         private void ExportImageMapMultipleROMsToolStripMenuItem_Click(object? sender, EventArgs e)
         {
             /*	while(true)
-			{
-				string romDigit = romID.ToString("D2");
-				Console.WriteLine("Starting ROM " + romDigit);
-				if (romID >= 58)
-				{
-					exportPNGTimer.Stop();
-					exportPNGTimer.Enabled = false;
-					break;
-				}
+            {
+                string romDigit = romID.ToString("D2");
+                Console.WriteLine("Starting ROM " + romDigit);
+                if (romID >= 58)
+                {
+                    exportPNGTimer.Stop();
+                    exportPNGTimer.Enabled = false;
+                    break;
+                }
 
-				FileStream fs = new FileStream(Path.GetDirectoryName(projectFilename) + "\\rom" + romDigit + ".sfc", FileMode.Open);
-				fs.Read(ROM.DATA, 0, ROM.DATA.Length);
-				fs.Close();
+                FileStream fs = new FileStream(Path.GetDirectoryName(projectFilename) + "\\rom" + romDigit + ".sfc", FileMode.Open);
+                fs.Read(ROM.DATA, 0, ROM.DATA.Length);
+                fs.Close();
 
-				overworldEditor.overworld = new Overworld();
-				overworldEditor.InitOpen(this);
+                overworldEditor.overworld = new Overworld();
+                overworldEditor.InitOpen(this);
 
-				overworldEditor.scene.Refresh();
+                overworldEditor.scene.Refresh();
 
-				Thread.Sleep(500);
+                Thread.Sleep(500);
 
-				Bitmap temp = new Bitmap(4096, 4096);
-				Graphics g = Graphics.FromImage(temp);
+                Bitmap temp = new Bitmap(4096, 4096);
+                Graphics g = Graphics.FromImage(temp);
 
-				if (OverworldEditor.UseAreaSpecificBgColor)
-				{
-					for (int i = 0; i < 64; i++)
-					{
-						int x = (i % 8) * 512;
-						int y = (i / 8) * 512;
+                if (OverworldEditor.UseAreaSpecificBgColor)
+                {
+                    for (int i = 0; i < 64; i++)
+                    {
+                        int x = (i % 8) * 512;
+                        int y = (i / 8) * 512;
 
-						int k = overworldEditor.overworld.allmaps[i].parent;
-						g.FillRectangle(new SolidBrush(Palettes.overworld_BackgroundPalette[k]), new Rectangle(x, y, 512, 512));
-					}
-				}
-				else
-				{
-					g.FillRectangle(new SolidBrush(Palettes.overworld_GrassPalettes[0]), new Rectangle(0, 0, 4096, 4096));
-				}
+                        int k = overworldEditor.overworld.allmaps[i].parent;
+                        g.FillRectangle(new SolidBrush(Palettes.overworld_BackgroundPalette[k]), new Rectangle(x, y, 512, 512));
+                    }
+                }
+                else
+                {
+                    g.FillRectangle(new SolidBrush(Palettes.overworld_GrassPalettes[0]), new Rectangle(0, 0, 4096, 4096));
+                }
 
-				for (int i = 0; i < 64; i++)
-				{
-					int x = (i % 8) * 512;
-					int y = (i / 8) * 512;
+                for (int i = 0; i < 64; i++)
+                {
+                    int x = (i % 8) * 512;
+                    int y = (i / 8) * 512;
 
-					g.DrawImage(overworldEditor.overworld.allmaps[i].gfxBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
-				}
+                    g.DrawImage(overworldEditor.overworld.allmaps[i].gfxBitmap, x, y, new Rectangle(0, 0, 512, 512), GraphicsUnit.Pixel);
+                }
 
-				temp.Save("MULTILW" + romDigit + ".png");
-				romID++;
-				Console.WriteLine("Starting exporting");
+                temp.Save("MULTILW" + romDigit + ".png");
+                romID++;
+                Console.WriteLine("Starting exporting");
 
-				for (int i = 0; i < 159; i++)
-				{
-					overworldEditor.scene.ow.allmaps[i].tilesUsed = null;
-					overworldEditor.scene.ow.allmaps[i] = null;
-				}
+                for (int i = 0; i < 159; i++)
+                {
+                    overworldEditor.scene.ow.allmaps[i].tilesUsed = null;
+                    overworldEditor.scene.ow.allmaps[i] = null;
+                }
 
-				overworldEditor.scene.ow.allBirds.Clear();
-				overworldEditor.scene.ow.allBirds = null;
-				overworldEditor.scene.ow.allentrances = null;
-				overworldEditor.scene.ow.allexits = null;
-				overworldEditor.scene.ow.allholes = null;
-				overworldEditor.scene.ow.allmaps = null;
-				overworldEditor.scene.ow.allmapsTilesDW = null;
-				overworldEditor.scene.ow.allmapsTilesLW = null;
-				overworldEditor.scene.ow.allmapsTilesSP = null;
-				overworldEditor.scene.ow.alloverlays = null;
-				overworldEditor.scene.ow.allWhirlpools = null;
-				overworldEditor.scene.ow.allTilesTypes = null;
-				overworldEditor.scene.ow.map16tiles = null;
-				overworldEditor.scene.ow.tiles32 = null;
-				overworldEditor.scene.ow = null;
-				overworldEditor.scene = null;
-			}*/
+                overworldEditor.scene.ow.allBirds.Clear();
+                overworldEditor.scene.ow.allBirds = null;
+                overworldEditor.scene.ow.allentrances = null;
+                overworldEditor.scene.ow.allexits = null;
+                overworldEditor.scene.ow.allholes = null;
+                overworldEditor.scene.ow.allmaps = null;
+                overworldEditor.scene.ow.allmapsTilesDW = null;
+                overworldEditor.scene.ow.allmapsTilesLW = null;
+                overworldEditor.scene.ow.allmapsTilesSP = null;
+                overworldEditor.scene.ow.alloverlays = null;
+                overworldEditor.scene.ow.allWhirlpools = null;
+                overworldEditor.scene.ow.allTilesTypes = null;
+                overworldEditor.scene.ow.map16tiles = null;
+                overworldEditor.scene.ow.tiles32 = null;
+                overworldEditor.scene.ow = null;
+                overworldEditor.scene = null;
+            }*/
         }
 
         private void ExportPNGTimer_Tick(object? sender, EventArgs e)
@@ -6724,30 +6725,30 @@ namespace ZeldaFullEditor
             }
         }
 
-		private void uploadVanillaCopyToolStripMenuItem_Click(object? sender, EventArgs e) {
-			VanillaROM.SetVanillaROM();
-		}
+        private void uploadVanillaCopyToolStripMenuItem_Click(object? sender, EventArgs e) {
+            VanillaROM.SetVanillaROM();
+        }
 
-		private void applyFastROMToolStripMenuItem_Click(object? sender, EventArgs e) {
-			if (!VanillaROM.CheckForVanillaROM()) {
-				return;
-			}
+        private void applyFastROMToolStripMenuItem_Click(object? sender, EventArgs e) {
+            if (!VanillaROM.CheckForVanillaROM()) {
+                return;
+            }
 
-			int count = FastRomifier.Fastify(ROM.DATA);
+            int count = FastRomifier.Fastify(ROM.DATA);
 
-			if (count == 0) {
-				UIText.ShowNotice(
-					"No fastrom changes were performed.\r\n" +
-					"Perhaps your ROM has already been adjusted."
-				);
-			} else {
+            if (count == 0) {
+                UIText.ShowNotice(
+                    "No fastrom changes were performed.\r\n" +
+                    "Perhaps your ROM has already been adjusted."
+                );
+            } else {
 
-				UIText.ShowNotice(
-					$"Successfully adjusted {count} known address{(count == 1 ? "" : "es")} for FastROM",
-					"Success"
-				);
-			}
+                UIText.ShowNotice(
+                    $"Successfully adjusted {count} known address{(count == 1 ? "" : "es")} for FastROM",
+                    "Success"
+                );
+            }
 
-		}
-	}
+        }
+    }
 }
